@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loom architecture overview</title>
+<meta name="claude:search" content="An architecture diagram of Loom. It shows the Loom engine with its feedback loop, the Lab beside it, and the Integration Platform built on top, with sources, triggers, automations, actions and the Pane of views, panels and cards. A reader follows labelled arrows from the outside world through runs and artifacts to people and back. A system overview, block diagram or big picture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a fixed 1920 x 1200 stage of positioned boxes with an SVG layer of arrows on top.
+   Products sit on the engine. Teal marks the Integration Platform, orange marks the feedback loop. */
+:root {
+  --ground: #f3f5f7;
+  --surface: #ffffff;
+  --ink: #15202b;
+  --ink-2: #3d4b59;
+  --muted: #5d6b79;
+  --box-line: #c2ccd6;
+  --wire: #2b3947;
+  --accent: #0b7a75;
+  --accent-tint: #e4f2f1;
+  --loop: #a84e08;
+  --loop-line: #d9731a;
+  --loop-tint: #fdf0e1;
+  --engine-tint: #e8edf2;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #0f151b;
+    --surface: #18212a;
+    --ink: #e7edf3;
+    --ink-2: #c3ced9;
+    --muted: #9dacba;
+    --box-line: #3a4856;
+    --wire: #b9c6d2;
+    --accent: #55c4bc;
+    --accent-tint: #112b2b;
+    --loop: #f2a961;
+    --loop-line: #c9792e;
+    --loop-tint: #2e2010;
+    --engine-tint: #141c24;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0f151b;
+  --surface: #18212a;
+  --ink: #e7edf3;
+  --ink-2: #c3ced9;
+  --muted: #9dacba;
+  --box-line: #3a4856;
+  --wire: #b9c6d2;
+  --accent: #55c4bc;
+  --accent-tint: #112b2b;
+  --loop: #f2a961;
+  --loop-line: #c9792e;
+  --loop-tint: #2e2010;
+  --engine-tint: #141c24;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+}
+main { max-width: 1984px; margin: 0 auto; padding: 28px 32px 40px; }
+
+.top { display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; }
+.top h1 { margin: 0 0 6px; font-size: 30px; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+.top p { margin: 0; max-width: 68ch; color: var(--ink-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.sw { width: 22px; height: 14px; border-radius: 3px; flex: none; }
+.sw.ip { background: var(--accent-tint); border: 2px solid var(--accent); }
+.sw.lp { background: var(--loop-tint); border: 1.5px solid var(--loop-line); }
+.sw.ds { border: 1.5px dashed var(--muted); }
+
+figure { margin: 0; }
+.scroll { overflow-x: auto; }
+.fit { width: 1920px; height: 1200px; transform-origin: 0 0; }
+.stage { position: relative; width: 1920px; height: 1200px; }
+figcaption { margin-top: 18px; max-width: 86ch; color: var(--ink-2); font-size: 15px; }
+
+/* Positioned boxes: x, y, w and h are stage pixels. */
+.b {
+  position: absolute;
+  left: calc(var(--x) * 1px);
+  top: calc(var(--y) * 1px);
+  width: calc(var(--w) * 1px);
+  height: calc(var(--h) * 1px);
+}
+.zone { border-radius: 14px; padding: 16px 30px; }
+.zone > h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+.zone > p { margin: 4px 0 0; font-size: 15px; color: var(--ink-2); }
+.zone.ip { background: var(--accent-tint); border: 2px solid var(--accent); }
+.zone.ip > h2 { color: var(--accent); }
+.zone.engine { background: var(--engine-tint); border: 2px solid var(--wire); }
+.zone.lab { background: var(--surface); border: 1.5px solid var(--box-line); padding: 14px 16px; }
+.zone.ext { border: 1.5px dashed var(--muted); padding: 16px 18px; }
+.zone.ext > h2 { font-size: 20px; }
+.zone.ext > p { font-size: 14px; }
+
+.box {
+  background: var(--surface);
+  border: 1px solid var(--box-line);
+  border-radius: 9px;
+  padding: 12px 16px;
+}
+.box h3 { margin: 0 0 3px; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.box p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.box.loop { background: var(--loop-tint); border-color: var(--loop-line); }
+.box.loop h3 { color: var(--loop); }
+.eyebrow {
+  display: block; margin-bottom: 2px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+}
+.lab .box { padding: 11px 12px; }
+
+.chips { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chips li {
+  padding: 6px 10px; border: 1px solid var(--box-line); border-radius: 7px;
+  background: var(--surface); font-size: 14px; color: var(--ink-2);
+}
+.chips.row { flex-direction: row; flex-wrap: wrap; }
+.outside { display: flex; flex-direction: column; }
+.outside .chips { margin-top: auto; margin-bottom: auto; }
+
+.people { display: flex; flex-direction: column; gap: 6px; }
+.people svg { width: 64px; height: 34px; color: var(--ink-2); }
+
+/* The Pane: a view holds panels, a panel holds cards. */
+.pane { display: flex; flex-direction: column; gap: 12px; padding: 14px 18px 16px; }
+.pane > header h3 { font-size: 20px; }
+.view {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px;
+  padding: 12px 14px 14px; border: 1.5px solid var(--accent); border-radius: 9px; background: var(--accent-tint);
+}
+.view p, .panel p, .card p, .tools p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.view b, .panel b, .card b, .tools b { color: var(--ink); font-weight: 600; }
+.panels { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.panel {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 10px; border: 1px solid var(--box-line); border-radius: 8px; background: var(--ground);
+}
+.card { padding: 9px 11px; border: 1px solid var(--box-line); border-radius: 7px; background: var(--surface); }
+.card p { font-size: 13.5px; }
+.pills { display: flex; gap: 6px; margin-top: 7px; }
+.pills span { padding: 2px 9px; border: 1px solid var(--accent); border-radius: 999px; font-size: 12.5px; color: var(--accent); }
+.skel { display: grid; gap: 5px; margin-top: 8px; }
+.skel i { display: block; height: 5px; border-radius: 3px; background: var(--box-line); }
+.skel i:nth-child(2) { width: 82%; }
+.skel i:nth-child(3) { width: 58%; }
+.tools { padding: 9px 12px; border: 1px dashed var(--accent); border-radius: 8px; }
+
+.kernel { padding: 0; }
+.kernel h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.kernel > p { margin: 4px 0 14px; font-size: 15px; color: var(--ink-2); }
+.kernel dl { display: grid; grid-template-columns: auto 1fr; gap: 9px 14px; margin: 0; font-size: 14px; }
+.kernel dt { font-weight: 600; }
+.kernel dd { margin: 0; color: var(--ink-2); }
+
+/* Arrows */
+.wires { position: absolute; inset: 0; width: 1920px; height: 1200px; pointer-events: none; overflow: visible; }
+.wires line { stroke: var(--wire); stroke-width: 1.7; }
+.wires line.lp { stroke: var(--loop-line); stroke-width: 2; }
+.wires line.dash { stroke-dasharray: 6 5; }
+.wires .head { fill: var(--wire); }
+.wires .head-lp { fill: var(--loop-line); }
+.wires text { font-family: var(--font-body); font-size: 13px; font-weight: 500; fill: var(--ink-2); }
+.wires text.lp { fill: var(--loop); }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <h1>Loom architecture</h1>
+      <p>The Loom engine runs workflows and records every run. Products are built on it. The Integration Platform connects the outside world, the runs and the people.</p>
+    </div>
+    <ul class="legend">
+      <li><span class="sw ip"></span>The Integration Platform</li>
+      <li><span class="sw lp"></span>The feedback loop</li>
+      <li><span class="sw ds"></span>Outside Loom, or another product</li>
+    </ul>
+  </div>
+
+  <figure>
+    <div class="scroll" id="scroll">
+      <div class="fit" id="fit">
+        <div class="stage">
+
+          <!-- Outside world -->
+          <section class="b zone ext outside" style="--x:60;--y:20;--w:220;--h:620">
+            <h2>Outside world</h2>
+            <p>Systems that Loom does not own.</p>
+            <ul class="chips">
+              <li>Schedules</li>
+              <li>Webhooks and events</li>
+              <li>Feeds and APIs</li>
+              <li>Code hosts</li>
+              <li>Chat and mail</li>
+            </ul>
+          </section>
+
+          <!-- Integration Platform -->
+          <section class="b zone ip" style="--x:400;--y:20;--w:1000;--h:620">
+            <h2>Integration Platform</h2>
+            <p>Where outside events become runs, and where the results reach people and the outside world.</p>
+          </section>
+
+          <div class="b box" style="--x:430;--y:120;--w:270;--h:140">
+            <span class="eyebrow">Bring in</span>
+            <h3>Sources and triggers</h3>
+            <p>A schedule, a webhook or an outside event. A source captures what it reads as an artifact.</p>
+          </div>
+          <div class="b box" style="--x:430;--y:290;--w:270;--h:140">
+            <span class="eyebrow">Start</span>
+            <h3>Automation</h3>
+            <p>Binds a trigger to a workflow version, its inputs, a budget, and the views where results land.</p>
+          </div>
+          <div class="b box" style="--x:430;--y:470;--w:200;--h:140">
+            <span class="eyebrow">Act out</span>
+            <h3>Actions</h3>
+            <p>Recorded effects outside Loom: a message, a pull request.</p>
+          </div>
+
+          <div class="b box pane" style="--x:760;--y:120;--w:610;--h:490">
+            <header>
+              <span class="eyebrow">Show and ask</span>
+              <h3>Pane</h3>
+              <p>The single pane of glass between people and agents. It draws artifacts, and collects gate answers and feedback.</p>
+            </header>
+            <div class="view">
+              <p><b>View.</b> An arrangement of panels for one purpose. Its layout is an artifact with revisions.</p>
+              <div class="panels">
+                <div class="panel">
+                  <p><b>Panel.</b> Cards chosen by one rule.</p>
+                  <div class="card"><p><b>Card.</b> One artifact revision, drawn through a template.</p></div>
+                  <div class="card">
+                    <p><b>Question at a gate</b></p>
+                    <div class="pills"><span>Approve</span><span>Send back</span></div>
+                  </div>
+                </div>
+                <div class="panel">
+                  <p><b>Panel</b></p>
+                  <div class="card">
+                    <p><b>Report</b>, revision 3</p>
+                    <div class="skel"><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="card">
+                    <p><b>Table</b></p>
+                    <div class="skel"><i></i><i></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="tools">
+              <p><b>View tools.</b> An agent fills, picks and composes views from a fixed set of parts. It never writes markup.</p>
+            </div>
+          </div>
+
+          <!-- People -->
+          <section class="b box people" style="--x:1540;--y:120;--w:320;--h:200">
+            <svg viewBox="0 0 64 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="14" cy="9" r="6"/><path d="M3 32c0-7 5-11 11-11s11 4 11 11"/>
+              <circle cx="46" cy="9" r="6"/><path d="M35 32c0-7 5-11 11-11s11 4 11 11"/>
+            </svg>
+            <h3>People</h3>
+            <p>They read views, answer gates and give feedback. A decision goes to the person whose decision it is.</p>
+          </section>
+
+          <!-- Software Factory Platform -->
+          <section class="b zone ext" style="--x:1540;--y:390;--w:320;--h:250">
+            <h2>Software Factory Platform</h2>
+            <p>Another product on the same engine. It takes an idea from start to finish in a project.</p>
+            <ul class="chips row" style="margin-top:14px">
+              <li>Thread</li><li>Review</li><li>Board</li><li>Artifacts</li>
+            </ul>
+          </section>
+
+          <!-- Lab -->
+          <section class="b zone lab" style="--x:60;--y:680;--w:220;--h:500">
+            <h2>Lab</h2>
+            <p>Improves workflows offline, from recorded runs.</p>
+          </section>
+          <div class="b box" style="--x:76;--y:780;--w:188;--h:150">
+            <h3>Insight</h3>
+            <p>Reads past runs to see what went well and what went badly.</p>
+          </div>
+          <div class="b box" style="--x:76;--y:1000;--w:188;--h:150">
+            <h3>Experiment</h3>
+            <p>Replays real or made-up cases to test a change before it ships.</p>
+          </div>
+
+          <!-- Loom engine -->
+          <section class="b zone engine" style="--x:400;--y:750;--w:1460;--h:430"></section>
+
+          <div class="b box" style="--x:430;--y:780;--w:270;--h:150">
+            <h3>Run</h3>
+            <p>One execution of a workflow version. It can wait for days at a gate, and every step is recorded.</p>
+          </div>
+          <div class="b box" style="--x:765;--y:780;--w:270;--h:150">
+            <h3>Artifacts</h3>
+            <p>Every output of a run, mid run or at the end. A revision is stored by its digest and never changes.</p>
+          </div>
+          <div class="b box loop" style="--x:1100;--y:780;--w:270;--h:150">
+            <h3>Feedback</h3>
+            <p>A ledger of decisions, answers and comments. Each one is tied to a part of an artifact and to who gave it.</p>
+          </div>
+          <div class="b box" style="--x:430;--y:1000;--w:270;--h:150">
+            <h3>Workflow</h3>
+            <p>A versioned flow of steps, gates and budgets. Code decides the order, and models do the work of a step.</p>
+          </div>
+          <div class="b box loop" style="--x:765;--y:1000;--w:270;--h:150">
+            <h3>Recall</h3>
+            <p>Lessons, as rules and design notes. The next run reads one revision of them.</p>
+          </div>
+          <div class="b box loop" style="--x:1100;--y:1000;--w:270;--h:150">
+            <h3>Distiller</h3>
+            <p>A workflow that turns raw feedback into lessons.</p>
+          </div>
+
+          <div class="b kernel" style="--x:1440;--y:782;--w:390;--h:370">
+            <h2>Loom engine</h2>
+            <p>Defines and runs workflows, and records every run. The record is what recall and the Lab learn from.</p>
+            <dl>
+              <dt>Gate</dt><dd>A decision with closed answers, made by a program, a classifier or a person.</dd>
+              <dt>Journal</dt><dd>Every step and every model response, as it happened.</dd>
+              <dt>Budget</dt><dd>A cap on every model call and every loop.</dd>
+              <dt>Sandbox</dt><dd>A step sees only the files it is given.</dd>
+            </dl>
+          </div>
+
+          <!-- Arrows -->
+          <svg class="wires" viewBox="0 0 1920 1200" role="img" aria-label="Arrows: the outside world sends events and data to sources and triggers, which fire an automation, which starts a run. A run writes artifacts. Artifacts and open gates go up to the Pane, which shows views and questions to people. Answers and feedback go back down to the feedback ledger. The distiller turns raw feedback into recall, which guides the workflow of the next run. Runs call actions, which have recorded effects on the outside world. Recorded runs go to the Lab, which returns a better workflow version.">
+            <defs>
+              <marker id="ah" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path class="head" d="M0 0 L11 5 L0 10 z"/></marker>
+              <marker id="ah-lp" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path class="head-lp" d="M0 0 L11 5 L0 10 z"/></marker>
+            </defs>
+
+            <!-- outside world and the platform -->
+            <line x1="280" y1="190" x2="430" y2="190" marker-end="url(#ah)"/>
+            <text x="340" y="180" text-anchor="middle">events and data</text>
+            <line x1="430" y1="540" x2="280" y2="540" marker-end="url(#ah)"/>
+            <text x="340" y="530" text-anchor="middle">recorded effects</text>
+            <line x1="565" y1="260" x2="565" y2="290" marker-end="url(#ah)"/>
+            <text x="577" y="280">fires</text>
+
+            <!-- platform and engine -->
+            <line x1="675" y1="430" x2="675" y2="780" marker-end="url(#ah)"/>
+            <text x="687" y="700">starts a run</text>
+            <line x1="550" y1="780" x2="550" y2="610" marker-end="url(#ah)"/>
+            <text x="538" y="700" text-anchor="end">calls an action</text>
+            <line x1="900" y1="780" x2="900" y2="610" marker-end="url(#ah)"/>
+            <text x="912" y="700">artifacts and open gates</text>
+            <line class="lp" x1="1235" y1="610" x2="1235" y2="780" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1247" y="700">gate answers and feedback</text>
+
+            <!-- pane and people -->
+            <line x1="1370" y1="180" x2="1540" y2="180" marker-end="url(#ah)"/>
+            <text x="1470" y="170" text-anchor="middle">views, questions</text>
+            <line class="lp" x1="1540" y1="260" x2="1370" y2="260" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1470" y="250" text-anchor="middle">answers, feedback</text>
+
+            <!-- the other product -->
+            <line class="dash" x1="1700" y1="320" x2="1700" y2="390" marker-end="url(#ah)"/>
+            <text x="1712" y="360">also work in</text>
+            <line class="dash" x1="1700" y1="640" x2="1700" y2="750" marker-end="url(#ah)"/>
+            <text x="1712" y="700">built on</text>
+
+            <!-- lab -->
+            <line x1="430" y1="855" x2="264" y2="855" marker-end="url(#ah)"/>
+            <text x="340" y="845" text-anchor="middle">recorded runs</text>
+            <line x1="170" y1="930" x2="170" y2="1000" marker-end="url(#ah)"/>
+            <text x="182" y="970">findings</text>
+            <line x1="264" y1="1075" x2="430" y2="1075" marker-end="url(#ah)"/>
+            <text x="340" y="1065" text-anchor="middle">better version</text>
+
+            <!-- inside the engine -->
+            <line x1="565" y1="1000" x2="565" y2="930" marker-end="url(#ah)"/>
+            <text x="577" y="970">one version runs</text>
+            <line x1="700" y1="855" x2="765" y2="855" marker-end="url(#ah)"/>
+            <text x="732" y="845" text-anchor="middle">writes</text>
+            <line class="dash" x1="1100" y1="855" x2="1035" y2="855" marker-end="url(#ah)"/>
+            <text x="1067" y="845" text-anchor="middle">about</text>
+            <line class="lp" x1="1235" y1="930" x2="1235" y2="1000" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1247" y="970">raw feedback</text>
+            <line class="lp" x1="1100" y1="1075" x2="1035" y2="1075" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1067" y="1065" text-anchor="middle">writes</text>
+            <line class="lp" x1="765" y1="1075" x2="700" y2="1075" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="732" y="1065" text-anchor="middle">guides</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <figcaption>An outside event starts a run. The run writes artifacts, and the Pane shows them to people. What people answer and say goes back into the engine, where it becomes lessons for the next run.</figcaption>
+  </figure>
+</main>
+
+<script>
+(function () {
+  var scroll = document.getElementById('scroll');
+  var fit = document.getElementById('fit');
+  function size() {
+    var s = Math.min(1, Math.max(0.55, scroll.clientWidth / 1920));
+    fit.style.transform = 'scale(' + s + ')';
+    fit.style.marginBottom = (1200 * (s - 1)) + 'px';
+    fit.style.marginRight = (1920 * (s - 1)) + 'px';
+  }
+  size();
+  addEventListener('resize', size);
+})();
+</script>
+</body>
+</html>
