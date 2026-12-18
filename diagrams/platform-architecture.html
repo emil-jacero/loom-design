@@ -3,64 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loom architecture overview</title>
-<meta name="claude:search" content="An architecture diagram of Loom. It shows the Loom engine with its feedback loop, the Lab beside it, and the Integration Platform built on top, with sources, triggers, automations, actions and the Pane of views, panels and cards. A reader follows labelled arrows from the outside world through runs and artifacts to people and back. A system overview, block diagram or big picture.">
+<title>Loom architecture</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a fixed 1920 x 1200 stage of positioned boxes with an SVG layer of arrows on top.
-   Products sit on the engine. Teal marks the Integration Platform, orange marks the feedback loop. */
+/* The styles of the Loom diagrams. One file holds every diagram, and a tab at the top shows one at a time.
+   Each diagram is a fixed stage of positioned boxes with an SVG layer of arrows on top.
+   The size of a stage is set on its page as --sw and --sh, in stage pixels.
+   The look is a Nordic forest: a warm ground and one colour for each area.
+   Spruce green is the Loom engine, lake blue the Integration Platform, tawny owl brown the Lab,
+   heather the Software Factory, cloudberry amber the feedback loop. Dashed lichen grey is outside Loom.
+   Every named part leads with an icon tile in the colour of its area. */
 :root {
-  --ground: #f3f5f7;
-  --surface: #ffffff;
-  --ink: #15202b;
-  --ink-2: #3d4b59;
-  --muted: #5d6b79;
-  --box-line: #c2ccd6;
-  --wire: #2b3947;
-  --accent: #0b7a75;
-  --accent-tint: #e4f2f1;
-  --loop: #a84e08;
-  --loop-line: #d9731a;
-  --loop-tint: #fdf0e1;
-  --engine-tint: #e8edf2;
+  color-scheme: light;
   --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ground: #f4eee3;
+  --surface: #fffcf5;
+  --ink: #2a231b;
+  --ink-2: #51463a;
+  --muted: #84776a;
+  --box-line: #ddd0bc;
+  --wire: #43382d;
+  --en: #2f5b45;   --en-tint: #e5ece1;
+  --ip: #22667a;   --ip-tint: #e2edef;
+  --lb: #8a5a2e;   --lb-tint: #f2e6d6;
+  --sf: #7b4b6d;   --sf-tint: #f2e7ee;
+  --loop: #9a5c06; --loop-line: #d08a1c; --loop-tint: #fcefd3;
+  --ext: #8f8878;
+  --accent: var(--ip); --accent-tint: var(--ip-tint);
+  --engine-tint: var(--en-tint);
+  --shadow: 0 1px 2px rgba(70, 45, 20, .07), 0 2px 8px rgba(70, 45, 20, .05);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --ground: #0f151b;
-    --surface: #18212a;
-    --ink: #e7edf3;
-    --ink-2: #c3ced9;
-    --muted: #9dacba;
-    --box-line: #3a4856;
-    --wire: #b9c6d2;
-    --accent: #55c4bc;
-    --accent-tint: #112b2b;
-    --loop: #f2a961;
-    --loop-line: #c9792e;
-    --loop-tint: #2e2010;
-    --engine-tint: #141c24;
+    --ground: #16120e;
+    --surface: #221c16;
+    --ink: #f0e7d9;
+    --ink-2: #cfc1ad;
+    --muted: #a19280;
+    --box-line: #463a2e;
+    --wire: #cdbfa8;
+    --en: #8cc3a0;   --en-tint: #16231b;
+    --ip: #80c3d3;   --ip-tint: #12232a;
+    --lb: #d8a874;   --lb-tint: #271d13;
+    --sf: #cf9cc2;   --sf-tint: #271b24;
+    --loop: #f2b75c; --loop-line: #c98a2a; --loop-tint: #2c2010;
+    --ext: #8a8070;
+    --accent: var(--ip); --accent-tint: var(--ip-tint); --engine-tint: var(--en-tint);
+    --shadow: none;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ground: #0f151b;
-  --surface: #18212a;
-  --ink: #e7edf3;
-  --ink-2: #c3ced9;
-  --muted: #9dacba;
-  --box-line: #3a4856;
-  --wire: #b9c6d2;
-  --accent: #55c4bc;
-  --accent-tint: #112b2b;
-  --loop: #f2a961;
-  --loop-line: #c9792e;
-  --loop-tint: #2e2010;
-  --engine-tint: #141c24;
+  --ground: #16120e; --surface: #221c16; --ink: #f0e7d9; --ink-2: #cfc1ad; --muted: #a19280;
+  --box-line: #463a2e; --wire: #cdbfa8;
+  --en: #8cc3a0; --en-tint: #16231b; --ip: #80c3d3; --ip-tint: #12232a;
+  --lb: #d8a874; --lb-tint: #271d13; --sf: #cf9cc2; --sf-tint: #271b24;
+  --loop: #f2b75c; --loop-line: #c98a2a; --loop-tint: #2c2010; --ext: #8a8070; --shadow: none;
+  --accent: var(--ip); --accent-tint: var(--ip-tint); --engine-tint: var(--en-tint);
 }
 
 * { box-sizing: border-box; }
@@ -72,7 +75,27 @@ body {
   font-size: 16px;
   line-height: 1.45;
 }
-main { max-width: 1984px; margin: 0 auto; padding: 28px 32px 40px; }
+a { color: var(--accent); }
+.page { max-width: calc(var(--sw) * 1px + 64px); margin: 0 auto; padding: 24px 32px 40px; }
+.page[hidden] { display: none; }
+.page[data-area="en"] { --page: var(--en); }
+.page[data-area="ip"] { --page: var(--ip); }
+.page[data-area="lb"] { --page: var(--lb); }
+.page[data-area="loop"] { --page: var(--loop); }
+
+/* Tabs: one for each diagram */
+.tabs {
+  position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 4px;
+  padding: 10px 32px; background: var(--ground); border-bottom: 1px solid var(--box-line);
+}
+.tabs a {
+  padding: 7px 14px; border-radius: 8px; color: var(--ink-2);
+  font-size: 15px; font-weight: 500; text-decoration: none;
+}
+.tabs a:hover { background: var(--surface); color: var(--ink); }
+.tabs a[aria-current] { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.tabs a:focus-visible, a.b:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.shot .tabs { display: none; }
 
 .top { display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; }
 .top h1 { margin: 0 0 6px; font-size: 30px; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
@@ -83,11 +106,12 @@ main { max-width: 1984px; margin: 0 auto; padding: 28px 32px 40px; }
 .sw.ip { background: var(--accent-tint); border: 2px solid var(--accent); }
 .sw.lp { background: var(--loop-tint); border: 1.5px solid var(--loop-line); }
 .sw.ds { border: 1.5px dashed var(--muted); }
+.sw.en { background: var(--engine-tint); border: 2px solid var(--wire); }
 
 figure { margin: 0; }
 .scroll { overflow-x: auto; }
-.fit { width: 1920px; height: 1200px; transform-origin: 0 0; }
-.stage { position: relative; width: 1920px; height: 1200px; }
+.fit { width: calc(var(--sw) * 1px); height: calc(var(--sh) * 1px); transform-origin: 0 0; }
+.stage { position: relative; width: calc(var(--sw) * 1px); height: calc(var(--sh) * 1px); }
 figcaption { margin-top: 18px; max-width: 86ch; color: var(--ink-2); font-size: 15px; }
 
 /* Positioned boxes: x, y, w and h are stage pixels. */
@@ -171,73 +195,187 @@ figcaption { margin-top: 18px; max-width: 86ch; color: var(--ink-2); font-size: 
 .kernel dd { margin: 0; color: var(--ink-2); }
 
 /* Arrows */
-.wires { position: absolute; inset: 0; width: 1920px; height: 1200px; pointer-events: none; overflow: visible; }
-.wires line { stroke: var(--wire); stroke-width: 1.7; }
-.wires line.lp { stroke: var(--loop-line); stroke-width: 2; }
-.wires line.dash { stroke-dasharray: 6 5; }
-.wires .head { fill: var(--wire); }
-.wires .head-lp { fill: var(--loop-line); }
+.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.wires path { fill: none; stroke: var(--wire); stroke-width: 1.7; }
+.wires path.lp { stroke: var(--loop-line); stroke-width: 2; }
+.wires path.dash { stroke-dasharray: 6 5; }
+.wires path.head { fill: var(--wire); stroke: none; }
+.wires path.head-lp { fill: var(--loop-line); stroke: none; }
 .wires text { font-family: var(--font-body); font-size: 13px; font-weight: 500; fill: var(--ink-2); }
 .wires text.lp { fill: var(--loop); }
+
+/* Parts used by the component diagrams */
+.zone.sub { background: var(--surface); border: 1.5px solid var(--box-line); padding: 12px 18px; }
+.zone.sub > h2 { font-size: 19px; }
+.zone.sub > p { font-size: 14px; }
+.zone.ipz { background: var(--accent-tint); border: 1.5px solid var(--accent); padding: 12px 18px; }
+.zone.ipz > h2 { font-size: 19px; color: var(--accent); }
+.zone.ipz > p { font-size: 14px; }
+.box.ext { background: transparent; border: 1.5px dashed var(--muted); }
+.box.ip { border: 1.5px solid var(--accent); }
+.box.note { background: transparent; border: 1px dashed var(--box-line); }
+.box .chips { margin-top: 9px; }
+.box .chips.row li, .zone .chips.row li { padding: 3px 9px; font-size: 13px; }
+.box dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 8px 0 0; font-size: 14px; }
+.box dt { font-weight: 600; }
+.box dd { margin: 0; color: var(--ink-2); }
+.num {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%;
+  background: var(--wire); color: var(--ground); font-size: 13px; font-weight: 600; vertical-align: 1px;
+}
+.eyebrow.m { color: var(--muted); }
+.group .chips { margin-top: 6px; }
+.band { display: grid; grid-template-columns: 330px 1fr; gap: 44px; align-items: start; }
+.band > div > p { margin: 4px 0 0; font-size: 15px; color: var(--ink-2); }
+.band dl { grid-template-columns: auto 1fr auto 1fr; }
+/* A box that opens the diagram of its part */
+a.b { color: inherit; text-decoration: none; cursor: pointer; transition: border-color .12s, box-shadow .12s; }
+a.b::after {
+  content: "\203A"; position: absolute; top: 6px; right: 12px;
+  font-size: 22px; line-height: 1; color: var(--muted);
+}
+a.b:hover, a.b:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+a.b:hover::after, a.b:focus-visible::after { color: var(--accent); }
+a.b.band { border-radius: 9px; }
+a.b.band::after { content: none; }
+a.band h2::after { content: "\203A"; margin-left: 10px; font-weight: 400; color: var(--muted); }
+a.band:hover h2::after, a.band:focus-visible h2::after { color: var(--accent); }
+.shot a.b::after, .shot a.band h2::after { content: none; }
+a.b.band:hover, a.b.band:focus-visible { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 14%, transparent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.hint { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.shot .hint { display: none; }
+@media (prefers-reduced-motion: reduce) { a.b { transition: none; } }
+.overflow { outline: 3px solid #e11d48; }
+
+.box { box-shadow: var(--shadow); border-radius: 10px; }
+.zone { border-radius: 16px; }
+.zone.ip   { background: var(--ip-tint); border: 2px solid var(--ip); }
+.zone.ip > h2 { color: var(--ip); }
+.zone.engine { background: var(--en-tint); border: 2px solid var(--en); }
+.kernel h2, .zone.engine > h2 { color: var(--en); }
+.zone.lab  { background: var(--lb-tint); border: 2px solid var(--lb); }
+.zone.lab > h2 { color: var(--lb); }
+.zone.ext.sf { background: var(--sf-tint); border: 1.5px dashed var(--sf); }
+.zone.ext.sf > h2 { color: var(--sf); }
+.zone.ext.sf .chips li { border-color: color-mix(in srgb, var(--sf) 40%, transparent); }
+.zone.ext { border-color: var(--ext); }
+.chips li { box-shadow: var(--shadow); }
+.box.loop { background: var(--loop-tint); border-color: var(--loop-line); }
+.sw.en { background: var(--en-tint); border: 2px solid var(--en); }
+.sw.ip { background: var(--ip-tint); border: 2px solid var(--ip); }
+.sw.lb { background: var(--lb-tint); border: 2px solid var(--lb); }
+.sw.sf { background: var(--sf-tint); border: 1.5px dashed var(--sf); }
+.sw.ds { border-color: var(--ext); }
+
+/* Icons: each named part leads with a tile in the colour of its area. */
+.ic { flex: none; color: var(--c, var(--ink-2)); }
+.ic svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ic {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 10px; vertical-align: middle;
+  border-radius: 9px; background: color-mix(in srgb, var(--c, var(--ink-2)) 14%, var(--surface));
+}
+.ic svg { width: 21px; height: 21px; }
+h2 .ic { width: 42px; height: 42px; border-radius: 11px; }
+h2 .ic svg { width: 26px; height: 26px; }
+.box h3 { margin-bottom: 6px; }
+/* A name that wraps stays beside its tile. */
+.b h2:has(> .ic), .b h3:has(> .ic) { display: flex; align-items: center; }
+.people svg { color: var(--ink-2); }
+.zone.ext h2 .ic { width: 32px; height: 32px; margin-right: 8px; border-radius: 9px; }
+.zone.ext h2 .ic svg { width: 20px; height: 20px; }
+.zone.ext.sf > h2 { font-size: 19px; white-space: nowrap; }
+/* A sub-zone takes the colour of the area its page shows, lightly. */
+.zone.sub { border-color: color-mix(in srgb, var(--page, var(--box-line)) 45%, var(--box-line)); }
+.zone.sub > h2 { color: var(--page, var(--ink)); }
+/* On the Lab page the Lab itself is the sub-zone: it gets the full Lab colour, as on the overview. */
+#p-lab .zone.sub { background: var(--lb-tint); border: 2px solid var(--lb); }
+/* Light and dark switch */
+.theme-switch {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 12px; border: 1px solid var(--box-line); border-radius: 8px;
+  background: var(--surface); color: var(--ink-2); font: 500 14px var(--font-body); cursor: pointer;
+}
+.theme-switch:hover { color: var(--ink); border-color: var(--muted); }
+.theme-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-switch svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.shot .theme-switch { display: none; }
+
 </style>
 </head>
 <body>
+<nav class="tabs" aria-label="Diagrams">
+  <a href="#overview">Overview</a>
+  <a href="#engine">Engine</a>
+  <a href="#artifacts">Artifacts</a>
+  <a href="#feedback-loop">Feedback loop</a>
+  <a href="#gateway-and-secrets">Gateway and secrets</a>
+  <a href="#lab">Lab</a>
+  <a href="#automation">Automation and triggers</a>
+  <a href="#live-data-sources">Live data sources</a>
+  <a href="#pane">Pane</a>
+</nav>
+<!-- The arrow heads that every diagram uses. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L11 5 L0 10 z" style="fill:var(--wire)"/></marker>
+    <marker id="ah-lp" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L11 5 L0 10 z" style="fill:var(--loop-line)"/></marker>
+  </defs>
+</svg>
 <main>
-  <div class="top">
-    <div>
-      <h1>Loom architecture</h1>
-      <p>The Loom engine runs workflows and records every run. Products are built on it. The Integration Platform connects the outside world, the runs and the people.</p>
+  <!-- Overview: a stage of 1920 x 1390 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-overview" data-title="Loom architecture overview" data-w="1920" data-h="1390" style="--sw:1920;--sh:1390">
+    <div class="top">
+      <div>
+        <h1>Loom architecture</h1>
+        <p>The Loom engine runs workflows and records every run. Products are built on it. The Integration Platform connects the outside world, the runs and the people.</p>
+      <p class="hint">Click a part to open its diagram, or use the tabs at the top.</p>
+      </div>
+      <ul class="legend">
+        <li><span class="sw en"></span>Loom engine</li>
+        <li><span class="sw ip"></span>Integration Platform</li>
+        <li><span class="sw lb"></span>Lab</li>
+        <li><span class="sw sf"></span>Software Factory</li>
+        <li><span class="sw lp"></span>Feedback loop</li>
+        <li><span class="sw ds"></span>Outside Loom</li>
+      </ul>
     </div>
-    <ul class="legend">
-      <li><span class="sw ip"></span>The Integration Platform</li>
-      <li><span class="sw lp"></span>The feedback loop</li>
-      <li><span class="sw ds"></span>Outside Loom, or another product</li>
-    </ul>
-  </div>
 
-  <figure>
-    <div class="scroll" id="scroll">
-      <div class="fit" id="fit">
-        <div class="stage">
+    <figure>
+      <div class="scroll">
+        <div class="fit">
+          <div class="stage">
 
-          <!-- Outside world -->
-          <section class="b zone ext outside" style="--x:60;--y:20;--w:220;--h:620">
+          <section class="b zone ext" style="--x:60;--y:20;--w:220;--h:1340">
             <h2>Outside world</h2>
             <p>Systems that Loom does not own.</p>
-            <ul class="chips">
-              <li>Schedules</li>
-              <li>Webhooks and events</li>
-              <li>Feeds and APIs</li>
-              <li>Code hosts</li>
-              <li>Chat and mail</li>
-            </ul>
           </section>
-
-          <!-- Integration Platform -->
+          <div class="b group" style="--x:78;--y:232;--w:184;--h:220">
+            <span class="eyebrow m">Sends events and data</span>
+            <ul class="chips"><li>Webhooks and events</li><li>Feeds and APIs</li><li>Code hosts</li><li>Chat and mail</li></ul>
+          </div>
+          <div class="b group" style="--x:78;--y:906;--w:184;--h:180">
+            <span class="eyebrow m">Is called by steps</span>
+            <ul class="chips"><li>Model providers</li><li>Search and other APIs</li><li>Code hosts</li></ul>
+          </div>
           <section class="b zone ip" style="--x:400;--y:20;--w:1000;--h:620">
             <h2>Integration Platform</h2>
-            <p>Where outside events become runs, and where the results reach people and the outside world.</p>
+            <p>Where outside events become runs, and where the results reach people.</p>
           </section>
-
-          <div class="b box" style="--x:430;--y:120;--w:270;--h:140">
-            <span class="eyebrow">Bring in</span>
-            <h3>Sources</h3>
-            <p>Where outside data comes in. What a run reads is kept as a snapshot. Live data goes to the Pane.</p>
-          </div>
-          <div class="b box" style="--x:430;--y:290;--w:270;--h:140">
-            <span class="eyebrow">Start</span>
+          <a class="b box" href="#live-data-sources" aria-label="Live data sources: open the diagram Live data sources" style="--x:430;--y:120;--w:270;--h:100">
+            <h3>Live data sources</h3>
+            <p>Outside data, shown as it is now. Not an artifact.</p>
+          </a>
+          <a class="b box" href="#automation" aria-label="Automation: open the diagram Automation and triggers" style="--x:430;--y:240;--w:270;--h:250">
             <h3>Automation</h3>
-            <p>A trigger, which is a schedule or an event, starts a run of a workflow version with its inputs and a budget.</p>
-          </div>
-          <div class="b box" style="--x:430;--y:470;--w:200;--h:140">
-            <span class="eyebrow">Act out</span>
-            <h3>Actions</h3>
-            <p>Recorded effects outside Loom: a message, a pull request.</p>
-          </div>
-
-          <div class="b box pane" style="--x:760;--y:120;--w:610;--h:490">
+            <p>Starts a run of a workflow version when one of its triggers fires.</p>
+            <div class="card" style="margin-top:10px"><p><b>Schedule trigger.</b> A set time comes.</p></div><div class="card" style="margin-top:8px"><p><b>Event trigger.</b> Something happens outside Loom.</p></div>
+          </a>
+          <a class="b box" href="#gateway-and-secrets" aria-label="Connections: open the diagram Gateway and secrets" style="--x:430;--y:510;--w:200;--h:100">
+            <h3>Connections</h3>
+            <p>The outside systems that a person has connected.</p>
+          </a>
+          <a class="b box pane" href="#pane" aria-label="Pane: open the diagram Pane" style="--x:760;--y:120;--w:610;--h:490">
             <header>
-              <span class="eyebrow">Show and ask</span>
               <h3>Pane</h3>
               <p>The single pane of glass between people and agents. It draws artifacts and live data, and collects gate answers and feedback on artifacts.</p>
             </header>
@@ -246,7 +384,7 @@ figcaption { margin-top: 18px; max-width: 86ch; color: var(--ink-2); font-size: 
               <div class="panels">
                 <div class="panel">
                   <p><b>Panel.</b> Cards chosen by one rule.</p>
-                  <div class="card"><p><b>Card.</b> One artifact revision, drawn by a card kind.</p></div>
+                  <div class="card"><p><b>Card.</b> One artifact revision, drawn by a template.</p></div>
                   <div class="card">
                     <p><b>Question at a gate</b></p>
                     <div class="pills"><span>Approve</span><span>Send back</span></div>
@@ -265,162 +403,1170 @@ figcaption { margin-top: 18px; max-width: 86ch; color: var(--ink-2); font-size: 
               </div>
             </div>
             <div class="tools">
-              <p><b>View tools.</b> An agent fills and arranges cards. It can write a new card kind, which a person approves before use.</p>
+              <p><b>View tools.</b> An agent fills and arranges cards. It can write a new template, which a person approves before use.</p>
             </div>
-          </div>
-
-          <!-- People -->
-          <section class="b box people" style="--x:1540;--y:120;--w:320;--h:200">
-            <svg viewBox="0 0 64 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <circle cx="14" cy="9" r="6"/><path d="M3 32c0-7 5-11 11-11s11 4 11 11"/>
-              <circle cx="46" cy="9" r="6"/><path d="M35 32c0-7 5-11 11-11s11 4 11 11"/>
-            </svg>
+          </a>
+          <div class="b box people" style="--x:1540;--y:120;--w:320;--h:200">
+            <svg viewBox="0 0 64 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="14" cy="9" r="6"/><path d="M3 32c0-7 5-11 11-11s11 4 11 11"/><circle cx="46" cy="9" r="6"/><path d="M35 32c0-7 5-11 11-11s11 4 11 11"/></svg>
             <h3>People</h3>
             <p>They read views, answer gates and give feedback. A decision goes to the person whose decision it is.</p>
-          </section>
-
-          <!-- Software Factory Platform -->
-          <section class="b zone ext" style="--x:1540;--y:390;--w:320;--h:250">
+          </div>
+          <section class="b zone ext sf" style="--x:1540;--y:390;--w:320;--h:250">
             <h2>Software Factory Platform</h2>
             <p>Another product on the same engine. It takes an idea from start to finish in a project.</p>
-            <ul class="chips row" style="margin-top:14px">
-              <li>Thread</li><li>Review</li><li>Board</li><li>Artifacts</li>
-            </ul>
+            <ul class="chips row" style="margin-top:14px"><li>Thread</li><li>Review</li><li>Board</li><li>Artifacts</li></ul>
           </section>
-
-          <!-- Lab -->
-          <section class="b zone lab" style="--x:60;--y:680;--w:220;--h:500">
-            <h2>Lab</h2>
-            <p>Improves workflows offline, from recorded runs.</p>
+          <section class="b zone engine" style="--x:400;--y:760;--w:1100;--h:600">
           </section>
-          <div class="b box" style="--x:76;--y:780;--w:188;--h:150">
-            <h3>Insight</h3>
-            <p>Reads past runs to see what went well and what went badly.</p>
-          </div>
-          <div class="b box" style="--x:76;--y:1000;--w:188;--h:150">
-            <h3>Experiment</h3>
-            <p>Replays real or made-up cases to test a change before it ships.</p>
-          </div>
-
-          <!-- Loom engine -->
-          <section class="b zone engine" style="--x:400;--y:750;--w:1460;--h:430"></section>
-
-          <div class="b box" style="--x:430;--y:780;--w:270;--h:150">
+          <a class="b box" href="#gateway-and-secrets" aria-label="Gateway: open the diagram Gateway and secrets" style="--x:430;--y:790;--w:215;--h:150">
+            <h3>Gateway</h3>
+            <p>The one door for every outside call of a step. It adds the credential and records the call.</p>
+          </a>
+          <a class="b box" href="#engine" aria-label="Run: open the diagram Engine" style="--x:705;--y:790;--w:215;--h:150">
             <h3>Run</h3>
             <p>One execution of a workflow version. It can wait for days at a gate, and every step is recorded.</p>
-          </div>
-          <div class="b box" style="--x:765;--y:780;--w:270;--h:150">
+          </a>
+          <a class="b box" href="#artifacts" aria-label="Artifacts: open the diagram Artifacts" style="--x:980;--y:790;--w:215;--h:150">
             <h3>Artifacts</h3>
-            <p>Every output of a run, mid run or at the end. A revision is stored by its digest and never changes.</p>
-          </div>
-          <div class="b box loop" style="--x:1100;--y:780;--w:270;--h:150">
-            <h3>Feedback</h3>
-            <p>A ledger of decisions, answers and comments. Each one is tied to a part of an artifact and to who gave it.</p>
-          </div>
-          <div class="b box" style="--x:430;--y:1000;--w:270;--h:150">
+            <p>Every output of a run. A revision is stored by its digest and never changes.</p>
+          </a>
+          <a class="b box loop" href="#feedback-loop" aria-label="Feedback store: open the diagram Feedback loop" style="--x:1255;--y:790;--w:215;--h:150">
+            <h3>Feedback store</h3>
+            <p>Every answer and comment, kept as it was given. Each is tied to a part of an artifact.</p>
+          </a>
+          <a class="b box" href="#gateway-and-secrets" aria-label="Secrets: open the diagram Gateway and secrets" style="--x:430;--y:1010;--w:215;--h:150">
+            <h3>Secrets</h3>
+            <p>A workflow names a secret by reference. A step never holds a key.</p>
+          </a>
+          <a class="b box" href="#engine" aria-label="Workflow: open the diagram Engine" style="--x:705;--y:1010;--w:215;--h:150">
             <h3>Workflow</h3>
-            <p>A versioned flow of steps, gates and budgets. Code decides the order, and models do the work of a step.</p>
-          </div>
-          <div class="b box loop" style="--x:765;--y:1000;--w:270;--h:150">
+            <p>A versioned flow of steps, gates and budgets. Code decides the order, and models do the work.</p>
+          </a>
+          <a class="b box loop" href="#feedback-loop" aria-label="Recall: open the diagram Feedback loop" style="--x:980;--y:1010;--w:215;--h:150">
             <h3>Recall</h3>
             <p>Lessons, as rules and design notes. The next run reads one revision of them.</p>
-          </div>
-          <div class="b box loop" style="--x:1100;--y:1000;--w:270;--h:150">
+          </a>
+          <a class="b box loop" href="#feedback-loop" aria-label="Distiller: open the diagram Feedback loop" style="--x:1255;--y:1010;--w:215;--h:150">
             <h3>Distiller</h3>
             <p>A workflow that turns raw feedback into lessons.</p>
-          </div>
-
-          <div class="b kernel" style="--x:1440;--y:782;--w:390;--h:370">
-            <h2>Loom engine</h2>
-            <p>Defines and runs workflows, and records every run. The record is what recall and the Lab learn from.</p>
+          </a>
+          <a class="b kernel band" href="#engine" aria-label="Loom engine: open the diagram Engine" style="--x:430;--y:1196;--w:1040;--h:150">
+            <div>
+              <h2>Loom engine</h2>
+              <p>Defines and runs workflows, and records every run. The record is what recall and the Lab learn from.</p>
+            </div>
             <dl>
               <dt>Gate</dt><dd>A decision with closed answers, made by a program, a classifier or a person.</dd>
               <dt>Journal</dt><dd>Every step and every model response, as it happened.</dd>
               <dt>Budget</dt><dd>A cap on every model call and every loop.</dd>
               <dt>Sandbox</dt><dd>A step sees only the files it is given.</dd>
             </dl>
-          </div>
+          </a>
+          <a class="b zone lab" href="#lab" aria-label="Lab: open the diagram Lab" style="--x:1620;--y:760;--w:240;--h:600">
+            <h2>Lab</h2>
+            <p>Improves workflows offline, from recorded runs.</p>
+          </a>
+          <a class="b box" href="#lab" aria-label="Insight: open the diagram Lab" style="--x:1636;--y:870;--w:208;--h:150">
+            <h3>Insight</h3>
+            <p>Reads past runs to see what went well and what went badly.</p>
+          </a>
+          <a class="b box" href="#lab" aria-label="Experiment: open the diagram Lab" style="--x:1636;--y:1090;--w:208;--h:150">
+            <h3>Experiment</h3>
+            <p>Replays real or made-up cases to test a change before it ships.</p>
+          </a>
 
-          <!-- Arrows -->
-          <svg class="wires" viewBox="0 0 1920 1200" role="img" aria-label="Arrows: the outside world sends events and data to sources, which pass events to automation, where a trigger starts a run. A run writes artifacts. Sources also send live data straight to the Pane. Artifacts and open gates go up to the Pane, which shows views and questions to people. Answers and feedback go back down to the feedback ledger. The distiller turns raw feedback into recall, which guides the workflow of the next run. Runs call actions, which have recorded effects on the outside world. Recorded runs go to the Lab, which returns a better workflow version.">
-            <defs>
-              <marker id="ah" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path class="head" d="M0 0 L11 5 L0 10 z"/></marker>
-              <marker id="ah-lp" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path class="head-lp" d="M0 0 L11 5 L0 10 z"/></marker>
-            </defs>
-
-            <!-- outside world and the platform -->
-            <line x1="280" y1="190" x2="430" y2="190" marker-end="url(#ah)"/>
-            <text x="340" y="180" text-anchor="middle">events and data</text>
-            <line x1="430" y1="540" x2="280" y2="540" marker-end="url(#ah)"/>
-            <text x="340" y="530" text-anchor="middle">recorded effects</text>
-            <line x1="565" y1="260" x2="565" y2="290" marker-end="url(#ah)"/>
-            <text x="577" y="280">events</text>
-            <line class="dash" x1="700" y1="190" x2="760" y2="190" marker-end="url(#ah)"/>
-            <text x="727" y="180" text-anchor="middle">live data</text>
-
-            <!-- platform and engine -->
-            <line x1="675" y1="430" x2="675" y2="780" marker-end="url(#ah)"/>
+          <svg class="wires" viewBox="0 0 1920 1390" role="img" aria-label="Arrows: Outside world to Live data sources (data); Live data sources to Pane (live data); Outside world to Automation (events); Automation to Run (starts a run); Connections to Gateway (connections); Artifacts to Pane (artifacts and open gates); Pane to Feedback store (gate answers and feedback); Pane to People (views, questions); People to Pane (answers, feedback); People to Software Factory Platform (also work in); Software Factory Platform to Loom engine (built on); Run to Gateway (calls); Gateway to Outside world (outside calls); Secrets to Gateway (credentials); Workflow to Run (one version runs); Run to Artifacts (writes); Feedback store to Artifacts (about); Feedback store to Distiller (raw feedback); Distiller to Recall (writes); Recall to Workflow (guides); Loom engine to Insight (recorded runs); Experiment to Loom engine (better version); Insight to Experiment (findings).">
+            <path d="M280 170 L430 170" marker-end="url(#ah)"/>
+            <text x="355" y="162" text-anchor="middle">data</text>
+            <path class="dash" d="M700 170 L760 170" marker-end="url(#ah)"/>
+            <text x="730" y="162" text-anchor="middle">live data</text>
+            <path d="M280 438 L430 438" marker-end="url(#ah)"/>
+            <text x="355" y="430" text-anchor="middle">events</text>
+            <path d="M675 490 L675 720 L812 720 L812 790" marker-end="url(#ah)"/>
             <text x="687" y="700">starts a run</text>
-            <line x1="550" y1="780" x2="550" y2="610" marker-end="url(#ah)"/>
-            <text x="538" y="700" text-anchor="end">calls an action</text>
-            <line x1="900" y1="780" x2="900" y2="610" marker-end="url(#ah)"/>
-            <text x="912" y="700">artifacts and open gates</text>
-            <line class="lp" x1="1235" y1="610" x2="1235" y2="780" marker-end="url(#ah-lp)"/>
-            <text class="lp" x="1247" y="700">gate answers and feedback</text>
-
-            <!-- pane and people -->
-            <line x1="1370" y1="180" x2="1540" y2="180" marker-end="url(#ah)"/>
-            <text x="1470" y="170" text-anchor="middle">views, questions</text>
-            <line class="lp" x1="1540" y1="260" x2="1370" y2="260" marker-end="url(#ah-lp)"/>
-            <text class="lp" x="1470" y="250" text-anchor="middle">answers, feedback</text>
-
-            <!-- the other product -->
-            <line class="dash" x1="1700" y1="320" x2="1700" y2="390" marker-end="url(#ah)"/>
-            <text x="1712" y="360">also work in</text>
-            <line class="dash" x1="1700" y1="640" x2="1700" y2="750" marker-end="url(#ah)"/>
-            <text x="1712" y="700">built on</text>
-
-            <!-- lab -->
-            <line x1="430" y1="855" x2="264" y2="855" marker-end="url(#ah)"/>
-            <text x="340" y="845" text-anchor="middle">recorded runs</text>
-            <line x1="170" y1="930" x2="170" y2="1000" marker-end="url(#ah)"/>
-            <text x="182" y="970">findings</text>
-            <line x1="264" y1="1075" x2="430" y2="1075" marker-end="url(#ah)"/>
-            <text x="340" y="1065" text-anchor="middle">better version</text>
-
-            <!-- inside the engine -->
-            <line x1="565" y1="1000" x2="565" y2="930" marker-end="url(#ah)"/>
-            <text x="577" y="970">one version runs</text>
-            <line x1="700" y1="855" x2="765" y2="855" marker-end="url(#ah)"/>
-            <text x="732" y="845" text-anchor="middle">writes</text>
-            <line class="dash" x1="1100" y1="855" x2="1035" y2="855" marker-end="url(#ah)"/>
-            <text x="1067" y="845" text-anchor="middle">about</text>
-            <line class="lp" x1="1235" y1="930" x2="1235" y2="1000" marker-end="url(#ah-lp)"/>
-            <text class="lp" x="1247" y="970">raw feedback</text>
-            <line class="lp" x1="1100" y1="1075" x2="1035" y2="1075" marker-end="url(#ah-lp)"/>
-            <text class="lp" x="1067" y="1065" text-anchor="middle">writes</text>
-            <line class="lp" x1="765" y1="1075" x2="700" y2="1075" marker-end="url(#ah-lp)"/>
-            <text class="lp" x="732" y="1065" text-anchor="middle">guides</text>
+            <path d="M530 610 L530 790" marker-end="url(#ah)"/>
+            <text x="541" y="704">connections</text>
+            <path d="M1088 790 L1088 610" marker-end="url(#ah)"/>
+            <text x="1098" y="704">artifacts and open gates</text>
+            <path class="lp" d="M1312 610 L1312 790" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1324" y="704">gate answers and feedback</text>
+            <path d="M1370 180 L1540 180" marker-end="url(#ah)"/>
+            <text x="1470" y="172" text-anchor="middle">views, questions</text>
+            <path class="lp" d="M1540 260 L1370 260" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1470" y="252" text-anchor="middle">answers, feedback</text>
+            <path class="dash" d="M1700 320 L1700 390" marker-end="url(#ah)"/>
+            <text x="1711" y="359">also work in</text>
+            <path class="dash" d="M1580 640 L1580 730 L1450 730 L1450 760" marker-end="url(#ah)"/>
+            <text x="1592" y="690">built on</text>
+            <path d="M705 865 L645 865" marker-end="url(#ah)"/>
+            <text x="675" y="857" text-anchor="middle">calls</text>
+            <path d="M430 865 L280 865" marker-end="url(#ah)"/>
+            <text x="343" y="857" text-anchor="middle">outside calls</text>
+            <text x="342" y="882" text-anchor="middle">credentials added</text>
+            <path d="M538 1010 L538 940" marker-end="url(#ah)"/>
+            <text x="548" y="979">credentials</text>
+            <path d="M812 1010 L812 940" marker-end="url(#ah)"/>
+            <text x="824" y="979">one version runs</text>
+            <path d="M920 865 L980 865" marker-end="url(#ah)"/>
+            <text x="950" y="857" text-anchor="middle">writes</text>
+            <path class="dash" d="M1255 865 L1195 865" marker-end="url(#ah)"/>
+            <text x="1225" y="857" text-anchor="middle">about</text>
+            <path class="lp" d="M1362 940 L1362 1010" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1374" y="979">raw feedback</text>
+            <path class="lp" d="M1255 1085 L1195 1085" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1225" y="1077" text-anchor="middle">writes</text>
+            <path class="lp" d="M980 1085 L920 1085" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="950" y="1077" text-anchor="middle">guides</text>
+            <path d="M1500 945 L1636 945" marker-end="url(#ah)"/>
+            <text x="1568" y="937" text-anchor="middle">recorded runs</text>
+            <path d="M1636 1165 L1500 1165" marker-end="url(#ah)"/>
+            <text x="1568" y="1157" text-anchor="middle">better version</text>
+            <path d="M1740 1020 L1740 1090" marker-end="url(#ah)"/>
+            <text x="1751" y="1059">findings</text>
           </svg>
+          </div>
         </div>
       </div>
-    </div>
-    <figcaption>An outside event starts a run. The run writes artifacts, and the Pane shows them to people, next to live data from outside. What people answer and say about artifacts goes back into the engine, where it becomes lessons for the next run.</figcaption>
-  </figure>
-</main>
+      <figcaption>A trigger starts a run, on a schedule or on an outside event. A step reaches the outside only through the gateway, which adds the credentials. The run writes artifacts, and the Pane shows them to people, next to live data from outside. What people answer and say about artifacts goes back into the engine, where it becomes lessons for the next run.</figcaption>
+    </figure>
+  </section>
 
+  <!-- Engine: a stage of 1800 x 1000 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-engine" data-area="en" data-title="The Loom engine" data-w="1800" data-h="1000" style="--sw:1800;--sh:1000" hidden>
+    <div class="top">
+      <div>
+        <h1>The engine</h1>
+        <p>How the engine runs one workflow. The kernel decides when work happens, and Dagger does the work.</p>
+      </div>
+      <ul class="legend">
+        <li><span class="sw en"></span>The Loom engine</li>
+        <li><span class="sw ds"></span>Outside Loom, or another product</li>
+      </ul>
+    </div>
+
+    <figure>
+      <div class="scroll">
+        <div class="fit">
+          <div class="stage">
+
+          <div class="b box" style="--x:60;--y:110;--w:220;--h:160">
+            <h3>Start</h3>
+            <p>A person starts a run by hand, or an automation starts it. Both use the same way in.</p>
+          </div>
+          <div class="b box" style="--x:60;--y:330;--w:220;--h:150">
+            <h3>Artifact store</h3>
+            <p>One file for each revision, named by its SHA-256 digest.</p>
+          </div>
+          <section class="b zone engine" style="--x:360;--y:20;--w:760;--h:620">
+            <h2>Kernel</h2>
+            <p>A Go service with a durable store. It decides when work happens.</p>
+          </section>
+          <div class="b box" style="--x:390;--y:120;--w:700;--h:130">
+            <h3>Kernel loop</h3>
+            <p>Picks a run that is ready, launches its step, records the result and picks the next state. It is the only writer of the journal and of the artifact store.</p>
+          </div>
+          <div class="b box" style="--x:390;--y:330;--w:220;--h:160">
+            <h3>Workflow</h3>
+            <p>A manifest of steps, gates, transitions and budgets. Every path is known before a run starts.</p>
+          </div>
+          <div class="b box" style="--x:630;--y:330;--w:220;--h:160">
+            <h3>Runs</h3>
+            <p>Where each run is: its state, its status, and its own copy of the workflow.</p>
+          </div>
+          <div class="b box" style="--x:870;--y:330;--w:220;--h:160">
+            <h3>Journal</h3>
+            <p>What happened: every transition, every model response, every digest.</p>
+          </div>
+          <div class="b box" style="--x:390;--y:520;--w:220;--h:100">
+            <h3>Budget</h3>
+            <p>A cap on every model call and every loop.</p>
+          </div>
+          <div class="b box" style="--x:630;--y:520;--w:460;--h:100">
+            <h3>Status of a run</h3>
+            <ul class="chips row"><li>ready</li><li>running</li><li>waiting</li><li>delivered</li><li>abandoned</li></ul>
+          </div>
+          <section class="b zone sub" style="--x:1200;--y:20;--w:540;--h:620">
+            <h2>Dagger</h2>
+            <p>Does the work. One short call for each step.</p>
+          </section>
+          <div class="b box" style="--x:1230;--y:120;--w:480;--h:200">
+            <h3>Agent step</h3>
+            <p>One Dagger module with one function, <code>run</code>. It takes a bundle and returns an envelope. Its role has a prompt, a model and a fixed set of tools. Every step ends with one of five outcomes:</p>
+            <ul class="chips row"><li>done</li><li>ask</li><li>escalate</li><li>limit</li><li>invalid</li></ul>
+          </div>
+          <div class="b box" style="--x:1230;--y:400;--w:225;--h:210">
+            <h3>Sandbox</h3>
+            <p>A step works on a copy of only the folders it is given. No key enters a tool container.</p>
+          </div>
+          <div class="b box" style="--x:1485;--y:400;--w:225;--h:210">
+            <h3>Tools</h3>
+            <p>Dagger modules such as <code>search</code> and <code>fetch</code>, or tools from outside through MCP.</p>
+          </div>
+          <section class="b zone sub" style="--x:360;--y:720;--w:760;--h:240">
+            <h2>Gate</h2>
+            <p>A decision with closed answers. The first of the three that can decide, decides.</p>
+          </section>
+          <div class="b box" style="--x:390;--y:810;--w:200;--h:130">
+            <h3>Program</h3>
+            <p>Decides first, by a rule.</p>
+          </div>
+          <div class="b box" style="--x:650;--y:810;--w:200;--h:130">
+            <h3>Classifier</h3>
+            <p>Decides when it is sure enough.</p>
+          </div>
+          <div class="b box" style="--x:910;--y:810;--w:200;--h:130">
+            <h3>Person</h3>
+            <p>Decides the rest, and always at a gate that is never delegated.</p>
+          </div>
+          <div class="b box" style="--x:1200;--y:720;--w:255;--h:240">
+            <h3>Model proxy</h3>
+            <p>Every model call of a step passes through the kernel. The proxy sets the tools the model gets, and knows which step is calling.</p>
+          </div>
+          <div class="b box ext" style="--x:1535;--y:720;--w:205;--h:240">
+            <h3>Model provider</h3>
+            <p>Outside Loom.</p>
+          </div>
+
+          <svg class="wires" viewBox="0 0 1800 1000" role="img" aria-label="Arrows: Start to Kernel loop (start a run); Kernel to Artifact store (artifacts); Workflow to Kernel loop (steps and gates); Kernel loop to Runs (state); Kernel loop to Journal (records); Kernel loop to Agent step (launch); Agent step to Kernel loop (envelope); Agent step to Sandbox (runs in); Agent step to Tools (calls); Kernel to Gate (a gate opens); Gate to Kernel (the answer); Program to Classifier (else); Classifier to Person (else); Dagger to Model proxy (model calls); Model proxy to Model provider (calls).">
+            <path d="M280 185 L390 185" marker-end="url(#ah)"/>
+            <text x="320" y="177" text-anchor="middle">start a run</text>
+            <path d="M360 405 L280 405" marker-end="url(#ah)"/>
+            <text x="320" y="397" text-anchor="middle">artifacts</text>
+            <path d="M500 330 L500 250" marker-end="url(#ah)"/>
+            <text x="511" y="294">steps and gates</text>
+            <path d="M740 250 L740 330" marker-end="url(#ah)"/>
+            <text x="751" y="294">state</text>
+            <path d="M980 250 L980 330" marker-end="url(#ah)"/>
+            <text x="991" y="294">records</text>
+            <path d="M1090 160 L1230 160" marker-end="url(#ah)"/>
+            <text x="1160" y="152" text-anchor="middle">launch</text>
+            <path d="M1230 225 L1090 225" marker-end="url(#ah)"/>
+            <text x="1160" y="217" text-anchor="middle">envelope</text>
+            <path d="M1342 320 L1342 400" marker-end="url(#ah)"/>
+            <text x="1354" y="364">runs in</text>
+            <path d="M1598 320 L1598 400" marker-end="url(#ah)"/>
+            <text x="1608" y="364">calls</text>
+            <path d="M560 640 L560 720" marker-end="url(#ah)"/>
+            <text x="571" y="684">a gate opens</text>
+            <path d="M920 720 L920 640" marker-end="url(#ah)"/>
+            <text x="931" y="684">the answer</text>
+            <path d="M590 875 L650 875" marker-end="url(#ah)"/>
+            <text x="620" y="867" text-anchor="middle">else</text>
+            <path d="M850 875 L910 875" marker-end="url(#ah)"/>
+            <text x="880" y="867" text-anchor="middle">else</text>
+            <path d="M1328 640 L1328 720" marker-end="url(#ah)"/>
+            <text x="1338" y="684">model calls</text>
+            <path d="M1455 840 L1535 840" marker-end="url(#ah)"/>
+            <text x="1495" y="832" text-anchor="middle">calls</text>
+          </svg>
+          </div>
+        </div>
+      </div>
+      <figcaption>A run moves one step at a time. The kernel launches a step as one short Dagger call, records the envelope it returns, and picks the next state. At a gate nothing runs: the run waits, for days if needed, until a program, a classifier or a person has answered.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Artifacts: a stage of 1520 x 900 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-artifacts" data-area="en" data-title="Artifacts in Loom" data-w="1520" data-h="900" style="--sw:1520;--sh:900" hidden>
+    <div class="top">
+      <div>
+        <h1>Artifacts</h1>
+        <p>Everything a workflow produces is an artifact. An artifact has a name and a list of revisions, and a revision never changes.</p>
+      </div>
+      <ul class="legend">
+        <li><span class="sw en"></span>The Loom engine</li>
+        <li><span class="sw lp"></span>The feedback loop</li>
+        <li><span class="sw ds"></span>Outside Loom, or another product</li>
+      </ul>
+    </div>
+
+    <figure>
+      <div class="scroll">
+        <div class="fit">
+          <div class="stage">
+
+          <section class="b zone sub" style="--x:60;--y:20;--w:280;--h:560">
+            <h2>What writes one</h2>
+          </section>
+          <div class="b box" style="--x:80;--y:90;--w:240;--h:130">
+            <h3>A step of a run</h3>
+            <p>Mid run or at the end: a report, a table, a tool, a layout.</p>
+          </div>
+          <div class="b box" style="--x:80;--y:250;--w:240;--h:130">
+            <h3>A person</h3>
+            <p>Who takes over a step, or arranges a view.</p>
+          </div>
+          <div class="b box" style="--x:80;--y:410;--w:240;--h:150">
+            <h3>A read of outside data</h3>
+            <p>When a run reads outside data, what it read is kept as a capture.</p>
+          </div>
+          <section class="b zone engine" style="--x:440;--y:20;--w:620;--h:560">
+            <h2>Artifact</h2>
+            <p>Kept by the engine.</p>
+          </section>
+          <div class="b box" style="--x:470;--y:110;--w:560;--h:90">
+            <h3>Name</h3>
+            <p>Unique in the project, such as <code>report</code>.</p>
+          </div>
+          <div class="b box" style="--x:470;--y:270;--w:170;--h:120">
+            <h3>Revision 1</h3>
+            <p>Its digest, who made it, and why.</p>
+          </div>
+          <div class="b box" style="--x:665;--y:270;--w:170;--h:120">
+            <h3>Revision 2</h3>
+            <p>A change is a new revision.</p>
+          </div>
+          <div class="b box" style="--x:860;--y:270;--w:170;--h:120">
+            <h3>Revision 3</h3>
+            <p>The newest. The others stay.</p>
+          </div>
+          <div class="b box" style="--x:470;--y:460;--w:560;--h:100">
+            <h3>Artifact store</h3>
+            <p>The bytes of each revision, kept under their SHA-256 digest. Loom can always check that a revision is unchanged.</p>
+          </div>
+          <section class="b zone sub" style="--x:1160;--y:20;--w:300;--h:560">
+            <h2>What points at one</h2>
+          </section>
+          <div class="b box loop" style="--x:1180;--y:90;--w:260;--h:100">
+            <h3>Feedback</h3>
+            <p>Tied to a revision and to one part of it.</p>
+          </div>
+          <div class="b box" style="--x:1180;--y:210;--w:260;--h:100">
+            <h3>A card on the Pane</h3>
+            <p>Draws one revision.</p>
+          </div>
+          <div class="b box" style="--x:1180;--y:330;--w:260;--h:100">
+            <h3>A gate</h3>
+            <p>Seals the revisions it approved.</p>
+          </div>
+          <div class="b box" style="--x:1180;--y:450;--w:260;--h:110">
+            <h3>The journal</h3>
+            <p>Records which revisions a step read and wrote.</p>
+          </div>
+          <div class="b box ext" style="--x:60;--y:660;--w:280;--h:200">
+            <h3>Outside data</h3>
+            <p>A web page, a pull request, a feed. It can change at any time.</p>
+          </div>
+          <section class="b zone ext" style="--x:440;--y:660;--w:620;--h:200">
+            <h2>Not an artifact</h2>
+          </section>
+          <div class="b box ext" style="--x:470;--y:720;--w:270;--h:120">
+            <h3>Live data</h3>
+            <p>Shown on the Pane as it is now. Never stored, and it takes no feedback.</p>
+          </div>
+          <div class="b box ext" style="--x:760;--y:720;--w:270;--h:120">
+            <h3>A reference that can change</h3>
+            <p>A URL, a branch name, a tag.</p>
+          </div>
+          <div class="b box" style="--x:1160;--y:660;--w:300;--h:200">
+            <h3>Kinds of artifact</h3>
+            <ul class="chips row"><li>report</li><li>file</li><li>table</li><li>capture</li><li>live data source</li><li>view layout</li><li>template</li></ul>
+          </div>
+
+          <svg class="wires" viewBox="0 0 1520 900" role="img" aria-label="Arrows: What writes one to Artifact (writes); Name to Revision 2 (has revisions); Revision 2 to Artifact store (stored as); What points at one to Artifact (points at); Outside data to A read of outside data (read by a run); Outside data to Not an artifact (shown live).">
+            <path d="M340 300 L440 300" marker-end="url(#ah)"/>
+            <text x="390" y="292" text-anchor="middle">writes</text>
+            <path d="M750 200 L750 270" marker-end="url(#ah)"/>
+            <text x="761" y="239">has revisions</text>
+            <path d="M750 390 L750 460" marker-end="url(#ah)"/>
+            <text x="761" y="429">stored as</text>
+            <path d="M1160 300 L1060 300" marker-end="url(#ah)"/>
+            <text x="1110" y="292" text-anchor="middle">points at</text>
+            <path d="M200 660 L200 560" marker-end="url(#ah)"/>
+            <text x="211" y="614">read by a run</text>
+            <path class="dash" d="M340 780 L440 780" marker-end="url(#ah)"/>
+            <text x="390" y="772" text-anchor="middle">shown live</text>
+          </svg>
+          </div>
+        </div>
+      </div>
+      <figcaption>A change to an artifact is a new revision, and the old revision stays as it was. Outside data becomes an artifact only as a capture of what a run read. Live data and anything that can change, such as a URL, is never an artifact.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Feedback loop: a stage of 1500 x 820 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-feedback-loop" data-area="loop" data-title="The feedback loop of Loom" data-w="1500" data-h="820" style="--sw:1500;--sh:820" hidden>
+    <div class="top">
+      <div>
+        <h1>The feedback loop</h1>
+        <p>How what people say about one run reaches the next run. The workflow stays the same, and only what it reads changes.</p>
+      </div>
+      <ul class="legend">
+        <li><span class="sw lp"></span>The feedback loop</li>
+      </ul>
+    </div>
+
+    <figure>
+      <div class="scroll">
+        <div class="fit">
+          <div class="stage">
+
+          <div class="b box" style="--x:80;--y:100;--w:250;--h:150">
+            <h3>Run</h3>
+            <p>One run of a workflow version. Its roles read recall through a slot.</p>
+          </div>
+          <div class="b box" style="--x:440;--y:100;--w:250;--h:150">
+            <h3>Artifacts</h3>
+            <p>What the run wrote. Each revision has a digest.</p>
+          </div>
+          <div class="b box" style="--x:800;--y:100;--w:250;--h:150">
+            <h3>Pane</h3>
+            <p>Draws the artifacts as cards, and asks the questions of open gates.</p>
+          </div>
+          <div class="b box" style="--x:1160;--y:100;--w:250;--h:150">
+            <h3>People</h3>
+            <p>Answer at gates, and rate, correct or comment on an artifact or one part of it.</p>
+          </div>
+          <div class="b box loop" style="--x:1160;--y:340;--w:250;--h:150">
+            <h3>Feedback store</h3>
+            <p>Every record exactly as given, never edited. Tied to an artifact digest, to the part it is about, and to who gave it.</p>
+          </div>
+          <div class="b box loop" style="--x:1160;--y:580;--w:250;--h:150">
+            <h3>Distiller</h3>
+            <p>A workflow that reads the raw feedback and the records of past runs.</p>
+          </div>
+          <div class="b box loop" style="--x:800;--y:580;--w:250;--h:150">
+            <h3>Lessons</h3>
+            <p>One thing learned: what was observed, why, and a text for later runs. It says to change a thing or to keep it.</p>
+          </div>
+          <div class="b box loop" style="--x:440;--y:580;--w:250;--h:150">
+            <h3>Recall</h3>
+            <p>An artifact shared across runs. Each set of lessons is a new revision.</p>
+          </div>
+          <div class="b box loop" style="--x:80;--y:580;--w:250;--h:150">
+            <h3>Recall slot</h3>
+            <p>A named place in the workflow. A run binds it to one revision of recall when it starts.</p>
+          </div>
+          <div class="b box note" style="--x:440;--y:330;--w:610;--h:170">
+            <h3>In the loop, and out of it</h3>
+            <p>This loop works inside one workflow version: the steps stay the same, and recall changes what they read. Changing the workflow itself is the work of the Lab, which reads the same feedback.</p>
+          </div>
+
+          <svg class="wires" viewBox="0 0 1500 820" role="img" aria-label="Arrows: Run to Artifacts (writes); Artifacts to Pane (drawn as cards); Pane to People (views, questions); People to Feedback store (answers, corrections, comments); Feedback store to Distiller (raw feedback); Distiller to Lessons (writes); Lessons to Recall (new revision); Recall to Recall slot (one revision); Recall slot to Run (read by the next run).">
+            <path d="M330 175 L440 175" marker-end="url(#ah)"/>
+            <text x="385" y="167" text-anchor="middle">writes</text>
+            <path d="M690 175 L800 175" marker-end="url(#ah)"/>
+            <text x="745" y="167" text-anchor="middle">drawn as cards</text>
+            <path d="M1050 175 L1160 175" marker-end="url(#ah)"/>
+            <text x="1105" y="167" text-anchor="middle">views, questions</text>
+            <path class="lp" d="M1285 250 L1285 340" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1275" y="299" text-anchor="end">answers, corrections, comments</text>
+            <path class="lp" d="M1285 490 L1285 580" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1275" y="539" text-anchor="end">raw feedback</text>
+            <path class="lp" d="M1160 655 L1050 655" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1105" y="647" text-anchor="middle">writes</text>
+            <path class="lp" d="M800 655 L690 655" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="745" y="647" text-anchor="middle">new revision</text>
+            <path class="lp" d="M440 655 L330 655" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="385" y="647" text-anchor="middle">one revision</text>
+            <path class="lp" d="M205 580 L205 250" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="216" y="419">read by the next run</text>
+          </svg>
+          </div>
+        </div>
+      </div>
+      <figcaption>People give feedback on artifacts. The feedback is kept exactly as given. The distiller, itself a workflow, turns it into lessons, and the lessons become a new revision of recall. A run reads one revision of recall when it starts.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Gateway and secrets: a stage of 1640 x 980 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-gateway-and-secrets" data-area="en" data-title="The gateway and secrets of Loom" data-w="1640" data-h="980" style="--sw:1640;--sh:980" hidden>
+    <div class="top">
+      <div>
+        <h1>The gateway and secrets</h1>
+        <p>How a step calls the outside without holding a credential. The idea comes from the egress gateway of Substrate.</p>
+      </div>
+      <ul class="legend">
+        <li><span class="sw en"></span>The Loom engine</li>
+        <li><span class="sw ip"></span>The Integration Platform</li>
+        <li><span class="sw ds"></span>Outside Loom, or another product</li>
+      </ul>
+    </div>
+
+    <figure>
+      <div class="scroll">
+        <div class="fit">
+          <div class="stage">
+
+          <div class="b box" style="--x:60;--y:110;--w:360;--h:190">
+            <h3>A step of a run</h3>
+            <p>Runs in its sandbox and holds no key. Each launch has its own token, which tells the gateway which step is calling.</p>
+          </div>
+          <section class="b zone engine" style="--x:540;--y:20;--w:620;--h:620">
+            <h2>Gateway</h2>
+            <p>The one door for every outside call of a step.</p>
+          </section>
+          <div class="b box" style="--x:570;--y:110;--w:560;--h:88">
+            <h3><span class="num">1</span>Who is calling?</h3>
+            <p>The token names the launch, and so the run and the step.</p>
+          </div>
+          <div class="b box" style="--x:570;--y:214;--w:560;--h:88">
+            <h3><span class="num">2</span>Is it allowed?</h3>
+            <p>Only the hosts this step is granted. Everything else is refused.</p>
+          </div>
+          <div class="b box" style="--x:570;--y:318;--w:560;--h:88">
+            <h3><span class="num">3</span>Add the credential</h3>
+            <p>The gateway puts the key on the call. The step never sees it.</p>
+          </div>
+          <div class="b box" style="--x:570;--y:422;--w:560;--h:88">
+            <h3><span class="num">4</span>Record</h3>
+            <p>The call goes into the journal. A response a run reads can be kept as a capture.</p>
+          </div>
+          <div class="b box" style="--x:570;--y:526;--w:560;--h:88">
+            <h3><span class="num">5</span>Count</h3>
+            <p>The spend of the call goes against the budget.</p>
+          </div>
+          <section class="b zone ext" style="--x:1280;--y:20;--w:300;--h:620">
+            <h2>Outside world</h2>
+            <p>Systems that Loom does not own.</p>
+            <ul class="chips" style="margin-top:40px"><li>Model providers</li><li>Search and other APIs</li><li>Code hosts</li><li>Chat and mail</li><li>MCP servers</li></ul>
+          </section>
+          <div class="b box" style="--x:60;--y:720;--w:360;--h:100">
+            <h3>Workflow</h3>
+            <p>Says which step may use which secret reference.</p>
+          </div>
+          <div class="b box ip" style="--x:60;--y:840;--w:360;--h:110">
+            <h3>Connection</h3>
+            <p>An outside system that a person connected: a secret reference and the hosts it is valid for.</p>
+          </div>
+          <section class="b zone engine" style="--x:540;--y:720;--w:620;--h:230">
+            <h2>Secrets</h2>
+            <p>Loom keeps references and never values.</p>
+          </section>
+          <div class="b box" style="--x:570;--y:810;--w:250;--h:120">
+            <h3>Secret reference</h3>
+            <p>A name such as <code>vault://team/github</code>.</p>
+          </div>
+          <div class="b box" style="--x:880;--y:810;--w:250;--h:120">
+            <h3>Provider</h3>
+            <p>Dagger reads the value: from a variable, a file, Vault or 1Password.</p>
+          </div>
+          <div class="b box" style="--x:1280;--y:720;--w:300;--h:230">
+            <h3>Two classes of secret</h3>
+            <dl><dt>Injected</dt><dd>Added by the gateway. The step never sees it.</dd><dt>Handed</dt><dd>Passed to the step, as for a signing key. The riskier kind.</dd></dl>
+          </div>
+
+          <svg class="wires" viewBox="0 0 1640 980" role="img" aria-label="Arrows: A step of a run to Gateway (call with token); Gateway to A step of a run (response); Gateway to Outside world (with credential); Outside world to Gateway (response); Secrets to Gateway (the credential); Workflow to Secrets (grants); Connection to Secrets (references); Secret reference to Provider (read by).">
+            <path d="M420 170 L540 170" marker-end="url(#ah)"/>
+            <text x="480" y="162" text-anchor="middle">call with token</text>
+            <path d="M540 250 L420 250" marker-end="url(#ah)"/>
+            <text x="480" y="242" text-anchor="middle">response</text>
+            <path d="M1160 170 L1280 170" marker-end="url(#ah)"/>
+            <text x="1220" y="162" text-anchor="middle">with credential</text>
+            <path d="M1280 250 L1160 250" marker-end="url(#ah)"/>
+            <text x="1220" y="242" text-anchor="middle">response</text>
+            <path d="M850 720 L850 640" marker-end="url(#ah)"/>
+            <text x="861" y="684">the credential</text>
+            <path d="M420 770 L540 770" marker-end="url(#ah)"/>
+            <text x="480" y="762" text-anchor="middle">grants</text>
+            <path d="M420 895 L540 895" marker-end="url(#ah)"/>
+            <text x="480" y="887" text-anchor="middle">references</text>
+            <path d="M820 870 L880 870" marker-end="url(#ah)"/>
+            <text x="850" y="862" text-anchor="middle">read by</text>
+          </svg>
+          </div>
+        </div>
+      </div>
+      <figcaption>This part is still being researched, and the diagram shows the idea, not a settled design. The findings, the open questions and the experiments are in the research note <code>research/secrets-and-gateway.md</code>.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Lab: a stage of 1560 x 760 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-lab" data-area="lb" data-title="The Lab of Loom" data-w="1560" data-h="760" style="--sw:1560;--sh:760" hidden>
+    <div class="top">
+      <div>
+        <h1>The Lab</h1>
+        <p>How a workflow gets better between runs. The Lab works offline, on the record that the engine keeps.</p>
+      </div>
+      <ul class="legend">
+        <li><span class="sw en"></span>The Loom engine</li>
+        <li><span class="sw lb"></span>The Lab</li>
+        <li><span class="sw lp"></span>The feedback loop</li>
+      </ul>
+    </div>
+
+    <figure>
+      <div class="scroll">
+        <div class="fit">
+          <div class="stage">
+
+          <section class="b zone engine" style="--x:60;--y:20;--w:320;--h:640">
+            <h2>The record</h2>
+            <p>Kept by the engine.</p>
+          </section>
+          <div class="b box" style="--x:80;--y:120;--w:280;--h:150">
+            <h3>Journal</h3>
+            <p>Every transition, every model response and every digest of every run.</p>
+          </div>
+          <div class="b box" style="--x:80;--y:300;--w:280;--h:150">
+            <h3>Artifacts</h3>
+            <p>What each run wrote, by digest.</p>
+          </div>
+          <div class="b box loop" style="--x:80;--y:480;--w:280;--h:150">
+            <h3>Feedback store</h3>
+            <p>What people said about those artifacts.</p>
+          </div>
+          <section class="b zone sub" style="--x:500;--y:20;--w:620;--h:640">
+            <h2>Lab</h2>
+            <p>Improves workflows offline, from recorded runs.</p>
+          </section>
+          <div class="b box" style="--x:530;--y:120;--w:560;--h:150">
+            <h3>Insight</h3>
+            <p>Reads past runs to see what went well and what went badly. Its findings say what to try.</p>
+          </div>
+          <div class="b box" style="--x:530;--y:390;--w:560;--h:240">
+            <h3>Experiment</h3>
+            <p>Selects recorded runs and replays them, with one or more changes. Each variant is repeated, and the results are scored against the feedback. A replay never acts on the outside world, because outside calls were recorded.</p>
+            <ul class="chips row"><li>replay from the start</li><li>fork at any step</li><li>repeat each variant</li><li>score against feedback</li></ul>
+          </div>
+          <div class="b box" style="--x:1240;--y:120;--w:260;--h:150">
+            <h3>Workflow, version N</h3>
+            <p>What runs today.</p>
+          </div>
+          <div class="b box" style="--x:1240;--y:390;--w:260;--h:240">
+            <h3>Workflow, version N+1</h3>
+            <p>The change that scored better: to the steps, the prompts, the tools or the guardrails.</p>
+          </div>
+
+          <svg class="wires" viewBox="0 0 1560 760" role="img" aria-label="Arrows: The record to Insight (recorded runs); The record to Experiment (runs, feedback); Insight to Experiment (findings); Experiment to Workflow, version N+1 (better version); Workflow, version N to Workflow, version N+1 (replaced by).">
+            <path d="M380 195 L530 195" marker-end="url(#ah)"/>
+            <text x="455" y="187" text-anchor="middle">recorded runs</text>
+            <path d="M380 510 L530 510" marker-end="url(#ah)"/>
+            <text x="455" y="502" text-anchor="middle">runs, feedback</text>
+            <path d="M810 270 L810 390" marker-end="url(#ah)"/>
+            <text x="821" y="334">findings</text>
+            <path d="M1090 510 L1240 510" marker-end="url(#ah)"/>
+            <text x="1165" y="502" text-anchor="middle">better version</text>
+            <path d="M1370 270 L1370 390" marker-end="url(#ah)"/>
+            <text x="1381" y="334">replaced by</text>
+          </svg>
+          </div>
+        </div>
+      </div>
+      <figcaption>The Lab steps outside the workflow. It reads recorded runs and their feedback, tries a change on those same runs, and scores the result. What scores better becomes a new version of the workflow.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Automation and triggers: a stage of 1720 x 820 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-automation" data-area="ip" data-title="Automation and triggers in Loom" data-w="1720" data-h="820" style="--sw:1720;--sh:820" hidden>
+    <div class="top">
+      <div>
+        <h1>Automation and triggers</h1>
+        <p>How a run starts without a person starting it. Automation is part of the Integration Platform and lives outside the engine.</p>
+      </div>
+      <ul class="legend">
+        <li><span class="sw ip"></span>The Integration Platform</li>
+        <li><span class="sw en"></span>The Loom engine</li>
+        <li><span class="sw ds"></span>Outside Loom, or another product</li>
+      </ul>
+    </div>
+
+    <figure>
+      <div class="scroll">
+        <div class="fit">
+          <div class="stage">
+
+          <section class="b zone ext" style="--x:60;--y:20;--w:240;--h:760">
+            <h2>Outside world</h2>
+            <p>Systems that Loom does not own.</p>
+            <ul class="chips" style="margin-top:40px"><li>Webhooks</li><li>Feeds and APIs</li><li>Code hosts</li><li>Chat and mail</li></ul>
+          </section>
+          <section class="b zone ip" style="--x:400;--y:20;--w:900;--h:760">
+            <h2>Integration Platform</h2>
+          </section>
+          <section class="b zone sub" style="--x:430;--y:90;--w:840;--h:660">
+            <h2>Automation</h2>
+            <p>Starts a run of a workflow version when one of its triggers fires.</p>
+          </section>
+          <section class="b zone ipz" style="--x:460;--y:190;--w:380;--h:530">
+            <h2>Triggers</h2>
+            <p>A trigger decides when a run starts.</p>
+          </section>
+          <div class="b box" style="--x:480;--y:280;--w:340;--h:180">
+            <h3>Schedule trigger</h3>
+            <p>Fires when a set time comes, such as every weekday at 07:00. It needs nothing from outside.</p>
+          </div>
+          <div class="b box" style="--x:480;--y:500;--w:340;--h:200">
+            <h3>Event trigger</h3>
+            <p>Fires when something happens outside Loom, such as a published security advisory or an opened pull request.</p>
+          </div>
+          <div class="b box" style="--x:930;--y:280;--w:310;--h:200">
+            <h3>What an automation binds</h3>
+            <p>One or more triggers, a workflow version, the inputs of the run, and a budget.</p>
+          </div>
+          <div class="b box note" style="--x:930;--y:520;--w:310;--h:200">
+            <h3>Not a live data source</h3>
+            <p>A trigger takes an event and starts a run. It shows nothing on the Pane. Live data sources are a separate part.</p>
+          </div>
+          <section class="b zone engine" style="--x:1400;--y:20;--w:260;--h:760">
+            <h2>Loom engine</h2>
+          </section>
+          <div class="b box" style="--x:1420;--y:290;--w:220;--h:180">
+            <h3>Start a run</h3>
+            <p>The one way in. A person who starts a run by hand uses it too.</p>
+          </div>
+          <div class="b box" style="--x:1420;--y:540;--w:220;--h:180">
+            <h3>Run</h3>
+            <p>The engine advances it, step by step.</p>
+          </div>
+
+          <svg class="wires" viewBox="0 0 1720 820" role="img" aria-label="Arrows: Outside world to Event trigger (events); Triggers to What an automation binds (fires); What an automation binds to Start a run (starts a run); Start a run to Run (a new run).">
+            <path d="M300 600 L480 600" marker-end="url(#ah)"/>
+            <text x="350" y="592" text-anchor="middle">events</text>
+            <path d="M840 380 L930 380" marker-end="url(#ah)"/>
+            <text x="885" y="372" text-anchor="middle">fires</text>
+            <path d="M1240 380 L1420 380" marker-end="url(#ah)"/>
+            <text x="1352" y="372" text-anchor="middle">starts a run</text>
+            <path d="M1530 470 L1530 540" marker-end="url(#ah)"/>
+            <text x="1541" y="509">a new run</text>
+          </svg>
+          </div>
+        </div>
+      </div>
+      <figcaption>A trigger only starts a run. From then on the engine advances the run, and the trigger has no further part in it. How a trigger is built is open: see <code>docs/automation.md</code>.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Live data sources: a stage of 1640 x 940 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-live-data-sources" data-area="ip" data-title="Live data sources in Loom" data-w="1640" data-h="940" style="--sw:1640;--sh:940" hidden>
+    <div class="top">
+      <div>
+        <h1>Live data sources</h1>
+        <p>How the Pane shows outside data as it is right now. A live data source is separate from triggers and from artifacts.</p>
+      </div>
+      <ul class="legend">
+        <li><span class="sw ip"></span>The Integration Platform</li>
+        <li><span class="sw en"></span>The Loom engine</li>
+        <li><span class="sw lp"></span>The feedback loop</li>
+        <li><span class="sw ds"></span>Outside Loom, or another product</li>
+      </ul>
+    </div>
+
+    <figure>
+      <div class="scroll">
+        <div class="fit">
+          <div class="stage">
+
+          <section class="b zone ext" style="--x:60;--y:20;--w:240;--h:580">
+            <h2>Outside world</h2>
+            <p>Systems that Loom does not own.</p>
+            <ul class="chips" style="margin-top:40px"><li>Feeds and APIs</li><li>Code hosts</li><li>Dashboards</li><li>Chat and mail</li></ul>
+          </section>
+          <section class="b zone ip" style="--x:400;--y:20;--w:1180;--h:580">
+            <h2>Integration Platform</h2>
+          </section>
+          <div class="b box" style="--x:430;--y:110;--w:320;--h:190">
+            <h3>Live data source</h3>
+            <p>Fetches data from one outside system and hands it to the Pane as it is now. It starts no run. A workflow can write one.</p>
+          </div>
+          <div class="b box" style="--x:430;--y:400;--w:320;--h:150">
+            <h3>Connection</h3>
+            <p>An outside system that a person has connected.</p>
+          </div>
+          <section class="b zone sub" style="--x:860;--y:90;--w:690;--h:480">
+            <h2>Pane</h2>
+            <p>Two kinds of card, drawn so that a person can tell them apart.</p>
+          </section>
+          <div class="b box ext" style="--x:890;--y:200;--w:300;--h:340">
+            <h3>A live card</h3>
+            <p>Outside data as it is now. It is marked as live.</p>
+            <ul class="chips"><li>not stored</li><li>no feedback on the data</li><li>feedback on its live data source</li></ul>
+          </div>
+          <div class="b box" style="--x:1220;--y:200;--w:300;--h:340">
+            <h3>A card of an artifact</h3>
+            <p>One revision, which never changes.</p>
+            <ul class="chips"><li>stored by digest</li><li>takes feedback</li><li>can be shown again later</li></ul>
+          </div>
+          <section class="b zone engine" style="--x:400;--y:680;--w:1180;--h:220">
+            <h2>Loom engine</h2>
+          </section>
+          <div class="b box" style="--x:430;--y:750;--w:320;--h:130">
+            <h3>A workflow</h3>
+            <p>Can write a live data source.</p>
+          </div>
+          <div class="b box" style="--x:890;--y:750;--w:300;--h:130">
+            <h3>What the workflow wrote</h3>
+            <p>The live data source, as an artifact with revisions.</p>
+          </div>
+          <div class="b box" style="--x:1220;--y:750;--w:300;--h:130">
+            <h3>An artifact</h3>
+            <p>What a run wrote.</p>
+          </div>
+
+          <svg class="wires" viewBox="0 0 1640 940" role="img" aria-label="Arrows: Outside world to Live data source (current data); Connection to Live data source (signs in with); Live data source to A live card (live data); A workflow to What the workflow wrote (writes); A live card to What the workflow wrote (feedback, on the source); An artifact to A card of an artifact (one revision); A card of an artifact to An artifact (feedback).">
+            <path d="M300 205 L430 205" marker-end="url(#ah)"/>
+            <text x="350" y="197" text-anchor="middle">current data</text>
+            <path d="M590 400 L590 300" marker-end="url(#ah)"/>
+            <text x="601" y="354">signs in with</text>
+            <path class="dash" d="M750 250 L890 250" marker-end="url(#ah)"/>
+            <text x="820" y="242" text-anchor="middle">live data</text>
+            <path d="M750 815 L890 815" marker-end="url(#ah)"/>
+            <text x="820" y="807" text-anchor="middle">writes</text>
+            <path class="lp" d="M1040 540 L1040 750" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1051" y="649">feedback, on the source</text>
+            <path d="M1290 750 L1290 540" marker-end="url(#ah)"/>
+            <text x="1301" y="649">one revision</text>
+            <path class="lp" d="M1450 540 L1450 750" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1461" y="649">feedback</text>
+          </svg>
+          </div>
+        </div>
+      </div>
+      <figcaption>Live data is never stored as an artifact and takes no feedback, because it can change after the feedback is given. When a live card looks wrong, the feedback goes to its live data source. Open: what runs a live data source after the run that wrote it has ended.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Pane: a stage of 1860 x 840 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-pane" data-area="ip" data-title="The Pane of Loom" data-w="1860" data-h="840" style="--sw:1860;--sh:840" hidden>
+    <div class="top">
+      <div>
+        <h1>The Pane</h1>
+        <p>The screen where people and agents meet. A view holds panels, and a panel holds cards.</p>
+      </div>
+      <ul class="legend">
+        <li><span class="sw ip"></span>The Integration Platform</li>
+        <li><span class="sw en"></span>The Loom engine</li>
+        <li><span class="sw lp"></span>The feedback loop</li>
+      </ul>
+    </div>
+
+    <figure>
+      <div class="scroll">
+        <div class="fit">
+          <div class="stage">
+
+          <section class="b zone engine" style="--x:60;--y:20;--w:300;--h:610">
+            <h2>From the engine</h2>
+          </section>
+          <div class="b box" style="--x:80;--y:90;--w:260;--h:110">
+            <h3>Artifacts</h3>
+            <p>The revisions to draw.</p>
+          </div>
+          <div class="b box" style="--x:80;--y:215;--w:260;--h:110">
+            <h3>Open gates</h3>
+            <p>The questions that wait for a person.</p>
+          </div>
+          <div class="b box" style="--x:80;--y:340;--w:260;--h:110">
+            <h3>Templates and layouts</h3>
+            <p>How to draw. These are artifacts too.</p>
+          </div>
+          <div class="b box loop" style="--x:80;--y:480;--w:260;--h:130">
+            <h3>Feedback store</h3>
+            <p>Every answer and comment, kept as it was given.</p>
+          </div>
+          <div class="b box ip" style="--x:60;--y:660;--w:300;--h:140">
+            <h3>Live data sources</h3>
+            <p>Outside data, as it is now. Not an artifact.</p>
+          </div>
+          <section class="b zone ip" style="--x:480;--y:20;--w:820;--h:780">
+            <h2>Pane</h2>
+            <p>It draws artifacts and live data, and collects gate answers and feedback on artifacts.</p>
+          </section>
+          <div class="b " style="--x:510;--y:130;--w:760;--h:480">
+            <div class="view" style="height:100%">
+              <p><b>View.</b> An arrangement of panels for one purpose. Its layout is an artifact: this is revision 4, and a person can go back to revision 3.</p>
+              <div class="panels">
+                <div class="panel">
+                  <p><b>Panel.</b> Cards chosen by one rule, such as "questions that wait for me".</p>
+                  <div class="card">
+                    <p><b>Question at a gate.</b> Drawn by the template <i>question</i>. The answers are closed.</p>
+                    <div class="pills"><span>Approve</span><span>Send back</span></div>
+                  </div>
+                  <div class="card">
+                    <p><b>Question at a gate</b></p>
+                    <div class="skel"><i></i><i></i></div>
+                    <div class="pills"><span>Yes</span><span>No</span></div>
+                  </div>
+                </div>
+                <div class="panel">
+                  <p><b>Panel.</b> Another rule, such as "the results of this week".</p>
+                  <div class="card">
+                    <p><b>Report</b>, revision 3. Drawn by the template <i>report</i>.</p>
+                    <div class="skel"><i></i><i></i><i></i></div>
+                    <div class="pills"><span>Give feedback</span></div>
+                  </div>
+                  <div class="card live">
+                    <p><b>Live card.</b> Outside data as it is now. It takes no feedback.</p>
+                    <div class="pills"><span>Feedback on its live data source</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="b box" style="--x:510;--y:630;--w:760;--h:140">
+            <h3>The layout of this view</h3>
+            <p>Each change to the layout is a new revision, whether an agent or a person made it. A person can go back to an earlier one.</p>
+            <ul class="chips row"><li>revision 1</li><li>revision 2</li><li>revision 3</li><li>revision 4, shown now</li></ul>
+          </div>
+          <div class="b box people" style="--x:1420;--y:60;--w:380;--h:150">
+            <svg viewBox="0 0 64 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="14" cy="9" r="6"/><path d="M3 32c0-7 5-11 11-11s11 4 11 11"/><circle cx="46" cy="9" r="6"/><path d="M35 32c0-7 5-11 11-11s11 4 11 11"/></svg>
+            <h3>People</h3>
+            <p>Read views, answer gates and give feedback.</p>
+          </div>
+          <div class="b box" style="--x:1420;--y:260;--w:380;--h:150">
+            <h3>Agents, through view tools</h3>
+            <p>A step of a workflow fills a card with data, and arranges cards and panels in a view.</p>
+          </div>
+          <section class="b zone sub" style="--x:1420;--y:470;--w:380;--h:330">
+            <h2>A new template</h2>
+          </section>
+          <div class="b box" style="--x:1440;--y:528;--w:340;--h:100">
+            <h3><span class="num">1</span>A workflow writes it</h3>
+            <p>A description made from the platform's building blocks. No code.</p>
+          </div>
+          <div class="b box" style="--x:1440;--y:640;--w:340;--h:70">
+            <h3><span class="num">2</span>A person approves it</h3>
+            <p>At a gate.</p>
+          </div>
+          <div class="b box" style="--x:1440;--y:722;--w:340;--h:70">
+            <h3><span class="num">3</span>Views can use it</h3>
+            <p>It is an artifact, with revisions.</p>
+          </div>
+
+          <svg class="wires" viewBox="0 0 1860 840" role="img" aria-label="Arrows: Artifacts to Pane (revisions); Open gates to Pane (questions); Templates and layouts to Pane (how to draw); Pane to Feedback store (answers); Live data sources to Pane (live data); Pane to People (views, questions); People to Pane (answers, feedback); Agents, through view tools to Pane (fill and arrange); Agents, through view tools to A new template (writes); A new template to Pane (new template).">
+            <path d="M340 145 L480 145" marker-end="url(#ah)"/>
+            <text x="410" y="137" text-anchor="middle">revisions</text>
+            <path d="M340 270 L480 270" marker-end="url(#ah)"/>
+            <text x="410" y="262" text-anchor="middle">questions</text>
+            <path d="M340 395 L480 395" marker-end="url(#ah)"/>
+            <text x="410" y="387" text-anchor="middle">how to draw</text>
+            <path class="lp" d="M480 545 L340 545" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="410" y="537" text-anchor="middle">answers</text>
+            <text class="lp" x="410" y="562" text-anchor="middle">and feedback</text>
+            <path class="dash" d="M360 730 L480 730" marker-end="url(#ah)"/>
+            <text x="420" y="722" text-anchor="middle">live data</text>
+            <path d="M1300 105 L1420 105" marker-end="url(#ah)"/>
+            <text x="1360" y="97" text-anchor="middle">views, questions</text>
+            <path class="lp" d="M1420 175 L1300 175" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1360" y="167" text-anchor="middle">answers, feedback</text>
+            <path d="M1420 335 L1300 335" marker-end="url(#ah)"/>
+            <text x="1360" y="327" text-anchor="middle">fill and arrange</text>
+            <path d="M1610 410 L1610 470" marker-end="url(#ah)"/>
+            <text x="1621" y="444">writes</text>
+            <path d="M1420 757 L1300 757" marker-end="url(#ah)"/>
+            <text x="1360" y="749" text-anchor="middle">new template</text>
+          </svg>
+          </div>
+        </div>
+      </div>
+      <figcaption>A card draws one revision of an artifact, or live data. A workflow fills and arranges cards, and can write a new template, but never code that runs on this screen: people answer gates here, so what it draws must come from parts that a person has checked.</figcaption>
+    </figure>
+  </section>
+</main>
 <script>
+// The light and dark switch at the end of the tab bar. The choice is kept in localStorage; with none, the system setting holds.
+// Add ?theme=light or ?theme=dark to force one, for a picture.
 (function () {
-  var scroll = document.getElementById('scroll');
-  var fit = document.getElementById('fit');
-  function size() {
-    var s = Math.min(1, Math.max(0.55, scroll.clientWidth / 1920));
-    fit.style.transform = 'scale(' + s + ')';
-    fit.style.marginBottom = (1200 * (s - 1)) + 'px';
-    fit.style.marginRight = (1920 * (s - 1)) + 'px';
+  var root = document.documentElement;
+  var forced = (location.search.match(/theme=(light|dark)/) || [])[1];
+  var saved = forced || localStorage.getItem('loom-theme');
+  if (saved) root.dataset.theme = saved;
+  var nav = document.querySelector('.tabs');
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'theme-switch';
+  function dark() { var t = root.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+  function label() {
+    var d = dark();
+    btn.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (d
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+      : '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>') + '</svg><span>' + (d ? 'Light' : 'Dark') + '</span>';
   }
-  size();
-  addEventListener('resize', size);
+  btn.addEventListener('click', function () {
+    var next = dark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('loom-theme', next);
+    label();
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
+  label();
+  nav.appendChild(btn);
+})();
+
+// The icons. Each named part leads with a tile. Its colour is that of the area the part sits in:
+// a zone takes its own colour; a box takes its class (loop, ip, ext), then the smallest zone around it, then the area of its page.
+(function () {
+  var P = {
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    pulse: '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+    zap: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    plug: '<path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/>',
+    pane: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M10 9v11"/>',
+    factory: '<path d="M3 20V10l5 3v-3l5 3v-3l5 3V4h3v16zM3 20h18"/>',
+    gate: '<path d="M5 21V10a7 7 0 0 1 14 0v11M3 21h18M12 13v4"/>',
+    run: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
+    box: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5 12 12l9-4.5M12 12v9"/>',
+    msg: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M11 12 20 3M16 7l3 3M14 9l2 2"/>',
+    flow: '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-11.5 6.5"/>',
+    bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.6.6.8 1.4.8 2.4h6c0-1 .2-1.8.8-2.4A6 6 0 0 0 12 3z"/>',
+    funnel: '<path d="M3 4h18l-7 8v6l-4 3v-9z"/>',
+    cog: '<circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+    owl: '<path d="M5 3.5 8 6.5h8l3-3V13a7 7 0 0 1-14 0z"/><circle cx="9" cy="11.5" r="2.2"/><circle cx="15" cy="11.5" r="2.2"/><path d="m11.2 14.6.8 1.3.8-1.3M9 20.5l-1 1.5M15 20.5l1 1.5"/>',
+    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    flask: '<path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/>',
+    diamond: '<path d="M12 3 21 12 12 21 3 12z"/><path d="M9.5 12l2 2 3.5-4"/>',
+    play: '<path d="M7 4v16l13-8z"/>',
+    refresh: '<path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5M20 3.5v5h-5"/>',
+    book: '<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
+    gauge: '<path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/><circle cx="12" cy="14" r="1.5"/>',
+    dots: '<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/>',
+    bot: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13v2M15 13v2"/><circle cx="12" cy="3.5" r="1"/>',
+    shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',
+    wrench: '<path d="M15 4a5 5 0 0 0-5.6 6.6L3 17v4h4l6.4-6.4A5 5 0 0 0 20 9l-3 3-3-1-1-3z"/>',
+    code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+    scale: '<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.8 2.9-6 6.5-6s6.5 2.2 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.3c2.2.6 3.5 2.6 3.5 5.7"/>',
+    route: '<path d="M4 7h11l-3-3M20 17H9l3 3"/>',
+    cloud: '<path d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9z"/>',
+    pen: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4"/>',
+    file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    archive: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/>',
+    pointer: '<path d="M5 3l14 7-6 2-2 6z"/><path d="M13 12l6 6"/>',
+    tag: '<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+    card: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/>',
+    ban: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+    swap: '<path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/>',
+    shapes: '<circle cx="7" cy="7" r="4"/><rect x="13" y="13" width="8" height="8" rx="1"/><path d="M17 3l4 7h-8z"/>',
+    bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+    slot: '<path d="M3 13h5l2 3h4l2-3h5"/><path d="M5.5 5h13L21 13v6H3v-6z"/>',
+    lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+    split: '<path d="M12 21v-7M12 14 6 8M12 14l6-6M6 8V3M18 8V3"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
+    signal: '<circle cx="12" cy="12" r="2"/><path d="M8 8a5.6 5.6 0 0 0 0 8M16 8a5.6 5.6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',
+    clip: '<path d="M20 11 12 19a5 5 0 0 1-7-7l8-8a3.3 3.3 0 0 1 4.7 4.7L9.7 16.7a1.7 1.7 0 0 1-2.4-2.4L14.5 7"/>',
+    grid: '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/>',
+    template: '<rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 2.5"/><path d="M7 8h10M7 12h6"/>',
+    livecard: '<rect x="3" y="5" width="18" height="14" rx="2" stroke-dasharray="3 2.5"/><path d="M6 13h3l2-4 2 7 2-3h3"/>'
+  };
+  var NAMES = {
+    'Outside world': 'globe', 'Outside data': 'globe', 'Integration Platform': 'link',
+    'Live data sources': 'pulse', 'Live data source': 'pulse', 'Live data': 'pulse', 'A read of outside data': 'pulse',
+    'Automation': 'zap', 'Connections': 'plug', 'Connection': 'plug',
+    'Pane': 'pane', 'A card on the Pane': 'card', 'A card of an artifact': 'card', 'A live card': 'livecard',
+    'Software Factory Platform': 'factory', 'Gateway': 'gate',
+    'Run': 'run', 'Runs': 'run', 'Start': 'play', 'Start a run': 'play',
+    'Artifacts': 'box', 'Artifact': 'box', 'An artifact': 'box', 'What the workflow wrote': 'box', 'Artifact store': 'archive',
+    'Secrets': 'key', 'Secret reference': 'tag', 'Provider': 'lock', 'Two classes of secret': 'split',
+    'Workflow': 'flow', 'A workflow': 'flow', 'Workflow, version N': 'flow', 'Workflow, version N+1': 'flow',
+    'Loom engine': 'cog', 'Kernel': 'cog', 'From the engine': 'cog', 'Kernel loop': 'refresh',
+    'Feedback store': 'msg', 'Feedback': 'msg', 'Recall': 'bulb', 'Recall slot': 'slot', 'Distiller': 'funnel', 'Lessons': 'bookmark',
+    'Lab': 'owl', 'Insight': 'eye', 'Experiment': 'flask',
+    'Journal': 'book', 'The journal': 'book', 'The record': 'book', 'Budget': 'gauge', 'Status of a run': 'dots',
+    'Dagger': 'layers', 'Agent step': 'bot', 'A step of a run': 'bot', 'Agents, through view tools': 'bot',
+    'Sandbox': 'shield', 'Tools': 'wrench',
+    'Gate': 'diamond', 'A gate': 'diamond', 'Open gates': 'diamond',
+    'Program': 'code', 'Classifier': 'scale', 'Person': 'user', 'A person': 'user', 'People': 'users',
+    'Model proxy': 'route', 'Model provider': 'cloud',
+    'What writes one': 'pen', 'What points at one': 'pointer', 'Name': 'tag',
+    'Revision 1': 'file', 'Revision 2': 'file', 'Revision 3': 'file',
+    'Not an artifact': 'ban', 'A reference that can change': 'swap', 'Kinds of artifact': 'shapes',
+    'Triggers': 'bell', 'Schedule trigger': 'clock', 'Event trigger': 'signal', 'What an automation binds': 'clip',
+    'Templates and layouts': 'template', 'A new template': 'template', 'The layout of this view': 'grid'
+  };
+  function geo(el) {
+    var st = el.style;
+    var g = ['--x', '--y', '--w', '--h'].map(function (k) { return Number(st.getPropertyValue(k)); });
+    return { x: g[0], y: g[1], w: g[2], h: g[3] };
+  }
+  function zoneColour(z) {
+    var c = z.classList;
+    if (c.contains('ip') || c.contains('ipz')) return '--ip';
+    if (c.contains('engine') || c.contains('kernel')) return '--en';
+    if (c.contains('lab')) return '--lb';
+    if (c.contains('sf')) return '--sf';
+    if (c.contains('ext')) return '--ext';
+    return '--page';
+  }
+  var missing = [];
+  document.querySelectorAll('.page').forEach(function (page) {
+    var zones = Array.prototype.slice.call(page.querySelectorAll('.b.zone, .b.kernel')).map(function (z) { return { el: z, g: geo(z) }; });
+    page.querySelectorAll('.b h2, .b h3').forEach(function (h) {
+      var b = h.closest('.b');
+      if (b.classList.contains('note') || h.querySelector('.num') || b.querySelector(':scope > svg')) return;
+      var name = h.textContent.trim();
+      var icon = NAMES[name];
+      if (!icon) { missing.push(name); return; }
+      var c = b.classList, colour;
+      if (c.contains('zone') || c.contains('kernel')) colour = zoneColour(b);
+      else if (c.contains('loop')) colour = '--loop';
+      else if (c.contains('ext')) colour = '--ext';
+      else if (c.contains('ip')) colour = '--ip';
+      else {
+        var g = geo(b), cx = g.x + g.w / 2, cy = g.y + g.h / 2, best = null;
+        zones.forEach(function (z) {
+          if (z.el === b || !z.el.classList.contains('zone')) return;
+          var q = z.g;
+          if (cx > q.x && cx < q.x + q.w && cy > q.y && cy < q.y + q.h && (!best || q.w * q.h < best.g.w * best.g.h)) best = z;
+        });
+        colour = best ? zoneColour(best.el) : '--page';
+      }
+      var s = document.createElement('span');
+      s.className = 'ic';
+      s.style.setProperty('--c', 'var(' + colour + ', var(--ink-2))');
+      s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + P[icon] + '</svg>';
+      h.prepend(s);
+    });
+  });
+  if (missing.length) console.warn('No icon for: ' + missing.join(', '));
+  document.documentElement.dataset.missingIcons = missing.join('|');
+})();
+
+// One page holds every diagram. The part of the address after # says which one is shown.
+// Add ?check before the # to outline every box whose text does not fit.
+// Add ?shot to hide the tabs, for a picture of one diagram.
+(function () {
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs a'));
+  var current = pages[0];
+
+  function size(page) {
+    var scroll = page.querySelector('.scroll');
+    var fit = page.querySelector('.fit');
+    var w = Number(page.dataset.w), h = Number(page.dataset.h);
+    var s = Math.min(1, Math.max(0.55, scroll.clientWidth / w));
+    fit.style.transform = 'scale(' + s + ')';
+    fit.style.marginBottom = (h * (s - 1)) + 'px';
+    fit.style.marginRight = (w * (s - 1)) + 'px';
+  }
+
+  function show() {
+    var key = location.hash.slice(1) || 'overview';
+    current = document.getElementById('p-' + key) || pages[0];
+    pages.forEach(function (p) { p.hidden = p !== current; });
+    tabs.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + current.id.slice(2)) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    document.title = current.dataset.title;
+    size(current);
+    window.scrollTo(0, 0);
+  }
+
+  if (/shot/.test(location.search)) document.documentElement.classList.add('shot');
+  addEventListener('hashchange', show);
+  addEventListener('resize', function () { size(current); });
+  show();
+
+  if (/check/.test(location.search)) {
+    document.fonts.ready.then(function () {
+      var bad = [];
+      pages.forEach(function (p) {
+        p.hidden = false;
+        size(p);
+        p.querySelectorAll('.b, .view, .panel, .card').forEach(function (el) {
+          if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) { el.classList.add('overflow'); bad.push(p.id); }
+        });
+      });
+      show();
+      document.title = 'overflow:' + bad.length + ' ' + bad.join(',');
+    });
+  }
 })();
 </script>
 </body>
