@@ -1,0 +1,47 @@
+# Publish the architecture diagrams to GitHub Pages.
+# The site root serves diagrams/platform-architecture.html; the PNGs stay under diagrams/.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "diagrams/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp -r diagrams _site/diagrams
+          rm -rf _site/diagrams/samples
+          cp diagrams/platform-architecture.html _site/index.html
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
