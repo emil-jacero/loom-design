@@ -9,6 +9,7 @@ The design of the engine itself stays in [loom-engine](https://github.com/emil-j
 | Folder | What it holds |
 | --- | --- |
 | `docs/` | Design documents, one file for each subject. |
+| `research/` | Research notes: what was found about a subject, and what to find out and try before it is designed. |
 | `diagrams/` | Diagrams. Keep the source file next to each exported picture, so a diagram can be changed later. |
 | `mocks/` | Mock sites and screens. Each mock has a folder of its own. |
 

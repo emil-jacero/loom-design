@@ -1,0 +1,38 @@
+# Automation and triggers
+
+This document says how a workflow run starts without a person starting it. The picture of the whole system is in [the architecture diagram](../diagrams/platform-architecture.png).
+
+## What an automation is
+
+An automation starts a run of a workflow when something happens. It is part of the Integration Platform. It binds three things:
+
+- **A trigger:** what must happen.
+- **A workflow version:** what runs.
+- **The inputs and the budget** of the run.
+
+## Triggers
+
+A trigger is the part of an automation that decides when a run starts. There are two kinds.
+
+| Kind | It fires when | Example |
+| --- | --- | --- |
+| Schedule | A set time comes. | Every weekday at 07:00. |
+| Event | Something happens outside Loom. | A security advisory is published. A pull request is opened. |
+
+A trigger only starts a run. From then on the engine advances the run, and the trigger has no further part in it.
+
+## Where triggers live
+
+Triggers live outside the engine, in the Integration Platform. The engine offers one thing to them: a way to start a run of a workflow version with given inputs. A person who starts a run by hand uses the same way in.
+
+The engine then needs no clock and no open door to the outside for this, and a single user can run workflows by hand with no automation at all.
+
+## Open questions
+
+- **How is a trigger built?** It can be plain Go, a Dagger module, or both. A trigger must listen or keep time for as long as the automation exists, and a Dagger call is short. One option: the part that waits is a Go service, and a check that a trigger runs, such as "is there a new item in this feed?", is a Dagger module.
+- **What does a run get from its trigger?** The event that fired it could be kept as a snapshot and given to the run as input. See [artifacts](artifacts.md).
+- **The same event arrives twice.** What stops two runs from starting?
+- **A scheduled time is missed** because the service was down. Does the run start late, or not at all?
+- **A run that waits for an outside event.** The engine can hold a run until an outside event arrives. Does that event come in through the same door as the events of triggers?
+- **Where does it run for a single user?** As a part of the same program as the engine, or as a program of its own?
+- **Who may create an automation,** and what limits its spend over many runs?

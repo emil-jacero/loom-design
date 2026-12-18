@@ -154,6 +154,7 @@ figcaption { margin-top: 18px; max-width: 86ch; color: var(--ink-2); font-size: 
 }
 .card { padding: 9px 11px; border: 1px solid var(--box-line); border-radius: 7px; background: var(--surface); }
 .card p { font-size: 13.5px; }
+.card.live { border-style: dashed; }
 .pills { display: flex; gap: 6px; margin-top: 7px; }
 .pills span { padding: 2px 9px; border: 1px solid var(--accent); border-radius: 999px; font-size: 12.5px; color: var(--accent); }
 .skel { display: grid; gap: 5px; margin-top: 8px; }
@@ -220,13 +221,13 @@ figcaption { margin-top: 18px; max-width: 86ch; color: var(--ink-2); font-size: 
 
           <div class="b box" style="--x:430;--y:120;--w:270;--h:140">
             <span class="eyebrow">Bring in</span>
-            <h3>Sources and triggers</h3>
-            <p>A schedule, a webhook or an outside event. A source captures what it reads as an artifact.</p>
+            <h3>Sources</h3>
+            <p>Where outside data comes in. What a run reads is kept as a snapshot. Live data goes to the Pane.</p>
           </div>
           <div class="b box" style="--x:430;--y:290;--w:270;--h:140">
             <span class="eyebrow">Start</span>
             <h3>Automation</h3>
-            <p>Binds a trigger to a workflow version, its inputs, a budget, and the views where results land.</p>
+            <p>A trigger, which is a schedule or an event, starts a run of a workflow version with its inputs and a budget.</p>
           </div>
           <div class="b box" style="--x:430;--y:470;--w:200;--h:140">
             <span class="eyebrow">Act out</span>
@@ -238,14 +239,14 @@ figcaption { margin-top: 18px; max-width: 86ch; color: var(--ink-2); font-size: 
             <header>
               <span class="eyebrow">Show and ask</span>
               <h3>Pane</h3>
-              <p>The single pane of glass between people and agents. It draws artifacts, and collects gate answers and feedback.</p>
+              <p>The single pane of glass between people and agents. It draws artifacts and live data, and collects gate answers and feedback on artifacts.</p>
             </header>
             <div class="view">
               <p><b>View.</b> An arrangement of panels for one purpose. Its layout is an artifact with revisions.</p>
               <div class="panels">
                 <div class="panel">
                   <p><b>Panel.</b> Cards chosen by one rule.</p>
-                  <div class="card"><p><b>Card.</b> One artifact revision, drawn through a template.</p></div>
+                  <div class="card"><p><b>Card.</b> One artifact revision, drawn by a card kind.</p></div>
                   <div class="card">
                     <p><b>Question at a gate</b></p>
                     <div class="pills"><span>Approve</span><span>Send back</span></div>
@@ -257,15 +258,14 @@ figcaption { margin-top: 18px; max-width: 86ch; color: var(--ink-2); font-size: 
                     <p><b>Report</b>, revision 3</p>
                     <div class="skel"><i></i><i></i><i></i></div>
                   </div>
-                  <div class="card">
-                    <p><b>Table</b></p>
-                    <div class="skel"><i></i><i></i></div>
+                  <div class="card live">
+                    <p><b>Live card.</b> Outside data as it is now. Not an artifact, so it takes no feedback.</p>
                   </div>
                 </div>
               </div>
             </div>
             <div class="tools">
-              <p><b>View tools.</b> An agent fills, picks and composes views from a fixed set of parts. It never writes markup.</p>
+              <p><b>View tools.</b> An agent fills and arranges cards. It can write a new card kind, which a person approves before use.</p>
             </div>
           </div>
 
@@ -342,7 +342,7 @@ figcaption { margin-top: 18px; max-width: 86ch; color: var(--ink-2); font-size: 
           </div>
 
           <!-- Arrows -->
-          <svg class="wires" viewBox="0 0 1920 1200" role="img" aria-label="Arrows: the outside world sends events and data to sources and triggers, which fire an automation, which starts a run. A run writes artifacts. Artifacts and open gates go up to the Pane, which shows views and questions to people. Answers and feedback go back down to the feedback ledger. The distiller turns raw feedback into recall, which guides the workflow of the next run. Runs call actions, which have recorded effects on the outside world. Recorded runs go to the Lab, which returns a better workflow version.">
+          <svg class="wires" viewBox="0 0 1920 1200" role="img" aria-label="Arrows: the outside world sends events and data to sources, which pass events to automation, where a trigger starts a run. A run writes artifacts. Sources also send live data straight to the Pane. Artifacts and open gates go up to the Pane, which shows views and questions to people. Answers and feedback go back down to the feedback ledger. The distiller turns raw feedback into recall, which guides the workflow of the next run. Runs call actions, which have recorded effects on the outside world. Recorded runs go to the Lab, which returns a better workflow version.">
             <defs>
               <marker id="ah" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path class="head" d="M0 0 L11 5 L0 10 z"/></marker>
               <marker id="ah-lp" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path class="head-lp" d="M0 0 L11 5 L0 10 z"/></marker>
@@ -354,7 +354,9 @@ figcaption { margin-top: 18px; max-width: 86ch; color: var(--ink-2); font-size: 
             <line x1="430" y1="540" x2="280" y2="540" marker-end="url(#ah)"/>
             <text x="340" y="530" text-anchor="middle">recorded effects</text>
             <line x1="565" y1="260" x2="565" y2="290" marker-end="url(#ah)"/>
-            <text x="577" y="280">fires</text>
+            <text x="577" y="280">events</text>
+            <line class="dash" x1="700" y1="190" x2="760" y2="190" marker-end="url(#ah)"/>
+            <text x="727" y="180" text-anchor="middle">live data</text>
 
             <!-- platform and engine -->
             <line x1="675" y1="430" x2="675" y2="780" marker-end="url(#ah)"/>
@@ -403,7 +405,7 @@ figcaption { margin-top: 18px; max-width: 86ch; color: var(--ink-2); font-size: 
         </div>
       </div>
     </div>
-    <figcaption>An outside event starts a run. The run writes artifacts, and the Pane shows them to people. What people answer and say goes back into the engine, where it becomes lessons for the next run.</figcaption>
+    <figcaption>An outside event starts a run. The run writes artifacts, and the Pane shows them to people, next to live data from outside. What people answer and say about artifacts goes back into the engine, where it becomes lessons for the next run.</figcaption>
   </figure>
 </main>
 
