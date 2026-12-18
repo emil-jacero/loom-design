@@ -9,9 +9,11 @@ The design of the engine itself stays in [loom-engine](https://github.com/emil-j
 | Folder | What it holds |
 | --- | --- |
 | `docs/` | Design documents, one file for each subject. |
-| `research/` | Research notes: what was found about a subject, and what to find out and try before it is designed. |
-| `diagrams/` | Diagrams. Keep the source file next to each exported picture, so a diagram can be changed later. |
+| `research/` | Research notes: what was found about a subject, and what to find out and try before it is designed. `topics.md` is the running list of subjects to look into. |
+| `diagrams/` | Diagrams. `platform-architecture.html` holds all of them in one page: the overview, and one diagram for each part behind the tabs at the top. A click on a part in the overview opens its diagram. The exported pictures are `platform-architecture.png` and the files in `components/`. |
 | `mocks/` | Mock sites and screens. Each mock has a folder of its own. |
+
+The words of the design are defined in [GLOSSARY.md](GLOSSARY.md). The words of the engine stay in the glossary of loom-engine.
 
 ## Rules
 

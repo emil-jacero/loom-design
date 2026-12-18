@@ -48,8 +48,8 @@ Substrate as a whole does not fit Loom: it needs Kubernetes, and it runs long-li
 1. **Secret references in the engine.** A workflow names a secret by reference, such as `vault://team/github`, and never holds a value. The workflow says which step may use which reference. The journal records each use without the value. Dagger's providers do the reading, so Loom builds no secret store.
 2. **A gateway in the engine.** The proxy for model calls grows into the one door for every outside call of a step: model calls, outside APIs, and later MCP. It adds the credential, allows only the hosts a step is granted, counts the spend against the budget, and records each call.
 3. **Two classes of secret.** An injected secret is added by the gateway, and the step never sees it. A handed secret is passed to the module, for a case such as a signing key, and is marked as the riskier kind.
-4. **Connections in the Integration Platform.** A connection is where a person connects an outside system: a named secret reference and the hosts it is valid for. Sources, actions and tools for live data use connections through the gateway.
-5. **Snapshots at the gateway.** The gateway sees every response a run reads, so it may be the place where snapshots are captured. See [artifacts](../docs/artifacts.md).
+4. **Connections in the Integration Platform.** A connection is where a person connects an outside system: a named secret reference and the hosts it is valid for. Live data sources and the outside calls of steps use connections through the gateway.
+5. **Captures at the gateway.** The gateway sees every response a run reads, so it may be the place where captures are made. See [artifacts](../docs/artifacts.md).
 
 ## Questions to answer
 
@@ -58,15 +58,15 @@ Substrate as a whole does not fit Loom: it needs Kubernetes, and it runs long-li
 - Build or adopt: does the kernel's proxy grow, or does agentgateway take its place? The proxy already knows Loom's launches and filters tools. agentgateway already knows MCP, rate limits and spend controls.
 - What identity does a call carry: the launch, the run, the workflow, the person who started the run?
 - A secret that reaches an artifact cannot be removed, because an artifact never changes. What is done then?
-- How does a secret reference work for a single user on one computer, with no secret store at all?
-- Where does a tool for live data run after its run has ended, and how does it reach the gateway?
+- How does a secret reference work for one person on one computer, with no secret store at all?
+- Where does a live data source run after the run that wrote it has ended, and how does it reach the gateway?
 
 ## Experiments to run
 
 | Experiment | What it shows |
 | --- | --- |
 | Let the kernel's proxy add the model key, and give Dagger a placeholder key. | Whether a launch can run with no model key at all. |
-| Send the `search` tool's call through the proxy, which adds the search key and stores the response by its digest. | Whether one gateway can serve tools as well as models, and capture snapshots. |
+| Send the `search` tool's call through the proxy, which adds the search key and stores the response by its digest. | Whether one gateway can serve tools as well as models, and make captures. |
 | Try to block a Dagger container's direct access to the network. | Whether the gateway can be enforced locally. |
 | Run agentgateway in standalone mode in front of the model API, with Dagger's real requests. | Whether streaming, thinking and prompt caching pass through unchanged, and whether it can filter tools as ADR 0007 needs. |
 | Read a secret from Vault or 1Password through a Dagger provider, from the kernel. | Whether secret references work with a real store. |

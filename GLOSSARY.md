@@ -1,0 +1,133 @@
+# Loom design
+
+The design of Loom as a whole: the products that are built on the Loom engine, and how their parts fit together. This glossary holds the words that the documents and diagrams of this repo use with one meaning. The words of the engine itself, such as run, workflow, step and gate, are in the glossary of [loom-engine](https://github.com/emil-jacero/loom-engine).
+
+## Language
+
+### Parts of Loom
+
+**Loom**:
+The whole: the Loom engine, the Lab, and the products that are built on the engine.
+_Avoid_: Loom Platform, AI platform
+
+**Loom engine**:
+The part that defines and runs workflows and records every run. Every product of Loom is built on it.
+_Avoid_: Framework, runtime, kernel
+
+**Integration Platform**:
+The product that starts runs on a schedule or on an outside event, and shows the results to people.
+_Avoid_: Frontend, portal
+
+**Software Factory Platform**:
+The product that takes an idea from start to finish in a project. It is built on the Loom engine too, and it is not designed in this repo.
+_Avoid_: Development Platform
+
+**Lab**:
+The part that improves workflows offline, from recorded runs.
+_Avoid_: Playground, test bench
+
+**Insight**:
+The part of the Lab that reads past runs to find what went well and what went badly.
+_Avoid_: Analytics, monitoring
+
+**Experiment**:
+The part of the Lab that replays recorded runs with a change, and scores the result against the feedback.
+_Avoid_: Test, trial, benchmark
+
+### Who takes part
+
+**Person**:
+A human who takes part in Loom: one who reads views, answers at gates and gives feedback. The plural is people.
+_Avoid_: User, human, operator
+
+### Pane
+
+**Pane**:
+The screen of the Integration Platform, where people and agents meet. It shows views.
+_Avoid_: Frontend, dashboard, single pane of glass
+
+**View**:
+An arrangement of panels for one purpose.
+_Avoid_: Page, dashboard, screen
+
+**Panel**:
+A group of cards that one rule chose.
+_Avoid_: Section, widget, list
+
+**Card**:
+One drawn item in a panel. It shows one revision of an artifact, or live data.
+_Avoid_: Tile, widget
+
+**Live card**:
+A card that shows live data. It is marked as live, and it takes no feedback.
+_Avoid_: Widget, stream card
+
+**Template**:
+A description of how a card is drawn, made from the building blocks of the platform. A template is an artifact, and a person approves it before a view can use it.
+_Avoid_: Card kind, card type, component
+
+**Layout**:
+The arrangement of the panels and cards of one view. A layout is an artifact.
+_Avoid_: Configuration, design
+
+### Automation
+
+**Automation**:
+A binding of one or more triggers to a workflow version, with the inputs and the budget of the run. It starts a run when one of its triggers fires.
+_Avoid_: Job, pipeline, schedule
+
+**Trigger**:
+The part of an automation that decides when a run starts.
+_Avoid_: Hook, listener
+
+**Schedule trigger**:
+A trigger that fires when a set time comes.
+_Avoid_: Cron, timer
+
+**Event trigger**:
+A trigger that fires when something happens outside Loom.
+_Avoid_: Source, webhook, listener
+
+### Data
+
+**Artifact**:
+A named piece of work that a step or a person wrote. It has a name that is unique in the project, and a list of revisions.
+_Avoid_: File, output, document
+
+**Revision**:
+One state of an artifact. It never changes, and it records who made it and why.
+_Avoid_: Version, snapshot
+
+**Capture**:
+A copy of outside data as it was at one moment, kept as an artifact when a run read it.
+_Avoid_: Snapshot, cache, download
+
+**Live data**:
+Outside data, shown as it is at this moment. It is not an artifact.
+_Avoid_: Stream, real-time data
+
+**Live data source**:
+The part of the Integration Platform that fetches live data from one outside system and hands it to the Pane. A workflow can write one, and what it wrote is an artifact.
+_Avoid_: Source, tool, integration, feed
+
+### Feedback loop
+
+**Feedback**:
+A verdict, a rating, a correction or a comment that a person gives on an artifact, or on one part of it.
+_Avoid_: Review, annotation
+
+**Feedback store**:
+The place where every piece of feedback is kept, exactly as it was given. A record in it is never edited.
+_Avoid_: Feedback ledger, feedback log
+
+**Distiller**:
+A workflow that turns feedback into lessons.
+_Avoid_: Summarizer
+
+**Lesson**:
+One thing learned from feedback: what was observed, why, and a text for later runs. A lesson says to change a thing or to keep it.
+_Avoid_: Problem, feedback item, entry, statement
+
+**Recall**:
+The lessons that a run reads. Recall is an artifact that is shared across runs, and each new set of lessons is a new revision of it.
+_Avoid_: Memory, knowledge base
