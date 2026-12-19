@@ -310,6 +310,7 @@ h2 .ic svg { width: 26px; height: 26px; }
   <a href="#feedback-loop">Feedback loop</a>
   <a href="#gateway-and-secrets">Gateway and secrets</a>
   <a href="#lab">Lab</a>
+  <a href="#platform-service">Platform service</a>
   <a href="#automation">Automation and triggers</a>
   <a href="#live-data-sources">Live data sources</a>
   <a href="#pane">Pane</a>
@@ -322,8 +323,8 @@ h2 .ic svg { width: 26px; height: 26px; }
   </defs>
 </svg>
 <main>
-  <!-- Overview: a stage of 1920 x 1390 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
-  <section class="page" id="p-overview" data-title="Loom architecture overview" data-w="1920" data-h="1390" style="--sw:1920;--sh:1390">
+  <!-- Overview: a stage of 1920 x 1510 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-overview" data-title="Loom architecture overview" data-w="1920" data-h="1510" style="--sw:1920;--sh:1510">
     <div class="top">
       <div>
         <h1>Loom architecture</h1>
@@ -345,36 +346,40 @@ h2 .ic svg { width: 26px; height: 26px; }
         <div class="fit">
           <div class="stage">
 
-          <section class="b zone ext" style="--x:60;--y:20;--w:220;--h:1340">
+          <section class="b zone ext" style="--x:60;--y:20;--w:220;--h:1460">
             <h2>Outside world</h2>
             <p>Systems that Loom does not own.</p>
           </section>
-          <div class="b group" style="--x:78;--y:232;--w:184;--h:220">
+          <div class="b group" style="--x:78;--y:352;--w:184;--h:220">
             <span class="eyebrow m">Sends events and data</span>
             <ul class="chips"><li>Webhooks and events</li><li>Feeds and APIs</li><li>Code hosts</li><li>Chat and mail</li></ul>
           </div>
-          <div class="b group" style="--x:78;--y:906;--w:184;--h:180">
+          <div class="b group" style="--x:78;--y:1026;--w:184;--h:180">
             <span class="eyebrow m">Is called by steps</span>
             <ul class="chips"><li>Model providers</li><li>Search and other APIs</li><li>Code hosts</li></ul>
           </div>
-          <section class="b zone ip" style="--x:400;--y:20;--w:1000;--h:620">
+          <section class="b zone ip" style="--x:400;--y:20;--w:1000;--h:740">
             <h2>Integration Platform</h2>
             <p>Where outside events become runs, and where the results reach people.</p>
           </section>
-          <a class="b box" href="#live-data-sources" aria-label="Live data sources: open the diagram Live data sources" style="--x:430;--y:120;--w:270;--h:100">
+          <a class="b box" href="#platform-service" aria-label="Platform service: open the diagram Platform service" style="--x:430;--y:120;--w:940;--h:100">
+            <h3>Platform service</h3>
+            <p>The one program that is always on. It keeps time and listens for the triggers, fetches for the live data sources, serves the Pane, and tells people that a gate is open.</p>
+          </a>
+          <a class="b box" href="#live-data-sources" aria-label="Live data sources: open the diagram Live data sources" style="--x:430;--y:240;--w:270;--h:100">
             <h3>Live data sources</h3>
             <p>Outside data, shown as it is now. Not an artifact.</p>
           </a>
-          <a class="b box" href="#automation" aria-label="Automation: open the diagram Automation and triggers" style="--x:430;--y:240;--w:270;--h:250">
+          <a class="b box" href="#automation" aria-label="Automation: open the diagram Automation and triggers" style="--x:430;--y:360;--w:270;--h:250">
             <h3>Automation</h3>
             <p>Starts a run of a workflow version when one of its triggers fires.</p>
             <div class="card" style="margin-top:10px"><p><b>Schedule trigger.</b> A set time comes.</p></div><div class="card" style="margin-top:8px"><p><b>Event trigger.</b> Something happens outside Loom.</p></div>
           </a>
-          <a class="b box" href="#gateway-and-secrets" aria-label="Connections: open the diagram Gateway and secrets" style="--x:430;--y:510;--w:200;--h:100">
+          <a class="b box" href="#gateway-and-secrets" aria-label="Connections: open the diagram Gateway and secrets" style="--x:430;--y:630;--w:200;--h:100">
             <h3>Connections</h3>
             <p>The outside systems that a person has connected.</p>
           </a>
-          <a class="b box pane" href="#pane" aria-label="Pane: open the diagram Pane" style="--x:760;--y:120;--w:610;--h:490">
+          <a class="b box pane" href="#pane" aria-label="Pane: open the diagram Pane" style="--x:760;--y:240;--w:610;--h:490">
             <header>
               <h3>Pane</h3>
               <p>The single pane of glass between people and agents. It draws artifacts and live data, and collects gate answers and feedback on artifacts.</p>
@@ -406,51 +411,51 @@ h2 .ic svg { width: 26px; height: 26px; }
               <p><b>View tools.</b> An agent fills and arranges cards. It can write a new template, which a person approves before use.</p>
             </div>
           </a>
-          <div class="b box people" style="--x:1540;--y:120;--w:320;--h:200">
+          <div class="b box people" style="--x:1540;--y:240;--w:320;--h:200">
             <svg viewBox="0 0 64 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="14" cy="9" r="6"/><path d="M3 32c0-7 5-11 11-11s11 4 11 11"/><circle cx="46" cy="9" r="6"/><path d="M35 32c0-7 5-11 11-11s11 4 11 11"/></svg>
             <h3>People</h3>
             <p>They read views, answer gates and give feedback. A decision goes to the person whose decision it is.</p>
           </div>
-          <section class="b zone ext sf" style="--x:1540;--y:390;--w:320;--h:250">
+          <section class="b zone ext sf" style="--x:1540;--y:510;--w:320;--h:250">
             <h2>Software Factory Platform</h2>
             <p>Another product on the same engine. It takes an idea from start to finish in a project.</p>
             <ul class="chips row" style="margin-top:14px"><li>Thread</li><li>Review</li><li>Board</li><li>Artifacts</li></ul>
           </section>
-          <section class="b zone engine" style="--x:400;--y:760;--w:1100;--h:600">
+          <section class="b zone engine" style="--x:400;--y:880;--w:1100;--h:600">
           </section>
-          <a class="b box" href="#gateway-and-secrets" aria-label="Gateway: open the diagram Gateway and secrets" style="--x:430;--y:790;--w:215;--h:150">
+          <a class="b box" href="#gateway-and-secrets" aria-label="Gateway: open the diagram Gateway and secrets" style="--x:430;--y:910;--w:215;--h:150">
             <h3>Gateway</h3>
             <p>The one door for every outside call of a step. It adds the credential and records the call.</p>
           </a>
-          <a class="b box" href="#engine" aria-label="Run: open the diagram Engine" style="--x:705;--y:790;--w:215;--h:150">
+          <a class="b box" href="#engine" aria-label="Run: open the diagram Engine" style="--x:705;--y:910;--w:215;--h:150">
             <h3>Run</h3>
             <p>One execution of a workflow version. It can wait for days at a gate, and every step is recorded.</p>
           </a>
-          <a class="b box" href="#artifacts" aria-label="Artifacts: open the diagram Artifacts" style="--x:980;--y:790;--w:215;--h:150">
+          <a class="b box" href="#artifacts" aria-label="Artifacts: open the diagram Artifacts" style="--x:980;--y:910;--w:215;--h:150">
             <h3>Artifacts</h3>
             <p>Every output of a run. A revision is stored by its digest and never changes.</p>
           </a>
-          <a class="b box loop" href="#feedback-loop" aria-label="Feedback store: open the diagram Feedback loop" style="--x:1255;--y:790;--w:215;--h:150">
+          <a class="b box loop" href="#feedback-loop" aria-label="Feedback store: open the diagram Feedback loop" style="--x:1255;--y:910;--w:215;--h:150">
             <h3>Feedback store</h3>
             <p>Every answer and comment, kept as it was given. Each is tied to a part of an artifact.</p>
           </a>
-          <a class="b box" href="#gateway-and-secrets" aria-label="Secrets: open the diagram Gateway and secrets" style="--x:430;--y:1010;--w:215;--h:150">
+          <a class="b box" href="#gateway-and-secrets" aria-label="Secrets: open the diagram Gateway and secrets" style="--x:430;--y:1130;--w:215;--h:150">
             <h3>Secrets</h3>
             <p>A workflow names a secret by reference. A step never holds a key.</p>
           </a>
-          <a class="b box" href="#engine" aria-label="Workflow: open the diagram Engine" style="--x:705;--y:1010;--w:215;--h:150">
+          <a class="b box" href="#engine" aria-label="Workflow: open the diagram Engine" style="--x:705;--y:1130;--w:215;--h:150">
             <h3>Workflow</h3>
             <p>A versioned flow of steps, gates and budgets. Code decides the order, and models do the work.</p>
           </a>
-          <a class="b box loop" href="#feedback-loop" aria-label="Recall: open the diagram Feedback loop" style="--x:980;--y:1010;--w:215;--h:150">
+          <a class="b box loop" href="#feedback-loop" aria-label="Recall: open the diagram Feedback loop" style="--x:980;--y:1130;--w:215;--h:150">
             <h3>Recall</h3>
             <p>Lessons, as rules and design notes. The next run reads one revision of them.</p>
           </a>
-          <a class="b box loop" href="#feedback-loop" aria-label="Distiller: open the diagram Feedback loop" style="--x:1255;--y:1010;--w:215;--h:150">
+          <a class="b box loop" href="#feedback-loop" aria-label="Distiller: open the diagram Feedback loop" style="--x:1255;--y:1130;--w:215;--h:150">
             <h3>Distiller</h3>
             <p>A workflow that turns raw feedback into lessons.</p>
           </a>
-          <a class="b kernel band" href="#engine" aria-label="Loom engine: open the diagram Engine" style="--x:430;--y:1196;--w:1040;--h:150">
+          <a class="b kernel band" href="#engine" aria-label="Loom engine: open the diagram Engine" style="--x:430;--y:1316;--w:1040;--h:150">
             <div>
               <h2>Loom engine</h2>
               <p>Defines and runs workflows, and records every run. The record is what recall and the Lab learn from.</p>
@@ -462,72 +467,72 @@ h2 .ic svg { width: 26px; height: 26px; }
               <dt>Sandbox</dt><dd>A step sees only the files it is given.</dd>
             </dl>
           </a>
-          <a class="b zone lab" href="#lab" aria-label="Lab: open the diagram Lab" style="--x:1620;--y:760;--w:240;--h:600">
+          <a class="b zone lab" href="#lab" aria-label="Lab: open the diagram Lab" style="--x:1620;--y:880;--w:240;--h:600">
             <h2>Lab</h2>
             <p>Improves workflows offline, from recorded runs.</p>
           </a>
-          <a class="b box" href="#lab" aria-label="Insight: open the diagram Lab" style="--x:1636;--y:870;--w:208;--h:150">
+          <a class="b box" href="#lab" aria-label="Insight: open the diagram Lab" style="--x:1636;--y:990;--w:208;--h:150">
             <h3>Insight</h3>
             <p>Reads past runs to see what went well and what went badly.</p>
           </a>
-          <a class="b box" href="#lab" aria-label="Experiment: open the diagram Lab" style="--x:1636;--y:1090;--w:208;--h:150">
+          <a class="b box" href="#lab" aria-label="Experiment: open the diagram Lab" style="--x:1636;--y:1210;--w:208;--h:150">
             <h3>Experiment</h3>
             <p>Replays real or made-up cases to test a change before it ships.</p>
           </a>
 
-          <svg class="wires" viewBox="0 0 1920 1390" role="img" aria-label="Arrows: Outside world to Live data sources (data); Live data sources to Pane (live data); Outside world to Automation (events); Automation to Run (starts a run); Connections to Gateway (connections); Artifacts to Pane (artifacts and open gates); Pane to Feedback store (gate answers and feedback); Pane to People (views, questions); People to Pane (answers, feedback); People to Software Factory Platform (also work in); Software Factory Platform to Loom engine (built on); Run to Gateway (calls); Gateway to Outside world (outside calls); Secrets to Gateway (credentials); Workflow to Run (one version runs); Run to Artifacts (writes); Feedback store to Artifacts (about); Feedback store to Distiller (raw feedback); Distiller to Recall (writes); Recall to Workflow (guides); Loom engine to Insight (recorded runs); Experiment to Loom engine (better version); Insight to Experiment (findings).">
-            <path d="M280 170 L430 170" marker-end="url(#ah)"/>
-            <text x="355" y="162" text-anchor="middle">data</text>
-            <path class="dash" d="M700 170 L760 170" marker-end="url(#ah)"/>
-            <text x="730" y="162" text-anchor="middle">live data</text>
-            <path d="M280 438 L430 438" marker-end="url(#ah)"/>
-            <text x="355" y="430" text-anchor="middle">events</text>
-            <path d="M675 490 L675 720 L812 720 L812 790" marker-end="url(#ah)"/>
-            <text x="687" y="700">starts a run</text>
-            <path d="M530 610 L530 790" marker-end="url(#ah)"/>
-            <text x="541" y="704">connections</text>
-            <path d="M1088 790 L1088 610" marker-end="url(#ah)"/>
-            <text x="1098" y="704">artifacts and open gates</text>
-            <path class="lp" d="M1312 610 L1312 790" marker-end="url(#ah-lp)"/>
-            <text class="lp" x="1324" y="704">gate answers and feedback</text>
-            <path d="M1370 180 L1540 180" marker-end="url(#ah)"/>
-            <text x="1470" y="172" text-anchor="middle">views, questions</text>
-            <path class="lp" d="M1540 260 L1370 260" marker-end="url(#ah-lp)"/>
-            <text class="lp" x="1470" y="252" text-anchor="middle">answers, feedback</text>
-            <path class="dash" d="M1700 320 L1700 390" marker-end="url(#ah)"/>
-            <text x="1711" y="359">also work in</text>
-            <path class="dash" d="M1580 640 L1580 730 L1450 730 L1450 760" marker-end="url(#ah)"/>
-            <text x="1592" y="690">built on</text>
-            <path d="M705 865 L645 865" marker-end="url(#ah)"/>
-            <text x="675" y="857" text-anchor="middle">calls</text>
-            <path d="M430 865 L280 865" marker-end="url(#ah)"/>
-            <text x="343" y="857" text-anchor="middle">outside calls</text>
-            <text x="342" y="882" text-anchor="middle">credentials added</text>
-            <path d="M538 1010 L538 940" marker-end="url(#ah)"/>
-            <text x="548" y="979">credentials</text>
-            <path d="M812 1010 L812 940" marker-end="url(#ah)"/>
-            <text x="824" y="979">one version runs</text>
-            <path d="M920 865 L980 865" marker-end="url(#ah)"/>
-            <text x="950" y="857" text-anchor="middle">writes</text>
-            <path class="dash" d="M1255 865 L1195 865" marker-end="url(#ah)"/>
-            <text x="1225" y="857" text-anchor="middle">about</text>
-            <path class="lp" d="M1362 940 L1362 1010" marker-end="url(#ah-lp)"/>
-            <text class="lp" x="1374" y="979">raw feedback</text>
-            <path class="lp" d="M1255 1085 L1195 1085" marker-end="url(#ah-lp)"/>
-            <text class="lp" x="1225" y="1077" text-anchor="middle">writes</text>
-            <path class="lp" d="M980 1085 L920 1085" marker-end="url(#ah-lp)"/>
-            <text class="lp" x="950" y="1077" text-anchor="middle">guides</text>
-            <path d="M1500 945 L1636 945" marker-end="url(#ah)"/>
-            <text x="1568" y="937" text-anchor="middle">recorded runs</text>
-            <path d="M1636 1165 L1500 1165" marker-end="url(#ah)"/>
-            <text x="1568" y="1157" text-anchor="middle">better version</text>
-            <path d="M1740 1020 L1740 1090" marker-end="url(#ah)"/>
-            <text x="1751" y="1059">findings</text>
+          <svg class="wires" viewBox="0 0 1920 1510" role="img" aria-label="Arrows: Outside world to Live data sources (data); Live data sources to Pane (live data); Outside world to Automation (events); Automation to Run (starts a run); Connections to Gateway (connections); Artifacts to Pane (artifacts and open gates); Pane to Feedback store (gate answers and feedback); Pane to People (views, questions); People to Pane (answers, feedback); People to Software Factory Platform (also work in); Software Factory Platform to Loom engine (built on); Run to Gateway (calls); Gateway to Outside world (outside calls); Secrets to Gateway (credentials); Workflow to Run (one version runs); Run to Artifacts (writes); Feedback store to Artifacts (about); Feedback store to Distiller (raw feedback); Distiller to Recall (writes); Recall to Workflow (guides); Loom engine to Insight (recorded runs); Experiment to Loom engine (better version); Insight to Experiment (findings).">
+            <path d="M280 290 L430 290" marker-end="url(#ah)"/>
+            <text x="355" y="282" text-anchor="middle">data</text>
+            <path class="dash" d="M700 290 L760 290" marker-end="url(#ah)"/>
+            <text x="730" y="282" text-anchor="middle">live data</text>
+            <path d="M280 558 L430 558" marker-end="url(#ah)"/>
+            <text x="355" y="550" text-anchor="middle">events</text>
+            <path d="M675 610 L675 840 L812 840 L812 910" marker-end="url(#ah)"/>
+            <text x="687" y="820">starts a run</text>
+            <path d="M530 730 L530 910" marker-end="url(#ah)"/>
+            <text x="541" y="824">connections</text>
+            <path d="M1088 910 L1088 730" marker-end="url(#ah)"/>
+            <text x="1098" y="824">artifacts and open gates</text>
+            <path class="lp" d="M1312 730 L1312 910" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1324" y="824">gate answers and feedback</text>
+            <path d="M1370 300 L1540 300" marker-end="url(#ah)"/>
+            <text x="1470" y="292" text-anchor="middle">views, questions</text>
+            <path class="lp" d="M1540 380 L1370 380" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1470" y="372" text-anchor="middle">answers, feedback</text>
+            <path class="dash" d="M1700 440 L1700 510" marker-end="url(#ah)"/>
+            <text x="1711" y="479">also work in</text>
+            <path class="dash" d="M1580 760 L1580 850 L1450 850 L1450 880" marker-end="url(#ah)"/>
+            <text x="1592" y="810">built on</text>
+            <path d="M705 985 L645 985" marker-end="url(#ah)"/>
+            <text x="675" y="977" text-anchor="middle">calls</text>
+            <path d="M430 985 L280 985" marker-end="url(#ah)"/>
+            <text x="343" y="977" text-anchor="middle">outside calls</text>
+            <text x="342" y="1002" text-anchor="middle">credentials added</text>
+            <path d="M538 1130 L538 1060" marker-end="url(#ah)"/>
+            <text x="548" y="1099">credentials</text>
+            <path d="M812 1130 L812 1060" marker-end="url(#ah)"/>
+            <text x="824" y="1099">one version runs</text>
+            <path d="M920 985 L980 985" marker-end="url(#ah)"/>
+            <text x="950" y="977" text-anchor="middle">writes</text>
+            <path class="dash" d="M1255 985 L1195 985" marker-end="url(#ah)"/>
+            <text x="1225" y="977" text-anchor="middle">about</text>
+            <path class="lp" d="M1362 1060 L1362 1130" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1374" y="1099">raw feedback</text>
+            <path class="lp" d="M1255 1205 L1195 1205" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1225" y="1197" text-anchor="middle">writes</text>
+            <path class="lp" d="M980 1205 L920 1205" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="950" y="1197" text-anchor="middle">guides</text>
+            <path d="M1500 1065 L1636 1065" marker-end="url(#ah)"/>
+            <text x="1568" y="1057" text-anchor="middle">recorded runs</text>
+            <path d="M1636 1285 L1500 1285" marker-end="url(#ah)"/>
+            <text x="1568" y="1277" text-anchor="middle">better version</text>
+            <path d="M1740 1140 L1740 1210" marker-end="url(#ah)"/>
+            <text x="1751" y="1179">findings</text>
           </svg>
           </div>
         </div>
       </div>
-      <figcaption>A trigger starts a run, on a schedule or on an outside event. A step reaches the outside only through the gateway, which adds the credentials. The run writes artifacts, and the Pane shows them to people, next to live data from outside. What people answer and say about artifacts goes back into the engine, where it becomes lessons for the next run.</figcaption>
+      <figcaption>The Platform service is always on, so it can work when no run is running. A trigger starts a run, on a schedule or on an outside event. A step reaches the outside only through the gateway, which adds the credentials. The run writes artifacts, and the Pane shows them to people, next to live data from outside. What people answer and say about artifacts goes back into the engine, where it becomes lessons for the next run.</figcaption>
     </figure>
   </section>
 
@@ -1047,6 +1052,107 @@ h2 .ic svg { width: 26px; height: 26px; }
     </figure>
   </section>
 
+  <!-- Platform service: a stage of 1900 x 1000 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-platform-service" data-area="ip" data-title="The Platform service of Loom" data-w="1900" data-h="1000" style="--sw:1900;--sh:1000" hidden>
+    <div class="top">
+      <div>
+        <h1>Platform service</h1>
+        <p>The one program of the Integration Platform that is always on. It does the work that must happen when no run is running.</p>
+      </div>
+      <ul class="legend">
+        <li><span class="sw ip"></span>The Integration Platform</li>
+        <li><span class="sw en"></span>The Loom engine</li>
+        <li><span class="sw lp"></span>Feedback loop</li>
+        <li><span class="sw ds"></span>Outside Loom</li>
+      </ul>
+    </div>
+
+    <figure>
+      <div class="scroll">
+        <div class="fit">
+          <div class="stage">
+
+          <section class="b zone ext" style="--x:60;--y:20;--w:240;--h:620">
+            <h2>Outside world</h2>
+            <p>Systems that Loom does not own.</p>
+            <ul class="chips" style="margin-top:40px"><li>Monitoring systems</li><li>Feeds and APIs</li><li>Webhooks</li><li>Code hosts</li></ul>
+          </section>
+          <section class="b zone ip" style="--x:400;--y:20;--w:1100;--h:620">
+            <h2>Integration Platform</h2>
+          </section>
+          <section class="b zone sub" style="--x:430;--y:90;--w:600;--h:520">
+            <h2>Platform service</h2>
+            <p>Always on. It has four jobs.</p>
+          </section>
+          <div class="b box" style="--x:450;--y:210;--w:270;--h:170">
+            <h3>Fetches live data</h3>
+            <p>For a live data source, when a view needs it. Nothing it fetches is stored.</p>
+          </div>
+          <div class="b box" style="--x:450;--y:410;--w:270;--h:170">
+            <h3>Keeps time and listens</h3>
+            <p>For the triggers. At a set time, or on an outside event, it starts a run. It remembers what it has seen.</p>
+          </div>
+          <div class="b box" style="--x:740;--y:210;--w:270;--h:170">
+            <h3>Tells people</h3>
+            <p>Sends a message when a run waits at a gate.</p>
+          </div>
+          <div class="b box" style="--x:740;--y:410;--w:270;--h:170">
+            <h3>Serves the Pane</h3>
+            <p>Hands it views, artifacts and open gates. Takes gate answers and feedback.</p>
+          </div>
+          <div class="b box note" style="--x:1140;--y:90;--w:300;--h:170">
+            <h3>Still open</h3>
+            <p>Whether its outside calls are built in plain Go or as Dagger calls, and where an automation is kept. See <code>research/topics.md</code>.</p>
+          </div>
+          <div class="b box pane" style="--x:1140;--y:410;--w:300;--h:170">
+            <h3>Pane</h3>
+            <p>The screen where people and agents meet. It draws what the Platform service hands it.</p>
+          </div>
+          <div class="b box" style="--x:1620;--y:210;--w:220;--h:370">
+            <h3>People</h3>
+            <p>They read views, answer gates and give feedback.</p>
+          </div>
+          <section class="b zone engine" style="--x:400;--y:760;--w:1100;--h:210">
+            <h2>Loom engine</h2>
+          </section>
+          <div class="b box" style="--x:450;--y:830;--w:270;--h:120">
+            <h3>Start a run</h3>
+            <p>The one way in. From then on the engine advances the run.</p>
+          </div>
+          <div class="b box" style="--x:740;--y:830;--w:270;--h:120">
+            <h3>Artifacts, gates and feedback</h3>
+            <p>The engine keeps them. The Platform service keeps no copy.</p>
+          </div>
+
+          <svg class="wires" viewBox="0 0 1900 1000" role="img" aria-label="Arrows: Outside world to Fetches live data (live data); Outside world to Keeps time and listens (events); Keeps time and listens to Start a run (starts a run); Artifacts, gates and feedback to Serves the Pane (artifacts, open gates); Serves the Pane to Artifacts, gates and feedback (answers, feedback); Serves the Pane to Pane (views); Pane to Serves the Pane (answers); Pane to People (views); People to Pane (answers, feedback); Tells people to People (a gate is open).">
+            <path class="dash" d="M300 295 L450 295" marker-end="url(#ah)"/>
+            <text x="350" y="287" text-anchor="middle">live data</text>
+            <path d="M300 495 L450 495" marker-end="url(#ah)"/>
+            <text x="350" y="487" text-anchor="middle">events</text>
+            <path d="M690 580 L690 830" marker-end="url(#ah)"/>
+            <text x="680" y="700" text-anchor="end">starts a run</text>
+            <path d="M840 830 L840 580" marker-end="url(#ah)"/>
+            <text x="830" y="735" text-anchor="end">artifacts, open gates</text>
+            <path class="lp" d="M910 580 L910 830" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="922" y="735">answers, feedback</text>
+            <path d="M1010 465 L1140 465" marker-end="url(#ah)"/>
+            <text x="1075" y="457" text-anchor="middle">views</text>
+            <path class="lp" d="M1140 530 L1010 530" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1075" y="522" text-anchor="middle">answers</text>
+            <path d="M1440 465 L1620 465" marker-end="url(#ah)"/>
+            <text x="1530" y="457" text-anchor="middle">views</text>
+            <path class="lp" d="M1620 530 L1440 530" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1530" y="522" text-anchor="middle">answers, feedback</text>
+            <path d="M1010 295 L1620 295" marker-end="url(#ah)"/>
+            <text x="1315" y="287" text-anchor="middle">a gate is open</text>
+          </svg>
+          </div>
+        </div>
+      </div>
+      <figcaption>A run starts, does its steps and ends. The Platform service is what stays awake in between: for a trigger that is due, for a view that a person opens, and for a gate that waits. It keeps no artifact of its own. How it is built is open: see <code>research/topics.md</code> and <code>docs/platform-service.md</code>.</figcaption>
+    </figure>
+  </section>
+
   <!-- Automation and triggers: a stage of 1720 x 820 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
   <section class="page" id="p-automation" data-area="ip" data-title="Automation and triggers in Loom" data-w="1720" data-h="820" style="--sw:1720;--sh:820" hidden>
     <div class="top">
@@ -1437,6 +1543,7 @@ h2 .ic svg { width: 26px; height: 26px; }
     lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
     split: '<path d="M12 21v-7M12 14 6 8M12 14l6-6M6 8V3M18 8V3"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    server: '<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/>',
     bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
     signal: '<circle cx="12" cy="12" r="2"/><path d="M8 8a5.6 5.6 0 0 0 0 8M16 8a5.6 5.6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',
     clip: '<path d="M20 11 12 19a5 5 0 0 1-7-7l8-8a3.3 3.3 0 0 1 4.7 4.7L9.7 16.7a1.7 1.7 0 0 1-2.4-2.4L14.5 7"/>',
@@ -1466,6 +1573,7 @@ h2 .ic svg { width: 26px; height: 26px; }
     'What writes one': 'pen', 'What points at one': 'pointer', 'Name': 'tag',
     'Revision 1': 'file', 'Revision 2': 'file', 'Revision 3': 'file',
     'Not an artifact': 'ban', 'A reference that can change': 'swap', 'Kinds of artifact': 'shapes',
+    'Platform service': 'server', 'Fetches live data': 'pulse', 'Keeps time and listens': 'clock', 'Tells people': 'bell', 'Serves the Pane': 'pane', 'Artifacts, gates and feedback': 'box',
     'Triggers': 'bell', 'Schedule trigger': 'clock', 'Event trigger': 'signal', 'What an automation binds': 'clip',
     'Templates and layouts': 'template', 'A new template': 'template', 'The layout of this view': 'grid'
   };

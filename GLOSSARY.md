@@ -18,6 +18,10 @@ _Avoid_: Framework, runtime, kernel
 The product that starts runs on a schedule or on an outside event, and shows the results to people.
 _Avoid_: Frontend, portal
 
+**Platform service**:
+The one part of the Integration Platform that is always on. It keeps time and listens for the triggers, fetches for the live data sources, serves the Pane, and tells people that a gate is open.
+_Avoid_: Platform, loom-platform, server, backend
+
 **Software Factory Platform**:
 The product that takes an idea from start to finish in a project. It is built on the Loom engine too, and it is not designed in this repo.
 _Avoid_: Development Platform

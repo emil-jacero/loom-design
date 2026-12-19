@@ -134,7 +134,7 @@ A week later the team upgrades a service, so an old score is out of date. Or the
 | 7 | Nothing changes the state of an item after its run has ended. | Step 4 | Small |
 | 8 | The Pane has no rule for showing a corrected value. | Step 5 | Small |
 
-Hole 1 is the part that the engine's own design calls `loom-platform`: the service that holds automations and triggers and runs the engine for many projects. This design has the Integration Platform as a product, and no name for the service that runs inside it.
+Hole 1 is the part that the engine's own design calls `loom-platform`: the service that holds automations and triggers and runs the engine for many projects. After this walk-through it got a name and a place: the [Platform service](platform-service.md), a part of the Integration Platform. Holes 3 to 6 are open questions in its document.
 
 The feedback loop, gates, recall and the rule on captures all held. So did the decision to keep triggers and live data sources apart: the case needs both, and they never met.
 
@@ -159,7 +159,6 @@ The feedback loop, gates, recall and the rule on captures all held. So did the d
 
 ## Open questions
 
-- What is the name of the service that runs inside the Integration Platform, and is it one service or several?
 - For one person working alone, is that service a part of the same program as the engine, or a program of its own?
 - Is a check by a trigger, or a fetch by a live data source, a short call through the engine? Then the sandbox, the gateway and the limit on cost apply to it. The other choice is a second way out that the Integration Platform builds for itself.
 - Is an automation an artifact with revisions, as the layout of a view is?

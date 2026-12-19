@@ -59,7 +59,7 @@ A workflow never writes interface code that runs on the Pane. People answer gate
 
 - Does the engine stay the keeper of artifacts when the platform is designed in detail?
 - The roadmap of the engine lists a URL as a kind of artifact storage in milestone 4. That does not agree with this document.
-- A live data source keeps running after the run that wrote it has ended. What runs it, with which credentials, and under which limit on cost?
+- A live data source keeps working after the run that wrote it has ended. The [Platform service](platform-service.md) fetches for it. With which credentials, and under which limit on cost?
 - Who may see which live data source, and what does a live card show when its live data source is down?
 - How is an effect outside Loom recorded, such as a sent message or an opened pull request?
 - What stays of an artifact when its bytes must be deleted?
