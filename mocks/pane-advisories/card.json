@@ -1,0 +1,7 @@
+{
+  "title": "The Pane: security advisories",
+  "text": "One view: advisories in order of severity, a correction that moves a row, a question at a gate and a live card.",
+  "picture": "pictures/corrected.png",
+  "picture_dark": "pictures/view-plain-dark.png",
+  "alt": "The view for security advisories"
+}
