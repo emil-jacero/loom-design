@@ -54,7 +54,7 @@ A card, a panel and a view are drawn by a template. A template is an artifact: a
 ## Open questions
 
 - Does the engine stay the keeper of artifacts when the platform is designed in detail?
-- The roadmap of the engine lists a URL as a kind of artifact storage in milestone 4. That does not agree with this document.
+- The roadmap of the engine lists a URL as a storage kind in milestone 4, and asks what a revision holds when the thing changes outside Loom. This document's answer is the capture. See [what the Integration Platform asks of the engine](engine-needs.md).
 - A live data source keeps working after the run that wrote it has ended. The [Platform service](platform-service.md) fetches for it. With which credentials, and under which limit on cost?
 - Who may see which live data source, and what does a live card show when its live data source is down?
 - How is an effect outside Loom recorded, such as a sent message or an opened pull request?

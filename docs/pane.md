@@ -92,7 +92,7 @@ The platform ships some templates of its own, such as a report, a table and a qu
 - The engine answers a rule: the newest revision of every artifact of a kind, filtered and sorted by facts and by declared fields.
 - The engine gives the corrections of a revision together with it.
 
-The full list of what the Integration Platform asks of the engine is in [the walk-through](walkthrough-advisories.md).
+The full list is in [what the Integration Platform asks of the engine](engine-needs.md).
 
 ## Open questions
 

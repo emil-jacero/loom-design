@@ -140,6 +140,8 @@ The feedback loop, gates, recall and the rule on captures all held. So did the d
 
 ## What the Integration Platform asks of the engine
 
+This is the list as the walk-through found it. The full and current list is in [what the Integration Platform asks of the engine](engine-needs.md).
+
 "Today" means that the README of the engine shows a command for it. I read the README and the design documents, and not the code.
 
 | Need | For | Today |

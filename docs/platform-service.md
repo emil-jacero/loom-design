@@ -28,7 +28,7 @@ It is a part of the Integration Platform. It is not a part of the engine, and it
 
 What the Platform service keeps for itself is only what it needs to do its jobs, such as what a trigger has seen and the events that wait.
 
-What it needs from the engine is listed in [the walk-through](walkthrough-advisories.md), under "What the Integration Platform asks of the engine".
+What it needs from the engine is listed in [what the Integration Platform asks of the engine](engine-needs.md).
 
 ## Open questions
 
