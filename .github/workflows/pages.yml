@@ -1,5 +1,7 @@
 # Publish the Loom design site to GitHub Pages.
-# site/build.py builds it: the front page, the diagram page, every mock in mocks/, and a page for each document.
+# site/build.py builds it: the front page, the diagram page, the roadmap, every mock in mocks/, and a page for each document.
+# The roadmap page is made from docs/roadmap.md here and from docs/roadmap.md of loom-engine.
+# So the site is also built once a day: a change in loom-engine then shows within a day.
 name: Pages
 
 on:
@@ -13,6 +15,8 @@ on:
       - "research/**"
       - "GLOSSARY.md"
       - ".github/workflows/pages.yml"
+  schedule:
+    - cron: "17 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -29,12 +33,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Get the roadmap of the engine
+        uses: actions/checkout@v7
+        with:
+          repository: emil-jacero/loom-engine
+          path: .loom-engine
+          sparse-checkout: docs/roadmap.md
+          sparse-checkout-cone-mode: false
       - uses: actions/configure-pages@v6
       - name: Build the site
         run: |
           python3 -m venv .venv
           .venv/bin/pip install --quiet -r site/requirements.txt
-          .venv/bin/python site/build.py _site
+          LOOM_ENGINE=.loom-engine .venv/bin/python site/build.py _site
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

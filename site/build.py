@@ -17,7 +17,7 @@ What the site holds, and where each page comes from:
 Every page has the same header. The styles and the colours of the diagram page are taken out of
 that page into diagram.css, so the whole site keeps one look.
 """
-import html, json, pathlib, posixpath, re, shutil, sys
+import html, json, os, pathlib, posixpath, re, shutil, sys
 
 import markdown
 
@@ -25,6 +25,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
 DIAGRAM = ROOT / 'diagrams' / 'platform-architecture.html'
 REPO = 'https://github.com/emil-jacero/loom-design'
+ENGINE = 'https://github.com/emil-jacero/loom-engine'
+# The clone of loom-engine that holds the roadmap of the engine. In the workspace it is the folder beside this repo.
+ENGINE_DIR = pathlib.Path(os.environ.get('LOOM_ENGINE') or ROOT.parent / 'loom-engine').resolve()
+LOOM_ROADMAP = 'docs/roadmap.md'
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">')
@@ -52,10 +56,10 @@ def header(current, up, flow=False):
         return '<a href="%s%s"%s>%s</a>' % (up, href, mark, name)
     return ('<header class="site%s">\n'
             '  <a class="brand" href="%s">%sLoom design</a>\n'
-            '  <nav aria-label="Site">\n    %s\n    %s\n    %s\n'
+            '  <nav aria-label="Site">\n    %s\n    %s\n    %s\n    %s\n'
             '    <a href="%s" target="_blank" rel="noopener">GitHub%s<span class="sr-only"> (opens in a new tab)</span></a>\n'
             '  </nav>\n</header>') % (' flow' if flow else '', up or './', MARK, tab('Architecture', 'diagrams/platform-architecture.html'),
-                                       tab('Mocks', 'mocks/'), tab('Documents', 'documents/'), REPO, OUTSIDE)
+                                       tab('Roadmap', 'roadmap/'), tab('Mocks', 'mocks/'), tab('Documents', 'documents/'), REPO, OUTSIDE)
 
 
 def page(title, current, up, body, head='', tail=''):
@@ -122,17 +126,18 @@ def build_diagrams(out, d):
 
 # ---- the front page ----
 
-def build_front(out, parts, documents):
+def build_front(out, parts, documents, today):
     body = (SITE / 'front.html').read_text()
     fill = {'OVERVIEW': parts['figure'], 'W': parts['w'], 'H': parts['h'],
-            'PARTS': str(len(parts['keys']) - 1), 'DOCS': str(sum(1 for d in documents if d['group'] == 'Design'))}
+            'PARTS': str(len(parts['keys']) - 1), 'DOCS': str(sum(1 for d in documents if d['group'] == 'Design')),
+            'TODAY': html.escape(today)}
     for name, value in fill.items():
         mark = '{{%s}}' % name
         if mark not in body:
             stop('site/front.html has no %s' % mark)
         body = body.replace(mark, value)
     keys = json.dumps([k for k in parts['keys'] if k != 'overview'])
-    head = ('<meta name="description" content="The high-level design of Loom: the architecture, the mocks and the documents.">\n'
+    head = ('<meta name="description" content="The high-level design of Loom: the architecture, the roadmap, the mocks and the documents.">\n'
             '<script>\n// The site once opened on the diagram page. An old link such as /#engine still leads to its diagram.\n'
             '(function () { var key = location.hash.slice(1); if (%s.indexOf(key) >= 0) location.replace("diagrams/platform-architecture.html#" + key); })();\n'
             '</script>') % keys
@@ -286,6 +291,267 @@ def build_documents(out, documents):
     (out / 'documents' / 'index.html').write_text(page('Documents of Loom', 'Documents', '../', '\n'.join(body)))
 
 
+# ---- the roadmap ----
+
+def inline(text):
+    """One paragraph of markdown as HTML, without the paragraph around it."""
+    return re.sub(r'^<p>|</p>$', '', markdown.markdown(text.strip()))
+
+
+def fields(text, where, known):
+    """The points of the form `**Name:** value` in a text, and the text without them."""
+    found, rest = {}, []
+    for line in text.split('\n'):
+        m = re.match(r'- \*\*(.+?):\*\* ?(.*)$', line)
+        if m and m.group(1) in known:
+            found[m.group(1)] = m.group(2).strip()
+        else:
+            rest.append(line)
+    return found, '\n'.join(rest).strip()
+
+
+def numbers(text, where):
+    if not re.fullmatch(r'\d+(, \d+)*', text):
+        stop('%s: "%s" is no list of milestone numbers such as "1, 2, 3"' % (where, text))
+    return [int(n) for n in text.split(', ')]
+
+
+def engine_roadmap():
+    """The milestones of the roadmap of the engine: the status line and the short form of each."""
+    path = ENGINE_DIR / 'docs' / 'roadmap.md'
+    if not path.is_file():
+        stop('cannot find the roadmap of the engine at %s. Clone loom-engine beside this repo, or set LOOM_ENGINE to its folder.' % path)
+    stones = {}
+    for part in re.split(r'^## ', path.read_text(), flags=re.M)[1:]:
+        head, _, body = part.partition('\n')
+        m = re.match(r'(\d+)\. (.+)', head)
+        if not m:
+            continue
+        n, where = int(m.group(1)), 'milestone %s of the roadmap of the engine' % m.group(1)
+        short = re.split(r'^### ', body, flags=re.M)[0]
+        status = re.search(r'^Status: (open|started|closed)(?: (\d{4}-\d\d-\d\d))?[ \t]*$', short, re.M)
+        if not status or (status.group(1) != 'open') != bool(status.group(2)):
+            stop('%s has no line such as "Status: open" or "Status: closed 2026-12-13"' % where)
+        s = {'n': n, 'title': m.group(2).strip(), 'status': status.group(1), 'date': status.group(2)}
+        pieces = re.split(r'^\*\*(Shows|Brings|Done when|What happened):\*\*', short, flags=re.M)
+        got = {pieces[i]: pieces[i + 1].strip() for i in range(1, len(pieces) - 1, 2)}
+        for name in ('Shows', 'Brings', 'Done when'):
+            if not got.get(name):
+                stop('%s has no "**%s:**" in its short form' % (where, name))
+        s['shows'], s['done'], s['happened'] = got['Shows'], got['Done when'], got.get('What happened', '')
+        s['brings'] = re.findall(r'^- (.+)$', got['Brings'], re.M)
+        rec = re.search(r'The records of this milestone are in `(.*?)`', body)
+        s['records'] = rec.group(1) if rec else ''
+        s['anchor'] = re.sub(r'\s', '-', re.sub(r'[^a-z0-9\- ]', '', head.strip().lower()))
+        stones[n] = s
+    if not stones:
+        stop('the roadmap of the engine has no milestone')
+    return stones
+
+
+def loom_roadmap():
+    """The roadmap of Loom as a whole, from docs/roadmap.md: today, the stages and the parts."""
+    text = (ROOT / LOOM_ROADMAP).read_text()
+    top = {}
+    for part in re.split(r'^## ', text, flags=re.M)[1:]:
+        head, _, body = part.partition('\n')
+        top[head.strip()] = body
+    for name in ('Today', 'The stages', 'The parts'):
+        if name not in top:
+            stop('%s has no section "## %s"' % (LOOM_ROADMAP, name))
+    today = [p.strip() for p in re.split(r'\n\s*\n', top['Today'].strip()) if p.strip()]
+    stages, parts = [], []
+    for part in re.split(r'^### ', top['The stages'], flags=re.M)[1:]:
+        head, _, body = part.partition('\n')
+        key, _, name = head.strip().partition(': ')
+        got, rest = fields(body, key, ('Milestones',))
+        stages.append({'key': key, 'name': name, 'text': rest,
+                       'stones': numbers(got['Milestones'], 'stage "%s"' % key) if 'Milestones' in got else []})
+    keys = [s['key'] for s in stages]
+    for part in re.split(r'^### ', top['The parts'], flags=re.M)[1:]:
+        head, _, body = part.partition('\n')
+        name = head.strip()
+        got, rest = fields(body, name, ['State', 'Detailed roadmap', 'Milestones', 'Today'] + keys)
+        paras = [p.strip() for p in re.split(r'\n\s*\n', rest) if p.strip()]
+        if not paras or 'State' not in got:
+            stop('part "%s" of %s needs a first line that says what it is, and a "**State:**"' % (name, LOOM_ROADMAP))
+        parts.append({'name': name, 'id': re.sub(r'[^a-z]+', '-', name.lower()).strip('-'), 'what': paras[0], 'more': '\n\n'.join(paras[1:]),
+                      'state': got['State'], 'today': got.get('Today', ''), 'cells': {k: got.get(k, '') for k in keys},
+                      'detail': numbers(got['Detailed roadmap'], name) if 'Detailed roadmap' in got else [],
+                      'stones': numbers(got['Milestones'], name) if 'Milestones' in got else []})
+    if not stages or not parts:
+        stop('%s names no stage or no part' % LOOM_ROADMAP)
+    return today, stages, parts
+
+
+def day(date):
+    y, m, d = date.split('-')
+    return '%d %s %s' % (int(d), ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
+                                   'October', 'November', 'December'][int(m) - 1], y)
+
+
+ROADMAP_JS = """<script>
+// The tabs of the roadmap. The address after # names a tab or a milestone,
+// so a link to one milestone works and the Back button goes back.
+(function () {
+  var panels = document.querySelectorAll('.rm-panel');
+  function show(id) {
+    panels.forEach(function (p) { p.hidden = p.id !== id; });
+    document.querySelectorAll('.rm-tabs a').forEach(function (a) {
+      if (a.dataset.tab === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  function go() {
+    var el = document.getElementById(location.hash.slice(1) || 'all');
+    if (!el) return show('all');
+    if (el.classList.contains('rm-panel')) return show(el.id);
+    show(el.closest('.rm-panel').id);
+    if (el.tagName === 'DETAILS') el.open = true;
+    el.scrollIntoView({ block: 'start' });
+  }
+  // A tab changes what is shown and leaves the page where it is.
+  document.querySelectorAll('.rm-tabs a').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); history.pushState(null, '', a.hash); show(a.dataset.tab); });
+  });
+  addEventListener('popstate', go);
+  addEventListener('hashchange', go);
+  go();
+})();
+</script>"""
+COLOURS = ['--en', '--lb', '--ip', '--sf', '--loop']
+STATES = {'being built': 'built', 'being designed': 'design', 'by hand': 'hand'}
+
+
+def build_roadmap(out, documents):
+    """The roadmap page: where Loom is today, a table of the parts and the stages, and a tab for each part."""
+    stones = engine_roadmap()
+    today, stages, parts = loom_roadmap()
+    e = html.escape
+    for where, ns in [('stage "%s"' % s['key'], s['stones']) for s in stages] + [('part "%s"' % p['name'], p['stones'] + p['detail']) for p in parts]:
+        for n in ns:
+            if n not in stones:
+                stop('%s of %s names milestone %d, which the roadmap of the engine does not have' % (where, LOOM_ROADMAP, n))
+    stage_of = {n: s for s in stages for n in s['stones']}
+    order = sorted(stones)
+    # What is shown for each milestone: closed, in progress, next (the first that is not closed), or later.
+    started = [n for n in order if stones[n]['status'] == 'started']
+    still = [n for n in order if stones[n]['status'] != 'closed']
+    nxt = started[0] if started else (still[0] if still else None)
+    for n in order:
+        s = stones[n]
+        s['show'] = 'closed' if s['status'] == 'closed' else 'started' if s['status'] == 'started' else 'next' if n == nxt else 'later'
+        s['short'] = s['title'].split(':')[0]
+        s['label'] = {'closed': 'Closed on %s', 'started': 'In progress since %s'}[s['show']] % day(s['date']) if s['date'] else ('Next' if s['show'] == 'next' else 'Later')
+    targets = {d['source']: d['target'] for d in documents}
+
+    def text(md, block=False):
+        md = re.sub(r'\b([Mm]ilestone) (\d+)\b', lambda m: '[%s %s](#m%s)' % (m.group(1), m.group(2), m.group(2)) if int(m.group(2)) in stones else m.group(0), md)
+        return relink(markdown.markdown(md, extensions=['sane_lists']) if block else inline(md), LOOM_ROADMAP, 'roadmap/index.html', targets)
+
+    def chip(n):
+        s = stones[n]
+        return '<a class="rm-chip %s" href="#m%d"><b>%d</b> %s</a>' % (s['show'], n, n, e(s['short']))
+
+    def seg(n):
+        s = stones[n]
+        return '<a class="rm-seg %s" href="#m%d"><i></i><b>%d</b><span>%s</span></a>' % (s['show'], n, n, e(s['short']))
+
+    def card(n):
+        s = stones[n]
+        body = '<h4>What it brings</h4><ul>%s</ul><h4>Done when</h4><p>%s</p>' % (''.join('<li>%s</li>' % inline(b) for b in s['brings']), inline(s['done']))
+        if s['happened']:
+            body += '<h4>What happened</h4><p>%s</p>' % inline(s['happened'])
+        links = '<a href="%s/blob/main/docs/roadmap.md#%s" target="_blank" rel="noopener">The full text, for the people who build it</a>' % (ENGINE, s['anchor'])
+        if s['records']:
+            links += '<a href="%s/tree/main/%s" target="_blank" rel="noopener">Its records</a>' % (ENGINE, s['records'])
+        return ('<li class="rm-ms %s"><span class="rm-dot" aria-hidden="true">%s</span><details class="rm-card" id="m%d">'
+                '<summary><h3>%d. %s</h3><span class="rm-chip %s">%s</span><p>%s</p></summary>'
+                '<div class="rm-body">%s<p class="rm-rec">%s</p></div></details></li>'
+                % (s['show'], '&#10003;' if s['show'] == 'closed' else n, n, n, e(s['title']), s['show'], s['label'], inline(s['shows']), body, links))
+
+    def line(ns):
+        """The milestones as a list, with a mark before the first one that is not closed."""
+        items = []
+        for n in ns:
+            if n == nxt:
+                items.append('<li class="rm-here"><span>Now</span></li>')
+            items.append(card(n))
+        return '<ol class="rm-line">%s</ol>' % ''.join(items)
+
+    # The card at the top.
+    if nxt is None:
+        count = 'All %d milestones are closed.' % len(order)
+    else:
+        stage = stage_of.get(nxt)
+        inside = stage['stones'] if stage else order
+        count = '%d of the %d milestones of %s are closed. ' % (sum(1 for n in inside if stones[n]['show'] == 'closed'), len(inside),
+                                                              stage['key'].lower() if stage else 'the roadmap')
+        count += ('Milestone %d, %s, is in progress.' if stones[nxt]['show'] == 'started' else 'Next is milestone %d, %s.') % (nxt, stones[nxt]['short'])
+    track = ''.join('<div class="rm-stage" style="flex:%d"><p class="rm-eyebrow"><b>%s</b> %s</p><div class="rm-segs">%s</div></div>'
+                    % (len(s['stones']), e(s['key']), e(s['name']), ''.join(seg(n) for n in s['stones'])) for s in stages if s['stones'])
+    keys = ''.join('<span class="%s"><i></i>%s</span>' % (k, w) for k, w in (('closed', 'Closed'), ('started', 'In progress'), ('next', 'Next'), ('later', 'Later'))
+                   if any(stones[n]['show'] == k for n in order))
+    now = ('<section class="rm-now" aria-labelledby="now-h">\n<p class="rm-eyebrow">Where Loom is today</p>\n<h2 id="now-h">%s</h2>\n<p>%s</p>\n'
+           '<div class="rm-track">%s</div>\n<p class="rm-key">%s<span>Choose a milestone to read it.</span></p>\n</section>'
+           % (text(today[0]), ' '.join([e(count)] + [text(p) for p in today[1:]]), track, keys))
+
+    # A milestone is listed in the tab of the part whose detailed roadmap names it, or else of the first part that names it.
+    home = {}
+    for p in parts:
+        for n in p['detail']:
+            home.setdefault(n, p['id'])
+    for p in parts:
+        for n in p['stones']:
+            home.setdefault(n, p['id'])
+    for n in order:
+        home.setdefault(n, parts[0]['id'])
+
+    tabs = ['<a href="#all" data-tab="all">All parts</a>']
+    rows = ['<div class="rm-row rm-head" role="row"><span role="columnheader">Part of Loom</span><span role="columnheader">Today</span>%s</div>'
+            % ''.join('<span role="columnheader">%s%s</span>' % (e(s['key']), ' <small>%s</small>' % e(s['name']) if s['name'] else '') for s in stages)]
+    panels = []
+    for i, p in enumerate(parts):
+        colour = 'style="--c:var(%s)"' % COLOURS[i % len(COLOURS)]
+        state = '<span class="rm-state %s">%s</span>' % (STATES.get(p['state'], ''), e(p['state'][0].upper() + p['state'][1:]))
+        done = sum(1 for n in p['detail'] if stones[n]['show'] == 'closed')
+        tabs.append('<a href="#%s" data-tab="%s" %s>%s <small>%s</small></a>'
+                    % (p['id'], p['id'], colour, e(p['name']), '%d of %d' % (done, len(p['detail'])) if p['detail'] else 'no detail yet'))
+        cells = []
+        for s in stages:
+            chips = ''.join(chip(n) for n in p['stones'] if stage_of.get(n) is s)
+            words = p['cells'][s['key']]
+            cells.append('<div role="cell" data-col="%s">%s%s</div>' % (e(s['key']), '<div class="rm-chips">%s</div>' % chips if chips else '',
+                         '<p>%s</p>' % text(words) if words else '' if chips else '<p class="rm-none">Nothing planned.</p>'))
+        rows.append('<div class="rm-row" role="row" %s><div role="rowheader"><h3>%s</h3><p>%s</p><a href="#%s">%s</a></div>'
+                    '<div role="cell" data-col="Today">%s<p>%s</p></div>%s</div>'
+                    % (colour, e(p['name']), text(p['what']), p['id'], 'Its roadmap' if p['detail'] else 'What exists', state, text(p['today']), ''.join(cells)))
+        mine = [n for n in order if home[n] == p['id']]
+        if p['detail']:
+            body = '<div class="rm-lead">%s</div>' % text(p['more'] or p['what'], block=True)
+            for s in stages:
+                ns = [n for n in mine if stage_of.get(n) is s]
+                if ns:
+                    body += '<h2 class="rm-part">%s <small>%s</small></h2>%s' % (e(s['key']), e(s['name']), line(ns))
+        else:
+            body = ('<div class="rm-empty" %s>%s<h2>%s</h2><p>%s No detailed roadmap yet.</p>%s%s</div>'
+                    % (colour, state, e(p['name']), text(p['what']), text(p['more'], block=True) if p['more'] else '',
+                       '<h3>Where it comes in</h3><p class="rm-chips">%s</p>' % ''.join(chip(n) for n in p['stones']) if p['stones'] else ''))
+            if mine:
+                body += '<h2 class="rm-part">From the roadmap of the engine</h2>%s' % line(mine)
+        panels.append('<section class="rm-panel" id="%s" hidden>\n%s\n</section>' % (p['id'], body))
+
+    body = ('<h1>Roadmap</h1>\n<p class="intro">In what order Loom is built, and where it is today.</p>\n%s\n'
+            '<nav class="rm-tabs" aria-label="The roadmaps">\n%s\n</nav>\n'
+            '<section class="rm-panel" id="all">\n<div class="rm-grid" role="table" aria-label="What each stage brings to each part of Loom">\n%s\n</div>\n</section>\n%s\n'
+            '<p class="made">This page is made from <a href="%s/blob/main/%s" target="_blank" rel="noopener"><code>%s</code></a> in this repo, '
+            'and from <a href="%s/blob/main/docs/roadmap.md" target="_blank" rel="noopener"><code>docs/roadmap.md</code></a> in loom-engine.</p>'
+            % (now, '\n'.join(tabs), '\n'.join(rows), '\n'.join(panels), REPO, LOOM_ROADMAP, LOOM_ROADMAP, ENGINE))
+    (out / 'roadmap').mkdir()
+    head = '<meta name="description" content="The roadmap of Loom: in what order it is built, and where it is today.">'
+    (out / 'roadmap' / 'index.html').write_text(page('Roadmap of Loom', 'Roadmap', '../', body, head, ROADMAP_JS))
+    return '%s %s' % (re.sub(r'<[^>]+>', '', inline(today[0])), count)
+
+
 def build(out):
     d = DIAGRAM.read_text()
     parts = diagram_parts(d)
@@ -299,9 +565,10 @@ def build(out):
     build_diagrams(out, d)
     build_documents(out, documents)
     mocks = build_mocks(out)
-    build_front(out, parts, documents)
+    today = build_roadmap(out, documents)
+    build_front(out, parts, documents, today)
     (out / '.nojekyll').touch()
-    print('built %s: the front page, %d diagrams, %d mocks, %d documents' % (out, len(parts['keys']), mocks, len(documents)))
+    print('built %s: the front page, the roadmap, %d diagrams, %d mocks, %d documents' % (out, len(parts['keys']), mocks, len(documents)))
 
 
 if __name__ == '__main__':

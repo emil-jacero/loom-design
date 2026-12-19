@@ -18,7 +18,7 @@ The words of the design are defined in [GLOSSARY.md](GLOSSARY.md). The words of 
 
 ## The site
 
-The design is published at [emil-jacero.github.io/loom-design](https://emil-jacero.github.io/loom-design/). It has a front page and three parts, each with a page of its own: the architecture, the mocks and the documents. Each change on `main` to what the site shows publishes it again.
+The design is published at [emil-jacero.github.io/loom-design](https://emil-jacero.github.io/loom-design/). It has a front page and four parts, each with a page of its own: the architecture, the roadmap, the mocks and the documents. Each change on `main` to what the site shows publishes it again. The site is also built once a day, because the roadmap page reads the roadmap of the engine.
 
 To build the site on your own computer:
 
@@ -30,9 +30,12 @@ python3 -m venv .venv
 
 Then serve the folder, for example with `python3 -m http.server --directory _site`, and open the address it prints.
 
+The build reads `docs/roadmap.md` of loom-engine. It looks for a clone of loom-engine in the folder beside this repo. For a clone in another place, set `LOOM_ENGINE` to its folder.
+
 - **A new document** is a new markdown file in `docs/` or `research/`. It gets its page and its line in the list by itself. A link between two documents is written for the repo, and the build turns it into a link on the site.
 - **A new mock** is a new folder in `mocks/`. It gets its card by itself.
 - **A new diagram tab** needs no change to the site.
+- **The roadmap page** is made from two files. [`docs/roadmap.md`](docs/roadmap.md) here names the stages and the parts of Loom, and says what each stage brings to each part. `docs/roadmap.md` of loom-engine gives each milestone: its `Status:` line and its short form. To close a milestone, change its `Status:` line there. The page follows within a day.
 
 ## Rules
 
