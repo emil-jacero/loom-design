@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock of the Pane: security advisories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* A mock of one view on the Pane, for the case of the security advisories.
+   Everything is in this one file, so it opens from disk in any browser. All data is invented.
+   The colours are those of the Loom diagrams: lake blue for the Integration Platform, cloudberry amber for feedback. */
+:root {
+  color-scheme: light;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ground: #f4eee3; --surface: #fffcf5; --sunk: #f8f3e9;
+  --ink: #2a231b; --ink-2: #51463a; --muted: #6f6355; --line: #ddd0bc;
+  --ip: #22667a; --ip-tint: #e2edef; --ip-ink: #1b5262;
+  --loop: #8a5205; --loop-line: #d08a1c; --loop-tint: #fcefd3;
+  --note: #5d4a78; --note-tint: #efe8f4;
+  --crit: #8e2a1c; --crit-tint: #f6ddd6;
+  --impo: #7a4a05; --impo-tint: #fcefd3;
+  --mode: #1d5566; --mode-tint: #e2edef;
+  --low: #51463a;  --low-tint: #ece5d8;
+  --ok: #2f5b45; --warn: #8a5205;
+  --shadow: 0 1px 2px rgba(70, 45, 20, .07), 0 2px 8px rgba(70, 45, 20, .05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #16120e; --surface: #221c16; --sunk: #1b1611;
+    --ink: #f0e7d9; --ink-2: #cfc1ad; --muted: #a89a87; --line: #463a2e;
+    --ip: #80c3d3; --ip-tint: #12232a; --ip-ink: #9fd4e1;
+    --loop: #f2b75c; --loop-line: #c98a2a; --loop-tint: #2c2010;
+    --note: #c9b3e6; --note-tint: #241c2e;
+    --crit: #f1a596; --crit-tint: #3a1a14;
+    --impo: #f2b75c; --impo-tint: #2c2010;
+    --mode: #9fd4e1; --mode-tint: #12232a;
+    --low: #cfc1ad;  --low-tint: #2c251d;
+    --ok: #8cc3a0; --warn: #f2b75c;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #16120e; --surface: #221c16; --sunk: #1b1611;
+  --ink: #f0e7d9; --ink-2: #cfc1ad; --muted: #a89a87; --line: #463a2e;
+  --ip: #80c3d3; --ip-tint: #12232a; --ip-ink: #9fd4e1;
+  --loop: #f2b75c; --loop-line: #c98a2a; --loop-tint: #2c2010;
+  --note: #c9b3e6; --note-tint: #241c2e;
+  --crit: #f1a596; --crit-tint: #3a1a14;
+  --impo: #f2b75c; --impo-tint: #2c2010;
+  --mode: #9fd4e1; --mode-tint: #12232a;
+  --low: #cfc1ad;  --low-tint: #2c251d;
+  --ok: #8cc3a0; --warn: #f2b75c;
+  --shadow: none;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--ground); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.45; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--ip-ink); }
+code { font-family: var(--font-mono); font-size: .92em; }
+:focus-visible { outline: 2px solid var(--ip); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The shell: a bar at the top and the list of views at the side. */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 56px; padding: 8px 20px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 17px; }
+.brand span { width: 26px; height: 26px; border-radius: 7px; background: var(--ip); color: var(--surface); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+.crumb { color: var(--muted); }
+.bar .right { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.shell { display: flex; align-items: stretch; min-height: calc(100vh - 57px); }
+.side { flex: 0 0 210px; padding: 16px 10px; border-right: 1px solid var(--line); background: var(--sunk); }
+.side h2 { margin: 0 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.side ul { list-style: none; margin: 0 0 18px; padding: 0; }
+.side li > * { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 10px; border-radius: 8px; font-size: 14px; color: var(--ink-2); text-decoration: none; }
+.side a[aria-current="page"] { background: var(--ip-tint); color: var(--ip-ink); font-weight: 600; }
+.side .dim { color: var(--muted); }
+.count { margin-left: auto; min-width: 22px; padding: 0 6px; border-radius: 11px; background: var(--loop-tint); color: var(--loop); border: 1px solid var(--loop-line); font-size: 12px; font-weight: 600; text-align: center; }
+main { flex: 1 1 auto; min-width: 0; padding: 22px 28px 40px; }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 14px; }
+.btn:hover { border-color: var(--ip); }
+.btn.pri { background: var(--ip); border-color: var(--ip); color: var(--surface); font-weight: 600; }
+.btn.small { min-height: 30px; padding: 0 10px; font-size: 13px; }
+.btn[aria-pressed="true"] { background: var(--note-tint); border-color: var(--note); color: var(--note); font-weight: 600; }
+
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-bottom: 4px; }
+.head h1 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+.head p { margin: 0; color: var(--ink-2); }
+.more { margin-left: auto; position: relative; }
+.pop { position: absolute; right: 0; top: 40px; z-index: 5; width: 330px; padding: 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 12px 32px rgba(40, 25, 10, .18); color: var(--ink); }
+.pop h3 { margin: 4px 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pop button { display: block; width: 100%; text-align: left; padding: 8px 10px; border: 0; border-radius: 7px; background: transparent; cursor: pointer; }
+.pop button:hover { background: var(--sunk); }
+.pop button[aria-current="true"] { background: var(--ip-tint); font-weight: 600; }
+.pop small { display: block; color: var(--muted); font-weight: 400; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 16px 18px 18px; min-width: 0; }
+.panel > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 12px; }
+.panel h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.panel header span { color: var(--muted); font-size: 13px; }
+
+/* Design notes: what the design says about this part of the screen. One button hides them all. */
+.dn { margin: 0 0 12px; padding: 8px 10px; border-radius: 8px; border: 1px dashed var(--note); background: var(--note-tint); color: var(--note); font-size: 13px; }
+.dn b { font-weight: 600; }
+body.plain .dn { display: none; }
+
+.card { position: relative; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 12px 14px; }
+.card + .card { margin-top: 10px; }
+.card h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+.card p { margin: 0 0 8px; color: var(--ink-2); }
+.meta { font-size: 12px; color: var(--muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.done { color: var(--ok); font-weight: 500; }
+
+.sev { display: inline-block; padding: 1px 8px; border-radius: 5px; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.sev.critical { background: var(--crit-tint); color: var(--crit); }
+.sev.important { background: var(--impo-tint); color: var(--impo); }
+.sev.moderate { background: var(--mode-tint); color: var(--mode); }
+.sev.low { background: var(--low-tint); color: var(--low); }
+.tag { display: inline-block; padding: 0 6px; border-radius: 4px; border: 1px solid var(--loop-line); background: var(--loop-tint); color: var(--loop); font-size: 11px; font-weight: 600; }
+.tag.gate { border-color: var(--ip); background: var(--ip-tint); color: var(--ip-ink); }
+
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 14px; table-layout: fixed; }
+th:nth-child(1) { width: 21%; } th:nth-child(2) { width: 18%; } th:nth-child(3) { width: 14%; } th:nth-child(5) { width: 11%; } th:nth-child(6) { width: 100px; }
+th { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr.moved td { background: var(--loop-tint); }
+td .was { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); }
+td.name b { font-weight: 600; }
+td.name span { display: block; font-size: 12px; color: var(--muted); }
+td.name .tag { display: inline-block; margin-top: 4px; font-size: 11px; color: var(--ip-ink); }
+td { overflow-wrap: anywhere; }
+tr.form td { background: var(--sunk); }
+fieldset { border: 0; margin: 0 0 8px; padding: 0; }
+legend { padding: 0; margin-bottom: 4px; font-weight: 600; font-size: 13px; }
+.choices { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.choices label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
+.field input, .field textarea, select { min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font-weight: 400; }
+.field textarea { min-height: 64px; resize: vertical; }
+
+/* A live card is not an artifact. Its border is dashed, and it carries the word "Live". */
+.card.live { border-style: dashed; border-color: var(--muted); }
+.livemark { display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.livemark i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.svc { list-style: none; margin: 8px 0; padding: 0; }
+.svc li { display: flex; align-items: baseline; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.svc li:last-child { border-bottom: 0; }
+.svc b { font-weight: 500; }
+.svc span { margin-left: auto; font-size: 13px; }
+.svc .okk { color: var(--ok); } .svc .bad { color: var(--warn); font-weight: 600; }
+.box { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--sunk); border: 1px solid var(--line); font-size: 13px; }
+.foot { margin-top: 22px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 1080px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .shell { flex-direction: column; }
+  .side { flex: 0 0 auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  main { padding: 16px 14px 32px; }
+}
+
+/* An icon button: quiet until the pointer or the keyboard reaches it. Its name is in its label and its tooltip. */
+.icon { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--muted); cursor: pointer; }
+.icon:hover, .icon[aria-expanded="true"] { border-color: var(--line); background: var(--sunk); color: var(--ink); }
+.icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon .n { position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--loop-tint); border: 1px solid var(--loop-line); color: var(--loop); font-size: 10px; font-weight: 600; line-height: 14px; }
+.corner { position: absolute; top: 6px; right: 6px; }
+.card h3 { padding-right: 34px; }
+td.acts2 { white-space: nowrap; text-align: right; }
+.refs { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.sets { display: inline-flex; gap: 6px; margin-left: 6px; vertical-align: middle; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="brand"><span aria-hidden="true">L</span>Loom</span>
+  <span class="crumb" aria-hidden="true">/</span>
+  <span>platform-core <span class="crumb">project</span></span>
+  <div class="right">
+    <button class="btn small" id="notes" type="button" aria-pressed="true">Design notes: on</button>
+    <button class="btn small" id="theme" type="button">Dark</button>
+  </div>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Views">
+    <h2>Views</h2>
+    <ul>
+      <li><a href="#" aria-current="page">Security advisories <span class="count" id="navcount" aria-label="questions that wait for you">1</span></a></li>
+    </ul>
+    <h2>Not in this mock</h2>
+    <ul>
+      <li><span class="dim">Runs</span></li>
+      <li><span class="dim">Artifacts</span></li>
+      <li><span class="dim">Automations</span></li>
+    </ul>
+  </nav>
+  <main>
+    <div class="head">
+      <h1>Security advisories</h1>
+      <p>Every new advisory, scored against what this project runs.</p>
+      <div class="more">
+        <button class="icon" id="morebtn" type="button" aria-expanded="false" aria-controls="morepop" aria-label="More about this view" title="More about this view"></button>
+        <div class="pop" id="morepop" hidden></div>
+      </div>
+    </div>
+    <p class="meta" id="laysay" style="margin: 0 0 14px" hidden></p>
+    <p class="dn"><b>View.</b> An arrangement of panels for one purpose. Its layout is an artifact, so each change by an agent or a person is a new revision. Going back is rarely needed, so the history of the layout sits in the menu at the right of the title.</p>
+
+    <div class="grid">
+      <div class="col" id="left">
+        <section class="panel" id="p-questions" aria-labelledby="h-q">
+          <header><h2 id="h-q">Questions that wait for you</h2><span id="qcount"></span></header>
+          <p class="dn"><b>Panel.</b> Its rule: the open gates of this project that go to you. A question is a card, drawn by the template <code>question</code>. Its answers are closed.</p>
+          <div id="questions"></div>
+        </section>
+
+        <section class="panel" id="p-advisories" aria-labelledby="h-a">
+          <header><h2 id="h-a">Advisories, in order of severity</h2><span id="acount"></span></header>
+          <p class="dn"><b>Panel.</b> Its rule: the newest revision of every artifact of the kind <code>advisory score</code>, sorted by the declared field <code>severity</code>. No run placed these rows. Each run wrote one artifact, and the rule chose it. The template <code>advisory list</code> draws the rows. The advisory workflow wrote that template, and a person approved it.</p>
+          <div class="scroll">
+            <table>
+              <thead><tr><th scope="col">Severity</th><th scope="col">Advisory</th><th scope="col">Affects</th><th scope="col">Why</th><th scope="col">Scored</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p class="dn" style="margin: 12px 0 0"><b>Correction.</b> The first icon on a row corrects its severity. The row shows the corrected value with the reason of the person under it, and the panel sorts by it at once. The artifact does not change: the correction is feedback, and it later improves the workflow. A reason can point to an artifact or to a link that backs it up.</p>
+          <p class="dn" style="margin: 8px 0 0"><b>A gate comes first.</b> While a run waits at a gate about an artifact, its row offers the gate and no correction.</p>
+          <p class="dn" style="margin: 8px 0 0"><b>Icons.</b> Three sets to compare: <span class="sets" id="sets"></span></p>
+        </section>
+      </div>
+
+      <div class="col" id="right">
+        <section class="panel" id="p-live" aria-labelledby="h-l">
+          <header><h2 id="h-l">Service health</h2><span class="livemark"><i aria-hidden="true"></i>Live</span></header>
+          <p class="dn"><b>Live card.</b> Outside data as it is now. It is not an artifact, so it takes no feedback. The icon in its corner gives feedback on its live data source, which a workflow wrote.</p>
+          <div class="card live" id="livecard">
+            <p class="meta" id="fetched" aria-live="off" style="margin: 0; padding-right: 34px"></p>
+            <ul class="svc" id="svc" style="margin-bottom: 0"></ul>
+          </div>
+        </section>
+
+        <section class="panel" id="p-report" aria-labelledby="h-r">
+          <header><h2 id="h-r">Results of this week</h2><span>1 report</span></header>
+          <p class="dn"><b>Panel.</b> Its rule names one artifact: the newest revision of <code>weekly summary</code>. A card shows one revision, and a revision never changes.</p>
+          <div class="card" id="repcard">
+            <h3>Advisories this week</h3>
+            <p class="meta" id="repmeta"></p>
+            <p id="repbody"></p>
+            <div class="acts">
+              <label class="meta" for="reprev">Revision</label>
+              <select id="reprev"></select>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <p class="foot">This is a mock. All data is invented. The design it shows is in <code>docs/pane.md</code>.</p>
+    <p class="sr" id="say" role="status" aria-live="polite"></p>
+  </main>
+</div>
+
+<script>
+// The mock keeps everything in memory. A reload brings back the first state.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ORDER = ['critical', 'important', 'moderate', 'low'];
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function toggle(btn, box) { var on = box.hidden; box.hidden = !on; btn.setAttribute('aria-expanded', on ? 'true' : 'false'); return on; }
+
+  // ---- theme and design notes ----
+  var root = document.documentElement;
+  var forced = (location.search.match(/theme=(light|dark)/) || [])[1];
+  if (forced) root.dataset.theme = forced;
+  function dark() { var t = root.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+  function themeLabel() { $('theme').textContent = dark() ? 'Light' : 'Dark'; }
+  $('theme').addEventListener('click', function () { root.dataset.theme = dark() ? 'light' : 'dark'; themeLabel(); });
+  themeLabel();
+  function notes(on) {
+    document.body.classList.toggle('plain', !on);
+    $('notes').setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('notes').textContent = 'Design notes: ' + (on ? 'on' : 'off');
+  }
+  $('notes').addEventListener('click', function () { notes(document.body.classList.contains('plain')); });
+  if (/plain/.test(location.search)) notes(false);
+
+  // ---- the icons: three sets for "correct" and "feedback", chosen with ?icons=a, b or c ----
+  var ICONS = {
+    pen: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4"/>',
+    msg: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    swap: '<path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/>',
+    msgplus: '<path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v5M9.5 10.5h5"/>',
+    edit: '<path d="M12 4H5v15h15v-7"/><path d="M9 15l1-4 8-8 3 3-8 8z"/>',
+    flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    dots: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'
+  };
+  var SETS = {
+    a: { name: 'A', fix: 'pen', fb: 'msg' },
+    b: { name: 'B', fix: 'swap', fb: 'msgplus' },
+    c: { name: 'C', fix: 'edit', fb: 'flag' }
+  };
+  var set = (location.search.match(/icons=([abc])/) || [])[1] || 'a';
+  function svg(name) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[name] + '</svg>'; }
+  function iconButton(name, label, count) {
+    var b = el('button', 'icon');
+    b.type = 'button'; b.title = label; b.setAttribute('aria-label', label + (count ? ', ' + count + ' given' : ''));
+    b.innerHTML = svg(name);
+    if (count) b.appendChild(el('span', 'n', String(count)));
+    return b;
+  }
+  Object.keys(SETS).forEach(function (k) {
+    var b = el('button', 'btn small', SETS[k].name); b.type = 'button';
+    b.addEventListener('click', function () { set = k; drawAll(); });
+    b.dataset.set = k;
+    $('sets').appendChild(b);
+  });
+
+  // ---- what a person can point to, to back up a reason ----
+  var ARTIFACTS = ['weekly summary, revision 3', 'score of containerd, revision 1', 'live data source service health, revision 2'];
+  function refFields() {
+    var box = el('div', 'two');
+    var l1 = el('label', 'field', 'Point to an artifact (optional)');
+    var sel = el('select');
+    sel.appendChild(el('option', '', 'None'));
+    ARTIFACTS.forEach(function (a) { sel.appendChild(el('option', '', a)); });
+    l1.appendChild(sel);
+    var l2 = el('label', 'field', 'Or to a link (optional)');
+    var url = el('input'); url.type = 'url'; url.placeholder = 'https://';
+    l2.appendChild(url);
+    box.appendChild(l1); box.appendChild(l2);
+    return { node: box, value: function () { var v = []; if (sel.selectedIndex > 0) v.push(sel.value); if (url.value.trim()) v.push(url.value.trim()); return v; } };
+  }
+  function refsLine(refs) { return refs && refs.length ? el('span', 'refs', 'Backed by: ' + refs.join(' \u00b7 ')) : null; }
+
+  // A box for feedback in words: on a row, on a card, or on a live data source.
+  function feedbackBox(label, onSave) {
+    var box = el('div', 'box');
+    var lab = el('label', 'field', label);
+    var ta = el('textarea'); lab.appendChild(ta); box.appendChild(lab);
+    var refs = refFields(); box.appendChild(refs.node);
+    var acts = el('div', 'acts'); acts.style.marginTop = '0';
+    var save = el('button', 'btn small pri', 'Save feedback'); save.type = 'button';
+    var msg = el('span', 'done'); msg.setAttribute('role', 'status');
+    save.addEventListener('click', function () {
+      if (!ta.value.trim()) { msg.textContent = 'Write your feedback first.'; ta.focus(); return; }
+      msg.textContent = onSave(ta.value.trim(), refs.value()); ta.value = '';
+    });
+    acts.appendChild(save); acts.appendChild(msg); box.appendChild(acts);
+    return box;
+  }
+
+  // ---- the advisories: one artifact of the kind "advisory score" for each ----
+  var rows = [
+    { id: 'openssl', name: 'openssl', sev: 'critical', rev: 2, affects: 'gateway, billing', why: 'Both services face customers and run the affected version.', when: 'today 06:12', gate: true, fixes: [], said: 0 },
+    { id: 'containerd', name: 'containerd', sev: 'important', rev: 1, affects: 'every cluster', why: 'A container can read files of its host. No public exploit yet.', when: 'today 03:40', fixes: [], said: 0 },
+    { id: 'libxml2', name: 'libxml2', sev: 'moderate', rev: 1, affects: 'importer', why: 'Needs a crafted file. The run saw no path for one.', when: 'yesterday 14:05', fixes: [{ to: 'important', why: 'The importer parses files that customers upload.', by: 'a colleague', refs: ['weekly summary, revision 2'] }], said: 0 },
+    { id: 'nginx', name: 'nginx', sev: 'moderate', rev: 1, affects: 'gateway', why: 'Only with a module that this project does not load.', when: 'today 02:10', fixes: [], said: 0 },
+    { id: 'xnet', name: 'golang.org/x/net', sev: 'moderate', rev: 1, affects: 'search, billing', why: 'Slows a service down. Does not leak data.', when: 'yesterday 22:31', fixes: [], said: 1 },
+    { id: 'curl', name: 'curl', sev: 'moderate', rev: 3, affects: 'build images', why: 'Used in builds only, never in a running service.', when: 'yesterday 09:48', fixes: [], said: 0 },
+    { id: 'postgres', name: 'postgres', sev: 'low', rev: 1, affects: 'billing', why: 'Needs a signed-in database user. Not reachable from outside.', when: 'two days ago', fixes: [], said: 0 },
+    { id: 'redis', name: 'redis', sev: 'low', rev: 1, affects: 'search', why: 'The affected command is switched off here.', when: 'two days ago', fixes: [], said: 0 }
+  ];
+  var open = null;   // { id, mode }: the row whose form is open, and which form: 'fix' or 'say'
+  var moved = null;  // the row that just moved
+
+  function shown(r) { return r.fixes.length ? r.fixes[r.fixes.length - 1].to : r.sev; }
+  function sorted() {
+    return rows.map(function (r, i) { return { r: r, i: i }; })
+      .sort(function (a, b) { return ORDER.indexOf(shown(a.r)) - ORDER.indexOf(shown(b.r)) || a.i - b.i; })
+      .map(function (x) { return x.r; });
+  }
+  function isOpen(r, mode) { return open && open.id === r.id && open.mode === mode; }
+  function openForm(r, mode) {
+    open = isOpen(r, mode) ? null : { id: r.id, mode: mode }; moved = null; drawRows();
+    if (open) { var first = document.querySelector('#form-' + r.id + ' input, #form-' + r.id + ' textarea'); if (first) first.focus(); }
+  }
+
+  function drawRows() {
+    var body = $('rows');
+    body.textContent = '';
+    sorted().forEach(function (r) {
+      var tr = el('tr', r.id === moved ? 'moved' : '');
+      tr.id = 'row-' + r.id;
+      var s = el('td');
+      s.appendChild(el('span', 'sev ' + shown(r), shown(r)));
+      if (r.fixes.length) {
+        var f = r.fixes[r.fixes.length - 1];
+        s.appendChild(document.createTextNode(' '));
+        s.appendChild(el('span', 'tag', 'corrected'));
+        s.appendChild(el('span', 'was', 'The artifact says ' + r.sev + '. Corrected by ' + f.by + ': ' + f.why));
+        var line = refsLine(f.refs); if (line) s.appendChild(line);
+      }
+      tr.appendChild(s);
+      var n = el('td', 'name');
+      n.appendChild(el('b', '', r.name));
+      n.appendChild(el('span', '', 'CVE-[id] \u00b7 revision ' + r.rev));
+      if (r.gate) n.appendChild(el('span', 'tag gate', 'waits at a gate'));
+      tr.appendChild(n);
+      tr.appendChild(el('td', '', r.affects));
+      tr.appendChild(el('td', '', r.why));
+      tr.appendChild(el('td', 'meta', r.when));
+      var a = el('td', 'acts2');
+      if (r.gate) {
+        // A gate comes first: the row offers the gate, and no correction.
+        var g = el('button', 'btn small', 'Answer'); g.type = 'button';
+        g.setAttribute('aria-label', 'Answer the question about ' + r.name);
+        g.addEventListener('click', function () { var q = document.querySelector('#questions button'); if (q) { q.scrollIntoView({ block: 'center' }); q.focus(); } });
+        a.appendChild(g);
+      } else {
+        var fix = iconButton(SETS[set].fix, 'Correct the severity of ' + r.name);
+        fix.dataset.act = 'fix';
+        fix.setAttribute('aria-expanded', isOpen(r, 'fix') ? 'true' : 'false');
+        fix.addEventListener('click', function () { openForm(r, 'fix'); });
+        a.appendChild(fix);
+      }
+      var say = iconButton(SETS[set].fb, 'Give feedback on the score of ' + r.name, r.said);
+      say.dataset.act = 'say';
+      say.setAttribute('aria-expanded', isOpen(r, 'say') ? 'true' : 'false');
+      say.addEventListener('click', function () { openForm(r, 'say'); });
+      a.appendChild(say);
+      tr.appendChild(a);
+      body.appendChild(tr);
+      if (isOpen(r, 'fix')) body.appendChild(fixForm(r));
+      if (isOpen(r, 'say')) body.appendChild(sayForm(r));
+    });
+    $('acount').textContent = rows.length + ' advisories';
+  }
+
+  function backTo(r, act) { var b = document.querySelector('#row-' + r.id + ' [data-act=' + act + ']'); if (b) b.focus(); }
+
+  function fixForm(r) {
+    var tr = el('tr', 'form');
+    tr.id = 'form-' + r.id;
+    var td = el('td');
+    td.colSpan = 6;
+    var fs = el('fieldset');
+    fs.appendChild(el('legend', '', 'The right severity of ' + r.name));
+    var ch = el('div', 'choices');
+    ORDER.forEach(function (v) {
+      var l = el('label');
+      var i = el('input');
+      i.type = 'radio'; i.name = 'sev-' + r.id; i.value = v; i.checked = v === shown(r);
+      l.appendChild(i);
+      l.appendChild(el('span', 'sev ' + v, v));
+      ch.appendChild(l);
+    });
+    fs.appendChild(ch);
+    td.appendChild(fs);
+    var lab = el('label', 'field', 'Why? The reason is kept with the correction.');
+    var inp = el('input');
+    inp.type = 'text'; inp.id = 'why-' + r.id;
+    lab.appendChild(inp);
+    td.appendChild(lab);
+    var refs = refFields();
+    td.appendChild(refs.node);
+    var acts = el('div', 'acts'); acts.style.marginTop = '0';
+    var save = el('button', 'btn small pri', 'Save the correction'); save.type = 'button';
+    var cancel = el('button', 'btn small', 'Cancel'); cancel.type = 'button';
+    var msg = el('span', 'meta'); msg.setAttribute('role', 'alert');
+    save.addEventListener('click', function () {
+      var pick = td.querySelector('input[type=radio]:checked').value;
+      var why = inp.value.trim();
+      if (pick === shown(r)) { msg.textContent = 'Pick another severity than the one shown.'; return; }
+      if (!why) { msg.textContent = 'Give the reason.'; inp.focus(); return; }
+      r.fixes.push({ to: pick, why: why, by: 'you', refs: refs.value() });
+      open = null; moved = r.id;
+      drawRows();
+      var place = sorted().indexOf(r) + 1;
+      $('say').textContent = r.name + ' is now ' + pick + ', corrected, at place ' + place + ' of ' + rows.length + '.';
+      backTo(r, 'fix');
+    });
+    cancel.addEventListener('click', function () { open = null; drawRows(); backTo(r, 'fix'); });
+    acts.appendChild(save); acts.appendChild(cancel); acts.appendChild(msg);
+    td.appendChild(acts);
+    tr.appendChild(td);
+    return tr;
+  }
+
+  function sayForm(r) {
+    var tr = el('tr', 'form');
+    tr.id = 'form-' + r.id;
+    var td = el('td');
+    td.colSpan = 6;
+    var box = feedbackBox('Your feedback on revision ' + r.rev + ' of the score of ' + r.name, function () {
+      r.said += 1; open = null; drawRows(); backTo(r, 'say');
+      $('say').textContent = 'Feedback saved on the score of ' + r.name + '.';
+      return '';
+    });
+    box.style.margin = '0'; box.style.border = '0'; box.style.padding = '0';
+    td.appendChild(box);
+    tr.appendChild(td);
+    return tr;
+  }
+
+  // ---- the questions: open gates that go to this person ----
+  var questions = [{ id: 'openssl', title: 'openssl: is "critical" right?', text: 'The run scored it critical, because gateway and billing run the affected version. Its check could not confirm that for billing.', answers: ['Approve', 'Send back'] }];
+  function drawQuestions() {
+    var box = $('questions');
+    box.textContent = '';
+    var left = questions.filter(function (q) { return !q.answer; }).length;
+    questions.forEach(function (q) {
+      var c = el('div', 'card');
+      c.appendChild(el('h3', '', q.title));
+      if (q.answer) {
+        c.appendChild(el('p', 'done', 'You answered: ' + q.answer + '. The answer is recorded against revision 2 of the score, and the run goes on.'));
+      } else {
+        c.appendChild(el('p', '', q.text));
+        c.appendChild(el('p', 'meta', 'A gate of the run from today 06:12 \u00b7 about revision 2 of the score'));
+        var acts = el('div', 'acts');
+        q.answers.forEach(function (ans, i) {
+          var b = el('button', 'btn small' + (i === 0 ? ' pri' : ''), ans); b.type = 'button';
+          b.addEventListener('click', function () {
+            q.answer = ans;
+            rows.forEach(function (r) { if (r.id === q.id) r.gate = false; });
+            drawQuestions(); drawRows();
+            $('say').textContent = 'Answer saved: ' + ans + '.';
+          });
+          acts.appendChild(b);
+        });
+        c.appendChild(acts);
+      }
+      box.appendChild(c);
+    });
+    $('qcount').textContent = left ? left + ' open' : 'none open';
+    $('navcount').textContent = left;
+    $('navcount').hidden = !left;
+  }
+
+  // ---- the live card: fetched again every 20 seconds, and never stored ----
+  var svc = [['gateway', 'ok', '38 ms'], ['billing', 'ok', '61 ms'], ['importer', 'slow', '940 ms'], ['search', 'ok', '45 ms']];
+  var age = 12, tick = 0;
+  function drawLive() {
+    var ul = $('svc');
+    ul.textContent = '';
+    svc.forEach(function (s) {
+      var li = el('li');
+      li.appendChild(el('b', '', s[0]));
+      li.appendChild(el('span', s[1] === 'ok' ? 'okk' : 'bad', (s[1] === 'ok' ? 'ok' : 'slow') + ' \u00b7 ' + s[2]));
+      ul.appendChild(li);
+    });
+    $('fetched').textContent = 'Fetched ' + age + ' seconds ago, from the monitoring system. Not stored.';
+  }
+  setInterval(function () {
+    age += 1;
+    if (age >= 20) { age = 0; tick += 1; svc[2][2] = (tick % 2 ? '1 210 ms' : '940 ms'); svc[0][2] = (tick % 2 ? '41 ms' : '38 ms'); }
+    drawLive();
+  }, 1000);
+
+  // The feedback icon in the corner of a card, and the box it opens.
+  function corner(card, id, label, intro, boxLabel, onSave) {
+    var old = $(id); if (old) { old.remove(); $(id + 'box').remove(); }
+    var b = iconButton(SETS[set].fb, label);
+    b.id = id; b.classList.add('corner'); b.setAttribute('aria-expanded', 'false');
+    var box = feedbackBox(boxLabel, onSave);
+    box.id = id + 'box'; box.hidden = true;
+    if (intro) box.insertBefore(el('p', '', intro), box.firstChild).style.margin = '0 0 8px';
+    b.addEventListener('click', function () { if (toggle(b, box)) box.querySelector('textarea').focus(); });
+    card.insertBefore(b, card.firstChild);
+    card.appendChild(box);
+  }
+  function drawCorners() {
+    corner($('livecard'), 'livefb', 'Give feedback on the live data source of this card',
+      'This card shows live data, which can change after you write. Your feedback goes to the live data source service health, revision 2, written by the advisory workflow.',
+      'What is wrong with the source?', function () { return 'Saved as feedback on revision 2 of the live data source.'; });
+    corner($('repcard'), 'repfb', 'Give feedback on this report', '',
+      'Your feedback on this revision', function () { return 'Saved as feedback on revision ' + (Number($('reprev').value) + 1) + '.'; });
+  }
+
+  // ---- the report: one artifact with three revisions ----
+  var reps = [
+    { by: 'the run of Monday', text: '3 advisories scored so far. All are moderate or low.' },
+    { by: 'the run of Wednesday', text: '6 advisories scored so far. 1 is important. One score was corrected by a person.' },
+    { by: 'the run of today', text: '8 advisories scored so far. 1 is critical and waits at a gate, 2 are important. One score was corrected by a person.' }
+  ];
+  var sel = $('reprev');
+  reps.forEach(function (r, i) { var o = el('option', '', (i + 1) + (i === reps.length - 1 ? ', the newest' : '')); o.value = i; sel.appendChild(o); });
+  function drawReport() {
+    var i = Number(sel.value);
+    $('repmeta').textContent = 'weekly summary \u00b7 revision ' + (i + 1) + ' of ' + reps.length + ' \u00b7 made by ' + reps[i].by + ' \u00b7 drawn by the template report';
+    $('repbody').textContent = reps[i].text;
+  }
+  sel.value = reps.length - 1;
+  sel.addEventListener('change', drawReport);
+
+  // ---- the layout of the view: an artifact with four revisions, reached through the menu ----
+  var lays = [
+    { by: 'the advisory workflow', what: 'The advisories alone.', left: ['p-advisories'], right: [] },
+    { by: 'the advisory workflow', what: 'Adds the questions above the advisories.', left: ['p-questions', 'p-advisories'], right: [] },
+    { by: 'a person', what: 'Adds the report, to the right.', left: ['p-questions', 'p-advisories'], right: ['p-report'] },
+    { by: 'the advisory workflow', what: 'Adds the live card of service health.', left: ['p-questions', 'p-advisories'], right: ['p-live', 'p-report'] }
+  ];
+  var lay = lays.length - 1;
+  function drawLayout() {
+    ['p-questions', 'p-advisories', 'p-live', 'p-report'].forEach(function (id) { $(id).hidden = true; });
+    lays[lay].left.forEach(function (id) { $('left').appendChild($(id)); $(id).hidden = false; });
+    lays[lay].right.forEach(function (id) { $('right').appendChild($(id)); $(id).hidden = false; });
+    $('right').hidden = !lays[lay].right.length;
+    $('laysay').hidden = lay === lays.length - 1;
+    $('laysay').textContent = 'You look at revision ' + (lay + 1) + ' of the layout, made by ' + lays[lay].by + '. Revision ' + lays.length + ' is the newest.';
+    var pop = $('morepop');
+    pop.textContent = '';
+    pop.appendChild(el('h3', '', 'History of the layout'));
+    lays.forEach(function (l, i) {
+      var b = el('button', '', 'Revision ' + (i + 1) + (i === lays.length - 1 ? ', the newest' : '')); b.type = 'button';
+      b.setAttribute('aria-current', i === lay ? 'true' : 'false');
+      b.appendChild(el('small', '', l.what + ' Made by ' + l.by + '.'));
+      b.addEventListener('click', function () { lay = i; drawLayout(); closePop(); $('morebtn').focus(); });
+      pop.appendChild(b);
+    });
+  }
+  function closePop() { $('morepop').hidden = true; $('morebtn').setAttribute('aria-expanded', 'false'); }
+  $('morebtn').innerHTML = svg('dots');
+  $('morebtn').addEventListener('click', function () { toggle($('morebtn'), $('morepop')); });
+  $('morepop').addEventListener('keydown', function (e) { if (e.key === 'Escape') { closePop(); $('morebtn').focus(); } });
+
+  function drawAll() {
+    Array.prototype.forEach.call($('sets').children, function (b) { b.setAttribute('aria-pressed', b.dataset.set === set ? 'true' : 'false'); });
+    drawRows(); drawCorners();
+  }
+  drawAll(); drawQuestions(); drawLive(); drawReport(); drawLayout();
+})();
+</script>
+</body>
+</html>

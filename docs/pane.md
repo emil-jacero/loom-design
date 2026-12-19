@@ -2,13 +2,13 @@
 
 This document says what the Pane shows, how a card gets into a panel, and how the agents of a workflow shape what is shown. The picture of this part is in [the Pane diagram](../diagrams/components/pane.png), and the picture of the whole system is in [the architecture diagram](../diagrams/platform-architecture.png).
 
-The words are in the [glossary](../GLOSSARY.md). What an artifact is, and what live data is, is in [artifacts](artifacts.md).
+A mock of one view is in [mocks/pane-advisories](../mocks/pane-advisories/). The words are in the [glossary](../GLOSSARY.md). What an artifact is, and what live data is, is in [artifacts](artifacts.md).
 
 ## What the Pane shows
 
 The Pane is the screen of the Integration Platform. It shows views.
 
-- **A view** is an arrangement of panels for one purpose.
+- **A view** is an arrangement of panels for one purpose. Its layout is an artifact with revisions. Going back to an earlier layout is rarely needed, so the Pane keeps the history of a layout behind a menu.
 - **A panel** is a group of cards that one rule chose.
 - **A card** shows one revision of an artifact, or live data. A question at a gate is a card too.
 
@@ -45,6 +45,18 @@ An artifact of a kind with declared fields has a fixed form, so that the engine 
 When a person corrects a value, the row shows the corrected value, marks it as corrected, and the panel sorts by it. A person who corrects "moderate" to "important" sees the row move up at once.
 
 The artifact itself does not change. The correction is feedback, and the engine keeps it as it was given. Later the feedback improves the workflow, so that the next advisory of that sort is scored right the first time.
+
+Nothing else on the row changes. The other fields still show what the artifact says, and the reason of the person stands under the corrected value.
+
+A gate comes first. While a run waits at a gate about an artifact, its row offers the gate and no correction, so a person speaks in one place.
+
+## Feedback
+
+A person gives feedback on any artifact that a workflow produced: a comment, or a correction of a declared field.
+
+- **Feedback can point to what backs it up.** A person can add an artifact or an outside link to a reason, so that the reason carries its context.
+- **Feedback stays quiet on the screen.** A card and a row offer it through a small icon, not through a button with words.
+- **A live card takes no feedback.** Its icon gives feedback on its live data source.
 
 ## The Pane framework
 
@@ -88,4 +100,6 @@ The full list of what the Integration Platform asks of the engine is in [the wal
 - **Layout and view template.** Is the layout of a view the same thing as the template of a view?
 - **The building blocks.** Which building blocks does the Pane framework have? This is a subject on [the research list](../research/topics.md).
 - **How an item leaves a panel.** An advisory that the team has dealt with should leave the list. Does a person write a new revision, or does a later run decide?
+- **Order inside one value.** Several advisories have the same severity. A rule needs a second thing to sort by.
+- **A link in feedback.** An outside link can show something else tomorrow. Does Loom keep a capture of what the link showed when the feedback was given?
 - **Who may see what.** May a rule choose artifacts of any workflow in the project, and who may open which view?
