@@ -75,6 +75,8 @@
 .doc pre { margin: 0 0 18px; padding: 14px 16px; border: 1px solid var(--box-line); border-radius: 10px; background: var(--surface); overflow-x: auto; }
 .doc pre code { padding: 0; background: none; }
 .doc pre.mermaid { text-align: center; }
+.doc blockquote { margin: 0 0 18px; padding: 4px 18px; border-left: 3px solid var(--accent); color: var(--ink-2); }
+.doc blockquote p:last-child { margin-bottom: 0; }
 .doc .tablebox { margin: 0 0 20px; overflow-x: auto; }
 .doc table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.45; }
 .doc th { text-align: left; padding: 9px 12px; border-bottom: 2px solid var(--box-line); font-weight: 600; white-space: nowrap; }
