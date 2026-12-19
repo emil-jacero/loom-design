@@ -97,7 +97,7 @@ All rows are read once, from [wasi.dev](https://wasi.dev/languages) and the page
 | Rust | Yes, target `wasm32-wasip2`, since Rust 1.82 | Yes | The best supported. |
 | Go | Not with the Go toolchain ([issue 65333](https://github.com/golang/go/issues/65333) is open). TinyGo can. | Yes, `GOOS=wasip1` | |
 | JavaScript | Yes, with ComponentizeJS, which calls itself "an experimental project". The engine inside is about 8 MB. | Yes, with Javy (from 869 KB) or the Extism kit | [ComponentizeJS](https://github.com/bytecodealliance/ComponentizeJS), [Javy](https://github.com/bytecodealliance/javy) |
-| Python | Yes, with componentize-py | Yes, with the Extism kit | The size of a Python module is **not settled**. One report outside the project says about 17 MB. |
+| Python | Yes, with componentize-py | Yes, with the Extism kit | With the Extism kit, the test module in Python was 10.6 MB, and in JavaScript 2.4 MB ([Extism in depth](extism.md), measured). The size with componentize-py is **not settled**. One report outside the project says about 17 MB. |
 
 The sizes of Rust and Go modules have no first-party source: **not settled**.
 
@@ -171,7 +171,7 @@ These are the conclusions of the note. They are not decisions.
 
 ## What to try next
 
-1. Build and run the same module in JavaScript and in Python, with the Extism kits, to see the size and the start time of a module with a language engine inside.
+1. Done on 2026-12-20: the same module in JavaScript and in Python, with the Extism kits. The results are in [Extism in depth](extism.md).
 2. Build a module inside a Dagger container, to see what the build costs a run.
 3. Run the fetch against a real API over the internet.
 
