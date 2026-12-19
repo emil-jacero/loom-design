@@ -1,207 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loom design</title>
-<meta name="description" content="The high-level design of Loom: the architecture, the mocks and the documents.">
-<script>
-// The site once opened on the diagram page. An old link such as /#engine still leads to its diagram.
-(function () {
-  var keys = {{KEYS}};
-  var key = location.hash.slice(1);
-  if (keys.indexOf(key) >= 0) location.replace('diagrams/platform-architecture.html#' + key);
-})();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<!-- The front page of the Loom design site. site/build.py fills the marks in double braces.
-     The first style block is the one of the diagram page, so both pages keep one look. -->
-<style>{{DIAGRAM_CSS}}</style>
-<style>
-/* The front page: a header, the door to the architecture, the mocks and the documents. */
-.site { position: sticky; top: 0; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 10px 32px; background: var(--ground); border-bottom: 1px solid var(--box-line); }
-.site .brand { display: inline-flex; align-items: center; gap: 10px; margin-right: 10px; font-size: 18px; font-weight: 600; color: var(--ink); text-decoration: none; }
-.site .brand i { width: 28px; height: 28px; border-radius: 8px; background: var(--en); display: inline-grid; place-items: center; }
-.site .brand svg { width: 18px; height: 18px; fill: none; stroke: var(--ground); stroke-width: 2; stroke-linecap: round; }
-.site nav { display: flex; flex-wrap: wrap; gap: 4px; }
-.site nav a { padding: 7px 12px; border-radius: 8px; color: var(--ink-2); font-size: 15px; font-weight: 500; text-decoration: none; }
-.site nav a:hover { background: var(--surface); color: var(--ink); }
-.site a:focus-visible, .wrap a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 32px 56px; }
-
-.door { display: grid; grid-template-columns: minmax(300px, 5fr) 8fr; gap: 40px; align-items: center; }
-.lead h1 { margin: 0 0 8px; font-size: 38px; font-weight: 600; letter-spacing: -0.015em; }
-.lead p { margin: 0; max-width: 64ch; font-size: 18px; color: var(--ink-2); text-wrap: pretty; }
-.acts3 { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--box-line); background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
-.cta:hover { border-color: var(--accent); }
-.cta.pri { background: var(--en); border-color: var(--en); color: var(--ground); }
-
-/* The small copy of the overview diagram. It is one link as a whole, and it is drawn, not a picture,
-   so it follows the diagram and the light and dark switch by itself. */
-.bigpic { display: block; position: relative; padding: 14px; border: 1px solid var(--box-line); border-radius: 14px; overflow: hidden; background: var(--ground); box-shadow: var(--shadow); color: inherit; text-decoration: none; }
-.bigpic:hover { border-color: var(--accent); }
-.bigpic .page { max-width: none; margin: 0; padding: 0; pointer-events: none; }
-.bigpic .scroll { overflow: hidden; }
-.bigpic .open { position: absolute; right: 14px; bottom: 14px; padding: 8px 14px; border-radius: 9px; background: var(--surface); border: 1px solid var(--box-line); color: var(--ink); font-weight: 600; font-size: 15px; }
-
-.sec { margin-top: 56px; scroll-margin-top: 70px; }
-.sec > h2 { margin: 0 0 4px; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
-.sec > p { margin: 0 0 18px; max-width: 70ch; color: var(--ink-2); }
-.chips2 { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.chips2 a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--box-line); background: var(--surface); color: var(--ink); font-weight: 500; text-decoration: none; box-shadow: var(--shadow); }
-.chips2 a:hover { border-color: var(--c); }
-.chips2 a::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
-.tile { display: flex; flex-direction: column; border: 1px solid var(--box-line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; overflow: hidden; }
-.tile:hover { border-color: var(--accent); }
-.tile .shot2 { display: block; aspect-ratio: 16 / 10; background: var(--ground); border-bottom: 1px solid var(--box-line); overflow: hidden; }
-.tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-.tile div { padding: 14px 18px 16px; }
-.tile h3 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
-.tile p { margin: 0; color: var(--ink-2); font-size: 15px; }
-.tile .go { display: inline-block; margin-top: 10px; color: var(--accent); font-weight: 600; font-size: 15px; }
-.docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 28px; margin: 0; padding: 0; list-style: none; }
-.docs a { display: block; padding: 12px 0; border-top: 1px solid var(--box-line); color: var(--ink); text-decoration: none; }
-.docs a:hover b { text-decoration: underline; }
-.docs b { display: block; font-weight: 600; color: var(--accent); }
-.docs span { color: var(--ink-2); font-size: 15px; }
-.foot2 { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--box-line); color: var(--muted); font-size: 14px; }
-.foot2 a { color: var(--ink-2); }
-
-.dark-only { display: none !important; }
-:root[data-theme="dark"] .dark-only { display: block !important; }
-:root[data-theme="dark"] .light-only { display: none !important; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .dark-only { display: block !important; }
-  :root:not([data-theme="light"]) .light-only { display: none !important; }
-}
-@media (max-width: 900px) {
-  .door { grid-template-columns: 1fr; }
-  .site, .wrap { padding-left: 16px; padding-right: 16px; }
-  .lead h1 { font-size: 30px; }
-}
-</style>
-</head>
-<body>
-<header class="site">
-  <a class="brand" href="./"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16M3 9h18M3 15h18"/></svg></i>Loom design</a>
-  <nav aria-label="Site">
-    <a href="diagrams/platform-architecture.html">Architecture</a>
-    <a href="#mocks">Mocks</a>
-    <a href="#documents">Documents</a>
-    <a href="{{REPO}}">GitHub</a>
-  </nav>
-</header>
-{{MARKERS}}
-<main class="wrap">
-  <section class="door">
-    <div class="lead">
-      <h1>Loom</h1>
-      <p>Loom runs routine work as workflows: code decides the order of the steps, models do the work of a step, and people answer at gates. This is the design of Loom as a whole.</p>
-      <div class="acts3">
-        <a class="cta pri" href="diagrams/platform-architecture.html">See the architecture</a>
-        <a class="cta" href="#mocks">Try a mock</a>
-      </div>
+<!-- The body of the front page. site/build.py puts it between the header and the footer,
+     and fills the marks in double braces. -->
+<section class="door">
+  <div class="lead">
+    <h1>Loom</h1>
+    <p>Loom runs routine work as workflows: code decides the order of the steps, models do the work of a step, and people answer at gates. This is the design of Loom as a whole.</p>
+    <div class="acts3">
+      <a class="cta pri" href="diagrams/platform-architecture.html">See the architecture</a>
+      <a class="cta" href="mocks/">Try a mock</a>
     </div>
-    <a class="bigpic" href="diagrams/platform-architecture.html" aria-label="Open the architecture diagrams">
-      <div class="page" data-w="{{W}}" data-h="{{H}}" style="--sw:{{W}};--sh:{{H}}" aria-hidden="true">
-        {{OVERVIEW}}
-      </div>
-      <span class="open">Open the diagrams</span>
-    </a>
-  </section>
+  </div>
+  <a class="bigpic" href="diagrams/platform-architecture.html" aria-label="Open the architecture diagrams">
+    <div class="page" data-w="{{W}}" data-h="{{H}}" style="--sw:{{W}};--sh:{{H}}" aria-hidden="true">
+      {{OVERVIEW}}
+    </div>
+    <span class="open">Open the diagrams</span>
+  </a>
+</section>
 
-  <section class="sec" id="parts">
-    <h2>Each part in detail</h2>
-    <p>One diagram for each part of the architecture.</p>
-    <!-- One line for each tab of the diagram page. -->
-    <ul class="chips2">
-      <li><a style="--c:var(--en)" href="diagrams/platform-architecture.html#engine">Engine</a></li>
-      <li><a style="--c:var(--en)" href="diagrams/platform-architecture.html#artifacts">Artifacts</a></li>
-      <li><a style="--c:var(--loop-line)" href="diagrams/platform-architecture.html#feedback-loop">Feedback loop</a></li>
-      <li><a style="--c:var(--en)" href="diagrams/platform-architecture.html#gateway-and-secrets">Gateway and secrets</a></li>
-      <li><a style="--c:var(--lb)" href="diagrams/platform-architecture.html#lab">Lab</a></li>
-      <li><a style="--c:var(--ip)" href="diagrams/platform-architecture.html#platform-service">Platform service</a></li>
-      <li><a style="--c:var(--ip)" href="diagrams/platform-architecture.html#automation">Automation and triggers</a></li>
-      <li><a style="--c:var(--ip)" href="diagrams/platform-architecture.html#live-data-sources">Live data sources</a></li>
-      <li><a style="--c:var(--ip)" href="diagrams/platform-architecture.html#pane">Pane</a></li>
-    </ul>
-  </section>
-
-  <section class="sec" id="mocks">
+<nav class="doors" aria-label="The parts of this site">
+  <a style="--c:var(--en)" href="diagrams/platform-architecture.html">
+    <h2>Architecture</h2>
+    <p>The overview, and one diagram for each of the {{PARTS}} parts.</p>
+    <span>Open the diagrams</span>
+  </a>
+  <a style="--c:var(--ip)" href="mocks/">
     <h2>Mocks</h2>
     <p>Screens you can click through. They test the design on a real screen, with invented data.</p>
-    <div class="cards">
-    {{MOCKS}}
-    </div>
-  </section>
-
-  <section class="sec" id="documents">
+    <span>See the mocks</span>
+  </a>
+  <a style="--c:var(--lb)" href="documents/">
     <h2>Documents</h2>
-    <p>The design in words. Each opens on GitHub.</p>
-    <!-- One line for each document. -->
-    <ul class="docs">
-      <li><a href="{{REPO}}/blob/main/docs/walkthrough-advisories.md"><b>Walk-through: security advisories</b><span>One real case, followed through every part of the design.</span></a></li>
-      <li><a href="{{REPO}}/blob/main/docs/artifacts.md"><b>Artifacts</b><span>What an artifact is, and what is not one.</span></a></li>
-      <li><a href="{{REPO}}/blob/main/docs/automation.md"><b>Automation and triggers</b><span>How a run starts without a person starting it.</span></a></li>
-      <li><a href="{{REPO}}/blob/main/docs/platform-service.md"><b>Platform service</b><span>The one part that is always on.</span></a></li>
-      <li><a href="{{REPO}}/blob/main/docs/pane.md"><b>The Pane</b><span>What the screen shows, and how agents shape it.</span></a></li>
-      <li><a href="{{REPO}}/blob/main/docs/engine-needs.md"><b>What the platform asks of the engine</b><span>One list, held against the roadmap of the engine.</span></a></li>
-      <li><a href="{{REPO}}/blob/main/GLOSSARY.md"><b>Glossary</b><span>The words of the design, each with one meaning.</span></a></li>
-      <li><a href="{{REPO}}/blob/main/research/topics.md"><b>Research list</b><span>What to find out before it is designed.</span></a></li>
-    </ul>
-  </section>
-
-  <p class="foot2">Loom is built in the open. The engine is at <a href="https://github.com/emil-jacero/loom-engine">loom-engine</a>, and this design at <a href="{{REPO}}">loom-design</a>.</p>
-</main>
-
-<script>
-// The light and dark switch. The choice is kept, and the diagram page reads the same one.
-(function () {
-  var root = document.documentElement;
-  var forced = (location.search.match(/theme=(light|dark)/) || [])[1];
-  var saved = forced;
-  try { saved = forced || localStorage.getItem('loom-theme'); } catch (e) {}
-  if (saved) root.dataset.theme = saved;
-  var btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'theme-switch';
-  function dark() { var t = root.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
-  function label() {
-    btn.textContent = dark() ? 'Light' : 'Dark';
-    btn.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode');
-  }
-  btn.addEventListener('click', function () {
-    var next = dark() ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('loom-theme', next); } catch (e) {}
-    label();
-  });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
-  label();
-  document.querySelector('.site').appendChild(btn);
-})();
-
-// The icons of the diagram, taken from the diagram page.
-{{ICONS}}
-
-// The small copy of the overview is scaled to the width it gets.
-(function () {
-  var page = document.querySelector('.bigpic .page');
-  var scroll = page.querySelector('.scroll'), fit = page.querySelector('.fit');
-  var w = Number(page.dataset.w), h = Number(page.dataset.h);
-  function size() {
-    var s = scroll.clientWidth / w;
-    fit.style.transform = 'scale(' + s + ')';
-    fit.style.marginBottom = (h * (s - 1)) + 'px';
-    fit.style.marginRight = (w * (s - 1)) + 'px';
-  }
-  addEventListener('resize', size);
-  size();
-})();
-</script>
-</body>
-</html>
+    <p>The design in words: {{DOCS}} documents, the glossary and the research notes.</p>
+    <span>Read the documents</span>
+  </a>
+</nav>

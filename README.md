@@ -12,18 +12,27 @@ The design of the engine itself stays in [loom-engine](https://github.com/emil-j
 | `research/` | Research notes: what was found about a subject, and what to find out and try before it is designed. `topics.md` is the running list of subjects to look into. |
 | `diagrams/` | Diagrams. `platform-architecture.html` holds all of them in one page: the overview, and one diagram for each part behind the tabs at the top. A click on a part in the overview opens its diagram. The exported pictures are `platform-architecture.png` and the files in `components/`. |
 | `mocks/` | Mock sites and screens. Each mock has a folder of its own, with an `index.html`. A file `card.json` beside it gives the mock its card on the front page of the site. |
-| `site/` | The front page of the site, and the script that builds the site. |
+| `site/` | The front page and the styles of the site, and the script that builds the site. |
 
 The words of the design are defined in [GLOSSARY.md](GLOSSARY.md). The words of the engine stay in the glossary of loom-engine.
 
 ## The site
 
-The design is published at [emil-jacero.github.io/loom-design](https://emil-jacero.github.io/loom-design/): a front page, the diagram page and the mocks. Each change on `main` to `site/`, `diagrams/` or `mocks/` publishes it again.
+The design is published at [emil-jacero.github.io/loom-design](https://emil-jacero.github.io/loom-design/). It has a front page and three parts, each with a page of its own: the architecture, the mocks and the documents. Each change on `main` to what the site shows publishes it again.
 
-To build the site on your own computer, run `python3 site/build.py _site` and open `_site/index.html`. The script needs only Python.
+To build the site on your own computer:
 
-- **A new mock** is a new folder in `mocks/`. It gets its card on the front page by itself.
-- **A new document or a new diagram tab** needs one new line in `site/front.html`.
+```
+python3 -m venv .venv
+.venv/bin/pip install -r site/requirements.txt
+.venv/bin/python site/build.py _site
+```
+
+Then serve the folder, for example with `python3 -m http.server --directory _site`, and open the address it prints.
+
+- **A new document** is a new markdown file in `docs/` or `research/`. It gets its page and its line in the list by itself. A link between two documents is written for the repo, and the build turns it into a link on the site.
+- **A new mock** is a new folder in `mocks/`. It gets its card by itself.
+- **A new diagram tab** needs no change to the site.
 
 ## Rules
 

@@ -1,5 +1,5 @@
 # Publish the Loom design site to GitHub Pages.
-# site/build.py builds it: the front page, the diagram page and every mock in mocks/.
+# site/build.py builds it: the front page, the diagram page, every mock in mocks/, and a page for each document.
 name: Pages
 
 on:
@@ -9,6 +9,9 @@ on:
       - "site/**"
       - "diagrams/**"
       - "mocks/**"
+      - "docs/**"
+      - "research/**"
+      - "GLOSSARY.md"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -28,7 +31,10 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
       - name: Build the site
-        run: python3 site/build.py _site
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet -r site/requirements.txt
+          .venv/bin/python site/build.py _site
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
