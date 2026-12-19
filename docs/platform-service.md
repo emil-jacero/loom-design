@@ -33,6 +33,8 @@ What it needs from the engine is listed in [what the Integration Platform asks o
 ## Open questions
 
 - **Plain Go or Dagger.** A check by a trigger and a fetch by a live data source are not steps of a run. Are they built in plain Go inside the Platform service, or as Dagger calls? With Dagger, everything must be turned into Dagger modules and run on a hosted Dagger engine, which probably costs more. With plain Go, something that a workflow wrote runs outside the sandbox and around the gateway. This is a subject on [the research list](../research/topics.md).
+- **WebAssembly.** A third way to run what a workflow wrote. A WebAssembly module can reach nothing unless the program that runs it offers it. The Platform service could then run a check or a fetch inside itself, and offer the module one way out: a call through the gateway. The module starts fast, and its bytes never change, so it can be kept as an artifact. A run would build the module, and the Platform service would only run it. This is a subject on the research list.
+- **Rust or Go.** The kernel of the engine is written in Go. Is the Platform service written in Go too, or in Rust? The choice of a WebAssembly runtime bears on it, and so does the question of one person working alone. This is a subject on the research list too.
 - **Where an automation is kept.** It can be an artifact with revisions that the engine keeps, or a record of the Platform service. This is a subject on the research list too.
 - **One person working alone.** Is the Platform service a part of the same program as the engine, or a program of its own?
 - **Events that wait.** When the budget is used up or the engine is down, events must wait. For how long, and what happens to a scheduled time that was missed?
