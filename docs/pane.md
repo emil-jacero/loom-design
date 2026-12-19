@@ -52,10 +52,12 @@ A gate comes first. While a run waits at a gate about an artifact, its row offer
 
 ## Feedback
 
-A person gives feedback on any artifact that a workflow produced: a comment, or a correction of a declared field.
+A person gives feedback on any artifact that a workflow produced.
 
-- **Feedback can point to what backs it up.** A person can add an artifact or an outside link to a reason, so that the reason carries its context.
-- **Feedback stays quiet on the screen.** A card and a row offer it through a small icon, not through a button with words.
+- **A template names the feedback that its cards take.** The template of the list of advisories names one: a correction of the severity, with a reason. A correction is one sort of feedback, not a second thing beside it.
+- **One control on a card.** A card offers the feedback that its template names. When the template names none, the card offers plain feedback: a comment in words.
+- **Feedback stays quiet on the screen.** The control is a small icon, not a button with words.
+- **Feedback can point to what backs it up.** A person writes it into the message, and the platform finds it there. A pasted link is found as it is. An artifact is named with `#` and its name, or by the link to it.
 - **A live card takes no feedback.** Its icon gives feedback on its live data source.
 
 ## The Pane framework
@@ -68,7 +70,7 @@ The platform offers the Pane framework to the agents of a workflow as tools, the
 
 A template is a narrower version of the Pane framework that serves one purpose. An example is "the list of all advisories from the advisory workflow".
 
-- **For a card, a panel or a view.** The template of a panel holds its rule and says how its rows are drawn.
+- **For a card, a panel or a view.** The template of a panel holds its rule and says how its rows are drawn. It also names the feedback that its cards take.
 - **A workflow creates and maintains its templates,** through the view tools.
 - **A template is an artifact,** with revisions. A person approves it at a gate before a view can use it.
 
@@ -101,5 +103,7 @@ The full list of what the Integration Platform asks of the engine is in [the wal
 - **The building blocks.** Which building blocks does the Pane framework have? This is a subject on [the research list](../research/topics.md).
 - **How an item leaves a panel.** An advisory that the team has dealt with should leave the list. Does a person write a new revision, or does a later run decide?
 - **Order inside one value.** Several advisories have the same severity. A rule needs a second thing to sort by.
+- **Which revision a message points to.** When a message names an artifact, does it point to the revision that was newest at that moment?
+- **More than one sort of feedback.** Can a template name more than one, and does a card then still show one control?
 - **A link in feedback.** An outside link can show something else tomorrow. Does Loom keep a capture of what the link showed when the feedback was given?
 - **Who may see what.** May a rule choose artifacts of any workflow in the project, and who may open which view?
