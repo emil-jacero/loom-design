@@ -72,6 +72,8 @@ The host defines one function, for example "call out", and hands it to the modul
 
 ## Extism, a ready-made layer for plugins
 
+The note [Extism in depth](extism.md) goes further, with an experiment.
+
 [Extism](https://github.com/extism/extism) is a framework for exactly this shape: a host program that runs small plugins. It says it offers "secure & host-controlled HTTP without WASI, runtime limiters & timers" (README, checked). It takes the own way: its plugins call a function of the host named `http_request`.
 
 - **In Go it runs on wazero** ([Go SDK](https://github.com/extism/go-sdk), checked). **In Rust it runs on Wasmtime**, version 50.0.4, with the older WASI 0.1 only ([Cargo.toml](https://github.com/extism/extism/blob/main/runtime/Cargo.toml), checked).
