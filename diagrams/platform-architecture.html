@@ -408,7 +408,7 @@ h2 .ic svg { width: 26px; height: 26px; }
               </div>
             </div>
             <div class="tools">
-              <p><b>View tools.</b> An agent fills and arranges cards. It can write a new template, which a person approves before use.</p>
+              <p><b>View tools.</b> An agent creates and maintains templates with them. A person approves a template before use.</p>
             </div>
           </a>
           <div class="b box people" style="--x:1540;--y:240;--w:320;--h:200">
@@ -1411,14 +1411,14 @@ h2 .ic svg { width: 26px; height: 26px; }
           </div>
           <div class="b box" style="--x:1420;--y:260;--w:380;--h:150">
             <h3>Agents, through view tools</h3>
-            <p>A step of a workflow fills a card with data, and arranges cards and panels in a view.</p>
+            <p>An agent creates and maintains templates and arranges panels. It never places a card: the rule of a panel chooses.</p>
           </div>
           <section class="b zone sub" style="--x:1420;--y:470;--w:380;--h:330">
             <h2>A new template</h2>
           </section>
           <div class="b box" style="--x:1440;--y:528;--w:340;--h:100">
             <h3><span class="num">1</span>A workflow writes it</h3>
-            <p>A description made from the platform's building blocks. No code.</p>
+            <p>A narrower version of the Pane framework, for one purpose. No code.</p>
           </div>
           <div class="b box" style="--x:1440;--y:640;--w:340;--h:70">
             <h3><span class="num">2</span>A person approves it</h3>
@@ -1429,7 +1429,7 @@ h2 .ic svg { width: 26px; height: 26px; }
             <p>It is an artifact, with revisions.</p>
           </div>
 
-          <svg class="wires" viewBox="0 0 1860 840" role="img" aria-label="Arrows: Artifacts to Pane (revisions); Open gates to Pane (questions); Templates and layouts to Pane (how to draw); Pane to Feedback store (answers); Live data sources to Pane (live data); Pane to People (views, questions); People to Pane (answers, feedback); Agents, through view tools to Pane (fill and arrange); Agents, through view tools to A new template (writes); A new template to Pane (new template).">
+          <svg class="wires" viewBox="0 0 1860 840" role="img" aria-label="Arrows: Artifacts to Pane (revisions); Open gates to Pane (questions); Templates and layouts to Pane (how to draw); Pane to Feedback store (answers); Live data sources to Pane (live data); Pane to People (views, questions); People to Pane (answers, feedback); Agents, through view tools to Pane (arrange panels); Agents, through view tools to A new template (writes); A new template to Pane (new template).">
             <path d="M340 145 L480 145" marker-end="url(#ah)"/>
             <text x="410" y="137" text-anchor="middle">revisions</text>
             <path d="M340 270 L480 270" marker-end="url(#ah)"/>
@@ -1446,7 +1446,7 @@ h2 .ic svg { width: 26px; height: 26px; }
             <path class="lp" d="M1420 175 L1300 175" marker-end="url(#ah-lp)"/>
             <text class="lp" x="1360" y="167" text-anchor="middle">answers, feedback</text>
             <path d="M1420 335 L1300 335" marker-end="url(#ah)"/>
-            <text x="1360" y="327" text-anchor="middle">fill and arrange</text>
+            <text x="1360" y="327" text-anchor="middle">arrange panels</text>
             <path d="M1610 410 L1610 470" marker-end="url(#ah)"/>
             <text x="1621" y="444">writes</text>
             <path d="M1420 757 L1300 757" marker-end="url(#ah)"/>
@@ -1455,7 +1455,7 @@ h2 .ic svg { width: 26px; height: 26px; }
           </div>
         </div>
       </div>
-      <figcaption>A card draws one revision of an artifact, or live data. A workflow fills and arranges cards, and can write a new template, but never code that runs on this screen: people answer gates here, so what it draws must come from parts that a person has checked.</figcaption>
+      <figcaption>A card draws one revision of an artifact, or live data. The rule of a panel chooses its cards, by the kind of an artifact and the fields its workflow declares. A workflow creates and maintains templates, but never code that runs on this screen: people answer gates here, so what it draws must come from parts that a person has checked.</figcaption>
     </figure>
   </section>
 </main>

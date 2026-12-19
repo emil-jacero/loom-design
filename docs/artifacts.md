@@ -49,11 +49,7 @@ One limit follows. When a person answers a question at a gate, the answer is rec
 
 ## Templates
 
-A card on the Pane is drawn by a template, such as a report, a table or a question. The platform ships a set of templates. A workflow fills cards with data and arranges them in views.
-
-A workflow can also write a new template. A template is a description made from the platform's own building blocks, and it holds no code of its own. It is an artifact, and a person approves it at a gate before any view can use it.
-
-A workflow never writes interface code that runs on the Pane. People answer gates on the Pane, so what it draws must come from parts that a person has checked.
+A card, a panel and a view are drawn by a template. A template is an artifact: a workflow creates and maintains it, and a person approves it at a gate before a view can use it. It holds no code. What a template is, and how a workflow writes one, is in [the Pane](pane.md).
 
 ## Open questions
 
@@ -63,5 +59,3 @@ A workflow never writes interface code that runs on the Pane. People answer gate
 - Who may see which live data source, and what does a live card show when its live data source is down?
 - How is an effect outside Loom recorded, such as a sent message or an opened pull request?
 - What stays of an artifact when its bytes must be deleted?
-- Which building blocks does a template have?
-- Do panels and views have templates too, as cards do?

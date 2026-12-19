@@ -134,7 +134,7 @@ A week later the team upgrades a service, so an old score is out of date. Or the
 | 7 | Nothing changes the state of an item after its run has ended. | Step 4 | Small |
 | 8 | The Pane has no rule for showing a corrected value. | Step 5 | Small |
 
-Hole 1 is the part that the engine's own design calls `loom-platform`: the service that holds automations and triggers and runs the engine for many projects. After this walk-through it got a name and a place: the [Platform service](platform-service.md), a part of the Integration Platform. Holes 3 to 6 are open questions in its document.
+Hole 1 is the part that the engine's own design calls `loom-platform`: the service that holds automations and triggers and runs the engine for many projects. After this walk-through it got a name and a place: the [Platform service](platform-service.md), a part of the Integration Platform. Holes 3 to 6 are open questions in its document. Holes 2 and 8 are closed in [the Pane](pane.md): a panel is the card over a set of artifacts, its rule chooses by kind and by declared fields, and a row shows the corrected value.
 
 The feedback loop, gates, recall and the rule on captures all held. So did the decision to keep triggers and live data sources apart: the case needs both, and they never met.
 

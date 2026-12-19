@@ -55,7 +55,7 @@ An arrangement of panels for one purpose.
 _Avoid_: Page, dashboard, screen
 
 **Panel**:
-A group of cards that one rule chose.
+A group of cards that one rule chose. The rule chooses and sorts artifacts by their kind, by facts about them, and by the fields that their workflow declares.
 _Avoid_: Section, widget, list
 
 **Card**:
@@ -66,8 +66,16 @@ _Avoid_: Tile, widget
 A card that shows live data. It is marked as live, and it takes no feedback.
 _Avoid_: Widget, stream card
 
+**Pane framework**:
+The building blocks and rules for views, panels and cards: how they are written, arranged, changed and read. The platform owns it.
+_Avoid_: Framework, design system, component library
+
+**View tools**:
+The tools through which an agent of a workflow uses the Pane framework. With them it creates and maintains templates and arranges the panels of a view.
+_Avoid_: Pane tools, UI tools
+
 **Template**:
-A description of how a card is drawn, made from the building blocks of the platform. A template is an artifact, and a person approves it before a view can use it.
+A narrower version of the Pane framework that serves one purpose, for a card, a panel or a view. A workflow creates and maintains it. It is an artifact, and a person approves it before a view can use it.
 _Avoid_: Card kind, card type, component
 
 **Layout**:
@@ -101,6 +109,10 @@ _Avoid_: File, output, document
 **Revision**:
 One state of an artifact. It never changes, and it records who made it and why.
 _Avoid_: Version, snapshot
+
+**Kind**:
+What sort of thing an artifact is, such as the score of an advisory. A step says the kind when it writes the artifact, and the workflow declares the fields of that kind.
+_Avoid_: Type, class, schema
 
 **Capture**:
 A copy of outside data as it was at one moment, kept as an artifact when a run read it.
