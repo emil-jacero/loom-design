@@ -16,6 +16,16 @@ It is based on [Plannotator](https://github.com/backnotprop/plannotator). It is 
 
 This is the main principle. The harness stands between the model and the person.
 
+The picture shows who talks to whom.
+
+```mermaid
+flowchart LR
+    P["Person"] <-->|"questions, reviews, feedback"| H["Harness"]
+    H <-->|"short calls of tools, and a small, chosen context"| M["Model"]
+    H --- J[("Journal, artifacts, checklist")]
+    H --- R[("Repos")]
+```
+
 - **The harness writes what it can.** It makes messages, diagrams and reviews from short calls of the model. The model writes fewer words, and it reads fewer.
 - **The tools are made for this.** Each tool asks the model for as little as it can.
 - **The harness keeps the model on the path.** A workflow has a main path, and the harness leads the model along it.
@@ -34,6 +44,16 @@ The Software Factory takes the idea of the note from Idea to Code. A note is a c
 
 The Software Factory improves in two ways. Both come from the design of Idea to Code, which starts from three problems. An agent forgets what a person said in an earlier thread. An agent does not know what a person wants, and fills the gap with a guess. And an agent can break a rule that it knows. So what a person decides must be kept, turned into something that the next agent reads, and checked.
 
+The picture shows the two ways, and where they lead.
+
+```mermaid
+flowchart LR
+    T["A thread at work"] -->|"in the loop: decisions, likes, corrections"| K["Kept things"]
+    V["A review of the work"] -->|"out of the loop: comments that hold for the next change"| K
+    K --> O["A requirement, a decision record, a rule, a check or a term"]
+    O -->|"read at the moment it applies"| N["The next thread"]
+```
+
 **In the loop** means inside a thread, while the work goes on.
 
 - **Each decision becomes a piece of information that is stored and can be read later**, for example by the next thread. In this way the product design, the architecture design and the program design of a project get better all the time.
@@ -49,15 +69,56 @@ The Software Factory improves in two ways. Both come from the design of Idea to 
 
 Idea to Code names five things that a kept thing can become, each with what checks it: a requirement in a spec, which tests check; a decision record; a rule, which a model checks when it reads the work; a check, which is a program; and a term of the glossary.
 
-A kept thing helps only when an agent reads it at the moment it applies: at the right stage, in the right role, or before it edits the file that the thing is about. This is the same work as bringing the levels of design to each stage, in the section on the three levels below.
+A kept thing helps only when an agent reads it at the moment it applies: at the right stage, in the right role, or before it edits the file that the thing is about. This is the same work as bringing the levels of design to each stage, in the section on the four levels below.
 
 Open: how these two ways meet the lessons and the recall of Loom, and the Lab, which improves workflows from recorded runs.
+
+## Debt
+
+Debt is what the work found and did not fix. It is of every kind: technical, security, tests, documents and others. The Software Factory takes the debt system of Idea to Code as its model.
+
+- **Where it comes from.** A check of Verify finds a smell or makes a suggestion that breaks no written rule. The work meets a problem that lies outside the change. A person keeps a finding for later. Or a person saves a note as debt at the end of a phase.
+- **Debt never blocks.** It does not keep Verify from passing, and it does not stop a thread.
+- **One entry for each problem.** An entry holds its kind, one line of text, the place, one sentence on why, and where it was found: the time, the commit, the change, the check and the thread.
+- **The debt log is kept outside every repo**, one for each project. This fits the project of the Software Factory, which holds the record of the work.
+- **An entry is open, picked, fixed or dropped.** A closed entry moves to an archive, with a reason.
+- **Only a person starts work on debt.** No thread picks up debt by itself.
+
+The picture shows the life of one entry.
+
+```mermaid
+stateDiagram-v2
+    [*] --> open: found and not fixed
+    open --> picked: a person picks it up
+    picked --> open: the work stopped
+    picked --> fixed: the work is merged
+    open --> dropped: the problem no longer stands
+    fixed --> [*]
+    dropped --> [*]
+```
+
+The work on debt has three steps.
+
+- **Tidy** proposes which entries to close: an entry that repeats an older one, an entry whose place is gone or whose problem no longer stands, and a picked entry whose work is merged or stopped. A person confirms each close.
+- **Sort** shows the open entries in groups: security first, then one group for each file. It stores no order and no priority.
+- **Pick up** marks the chosen entries as picked for one piece of work, so that no other work takes them. A small pick becomes a fix by itself. A larger pick becomes the idea of a new thread.
 
 ## A project
 
 A project is a tenant. It holds all data about the work in it, and it keeps the information and the design documents of one project apart from every other project.
 
 A project can hold several repos. One example is a large system of small services.
+
+The picture shows what a project holds.
+
+```mermaid
+flowchart TD
+    PR["Project: a tenant"] --> RP["Repos"]
+    PR --> TH["Threads"]
+    PR --> RC["The record of the work, the design that spans repos, and the debt"]
+    TH --> BR["Branch: returns to its thread"]
+    TH --> CT["Child thread: lives on by itself"]
+```
 
 ## A thread
 
@@ -90,6 +151,24 @@ This section is a first picture, written to have something to discuss. Nothing i
 
 Idea to Code keeps each piece of work as an OpenSpec change. A change lives in one repo, and one repo can have several changes of the same feature, because one change would be too large and is better split. A large feature in a project of about ten repos needs work in many of them. Then one workflow splits into several changes, and one thread follows all of them.
 
+The picture shows one thread with four changes in three repos.
+
+```mermaid
+flowchart LR
+    D["The design of the whole: contracts, and the repos in order"] --> G{"A person approves the split"}
+    G --> C1["Change 1 in repo A"]
+    G --> C2["Change 2 in repo B"]
+    G --> C4["Change 4 in repo A"]
+    C1 --> C3["Change 3 in repo C"]
+    C2 --> C3
+    C3 --> W["The check of the whole"]
+    C4 --> W
+```
+
+In the mock, one thread follows four changes, and one of them stands still:
+
+![One thread follows four changes in four repos](../mocks/factory-inbox/pictures/changes.png)
+
 - **The thread designs the whole first.** It runs the first stages of Idea once, for the whole feature: the facts, what the feature does for its user, and the architecture. The result is one artifact, the design of the whole. It holds the contracts between the repos, the repos that change in the order of their merges, and the repos that are left alone, each with a reason.
 - **Then it splits.** The agent writes one row for each change into the checklist, from the design of the whole, as it writes the slices from a plan. A repo can get more than one row. One gate lets a person approve the design and the split before any change starts.
 - **Each change runs apart from the thread.** It gets only what it needs: the part of the design for its repo, the contracts that it must keep, and pointers. It runs the rest of the flow by itself, from its own plan to its own pull request, and reports back with the pull request, its report and a short summary. So the thread never holds the code of ten repos in its context.
@@ -119,11 +198,41 @@ The model for this is [Idea to Code](https://github.com/emil-jacero/idea-to-code
 - **A stage** is a part of a phase with one focus. Idea has eight stages, Build has six, Verify has five and Ship has four.
 - **A step** is one action of a stage.
 
-Idea to Code also has gates, where a person reviews the work: the plan after the Idea phase, and the result before anything is pushed. And it has room to leave the path for a while: to research a question, to explore, or to try something in a small experiment.
+Idea to Code also has gates, where a person reviews the work: the plan after the Idea phase, and the result before anything is pushed. And it has room to leave the path for a while: to research a question, to explore, or to try something in a small experiment. In the Software Factory, such a side step can happen in any of the four phases, not only in Idea. The work then returns to the place that it left.
 
-## Three levels of design
+The picture shows the four phases, the two gates, the loops, and the side step that each phase can take.
 
-The Idea phase of Idea to Code designs at three levels, from the outside in: Product design, Architecture design and Program design. A level starts only when the level above has no open decision. A fourth level, Slices and tests, cuts the work into slices. It designs nothing new.
+```mermaid
+flowchart LR
+    I["Idea: 8 stages"] -->|"gate: the plan"| B["Build: 6 stages"]
+    B --> V["Verify: 5 stages"]
+    V --> S["Ship: 4 stages"]
+    S -->|"gate: the result"| M(["Merged"])
+    B -->|"the next slice"| B
+    V -->|"a fix round"| V
+    S -.->|"something to fix"| V
+    SS["A side step: research, explore or experiment"]
+    I <-.-> SS
+    B <-.-> SS
+    V <-.-> SS
+    S <-.-> SS
+```
+
+## Four levels of design
+
+The Idea phase of Idea to Code designs at four levels, from the outside in: Product design, Architecture design, Program design, and Slices and tests. A level starts only when the level above has no open decision.
+
+The picture shows the levels in their order.
+
+```mermaid
+flowchart TD
+    P["Product design: what the change does for its user"] --> A["Architecture design: the parts, and where each is tested"]
+    A --> G["Program design: a part, as its callers see it"]
+    G --> S["Slices and tests: the order of the work"]
+    S --> B["Build, slice by slice"]
+    G -.->|"a wrong decision is replaced at its own level"| A
+    A -.-> P
+```
 
 The first three parts of this section say what Idea to Code does today. The last part is a first picture for the Software Factory.
 
@@ -152,6 +261,14 @@ The first three parts of this section say what Idea to Code does today. The last
 - The layout of the files, and the names.
 - The doubts: one sentence on each of the choices that the agent is least sure of, at most five.
 
+**Slices and tests: the order of the work.** The agent decides, and asks nothing.
+
+- The cut: the change is divided into vertical slices. A slice is a thin piece that goes through every layer it needs. It makes at least one scenario true, and it leaves the tests green.
+- Slice 1 is the tracer bullet: one scenario with the least behaviour that still crosses every layer that the change touches, on real code.
+- Each later slice adds one capability, and a scenario that no earlier slice made true.
+- For each slice: what it delivers, the seams that its tests go through, the tests that it may break, the slices that it needs first, when it is done, and the evidence that it rests on.
+- A slice takes its seams from the seam map. A slice that no seam can hold sends the agent back to Architecture design.
+
 A decision that a lower level finds wrong is replaced at its own level, never at the place where the flaw showed. Each decision that the old one led to is then looked at again.
 
 ### Where Idea to Code keeps it
@@ -166,12 +283,14 @@ A decision that a lower level finds wrong is replaced at its own level, never at
 | Product design | The proposal, the requirements with their scenarios, and the critical behaviours | The main specs, which take in the requirements when the change ships, and the glossary |
 | Architecture design | The seam map | The decision records and the test strategy document |
 | Program design | The interface sheet, the libraries and the doubts | The written standards |
+| Slices and tests | The slices, and one list of tasks for each slice | Nothing of its own: the tests and the code that the slices leave |
 
 The change folder also holds `decisions.md`. It is a print of the log, with one section for each level: what was decided, why, and what was not chosen. No one edits the print.
 
 ### How Idea to Code brings it to the right place
 
 - **A level reads the level above.** Each stage names what goes into it. Architecture design gets the settled decisions of Product design, and Program design gets those of Architecture design.
+- **The build follows the slices.** It builds them in order, one at a time, each with its tests first. The checklist of the thread gets one row for each slice.
 - **A level reads the lasting files that concern it.** Architecture design reads the test strategy document. Program design reads the written rules first, and asks only what no rule settles.
 - **A writer of the build gets a brief and nothing else.** A writer is a fresh agent. The test writer gets its slice, the full text of the scenarios that the slice makes true, the blocks of the interface sheet for its seams, and the decisions. The code writer gets the tests, the names of the interface sheet, the glossary and the decisions.
 - **An answer of the owner binds a writer.** A choice of the agent is a default: a writer may leave it, and says why.
@@ -184,10 +303,30 @@ Where it is kept is decided: it is split between the project and the repos. How 
 
 Where a thing is kept follows how far it reaches and how long it lives.
 
+The picture shows the two places.
+
+```mermaid
+flowchart LR
+    subgraph PJ["The project"]
+        PD["The product design of a feature"]
+        CT["The contracts between the repos"]
+        JR["The journal: questions, answers, decisions"]
+    end
+    subgraph RP["A repo"]
+        SP["Specs"]
+        GL["Glossary"]
+        DR["Decision records"]
+        ST["Standards and the test strategy"]
+        DC["The decisions of a change, as a print"]
+    end
+    JR -->|"print"| DC
+    PD -->|"requirements"| SP
+```
+
 - **The project holds what spans repos, and the record of the work:** the product design of a feature, the contracts between the repos, and the journal with every question, answer and decision. Each one is an artifact with revisions.
 - **A repo holds what its code must stay true to:** the specs, the glossary, the decision records, the standards and the test strategy. They travel with the code, they are reviewed in the pull request, and a tool that knows nothing of the Software Factory can read them.
 - **One place is the source, and the other holds a print**, as `decisions.md` is a print of the log. Then the two places cannot drift apart.
-- **So the levels lean two ways.** Product design leans to the project. Program design leans to the repo. Architecture design is in both: between the repos it belongs to the project, and inside a repo it belongs to the repo.
+- **So the levels lean two ways.** Product design leans to the project. Program design leans to the repo. Architecture design is in both: between the repos it belongs to the project, and inside a repo it belongs to the repo. The slices belong to their change, in its repo.
 
 This fits a thread with several changes. The thread settles the product design and the architecture between the repos once. Each change settles the architecture inside its repo, the program design and the slices.
 
@@ -213,6 +352,11 @@ A thread has a checklist. It is a list of tasks, and it shows how far the thread
 - **The model writes it from the plan.** The number of slices and what each one holds comes from the plan, so the model adds them in the Idea phase.
 - **The model can change it later.** In the Verify phase, for example, there can be several rounds of verify and fix.
 
+
+In the mock, the strip of a thread shows the phase, and the checklist opens below it:
+
+![The checklist of a thread, with its phases, stages and steps](../mocks/factory-inbox/pictures/checklist.png)
+
 ## Gates and the inbox
 
 A thread has gates, as a run of the engine has. The kinds of gates are not decided. The first thought is three kinds: one that blocks the whole thread, one that blocks only a part while the thread goes on, and a message that blocks nothing because it only informs. A guided review, or a plain review of a document or a diff, is one form of a gate.
@@ -224,6 +368,11 @@ The inbox of a person shows threads.
 - **Two groups.** The first holds the threads that are blocked because of this person. The second holds the threads that are not blocked now, but need attention and may be blocked later.
 - **What is done stays in reach.** A question, a decision or a review that the person has finished moves to a group of its own, which is closed until the person opens it. With nothing left to do, the inbox looks empty and calm.
 - **Notices are unread or read.** A notice or a report blocks nothing. The person can mark one as unread again.
+
+
+The [mock of the Inbox](../mocks/factory-inbox/) shows the two groups:
+
+![The Inbox, with the threads that are blocked and the threads that are not blocked yet](../mocks/factory-inbox/pictures/inbox.png)
 
 ## Questions
 
@@ -240,6 +389,27 @@ Idea to Code has a rule for the first point. The person has not seen the plan, t
 
 How the context of a question is made needs a deep dive.
 
+The picture shows the way of one question.
+
+```mermaid
+sequenceDiagram
+    participant M as Model
+    participant H as Harness
+    participant P as Person
+    M->>H: ask, with a few fields and pointers
+    H->>P: a card, with the context above the question
+    P->>H: I do not understand
+    H->>M: clarify
+    M->>H: explain
+    H->>P: the answer, added above the question
+    P->>H: picks, then sends all answers of the thread
+    H->>M: one short message with the answers
+```
+
+The [mock of the questions](../mocks/factory-questions/) shows a card beside the call of the model:
+
+![A single choice question with its context, beside the call of the model](../mocks/factory-questions/pictures/single.png)
+
 ## Reviews
 
 A guided review is a page that an agent builds. It shows only what matters most, and only as much as its reader needs, so that the review goes faster.
@@ -248,6 +418,11 @@ A guided review is a page that an agent builds. It shows only what matters most,
 - **A person can change how their reviews look and work**, by asking for it.
 - **It has its own review framework.** The guided review is not built with the Pane framework. What the Pane framework teaches will help its design.
 - **The buttons follow the feedback.** With no feedback, a review shows only "Approve". When the person has given feedback, it shows "Send feedback" and "Approve with feedback".
+
+
+In the mock, a guided review for one profile looks like this:
+
+![A guided review for the profile of an API owner, after one comment](../mocks/factory-inbox/pictures/review.png)
 
 ## What is still open
 
@@ -261,5 +436,5 @@ A guided review is a page that an agent builds. It shows only what matters most,
 - **A running site as an artifact.** It is in the research list.
 - **A thread with several changes.** The section above is a first picture, with its own open points. Whether a change is a branch needs a discussion of its own.
 - **The size of a change, and how a feature is split into changes**, with the case of a very large feature in one thread. It is in the research list.
-- **How the harness brings the three levels of design to each stage.** The section above is a first picture. Where the levels are kept is decided.
+- **How the harness brings the four levels of design to each stage.** The section above is a first picture. Where the levels are kept is decided.
 - **The child thread**, which waits.
