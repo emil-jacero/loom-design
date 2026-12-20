@@ -81,7 +81,7 @@ Milestones 8 and 9 were written before this design, so they will change.
 Takes a feature to a pull request.
 
 - **State:** not started
-- **Today:** This design leaves it out for now.
+- **Today:** Its [first ideas](software-factory.md) are written down. It is not designed yet.
 - **Part one:** Its first workflow runs on the engine, in milestone 5.
 - **Part two:** Two people share one run, in milestone 8.
 

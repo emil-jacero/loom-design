@@ -23,7 +23,7 @@ The one part of the Integration Platform that is always on. It keeps time and li
 _Avoid_: Platform, loom-platform, server, backend
 
 **Software Factory Platform**:
-The product that takes an idea from start to finish in a project. It is built on the Loom engine too, and it is not designed in this repo.
+The product that takes an idea from start to finish in a project. It is built on the Loom engine too. It is not designed yet: its first ideas are in [the Software Factory document](docs/software-factory.md).
 _Avoid_: Development Platform
 
 **Lab**:
