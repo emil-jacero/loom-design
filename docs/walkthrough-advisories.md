@@ -8,7 +8,7 @@ The words are in the [glossary](../GLOSSARY.md). The picture of the whole system
 
 A team wants every new security advisory scored against its own context, and wants the scored advisories in one view, in order of severity. A person corrects a score that is wrong, and later scores get better from it. The same view shows the current health of the team's services.
 
-The case comes from [loom-engine](https://github.com/emil-jacero/loom-engine): milestone 9 in `docs/roadmap.md`, and the example of a view in `docs/design.md`. The engine already has a workflow that rates the severity of one advisory.
+The case comes from [loom-engine](https://github.com/emil-jacero/loom-engine): milestone 11 in `docs/roadmap.md`, and the example of a view in `docs/design.md`. The engine already has a workflow that rates the severity of one advisory.
 
 ```mermaid
 sequenceDiagram

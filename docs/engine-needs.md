@@ -23,7 +23,7 @@ Today the engine is a command that one person runs on one computer. It reads and
 
 | Need | From | Today |
 | --- | --- | --- |
-| A way for another program to call the engine | [Platform service](platform-service.md) | Not found: the `loom` command only. `loom serve` advances runs and offers no way in. |
+| A way for another program to call the engine | [Platform service](platform-service.md) | Planned: milestone 10. Today the `loom` command only. `loom serve` advances runs and offers no way in. |
 
 Every need below assumes this one.
 
@@ -37,7 +37,7 @@ Every need below assumes this one.
 | Refuse a second start with the same key | Walk-through, step 2 | Not found |
 | Record what started a run | Walk-through, setup and step 7 | Not found |
 | Give an artifact a name that comes from the event, so that one advisory is one artifact | Walk-through, step 3 | Partly: a run can bind a slot to a name that has no revision yet. |
-| A budget over many runs, and a clear answer when it is used up | Walk-through, step 2 | Planned: a budget for each project, milestone 9 |
+| A budget over many runs, and a clear answer when it is used up | Walk-through, step 2 | Planned: a budget for each project, milestone 11 |
 | A run that starts one child run for each item | Walk-through, step 7 | Planned: the design has child runs. Not checked whether they are built. |
 
 ## Artifacts
@@ -69,7 +69,7 @@ Every need below assumes this one.
 
 | Need | From | Today |
 | --- | --- | --- |
-| Tell when a run changes state, a gate opens or a revision is written | [Platform service](platform-service.md) | Not found. The design sends the journal to outside tools for reading runs, which was not checked as a way to get news. |
+| Tell when a run changes state, a gate opens or a revision is written | [Platform service](platform-service.md) | Planned: milestone 10. Not found today. The design sends the journal to outside tools for reading runs, which was not checked as a way to get news. |
 
 ## What waits for research
 
@@ -79,7 +79,7 @@ These needs are not settled, because the question behind each one is on [the res
 | --- | --- |
 | A short outside call that is not a run, with the sandbox and a limit on cost | Plain Go or Dagger for the work outside a run |
 | Keep an automation as an artifact with revisions | How an automation is built and kept |
-| One door for every outside call, which adds the credential | The gateway and secrets |
+| One door for every outside call, which adds the credential | The gateway and secrets. The roadmap of the engine now holds them as milestone 5. |
 | Serve the view tools to the agents of a workflow | How the view tools are built |
 
 ## What the Integration Platform does not ask
@@ -99,6 +99,5 @@ These are differences in words and in design between `docs/design.md` and `docs/
 
 ## Open questions
 
-- In which order should the engine take these needs up? Most of them fall under milestone 4 (artifacts) and milestone 9 (automations and views) of its roadmap.
-- The way in for a program is not in any milestone that was read. Where does it belong?
-- Loom is built for one person first. Which of these needs does one person working alone have too?
+- In which order should the engine take these needs up? Settled on 2026-12-20: the way in and the news are milestone 10 of its roadmap, the gateway and secrets are milestone 5, and the rest falls under milestone 4 (artifacts) and milestone 11 (automations and the Pane).
+- Loom is built for one person first, and milestone 11 builds automations and the Pane for one person. Which of the other needs does one person working alone have too?
