@@ -2,6 +2,8 @@
 
 This document holds the first ideas for the Software Factory Platform. It is not a design yet. The Software Factory comes after the Integration Platform, and it will learn from what is built there. What is still open is listed at the end, and in the [research list](../research/topics.md).
 
+The picture of this part is in [the Software Factory diagram](../diagrams/components/software-factory.png), and the picture of the whole system is in [the architecture diagram](../diagrams/platform-architecture.png).
+
 Two mocks show these ideas on a screen: [the Inbox, a thread and a review](../mocks/factory-inbox/) and [the three types of question](../mocks/factory-questions/).
 
 The words are in the [glossary](../GLOSSARY.md). The words thread, branch, project, checklist and profile are not in the glossary yet, because their meaning is not settled.

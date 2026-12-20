@@ -82,6 +82,7 @@ a { color: var(--accent); }
 .page[data-area="ip"] { --page: var(--ip); }
 .page[data-area="lb"] { --page: var(--lb); }
 .page[data-area="loop"] { --page: var(--loop); }
+.page[data-area="sf"] { --page: var(--sf); }
 
 /* Tabs: one for each diagram */
 .tabs {
@@ -284,6 +285,12 @@ h2 .ic svg { width: 26px; height: 26px; }
 .zone.ext h2 .ic { width: 32px; height: 32px; margin-right: 8px; border-radius: 9px; }
 .zone.ext h2 .ic svg { width: 20px; height: 20px; }
 .zone.ext.sf > h2 { font-size: 19px; white-space: nowrap; }
+/* On its own page the Software Factory is a full zone, in its own colour. */
+.zone.sf { background: var(--sf-tint); border: 2px solid var(--sf); }
+.zone.sf > h2 { color: var(--sf); }
+.sw.sf.on { border: 2px solid var(--sf); }
+.box.sf { border: 1.5px solid var(--sf); }
+.box .chips.row li.gate { border-style: dashed; color: var(--ink); }
 /* A sub-zone takes the colour of the area its page shows, lightly. */
 .zone.sub { border-color: color-mix(in srgb, var(--page, var(--box-line)) 45%, var(--box-line)); }
 .zone.sub > h2 { color: var(--page, var(--ink)); }
@@ -314,6 +321,7 @@ h2 .ic svg { width: 26px; height: 26px; }
   <a href="#automation">Automation and triggers</a>
   <a href="#live-data-sources">Live data sources</a>
   <a href="#pane">Pane</a>
+  <a href="#software-factory">Software Factory</a>
 </nav>
 <!-- The arrow heads that every diagram uses. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -416,11 +424,11 @@ h2 .ic svg { width: 26px; height: 26px; }
             <h3>People</h3>
             <p>They read views, answer gates and give feedback. A decision goes to the person whose decision it is.</p>
           </div>
-          <section class="b zone ext sf" style="--x:1540;--y:510;--w:320;--h:250">
+          <a class="b zone ext sf" href="#software-factory" aria-label="Software Factory Platform: open its diagram" style="--x:1540;--y:510;--w:320;--h:250">
             <h2>Software Factory Platform</h2>
-            <p>Another product on the same engine. It takes an idea from start to finish in a project.</p>
-            <ul class="chips row" style="margin-top:14px"><li>Thread</li><li>Review</li><li>Board</li><li>Artifacts</li></ul>
-          </section>
+            <p>Another product on the same engine. It takes an idea to merged code, in threads inside a project.</p>
+            <ul class="chips row" style="margin-top:14px"><li>Project</li><li>Thread</li><li>Inbox</li><li>Review</li><li>Questions</li><li>Checklist</li><li>Debt</li></ul>
+          </a>
           <section class="b zone engine" style="--x:400;--y:880;--w:1100;--h:600">
           </section>
           <a class="b box" href="#gateway-and-secrets" aria-label="Gateway: open the diagram Gateway and secrets" style="--x:430;--y:910;--w:215;--h:150">
@@ -1458,6 +1466,154 @@ h2 .ic svg { width: 26px; height: 26px; }
       <figcaption>A card draws one revision of an artifact, or live data. The rule of a panel chooses its cards, by the kind of an artifact and the fields its workflow declares. A workflow creates and maintains templates, but never code that runs on this screen: people answer gates here, so what it draws must come from parts that a person has checked.</figcaption>
     </figure>
   </section>
+  <!-- Software Factory: a stage of 1860 x 1600 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-software-factory" data-area="sf" data-title="The Software Factory of Loom" data-w="1860" data-h="1600" style="--sw:1860;--sh:1600" hidden>
+    <div class="top">
+      <div>
+        <h1>The Software Factory</h1>
+        <p>How an idea becomes merged code. Agents do the work in threads, and people decide. This is a first picture: the Software Factory is not designed yet.</p>
+      </div>
+      <ul class="legend">
+        <li><span class="sw sf on"></span>The Software Factory</li>
+        <li><span class="sw en"></span>The Loom engine</li>
+        <li><span class="sw lp"></span>The feedback loop</li>
+        <li><span class="sw ds"></span>Outside the Software Factory</li>
+      </ul>
+    </div>
+
+    <figure>
+      <div class="scroll">
+        <div class="fit">
+          <div class="stage">
+
+          <section class="b zone ext" style="--x:60;--y:20;--w:1740;--h:200">
+            <h2>People</h2>
+            <p>They decide.</p>
+          </section>
+          <div class="b box" style="--x:420;--y:60;--w:520;--h:120">
+            <h3>A person</h3>
+            <p>Sees only what a thread needs from them: a question, a review or a message. The rest of the work stays out of the way.</p>
+          </div>
+          <div class="b box" style="--x:960;--y:60;--w:520;--h:120">
+            <h3>Profile</h3>
+            <p>What a person looks after, such as the product, the architecture or security. A review is aimed at a profile, and reaches the inbox of each person who has it.</p>
+          </div>
+
+          <section class="b zone sf" style="--x:60;--y:300;--w:1280;--h:920">
+            <h2>Software Factory Platform</h2>
+            <p>From an idea to merged code.</p>
+          </section>
+          <div class="b box" style="--x:90;--y:400;--w:700;--h:190">
+            <h3>Inbox</h3>
+            <p>One row for each thread that needs a person. A click shows only what that thread needs. A row leaves when nothing more is needed.</p>
+            <ul class="chips row"><li>blocked: waiting for you</li><li>not blocked yet</li><li>for you: unread and read</li><li>done</li></ul>
+          </div>
+          <div class="b box" style="--x:810;--y:400;--w:240;--h:190">
+            <h3>Questions</h3>
+            <p>Single choice, multi choice and free form. Each brings the context to decide. The answers go back in one batch.</p>
+          </div>
+          <div class="b box" style="--x:1070;--y:400;--w:240;--h:190">
+            <h3>Review</h3>
+            <p>A review framework of its own. A guided review is aimed at a profile, and takes comments on any artifact.</p>
+          </div>
+
+          <section class="b zone sub" style="--x:90;--y:630;--w:1220;--h:560">
+            <h2>Project</h2>
+            <p>A tenant: it keeps the work of one project apart from every other.</p>
+          </section>
+          <div class="b box" style="--x:120;--y:720;--w:240;--h:170">
+            <h3>Checklist</h3>
+            <p>Phases and stages, with steps as details. The model writes it from the plan. The harness keeps it up to date.</p>
+          </div>
+          <div class="b box" style="--x:380;--y:720;--w:240;--h:170">
+            <h3>Notes</h3>
+            <p>Improvements found on the way. At the end of each phase a person decides: fix now, fix later, or keep as debt.</p>
+          </div>
+          <div class="b box" style="--x:640;--y:720;--w:270;--h:170">
+            <h3>Thread</h3>
+            <p>Where the work happens, from an idea to merged code. A branch leaves it for one task, and returns.</p>
+          </div>
+          <div class="b box sf" style="--x:930;--y:720;--w:350;--h:170">
+            <h3>Harness</h3>
+            <p>Stands between the model and the person. It writes the messages, diagrams and reviews, leads the model along the workflow, and applies the gates.</p>
+          </div>
+          <div class="b box" style="--x:120;--y:910;--w:1160;--h:135">
+            <h3>Workflow</h3>
+            <p>The path of a thread, after Idea to Code. A side step for research or an experiment can leave any phase, and returns to it.</p>
+            <ul class="chips row"><li>Idea</li><li class="gate">plan gate</li><li>Build</li><li>Verify</li><li class="gate">result gate</li><li>Ship</li></ul>
+          </div>
+          <div class="b box" style="--x:120;--y:1065;--w:373;--h:105">
+            <h3>Record of the work</h3>
+            <p>Every message, question, answer and decision.</p>
+          </div>
+          <div class="b box" style="--x:513;--y:1065;--w:373;--h:105">
+            <h3>Design across repos</h3>
+            <p>The contracts between the repos, and how the work is split.</p>
+          </div>
+          <div class="b box" style="--x:906;--y:1065;--w:374;--h:105">
+            <h3>Debt log</h3>
+            <p>What the work found and did not fix, of every kind.</p>
+          </div>
+
+          <section class="b zone ext outside" style="--x:1500;--y:300;--w:300;--h:600">
+            <h2>Model</h2>
+            <p>The harness asks it for as little as it can.</p>
+            <ul class="chips"><li>short calls of tools</li><li>a small, chosen context</li><li>writes fewer words, and reads fewer</li><li>may pause, or change direction</li></ul>
+          </section>
+          <section class="b zone ext outside" style="--x:1500;--y:930;--w:300;--h:290">
+            <h2>Repos</h2>
+            <p>What the code must stay true to.</p>
+            <ul class="chips"><li>code and specs</li><li>the glossary and decision records</li><li>the changes of a thread</li></ul>
+          </section>
+
+          <section class="b zone engine" style="--x:60;--y:1310;--w:1280;--h:260">
+            <h2>Loom engine</h2>
+            <p>Runs the workflows and keeps the record.</p>
+          </section>
+          <div class="b box" style="--x:90;--y:1410;--w:293;--h:130">
+            <h3>Runs</h3>
+            <p>The workflows of a thread run here.</p>
+          </div>
+          <div class="b box" style="--x:399;--y:1410;--w:293;--h:130">
+            <h3>Gates</h3>
+            <p>Where a run waits for a person.</p>
+          </div>
+          <div class="b box" style="--x:708;--y:1410;--w:293;--h:130">
+            <h3>Artifacts</h3>
+            <p>What an agent wrote. A message is an artifact too, with one revision.</p>
+          </div>
+          <div class="b box loop" style="--x:1017;--y:1410;--w:293;--h:130">
+            <h3>Feedback store</h3>
+            <p>What people said about an artifact.</p>
+          </div>
+
+          <svg class="wires" viewBox="0 0 1860 1600" role="img" aria-label="Arrows: Inbox to People (what needs a person); People to Questions (answers, in one batch); People to Review (comments and a verdict); Thread to Inbox (a row when it needs a person); Harness to Questions (questions); Harness to Review (reviews); Harness to Model (short calls of tools, a small, chosen context); Workflow to Repos (changes and code); Software Factory Platform to Loom engine (built on).">
+            <path d="M600 400 L600 220" marker-end="url(#ah)"/>
+            <text x="612" y="266">what needs a person</text>
+            <path class="lp" d="M930 220 L930 400" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="942" y="266">answers, in one batch</text>
+            <path class="lp" d="M1190 220 L1190 400" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="1202" y="266">comments and a verdict</text>
+            <path d="M775 720 L775 590" marker-end="url(#ah)"/>
+            <text x="763" y="662" text-anchor="end">a row when it needs a person</text>
+            <path d="M990 720 L990 590" marker-end="url(#ah)"/>
+            <text x="1002" y="662">questions</text>
+            <path d="M1175 720 L1175 590" marker-end="url(#ah)"/>
+            <text x="1187" y="662">reviews</text>
+            <path d="M1280 805 L1500 805" marker-end="url(#ah)"/>
+            <text x="1420" y="797" text-anchor="middle">short calls of tools</text>
+            <text x="1420" y="823" text-anchor="middle">a small, chosen context</text>
+            <path d="M1280 978 L1500 978" marker-end="url(#ah)"/>
+            <text x="1420" y="970" text-anchor="middle">changes and code</text>
+            <path class="dash" d="M700 1220 L700 1310" marker-end="url(#ah)"/>
+            <text x="712" y="1270">built on</text>
+          </svg>
+          </div>
+        </div>
+      </div>
+      <figcaption>A thread does the work of one idea, inside a project. Its harness stands between the model and the person: the model gets short calls of tools and a small context, and the person gets only what needs them, in an inbox. The workflow goes from Idea to Ship, with a gate after the plan and a gate after the result. The project keeps the record of the work, and each repo keeps what its code must stay true to. All of it is built on the Loom engine.</figcaption>
+    </figure>
+  </section>
 </main>
 <script>
 // The light and dark switch at the end of the tab bar. The choice is kept in localStorage; with none, the system setting holds.
@@ -1549,6 +1705,7 @@ h2 .ic svg { width: 26px; height: 26px; }
     clip: '<path d="M20 11 12 19a5 5 0 0 1-7-7l8-8a3.3 3.3 0 0 1 4.7 4.7L9.7 16.7a1.7 1.7 0 0 1-2.4-2.4L14.5 7"/>',
     grid: '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/>',
     template: '<rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 2.5"/><path d="M7 8h10M7 12h6"/>',
+    check: '<path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6h8M12 12h8M12 18h8"/>',
     livecard: '<rect x="3" y="5" width="18" height="14" rx="2" stroke-dasharray="3 2.5"/><path d="M6 13h3l2-4 2 7 2-3h3"/>'
   };
   var NAMES = {
@@ -1575,6 +1732,9 @@ h2 .ic svg { width: 26px; height: 26px; }
     'Not an artifact': 'ban', 'A reference that can change': 'swap', 'Kinds of artifact': 'shapes',
     'Platform service': 'server', 'Fetches live data': 'pulse', 'Keeps time and listens': 'clock', 'Tells people': 'bell', 'Serves the Pane': 'pane', 'Artifacts, gates and feedback': 'box',
     'Triggers': 'bell', 'Schedule trigger': 'clock', 'Event trigger': 'signal', 'What an automation binds': 'clip',
+    'Inbox': 'slot', 'Questions': 'msg', 'Review': 'eye', 'Project': 'shapes', 'Thread': 'route', 'Harness': 'shield',
+    'Checklist': 'check', 'Notes': 'pen', 'Record of the work': 'book', 'Design across repos': 'layers', 'Debt log': 'clip',
+    'Profile': 'tag', 'Model': 'cloud', 'Repos': 'code', 'Gates': 'diamond',
     'Templates and layouts': 'template', 'A new template': 'template', 'The layout of this view': 'grid'
   };
   function geo(el) {
