@@ -20,6 +20,14 @@ This is the main principle. The harness stands between the model and the person.
 - **The model can leave the path.** It may pause, or change the work or its direction, when that is needed.
 - **The harness keeps a journal.** It holds every message, every question with its answer, every decision, and all technical debt that the work found.
 
+## Notes on the way
+
+The Software Factory takes the idea of the note from Idea to Code. A note is a candidate for an improvement that turns up while the work goes on. One example is a comment of a person on a message or on a document.
+
+- **A model writes the notes.** It is the model of the thread, which is prompted to do so, or a second model that runs beside it and only looks for such candidates.
+- **The notes wait for the end of the phase.** At the end of each phase, the person gets them as questions and decisions.
+- **The person chooses one of three things for each note:** fix it now, keep it for later in the same flow, or keep it as debt. Debt is picked up apart from the flow.
+
 ## A project
 
 A project is a tenant. It holds all data about the work in it, and it keeps the information and the design documents of one project apart from every other project.
@@ -30,8 +38,17 @@ A project can hold several repos. One example is a large system of small service
 
 The work happens in a thread.
 
-- **Everything takes feedback.** A person can give feedback on every message and on every artifact of the agent: a document, code, a picture, a diagram, a page.
-- **A message is an artifact.** A message of an agent is an artifact with one revision. The message system must not become slow because it stands on the artifact system.
+- **Everything takes feedback.** A person can give feedback on every message and on every artifact of the agent. How it is given depends on the kind of the artifact, as the next section says.
+- **A message is an artifact.** A message of an agent is an artifact with one revision. The message system must not become slow because it stands on the artifact system. An experiment will later compare the two ways: a message as an artifact, and a message system of its own. It measures the cost in speed and how complex each one is.
+
+## Feedback on each kind of artifact
+
+- **Text**, such as a message, a document or code: a comment on the chosen words or lines.
+- **A picture:** the person marks or draws on it, and comments.
+- **A page**, which is a mocked site or a running site: a comment on the whole, or on one part that the person picks, such as one element or one area.
+- **A diagram:** a diagram that is a picture takes feedback as a picture does. A diagram that is written as text, in Mermaid or something like it, lets the person pick one block or one area of it.
+
+A running site is a kind of artifact of its own. Something must start the site, in a container or a pod. How that works is open.
 
 ## A branch and a child thread
 
@@ -41,6 +58,29 @@ These are two things.
 - **A child thread** lives on by itself.
 
 The branch comes first. The child thread waits, and it may be dropped.
+
+## A thread with several changes
+
+This section is a first picture, written to have something to discuss. Nothing in it is decided.
+
+Idea to Code keeps each piece of work as an OpenSpec change. A change lives in one repo, and one repo can have several changes of the same feature, because one change would be too large and is better split. A large feature in a project of about ten repos needs work in many of them. Then one workflow splits into several changes, and one thread follows all of them.
+
+- **The thread designs the whole first.** It runs the first stages of Idea once, for the whole feature: the facts, what the feature does for its user, and the architecture. The result is one artifact, the design of the whole. It holds the contracts between the repos, the repos that change in the order of their merges, and the repos that are left alone, each with a reason.
+- **Then it splits.** The agent writes one row for each change into the checklist, from the design of the whole, as it writes the slices from a plan. A repo can get more than one row. One gate lets a person approve the design and the split before any change starts.
+- **Each change runs apart from the thread.** It gets only what it needs: the part of the design for its repo, the contracts that it must keep, and pointers. It runs the rest of the flow by itself, from its own plan to its own pull request, and reports back with the pull request, its report and a short summary. So the thread never holds the code of ten repos in its context.
+- **The order follows the contracts.** A change that others build on goes first. Changes that do not depend on each other run at the same time. A change may be built against a written contract before the other side is merged, but it does not ship before it.
+- **The checklist gets one more level:** the thread, then the changes, then the phases, stages and steps of each change.
+- **The inbox still shows one row for the thread.** A question of one change names its change and its repo. When one change stands still and the others go on, the thread is blocked in part.
+- **A contract that turns out wrong goes back to the thread.** The change leaves its path and reports it. The thread writes a new revision of the design of the whole. Because the design is an artifact with revisions, the harness can tell which changes were built on the old revision.
+- **The thread ends with a check of the whole:** the changes together, in a system that runs them all.
+
+Open in this picture:
+
+- Whether a change is a branch, a child thread, or a thing of its own. It is much larger than a small fix at the side. This needs a discussion of its own.
+- Whether a thread that is blocked in part counts as blocked in the inbox.
+- How many changes run at the same time, for the cost and for the attention of the people.
+- Who reviews what: one review of the whole, one for each change, or both, and for which profile.
+- What happens when some changes are merged and a later one fails.
 
 ## Workflows
 
@@ -72,6 +112,8 @@ The inbox of a person shows threads.
 - **One row is one thread.** A row opens what that thread needs from this person, and only that: the questions and the reviews that it waits for.
 - **A thread leaves the list** when the person has acted and it needs nothing more. It comes back when it needs the person again.
 - **Two groups.** The first holds the threads that are blocked because of this person. The second holds the threads that are not blocked now, but need attention and may be blocked later.
+- **What is done stays in reach.** A question, a decision or a review that the person has finished moves to a group of its own, which is closed until the person opens it. With nothing left to do, the inbox looks empty and calm.
+- **Notices are unread or read.** A notice or a report blocks nothing. The person can mark one as unread again.
 
 ## Reviews
 
@@ -88,4 +130,7 @@ A guided review is a page that an agent builds. It shows only what matters most,
 - **What a thread is.** It can be an agent of the usual kind that has the workflows as tools, or a narrower build on the engine and its workflows. It is in the research list.
 - **What a chosen context costs.** Fewer tokens is not always a lower cost. It is in the research list.
 - **How much each person takes part.** Each person of a project should choose how much they are involved, and in which areas. It is in the research list.
+- **A message as an artifact, or a message system of its own.** An experiment will compare them. It is in the research list.
+- **A running site as an artifact.** It is in the research list.
+- **A thread with several changes.** The section above is a first picture, with its own open points.
 - **The child thread**, which waits.
