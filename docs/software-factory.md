@@ -20,15 +20,38 @@ This is the main principle. The harness stands between the model and the person.
 - **The tools are made for this.** Each tool asks the model for as little as it can.
 - **The harness keeps the model on the path.** A workflow has a main path, and the harness leads the model along it.
 - **The model can leave the path.** It may pause, or change the work or its direction, when that is needed.
-- **The harness keeps a journal.** It holds every message, every question with its answer, every decision, and all technical debt that the work found.
+- **The harness keeps a journal.** It holds every message, every question with its answer, every decision, and all debt that the work found. Debt is of every kind: technical, security and others.
 
 ## Notes on the way
 
 The Software Factory takes the idea of the note from Idea to Code. A note is a candidate for an improvement that turns up while the work goes on. One example is a comment of a person on a message or on a document.
 
 - **A model writes the notes.** It is the model of the thread, which is prompted to do so, or a second model that runs beside it and only looks for such candidates.
-- **The notes wait for the end of the phase.** At the end of each phase, the person gets them as questions and decisions.
+- **The notes wait for the end of the phase.** At the end of each phase, the person gets them as questions and decisions. These questions block nothing: the work goes on.
 - **The person chooses one of three things for each note:** fix it now, keep it for later in the same flow, or keep it as debt. Debt is picked up apart from the flow.
+
+## Improvement in the loop and out of the loop
+
+The Software Factory improves in two ways. Both come from the design of Idea to Code, which starts from three problems. An agent forgets what a person said in an earlier thread. An agent does not know what a person wants, and fills the gap with a guess. And an agent can break a rule that it knows. So what a person decides must be kept, turned into something that the next agent reads, and checked.
+
+**In the loop** means inside a thread, while the work goes on.
+
+- **Each decision becomes a piece of information that is stored and can be read later**, for example by the next thread. In this way the product design, the architecture design and the program design of a project get better all the time.
+- **It runs in every phase.** A question of the agent is kept with its answer. What a person says without being asked, such as a like or a correction, is caught too. The notes of the section above are a part of this.
+- **Some of it is kept in the repo**, in files that are committed with the code: the glossary, the decision records and other documents in Markdown.
+- **Some of it belongs to the project**, and is never written into a repo, or should not be.
+
+**Out of the loop** means outside a thread, after a review of the work.
+
+- **It reads every kind of review:** the comments on a pull request, a guided review, a gate, and what Verify found.
+- **It sorts each comment.** A comment that holds for one line only is fixed and not kept. A comment that would hold for the next change too is kept.
+- **A person decides what a kept thing becomes.** Things that say the same are put together first.
+
+Idea to Code names five things that a kept thing can become, each with what checks it: a requirement in a spec, which tests check; a decision record; a rule, which a model checks when it reads the work; a check, which is a program; and a term of the glossary.
+
+A kept thing helps only when an agent reads it at the moment it applies: at the right stage, in the right role, or before it edits the file that the thing is about. This is the same work as bringing the levels of design to each stage, in the section on the three levels below.
+
+Open: how these two ways meet the lessons and the recall of Loom, and the Lab, which improves workflows from recorded runs.
 
 ## A project
 
@@ -199,9 +222,23 @@ The inbox of a person shows threads.
 - **One row is one thread.** A row opens what that thread needs from this person, and only that: the questions and the reviews that it waits for.
 - **A thread leaves the list** when the person has acted and it needs nothing more. It comes back when it needs the person again.
 - **Two groups.** The first holds the threads that are blocked because of this person. The second holds the threads that are not blocked now, but need attention and may be blocked later.
-- **Answers are sent together.** A person picks an answer first and then sends it. The answers of one thread go to the agent in one batch, so that the agent is not interrupted for each one.
 - **What is done stays in reach.** A question, a decision or a review that the person has finished moves to a group of its own, which is closed until the person opens it. With nothing left to do, the inbox looks empty and calm.
 - **Notices are unread or read.** A notice or a report blocks nothing. The person can mark one as unread again.
+
+## Questions
+
+A thread asks a person in one of three types: one choice, several choices, or free words.
+
+- **A question brings what a person needs to decide.** It appears in the inbox of a person who may not have followed the thread. A question that is unclear, or that rests on something the person has not seen, cannot get an informed answer.
+- **The harness and the model make that context together:** diagrams, other pictures and extra words. It stands above the question, so that the person reads it first.
+- **A person who still does not understand can ask the thread.** The main agent of the thread explains.
+- **A choice can carry pros and cons.** The model may write them, and the card keeps them folded until the person opens them.
+- **A card always has one button that takes what the agent recommends.**
+- **Answers are sent together.** A person picks an answer first and then sends it. The answers of one thread go to the agent in one batch, so that the agent is not interrupted for each one.
+
+Idea to Code has a rule for the first point. The person has not seen the plan, the reports or the records of the agent. So the background of a question is in plain English, it names a thing in words and never by an id, and it makes clear what exists today and why the choice matters.
+
+How the context of a question is made needs a deep dive.
 
 ## Reviews
 
@@ -218,6 +255,8 @@ A guided review is a page that an agent builds. It shows only what matters most,
 - **What a thread is.** It can be an agent of the usual kind that has the workflows as tools, or a narrower build on the engine and its workflows. It is in the research list.
 - **What a chosen context costs.** Fewer tokens is not always a lower cost. It is in the research list.
 - **How much each person takes part.** Each person of a project should choose how much they are involved, and in which areas. It is in the research list.
+- **The design of questions:** how the harness and the model make the context of a question, how much is enough, and how a person asks the thread for a clarification. It needs a deep dive, and it is in the research list.
+- **How improvement in the loop and out of the loop meets the lessons, the recall and the Lab.**
 - **A message as an artifact, or a message system of its own.** An experiment will compare them. It is in the research list.
 - **A running site as an artifact.** It is in the research list.
 - **A thread with several changes.** The section above is a first picture, with its own open points. Whether a change is a branch needs a discussion of its own.
