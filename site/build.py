@@ -245,7 +245,8 @@ blocks.forEach(function (b) { b.dataset.text = b.textContent; });
 function dark() { var t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
 function draw() {
   blocks.forEach(function (b) { b.removeAttribute('data-processed'); b.textContent = b.dataset.text; });
-  mermaid.initialize({ startOnLoad: false, theme: dark() ? 'dark' : 'neutral', fontFamily: 'IBM Plex Sans, system-ui, sans-serif' });
+  // Each diagram gets a counted id. An id from the clock is shared by two diagrams that are drawn in the same millisecond.
+  mermaid.initialize({ startOnLoad: false, deterministicIds: true, theme: dark() ? 'dark' : 'neutral', fontFamily: 'IBM Plex Sans, system-ui, sans-serif' });
   mermaid.run({ nodes: blocks });
 }
 document.addEventListener('loom-theme', draw);
