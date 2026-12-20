@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock: the Inbox, a thread and a review in the Software Factory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* A mock for a discussion. One file, opens from disk. All data and numbers are invented.
+   The frame is the earlier Loom design: the shell, the side list and the Inbox with its two tabs.
+   The review page follows the dark review page of that design.
+   The workflow is Idea to Code: four phases, each with stages, each stage with steps. */
+:root {
+  --ground: #f4f3ee; --bar: #ece9df; --surface: #ffffff; --soft: #faf9f5; --sub: #fbfaf7;
+  --ink: #1c1b19; --muted: #5f5e59; --dim: #a8a49a; --line: #d6d2c4; --hair: #ece9df;
+  --teal: #0f6e6e; --teal-ink: #0a4f4f; --teal-tint: #e0f0f0; --teal-line: #b9dada;
+  --need: #9a4a1c; --need-tint: #f7e8dc;
+  --ans: #2c4f8f; --ans-tint: #e4ebf7;
+  --ok: #2f6b3f; --ok-tint: #e3f1e6;
+  --bad: #9c2f24; --bad-tint: #f8e2de;
+  --mark: #fff1bf; --mark-line: #e2b93b;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body[data-as="maja"] [data-only="idris"], body[data-as="idris"] [data-only="maja"] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--ground); color: var(--ink); font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 20px; }
+button, textarea, input { font: inherit; color: inherit; }
+a { color: var(--teal); } a:hover { color: var(--teal-ink); }
+h1, h2, h3, p { margin: 0; }
+code, pre { font-family: var(--mono); font-size: 12.5px; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* The shell. */
+.top { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 20px; background: var(--bar); border-bottom: 1px solid var(--line); }
+.logo { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+.logo i { width: 26px; height: 26px; border-radius: 7px; background: var(--ink); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-style: normal; }
+.top .sep { color: var(--dim); }
+.top small { font-size: 12px; color: var(--muted); }
+.top .right { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.mocknote { font-size: 12px; color: var(--need); background: var(--need-tint); border-radius: 6px; padding: 3px 8px; }
+.as { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.as .tabs button { min-height: 30px; padding: 0 10px; font-size: 12px; }
+.av { width: 36px; height: 36px; border-radius: 18px; background: var(--teal); color: #fff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.shell { display: flex; align-items: stretch; min-height: calc(100vh - 57px); }
+.side { flex: 0 0 190px; padding: 14px 10px 18px; background: var(--soft); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.lbl { padding: 10px 10px 4px; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lbl b { display: block; color: var(--ink); } .lbl span { font-weight: 500; letter-spacing: 0; text-transform: none; color: #8a8378; }
+.nav { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.nav.on { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.nav.dim { color: var(--dim); min-height: 30px; }
+.nav svg { flex: none; }
+.hr { height: 1px; background: var(--hair); margin: 10px 0 6px; }
+.pg { flex: 1 1 auto; min-width: 0; padding: 24px 32px; display: flex; flex-direction: column; gap: 20px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.head h1 { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -.01em; }
+.tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; }
+.tabs button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 0; background: #fff; font-size: 13px; cursor: pointer; }
+.tabs button + button { border-left: 1px solid var(--line); }
+.tabs button[aria-selected="true"], .tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; font-weight: 600; }
+.cnt { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; background: #e8e7e1; color: var(--ink); }
+.tabs button[aria-selected="true"] .cnt { background: #fff; }
+.hint { color: var(--muted); }
+
+/* The list: one row is one thread. */
+.split { display: flex; align-items: flex-start; gap: 24px; }
+.list { flex: 0 0 400px; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.grp { padding: 9px 16px 8px; background: var(--need-tint); border-bottom: 1px solid var(--hair); display: grid; gap: 1px; }
+.grp b { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--need); }
+.grp span { font-size: 12px; line-height: 16px; color: var(--muted); }
+.grp.blocked { background: var(--need); } .grp.blocked b { color: #fff; } .grp.blocked span { color: #f3dccd; }
+.ib { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 14px 16px; border: 0; border-bottom: 1px solid var(--hair); border-left: 3px solid transparent; background: #fff; text-align: left; cursor: pointer; }
+.ib:last-child { border-bottom: 0; }
+.ib:hover { background: var(--soft); }
+.ib[data-on="1"] { background: var(--ground); border-left-color: var(--teal); }
+.ib .row { display: flex; align-items: center; gap: 8px; }
+.ib .t { font-weight: 600; min-width: 0; }
+.ib .s { font-size: 13px; color: var(--muted); }
+.ib .ago { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.ib .asks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.tag { padding: 1px 6px; border-radius: 4px; font-size: 11px; line-height: 16px; font-weight: 600; white-space: nowrap; background: var(--need-tint); color: var(--need); }
+.tag.ans { background: var(--ans-tint); color: var(--ans); }
+.tag.note { background: var(--ans-tint); color: var(--ans); }
+.tag.rep { background: var(--teal-tint); color: var(--teal-ink); }
+.tag.ok { background: var(--ok-tint); color: var(--ok); }
+.tag.bad { background: var(--bad-tint); color: var(--bad); }
+.tag.plain { background: #eeede7; color: var(--muted); }
+.proj { padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 16px; font-weight: 500; white-space: nowrap; }
+.oi { flex: none; color: var(--muted); }
+.grp.plain { background: var(--soft); } .grp.plain b { color: var(--muted); }
+.clean { padding: 40px 16px; display: grid; gap: 6px; justify-items: center; text-align: center; color: var(--muted); font-size: 13px; }
+.clean b { color: var(--ink); font-size: 15px; }
+.clean i { width: 36px; height: 36px; border-radius: 18px; background: var(--ok-tint); color: var(--ok); display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 18px; }
+.donehead { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 16px; border: 0; border-top: 1px solid var(--hair); background: var(--soft); font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; text-align: left; }
+.donehead svg { margin-left: auto; } .donehead[aria-expanded="true"] svg { transform: rotate(180deg); }
+.ib.done { padding: 10px 16px; gap: 3px; background: var(--sub); border-top: 1px solid var(--hair); border-bottom: 0; }
+.ib.done .t { font-weight: 500; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chg { padding: 1px 6px; border-radius: 4px; background: var(--ink); color: #fff; font-size: 11px; line-height: 16px; font-weight: 600; white-space: nowrap; }
+
+/* The detail: what one thread waits for. */
+.detail { flex: 1 1 auto; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 14px; }
+.strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 8px; background: var(--ground); font-size: 12px; line-height: 16px; color: var(--muted); }
+.strip b { color: var(--ink); }
+.sq { min-width: 22px; height: 22px; padding: 0 7px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; background: #e8e7e1; color: var(--muted); }
+.sq.d { background: var(--ok-tint); color: var(--ok); }
+.sq.n { background: var(--ink); color: #fff; }
+.sq.w { background: var(--need); color: #fff; }
+.arrow { color: var(--dim); }
+.clbtn { margin-left: auto; }
+.clbtn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.switch { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--ink); font-size: 13px; }
+.detail h2 { font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -.01em; }
+.why { font-size: 13px; color: var(--muted); }
+.box { padding: 14px 16px; border-radius: 8px; background: var(--ground); display: flex; flex-direction: column; gap: 8px; }
+.box h3 { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-size: 13px; font-weight: 500; cursor: pointer; }
+.btn:hover { border-color: var(--ink); }
+.btn.main { min-height: 44px; padding: 0 16px; border: 0; background: var(--teal); color: #fff; font-size: 14px; font-weight: 600; }
+.btn.small { min-height: 28px; padding: 0 9px; font-size: 12px; color: var(--muted); }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+/* The checklist: phase, stage, step. */
+.cl { font-size: 13px; }
+.cl ul { list-style: none; margin: 4px 0 2px; padding: 0 0 0 22px; display: grid; gap: 3px; }
+.cl summary { cursor: pointer; }
+.cl details.phase { padding: 4px 0; border-bottom: 1px solid var(--line); }
+.cl details.phase:last-of-type { border-bottom: 0; }
+.cl details.phase > summary { font-size: 14px; }
+.cl .ln { padding-left: 17px; }
+.cl .st { display: inline-block; width: 18px; font-size: 12px; }
+.cl .ok { color: var(--ok); } .cl .now { color: var(--teal); } .cl .wait { color: var(--need); } .cl .todo { color: var(--dim); }
+.cl .note { color: var(--muted); margin-left: 6px; } .cl span.wait { margin-left: 6px; font-weight: 600; }
+.cl .pr { margin-left: 8px; font-size: 12px; color: var(--muted); }
+.by { margin-left: 6px; padding: 0 6px; border-radius: 4px; background: var(--teal-tint); color: var(--teal-ink); font-size: 11px; line-height: 16px; font-weight: 600; white-space: nowrap; }
+.cl .legend { margin-top: 8px; font-size: 12px; line-height: 17px; color: var(--muted); }
+
+/* One thing that a thread waits for. */
+.act { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.act .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.act .row b { font-size: 15px; }
+.act .row .ago { margin-left: auto; font-size: 12px; color: var(--muted); }
+.act[data-done] { background: var(--soft); }
+.act[data-done] [data-pickbox], .act[data-done] .acts, .act[data-done] .gate { display: none; }
+.gate { font-size: 13px; color: var(--muted); display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--need-tint); }
+.gate.all { background: var(--need); color: #fff; } .gate.all b { color: #fff; }
+.gate.closed { background: var(--ground); }
+.gate b { color: var(--need); font-weight: 600; } .gate.closed b { color: var(--ink); }
+.choices { display: grid; gap: 6px; }
+.choice { text-align: left; min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }
+div.choice { cursor: default; }
+button.choice:hover { border-color: var(--ink); }
+.choice[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-tint); }
+.choice small { color: var(--muted); margin-left: 6px; }
+.answer { font-size: 13px; color: var(--ok); }
+.gone { padding: 12px 14px; border-radius: 8px; background: var(--ok-tint); color: var(--ok); font-size: 13px; }
+.doc { border: 1px solid var(--line); border-radius: 8px; }
+.doc header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--hair); font-weight: 600; background: var(--soft); border-radius: 8px 8px 0 0; }
+.doc .in { padding: 10px 12px; display: grid; gap: 6px; }
+mark { background: var(--mark); border-bottom: 2px solid var(--mark-line); padding: 1px 0; color: inherit; }
+.num { display: inline-flex; width: 18px; height: 18px; border-radius: 9px; background: var(--mark-line); color: var(--ink); font-size: 11px; font-weight: 700; align-items: center; justify-content: center; vertical-align: top; margin-left: 3px; }
+.ann { display: grid; gap: 4px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--mark-line); background: #fffaf0; font-size: 13px; }
+.ann .h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.ann .q { color: var(--muted); border-left: 2px solid var(--mark-line); padding-left: 8px; }
+.annform { display: grid; gap: 8px; padding: 10px; border-radius: 8px; border: 1px solid var(--mark-line); background: #fffaf0; }
+.annform textarea, .composer textarea { width: 100%; min-height: 56px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; resize: vertical; }
+.annform label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.branch { border: 1px solid var(--teal-line); background: var(--teal-tint); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; font-size: 13px; }
+.branch ul { margin: 2px 0; padding-left: 18px; }
+
+/* The whole thread. */
+.msgs { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.msg { padding: 14px 16px; border-bottom: 1px solid var(--hair); border-left: 3px solid transparent; display: flex; flex-direction: column; gap: 8px; }
+.msg:last-child { border-bottom: 0; }
+.msg[data-on="1"] { background: var(--soft); border-left-color: var(--teal); }
+.msg.harness { background: var(--sub); color: var(--muted); }
+.msg .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.msg .row b { font-size: 13px; color: var(--ink); }
+.msg .row .ago { margin-left: auto; }
+.wrote { display: none; border: 1px dashed var(--ans); border-radius: 8px; padding: 8px 10px; background: var(--ans-tint); }
+body.show-wrote .wrote { display: block; }
+.wrote .lab { font-size: 12px; font-weight: 600; color: var(--ans); }
+.wrote pre { margin: 4px 0 0; white-space: pre-wrap; color: var(--ink); }
+.wrote p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.composer { display: grid; gap: 8px; }
+#seltool { position: absolute; z-index: 30; padding: 4px; border-radius: 8px; background: var(--ink); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+#seltool button { min-height: 30px; padding: 0 10px; border: 0; border-radius: 6px; background: var(--mark-line); color: var(--ink); font-size: 12px; font-weight: 600; cursor: pointer; }
+
+/* The review page: dark, a document in the middle and the comments at the side. */
+#review { background: #17181c; color: #e6e4dc; min-height: 100vh; display: flex; flex-direction: column; }
+#review a { color: #8fd3c7; }
+.rtop { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid #2c2e34; background: #1d1f24; }
+.rtop .from { font-size: 13px; color: #8a8d96; }
+.rtop .right { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rbtn { min-height: 36px; padding: 0 12px; border-radius: 6px; border: 1px solid #3a3d45; background: #23252b; color: #e6e4dc; font-size: 13px; cursor: pointer; }
+.rbody { flex: 1; display: flex; flex-wrap: wrap; align-items: stretch; }
+.rdoc { flex: 999 1 560px; min-width: 0; padding: 36px 48px 80px; display: flex; justify-content: center; }
+.rdoc article { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 18px; font-size: 15px; line-height: 24px; }
+.rdoc h1 { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.01em; }
+.rdoc .sub { font-size: 13px; color: #8a8d96; }
+.rchip { display: inline-block; padding: 1px 8px; border-radius: 4px; background: #23252b; border: 1px solid #3a3d45; font-size: 12px; color: #b5b8c0; }
+.rchip.gold { border-color: #e2b93b; color: #e2b93b; }
+.sec { display: grid; gap: 8px; }
+.sec h2 { font-size: 18px; line-height: 26px; font-weight: 600; display: flex; gap: 10px; }
+.sec h2 i { flex: none; width: 26px; height: 26px; border-radius: 13px; background: #e2b93b; color: #17181c; font-size: 13px; font-style: normal; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+#review mark { background: #5a4a16; color: #ffe9a3; border-bottom-color: #e2b93b; }
+pre.hunk { margin: 0; tab-size: 4; border: 1px solid #2c2e34; border-radius: 8px; background: #1d1f24; padding: 8px 0; overflow-x: auto; line-height: 20px; }
+pre.hunk span { display: block; padding: 0 12px; white-space: pre; color: #b5b8c0; }
+pre.hunk .add { background: #173222; color: #a6dbb4; }
+pre.hunk .del { background: #3a1d1d; color: #f0a8a0; }
+.out { border: 1px dashed #3a3d45; border-radius: 8px; padding: 12px 14px; font-size: 14px; color: #b5b8c0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.rside { flex: 1 1 300px; max-width: 360px; min-width: 0; padding: 20px; border-left: 1px solid #2c2e34; background: #1d1f24; display: flex; flex-direction: column; gap: 14px; }
+.rside h2 { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8a8d96; }
+.rann { display: grid; gap: 8px; padding: 12px 14px; border-radius: 8px; background: #23252b; border: 1px solid #3a3d45; font-size: 13px; }
+.rann .q { color: #b5b8c0; border-left: 2px solid #5a4a16; padding-left: 8px; }
+.rann textarea { width: 100%; min-height: 60px; padding: 8px 10px; border: 1px solid #3a3d45; border-radius: 6px; background: #17181c; color: #e6e4dc; font-size: 13px; resize: vertical; }
+.rside input { width: 100%; padding: 8px 10px; border: 1px solid #3a3d45; border-radius: 6px; background: #17181c; color: #e6e4dc; font-size: 13px; }
+.rside small { font-size: 12px; line-height: 16px; color: #8a8d96; }
+.verdict { margin-top: auto; display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid #2c2e34; }
+.verdict button { min-height: 44px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.verdict .send { border: 0; background: #e2b93b; color: #17181c; }
+.verdict .okb { border: 1px solid #3a3d45; background: #23252b; color: #e6e4dc; }
+.verdict .okb.only { border: 0; background: #2f8f5b; color: #fff; }
+
+@media (max-width: 1100px) {
+  .side { display: none; }
+  .split { flex-direction: column; }
+  .list { flex: none; width: 100%; }
+  .detail { width: 100%; }
+  .pg { padding: 16px; }
+  .rdoc { padding: 24px 18px 60px; }
+  .rside { max-width: none; }
+}
+</style>
+</head>
+<body data-as="maja">
+
+<!-- ============================== The shell, with the Inbox and one whole thread ============================== -->
+<div id="app">
+<header class="top">
+  <span class="logo"><i>L</i>Loom</span>
+  <span class="sep">/</span>
+  <b id="crumb">Inbox</b>
+  <small id="crumbsub">all your projects</small>
+  <div class="right">
+    <span class="mocknote">Mock · all data and numbers are invented · <a href="../factory-questions/" style="color:inherit">the question types</a></span>
+    <span class="as">Mock only, see it as
+      <span class="tabs" id="as">
+        <button data-as="maja" aria-pressed="true">Maja · API owner</button>
+        <button data-as="idris" aria-pressed="false">Idris · Security</button>
+      </span>
+    </span>
+    <span class="av" aria-label="Account" id="av">MA</span>
+  </div>
+</header>
+<div class="shell">
+  <aside class="side" aria-label="Sections">
+    <div class="lbl"><b>Uploads</b><span>project · 5 repos</span></div>
+    <span class="nav"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 8L8 3l5.5 5"/><path d="M4 7v6h8V7"/></svg>Home</span>
+    <span class="nav" id="nav-threads"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>Threads</span>
+    <span class="nav"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3" width="3" height="10" rx="1"/><rect x="6.5" y="3" width="3" height="6" rx="1"/><rect x="10.5" y="3" width="3" height="8" rx="1"/></svg>Board</span>
+    <span class="nav"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2.5h10v11H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg>Reviews</span>
+    <span class="nav"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2.5h5.5L13 6v7.5H4z"/><path d="M9.5 2.5V6H13"/></svg>Artifacts</span>
+    <span class="nav"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8a5 5 0 0 1 8.5-3.5L13 6"/><path d="M13 2.5V6h-3.5"/><path d="M13 8a5 5 0 0 1-8.5 3.5L3 10"/><path d="M3 13.5V10h3.5"/></svg>Automations</span>
+    <span class="nav dim" style="margin-top:6px">Repos</span>
+    <span class="nav dim">Members</span>
+    <span class="nav dim">Settings</span>
+    <div class="hr"></div>
+    <div class="lbl">Platform</div>
+    <span class="nav"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2.5h4M7 2.5v4.5L3.5 13h9L9 7V2.5"/></svg>Lab</span>
+    <span class="nav"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h4a2 2 0 0 1 2 2v8a1.5 1.5 0 0 0-1.5-1.5H3z"/><path d="M13 3H9a2 2 0 0 0-2 2v8a1.5 1.5 0 0 1 1.5-1.5H13z"/></svg>Catalog</span>
+  </aside>
+
+  <!-- ============ The Inbox ============ -->
+  <main class="pg" id="p-inbox">
+    <header class="head">
+      <h1>Inbox</h1>
+      <div class="tabs" role="tablist" aria-label="Inbox sections">
+        <button role="tab" data-tab="needs" aria-selected="true">Needs you<span class="cnt" id="n-needs">3</span></button>
+        <button role="tab" data-tab="foryou" aria-selected="false">For you<span class="cnt" id="n-foryou">3</span></button>
+      </div>
+      <span class="hint" data-hint="needs" id="hint-needs"></span>
+      <span class="hint" data-hint="foryou" hidden>Notices and reports. Nothing here blocks a thread.</span>
+    </header>
+
+    <div class="split">
+      <!-- The list: Needs you. One row is one thread. -->
+      <section class="list" id="list-needs" aria-label="Threads that need you">
+        <div class="grp blocked" data-grp="blocked"><b>Blocked · waiting for you · <i style="font-style:normal" data-n>2</i></b><span>These threads stand still until you act.</span></div>
+        <button class="ib" data-pick="t1" data-grp="blocked" data-on="1">
+          <span class="row"><svg class="oi" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg><span class="t">Rate limits per API key</span><span class="ago">34 min</span></span>
+          <span class="s">Ship · Final review</span>
+          <span class="asks"><span class="proj">Uploads</span><span class="tag">REVIEW</span><span data-left>1 thing needed</span></span>
+        </button>
+        <button class="ib" data-pick="t2" data-grp="blocked" data-only="maja">
+          <span class="row"><svg class="oi" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg><span class="t">Resume an upload after a lost connection</span><span class="ago">6 min</span></span>
+          <span class="s">Idea · Product design</span>
+          <span class="asks"><span class="proj">Uploads</span><span class="tag ans">ANSWER</span><span data-left>1 thing needed</span></span>
+        </button>
+
+        <button class="ib" data-pick="t5" data-grp="blocked" data-only="maja">
+          <span class="row"><svg class="oi" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg><span class="t">Virus scan of every upload</span><span class="ago">12 min</span></span>
+          <span class="s">4 changes in 4 repos · 1 of them stands still</span>
+          <span class="asks"><span class="proj">Uploads</span><span class="tag ans">ANSWER</span><span data-left>1 thing needed</span></span>
+        </button>
+
+        <div class="grp" data-grp="later" data-only="maja"><b>Not blocked yet · needs your attention · <i style="font-style:normal" data-n>1</i></b><span>The work goes on. It stops later if you do not act.</span></div>
+        <button class="ib" data-pick="t3" data-grp="later" data-only="maja">
+          <span class="row"><svg class="oi" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg><span class="t">Export invoices as CSV</span><span class="ago">3 h</span></span>
+          <span class="s">Build · slice 2 of 3</span>
+          <span class="asks"><span class="proj">Billing</span><span class="tag ans">ANSWER</span><span class="tag">REVIEW</span><span data-left>2 things needed</span></span>
+        </button>
+        <div class="clean" data-none hidden><i>✓</i><b>Nothing needs you</b><span>A thread comes back here when it needs you again.</span></div>
+        <button class="donehead" id="donehead" aria-expanded="false">Done · <span id="n-done">1</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
+        <div id="donelist" hidden>
+          <button class="ib done" data-pick="t1" data-act="a-redis" data-only="maja">
+            <span class="row"><span class="tag ans">ANSWER</span><span class="t">What should happen when Redis cannot be reached?</span><span class="ago">4 h</span></span>
+            <span class="s">You chose: Count in the memory of each instance until Redis is back. · Rate limits per API key</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- The list: For you -->
+      <section class="list" id="list-foryou" aria-label="Notices and reports" hidden>
+        <div class="grp plain" data-fy="0"><b>Unread · <i style="font-style:normal" data-n>2</i></b></div>
+        <div id="fy-0">
+        <button class="ib" data-pick="f1" data-read="0" data-only="maja">
+          <span class="row"><svg class="oi" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg><span class="t">Export invoices as CSV</span><span class="ago">37 min</span></span>
+          <span class="s">Build · slice 2 of 3</span>
+          <span class="asks"><span class="proj">Billing</span><span class="tag bad">LEFT THE PATH</span><span class="tag note">NOTICE</span></span>
+        </button>
+        <button class="ib" data-pick="f2" data-read="0">
+          <span class="row"><svg class="oi" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg><span class="t">Rate limits per API key</span><span class="ago">41 min</span></span>
+          <span class="s">Ship · Final review</span>
+          <span class="asks"><span class="proj">Uploads</span><span class="tag note">NOTICE</span></span>
+        </button>
+        </div>
+        <div class="grp plain" data-fy="1"><b>Read · <i style="font-style:normal" data-n>1</i></b></div>
+        <div id="fy-1">
+        <button class="ib" data-pick="f3" data-read="1" data-only="maja">
+          <span class="row"><svg class="oi" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg><span class="t">A tax column in the invoice export</span><span class="ago">yesterday</span></span>
+          <span class="s">Thread ended</span>
+          <span class="asks"><span class="proj">Billing</span><span class="tag rep">REPORT</span></span>
+        </button>
+        </div>
+      </section>
+
+      <!-- Needs you, thread 1: blocked at the final review -->
+      <section class="detail" id="d-t1" data-kind="blocked">
+        <div data-strip="t1"></div>
+        <h2 data-title>This thread is blocked. It needs 1 thing from you.</h2>
+        <article class="act" data-act id="a-review">
+          <div class="row"><span class="tag">REVIEW</span><b>Final review of the verified change</b><span class="ago">34 min</span></div>
+          <div class="gate all"><span><b>Blocked because of you.</b> Nothing is pushed, and Ship does not go on, until this review has your verdict.</span></div>
+          <p data-only="maja">A guided review, built for the profile <b>API owner</b>: 3 claims, with 2 of the 14 files shown.</p>
+          <p data-only="idris">A guided review, built for the profile <b>Security</b>: 3 claims, with 3 of the 14 files shown.</p>
+          <p class="why" data-only="maja">The same gate sent another review to Idris, for the profile Security. No verdict yet.</p>
+          <p class="why" data-only="idris">The same gate sent another review to Maja, for the profile API owner. No verdict yet.</p>
+          <div class="acts"><button class="btn main" data-openreview>Open the guided review</button></div>
+          <p class="answer" hidden></p>
+        </article>
+        <article class="act" data-act data-done="pre" id="a-redis">
+          <div class="row"><span class="tag ans">ANSWER</span><b>What should happen when Redis cannot be reached?</b><span class="ago">4 h</span></div>
+          <div class="choices" style="display:grid"><div class="choice">Let all uploads through</div><div class="choice">Refuse all uploads</div><div class="choice" aria-pressed="true">Count in the memory of each instance until Redis is back<small>recommended</small></div></div>
+          <p class="answer">You chose: Count in the memory of each instance until Redis is back.</p>
+        </article>
+        <div class="acts"><button class="btn" data-openthread>Open the whole thread</button><span class="why">Only what the thread waits for is shown here. All its messages and artifacts are in the thread.</span></div>
+      </section>
+
+      <!-- Needs you, thread 5: several changes, one of them stands still -->
+      <section class="detail" id="d-t5" data-kind="part" hidden>
+        <div data-strip="t5"></div>
+        <h2 data-title>One change of this thread is blocked. It needs 1 thing from you.</h2>
+        <article class="act" data-act>
+          <div class="row"><span class="tag ans">ANSWER</span><span class="chg">change 4 · upload-web</span><b>What should the page show while the scan runs?</b><span class="ago">12 min</span></div>
+          <div class="gate all"><span><b>Blocked because of you:</b> change 4, in upload-web, stands still in Idea · Product design.</span></div>
+          <div class="gate"><span><b>Goes on:</b> change 2 in upload-worker and change 3 in upload-client. Change 1 is merged.</span></div>
+          <div class="choices" data-pickbox>
+            <button class="choice" aria-pressed="false">The file as waiting, with a note<small>recommended</small></button>
+            <button class="choice" aria-pressed="false">Nothing until the scan is done</button>
+            <button class="choice" aria-pressed="false">The file at once, with a warning</button>
+          </div>
+          <p class="answer" hidden></p>
+        </article>
+        <div class="acts"><span class="why">One thread follows all four changes. Open "Checklist" to see where each change is.</span></div>
+      </section>
+
+      <!-- Needs you, thread 2: blocked at a question -->
+      <section class="detail" id="d-t2" data-kind="blocked" hidden>
+        <div data-strip="t2"></div>
+        <h2 data-title>This thread is blocked. It needs 1 thing from you.</h2>
+        <article class="act" data-act>
+          <div class="row"><span class="tag ans">ANSWER</span><b>How long should the server keep the parts of a stopped upload?</b><span class="ago">6 min</span></div>
+          <div class="gate all"><span><b>Blocked because of you.</b> The Idea phase cannot go on to Architecture design without this answer.</span></div>
+          <div class="choices" data-pickbox>
+            <button class="choice" aria-pressed="false">1 hour</button>
+            <button class="choice" aria-pressed="false">24 hours<small>recommended</small></button>
+            <button class="choice" aria-pressed="false">Until the client deletes them</button>
+          </div>
+          <p class="answer" hidden></p>
+          <p class="why">The last of 3 questions of the stage Product design.</p>
+        </article>
+        <div class="acts"><span class="why">Only what the thread waits for is shown here. The whole thread is drawn in this mock only for "Rate limits per API key".</span></div>
+      </section>
+
+      <!-- Needs you, thread 3: not blocked yet, two things -->
+      <section class="detail" id="d-t3" data-kind="later" hidden>
+        <div data-strip="t3"></div>
+        <h2 data-title>This thread is not blocked yet. It needs 2 things from you.</h2>
+        <article class="act" data-act>
+          <div class="row"><span class="tag ans">ANSWER</span><b>Which separator should the file use?</b><span class="ago">3 h</span></div>
+          <div class="gate"><span><b>Not blocked yet.</b> The agent builds slice 2 now.</span><span><b>Will block:</b> Build · slice 3, the file for a whole year.</span></div>
+          <div class="choices" data-pickbox>
+            <button class="choice" aria-pressed="false">A comma<small>recommended</small></button>
+            <button class="choice" aria-pressed="false">A semicolon</button>
+            <button class="choice" aria-pressed="false">The person who downloads the file chooses</button>
+          </div>
+          <p class="answer" hidden></p>
+        </article>
+        <article class="act" data-act data-plain>
+          <div class="row"><span class="tag">REVIEW</span><b>Decision record: amounts without a currency sign</b><span class="ago">1 h</span></div>
+          <div class="gate"><span><b>Not blocked yet.</b> The build does not wait for this.</span><span><b>Will block:</b> Ship · Final review.</span></div>
+          <div class="doc">
+            <header>Decision record 7 <span class="proj">document · revision 1</span></header>
+            <div class="in">
+              <p>The file writes each amount as a plain number, such as 1249.50.</p>
+              <p>The currency stands in a column of its own, as a code of three letters.</p>
+              <p>Reason: a spreadsheet reads a plain number as a number. With a sign it reads text.</p>
+            </div>
+          </div>
+          <div data-comments></div>
+          <div class="acts">
+            <button class="btn" data-comment>Comment</button>
+            <button class="btn main" data-when="none" data-say="Approved.">Approve</button>
+            <button class="btn main" data-when="some" data-say="Sent: changes asked for. The agent reads your comments." hidden>Send feedback · ask for changes</button>
+            <button class="btn" data-when="some" data-say="Approved, with your comments for the agent." hidden>Approve with feedback</button>
+          </div>
+          <p class="answer" hidden></p>
+          <p class="why">A plain review: one document, shown here. A guided review opens on a page of its own.</p>
+        </article>
+        <div class="acts"><span class="why">Only what the thread waits for is shown here. The whole thread is drawn in this mock only for "Rate limits per API key".</span></div>
+      </section>
+
+      <!-- For you: notices of a thread -->
+      <section class="detail" id="d-f1" hidden>
+        <div data-strip="t3"></div>
+        <h2>2 notices. Nothing here needs an answer.</h2>
+        <article class="act">
+          <div class="row"><span class="tag bad">LEFT THE PATH</span><b>The agent stopped slice 2 and started a branch</b><span class="ago">37 min</span></div>
+          <p>The writer in <code>pkg/csvout</code> drops the last row of a month with no invoices: 2 of the 7 new tests fail there. The plan does not cover that.</p>
+          <div class="branch">
+            <div><b>Branch: the last row in pkg/csvout</b> <span class="tag rep">AT WORK</span></div>
+            <div class="why">The brief it got from its thread:</div>
+            <ul>
+              <li>Goal: a month with no invoices gives a file with the header row only.</li>
+              <li>Pointer: Plan, revision 1, slice 2</li>
+              <li>Pointer: Test report, revision 3, the 2 tests that fail</li>
+              <li>Pointer: <code>pkg/csvout/writer.go</code></li>
+            </ul>
+            <div class="why">A branch returns to its thread, with one artifact and a short summary.</div>
+          </div>
+        </article>
+        <article class="act">
+          <div class="row"><span class="tag note">NOTICE</span><b>Slice 1 of 3 is built</b><span class="tag plain">NO MODEL</span><span class="ago">1 h</span></div>
+          <p>12 tests pass, 0 fail. The harness wrote this line from the test run.</p>
+        </article>
+        <div class="acts"><button class="btn" data-unread>Mark as unread</button></div>
+      </section>
+      <section class="detail" id="d-f2" hidden>
+        <div data-strip="t1"></div>
+        <h2>1 notice. Nothing here needs an answer.</h2>
+        <article class="act">
+          <div class="row"><span class="tag note">NOTICE</span><b>Verify, pass 2: no finding is open</b><span class="tag plain">NO MODEL</span><span class="ago">41 min</span></div>
+          <p>Pass 1 found 2 things. The agent added a fix round and a second pass to the checklist. Both findings are closed.</p>
+        </article>
+        <div class="acts"><button class="btn" data-unread>Mark as unread</button><button class="btn" data-openthread>Open the whole thread</button></div>
+      </section>
+      <section class="detail" id="d-f3" hidden>
+        <div data-strip="t4"></div>
+        <h2>Shipped: a tax column in the invoice export</h2>
+        <article class="act">
+          <div class="row"><span class="tag rep">REPORT</span><b>The thread ended</b><span class="ago">yesterday</span></div>
+          <p>Merged as pull request 48. 3 slices, 2 gates, both answered by you. The thread ran for 2 days and waited for a person for 5 hours of them.</p>
+          <div class="box"><h3>Lesson kept from your feedback</h3><p>In this project, a new column goes at the end of the export. Older readers of the file break when a column moves.</p></div>
+        </article>
+        <div class="acts"><button class="btn" data-unread>Mark as unread</button></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ One whole thread ============ -->
+  <main class="pg" id="p-thread" hidden>
+    <header class="head">
+      <button class="btn" data-back>Back to Inbox</button>
+      <h1>Rate limits per API key</h1>
+      <label class="switch" style="margin-left:auto"><input type="checkbox" id="wrote"> Show what the model wrote</label>
+    </header>
+    <div class="detail" style="gap:10px"><div data-strip="t1" data-open></div></div>
+
+    <div class="msgs" id="msgs">
+      <article class="msg" id="m-ask">
+        <div class="row"><b>Maja</b><span>API owner</span><span class="ago">Mon 09:12</span></div>
+        <div class="body"><p>One client can fill the upload queue and starve the others. Add a rate limit per API key.</p></div>
+      </article>
+
+      <article class="msg harness">
+        <div class="row"><b>Harness</b><span class="tag plain">NO MODEL</span><span>Idea · Intake</span><span class="ago">09:12</span></div>
+        <div class="body"><p>Started the workflow Idea to code. The checklist holds the 4 phases and their stages.</p></div>
+        <div class="wrote"><div class="lab">The model wrote nothing</div><p>The harness wrote this line, and the first checklist, from the workflow.</p></div>
+      </article>
+
+      <article class="msg harness">
+        <div class="row"><b>Harness</b><span class="tag plain">SIDE STEP</span><span>Idea · Facts</span><span class="ago">09:20</span></div>
+        <div class="body"><p>Research on the side: how Redis counts in windows of time. It returned after 4 minutes with a note of 300 words, kept as an artifact.</p></div>
+        <div class="wrote"><div class="lab">The model wrote about 30 tokens in this thread</div><p>It named the question. The research ran outside the context of this thread, and only its answer of 3 lines came back.</p></div>
+      </article>
+
+      <article class="msg" id="m-q1" data-fb>
+        <div class="row"><b>Agent</b><span class="tag ans">ANSWER</span><span class="tag ok">ANSWERED</span><span>Idea · Architecture design</span><span class="ago">09:31</span></div>
+        <div class="body"><p><b>Where should the count for each key be kept?</b></p></div>
+        <div class="choices"><div class="choice">In the memory of each instance</div><div class="choice" aria-pressed="true">In Redis, shared by all instances<small>recommended</small></div></div>
+        <p class="answer">Maja chose: In Redis, shared by all instances.</p>
+        <div class="gate closed"><span><b>Blocked the thread</b> for 6 minutes.</span></div>
+        <div class="wrote"><div class="lab">The model wrote about 35 tokens</div>
+<pre>ask(question: "Where should the count for each key be kept?",
+    choices: ["In the memory of each instance",
+              "In Redis, shared by all instances"],
+    recommended: 2, blocks: "thread")</pre>
+          <p>The harness drew the card, put the thread under "Blocked" in the Inbox, and wrote the answer into the journal.</p></div>
+        <div class="acts"><button class="btn small" data-fbbtn>Comment</button></div>
+      </article>
+
+      <article class="msg" id="m-plan" data-fb>
+        <div class="row"><b>Agent</b><span class="tag">REVIEW</span><span class="tag ok">APPROVED</span><span>Idea · Checks and gate · artifact · document</span><span class="ago">10:02</span></div>
+        <div class="doc">
+          <header>Plan: rate limits per API key <span class="proj">revision 2</span></header>
+          <div class="in body">
+            <p>1. Count the uploads of each API key in Redis, in windows of one minute.</p>
+            <p>2. <mark>Use the token bucket that exists in <code>pkg/limits</code>. Write no new limiter.</mark><span class="num">1</span></p>
+            <p>3. A client over its limit gets the answer 429, with the time to wait.</p>
+            <p>Three slices: the limiter in the upload path, a limit for each key, the path for when Redis cannot be reached.</p>
+          </div>
+        </div>
+        <div class="ann"><div class="h"><span class="num" style="margin:0">1</span><b>Maja</b><span>on revision 1 · for this thread now</span></div><div class="q">Write a token bucket for the upload path.</div><div>We have a token bucket in pkg/limits. Use it, do not write a new one.</div></div>
+        <div class="gate closed"><span><b>The plan gate blocked the thread</b> until Maja approved revision 2.</span></div>
+        <div class="wrote"><div class="lab">The model wrote about 410 tokens</div><p>The plan is the model's own work, so it wrote all of it. For revision 2 it wrote only point 2 again, about 30 tokens, and the harness made the new revision.</p></div>
+        <div class="acts"><button class="btn small" data-fbbtn>Comment</button><span class="why">Or select any text to comment on it.</span></div>
+      </article>
+
+      <article class="msg harness">
+        <div class="row"><b>Harness</b><span class="tag plain">CHECKLIST</span><span>Build · Intake</span><span class="ago">10:03</span></div>
+        <div class="body"><p>The agent wrote 3 slices into the checklist, from the plan. From here the harness ticks them.</p></div>
+        <div class="wrote"><div class="lab">The model wrote about 40 tokens</div>
+<pre>checklist.add(under: "Build", from: plan r2,
+  rows: ["S1 the limiter in the upload path", "S2 a limit for each key",
+         "S3 when Redis cannot be reached"])</pre>
+          <p>The model never ticks a row. The harness ticks a row when its tests and its commit exist.</p></div>
+      </article>
+
+      <article class="msg" id="m-diagram" data-fb>
+        <div class="row"><b>Agent</b><span>artifact · diagram</span><span class="ago">10:04</span></div>
+        <svg viewBox="0 0 640 150" role="img" aria-label="A request goes from the client through the gateway to the limiter, which asks Redis and then lets the request on to the upload handler or answers 429." style="width:100%;height:auto;max-width:600px">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5f5e59"/></marker></defs>
+          <g font-family="Inter, system-ui, sans-serif" font-size="13" fill="#1c1b19" text-anchor="middle">
+            <rect x="6" y="30" width="96" height="40" rx="8" fill="#faf9f5" stroke="#d6d2c4"/><text x="54" y="55">Client</text>
+            <rect x="146" y="30" width="96" height="40" rx="8" fill="#faf9f5" stroke="#d6d2c4"/><text x="194" y="55">Gateway</text>
+            <rect x="286" y="30" width="110" height="40" rx="8" fill="#e0f0f0" stroke="#0f6e6e"/><text x="341" y="55">Limiter</text>
+            <rect x="476" y="30" width="150" height="40" rx="8" fill="#faf9f5" stroke="#d6d2c4"/><text x="551" y="55">Upload handler</text>
+            <rect x="286" y="104" width="110" height="38" rx="8" fill="#faf9f5" stroke="#d6d2c4"/><text x="341" y="128">Redis</text>
+            <text x="436" y="43" font-size="12" fill="#5f5e59">under limit</text>
+            <text x="194" y="16" font-size="12" fill="#5f5e59">over the limit: answer 429</text>
+          </g>
+          <g stroke="#5f5e59" stroke-width="1.5" fill="none" marker-end="url(#ah)">
+            <path d="M102 50H144"/><path d="M242 50H284"/><path d="M396 50H474"/>
+            <path d="M341 70V102" marker-start="url(#ah)"/>
+            <path d="M320 30V22H60V28" stroke-dasharray="5 4"/>
+          </g>
+        </svg>
+        <div class="wrote"><div class="lab">The model wrote about 50 tokens</div>
+<pre>diagram(boxes: [Client, Gateway, Limiter*, Upload handler, Redis],
+        arrows: [Client>Gateway, Gateway>Limiter,
+                 Limiter>Upload handler "under limit", Limiter<>Redis,
+                 Limiter>Client "over the limit: answer 429"])</pre>
+          <p>The harness placed the boxes and drew the picture.</p></div>
+        <div class="acts"><button class="btn small" data-fbbtn>Comment</button></div>
+      </article>
+
+      <article class="msg" id="m-left" data-fb>
+        <div class="row"><b>Agent</b><span class="tag bad">LEFT THE PATH</span><span>Build · slice 2 · Code</span><span class="ago">11:02</span></div>
+        <div class="body"><p>I stopped slice 2. The token bucket in <code>pkg/limits</code> lets a burst through after a refill: 3 of the 9 new tests fail there. The plan does not cover that, so I started a branch.</p></div>
+        <div class="branch">
+          <div><b>Branch: burst after a refill in pkg/limits</b> <span class="tag ok">RETURNED</span></div>
+          <div class="why">It got a brief of 4 lines, with pointers into the plan, the test report and one file. It came back after 22 minutes with a fix of 18 lines and a summary of 3 lines.</div>
+        </div>
+        <div class="wrote"><div class="lab">The model wrote about 60 tokens</div>
+<pre>leave_path(why: "The token bucket lets a burst through after a refill.",
+  branch(goal: "After a refill, the bucket lets through no more than its size.",
+         pointers: [plan r2 #2, test-report r3 failing, pkg/limits/bucket.go]))</pre>
+          <p>The harness wrote the brief from the pointers, started the branch, and noted the leave in the journal.</p></div>
+        <div class="acts"><button class="btn small" data-fbbtn>Comment</button></div>
+      </article>
+
+      <article class="msg" id="m-q2" data-fb>
+        <div class="row"><b>Agent</b><span class="tag ans">ANSWER</span><span class="tag ok">ANSWERED</span><span>Build · slice 2</span><span class="ago">11:05</span></div>
+        <div class="body"><p><b>What should happen when Redis cannot be reached?</b></p></div>
+        <div class="choices"><div class="choice">Let all uploads through</div><div class="choice">Refuse all uploads</div><div class="choice" aria-pressed="true">Count in the memory of each instance until Redis is back<small>recommended</small></div></div>
+        <p class="answer">Maja chose: Count in the memory of each instance until Redis is back.</p>
+        <div class="gate closed"><span><b>Did not block the thread.</b> It would have blocked slice 3. Maja answered 40 minutes before slice 3 began.</span></div>
+        <div class="wrote"><div class="lab">The model wrote about 45 tokens</div><p>A question, three choices, the number of the recommended one, and the work that it will block. The harness drew the card and chose its place in the Inbox.</p></div>
+        <div class="acts"><button class="btn small" data-fbbtn>Comment</button></div>
+      </article>
+
+      <article class="msg harness">
+        <div class="row"><b>Harness</b><span class="tag note">NOTICE</span><span class="tag plain">NO MODEL</span><span>Build · Report and hand-off</span><span class="ago">13:40</span></div>
+        <div class="body"><p>The build ended. 3 of 3 slices are closed. 31 tests pass, 0 fail. The change: 14 files, 655 lines.</p></div>
+        <div class="wrote"><div class="lab">The model wrote nothing</div><p>The harness wrote this line from the test run and the diff.</p></div>
+      </article>
+
+      <article class="msg" data-fb>
+        <div class="row"><b>Agent</b><span class="tag plain">CHECKLIST</span><span>Verify · Report and verdict</span><span class="ago">14:10</span></div>
+        <div class="body"><p>Pass 1 found 2 things: a test that proves nothing, and a limit of 0 that is read as "no limit". I added a fix round and a second pass to the checklist.</p></div>
+        <div class="wrote"><div class="lab">The model wrote about 55 tokens</div>
+<pre>checklist.add(under: "Verify", rows: ["Fix round 1", "Pass 2"])</pre>
+          <p>The agent may change the checklist after the plan. The harness marks the rows that the agent added.</p></div>
+        <div class="acts"><button class="btn small" data-fbbtn>Comment</button></div>
+      </article>
+
+      <article class="msg harness">
+        <div class="row"><b>Harness</b><span class="tag note">NOTICE</span><span class="tag plain">NO MODEL</span><span>Verify · Pass 2</span><span class="ago">14:52</span></div>
+        <div class="body"><p>Verify, pass 2: no finding is open.</p></div>
+        <div class="wrote"><div class="lab">The model wrote nothing</div><p>The harness wrote this line from the report of the pass.</p></div>
+      </article>
+
+      <article class="msg" id="m-review" data-fb data-on="1">
+        <div class="row"><b>Agent</b><span class="tag">REVIEW</span><span class="tag">WAITS FOR YOU</span><span>Ship · Final review · artifact · guided review</span><span class="ago">14:59</span></div>
+        <div class="body"><p><b>The final review is ready.</b> One guided review for each profile that follows this gate: API owner and Security.</p></div>
+        <div class="gate all"><span><b>Blocks the thread.</b> Nothing is pushed until the review has a verdict.</span></div>
+        <div class="wrote"><div class="lab">A review agent wrote about 190 tokens</div><p>Six claims of one line, each with a pointer into the diff. The harness drew one page for each profile.</p></div>
+        <div class="acts"><button class="btn main" data-openreview>Open the guided review</button><button class="btn small" data-fbbtn>Comment</button></div>
+      </article>
+    </div>
+
+    <form class="composer" id="composer">
+      <label for="say" class="why">Write to the agent of this thread</label>
+      <textarea id="say" placeholder="Say what should change, or ask something"></textarea>
+      <div class="acts"><button class="btn" type="submit">Send</button><span class="why">The agent may answer, change direction, or go on.</span></div>
+    </form>
+  </main>
+</div>
+</div>
+
+<!-- ============================== The guided review ============================== -->
+<div id="review" hidden>
+  <header class="rtop">
+    <b>Loom review</b><span style="color:#8a8d96">·</span><b>Final review: rate limits per API key</b>
+    <span class="from">thread Rate limits per API key · project Uploads · gate: blocks Ship · the whole change is 14 files, 655 lines</span>
+    <div class="right">
+      <span class="rchip gold" data-only="maja">Built for the profile API owner · sent to Maja</span>
+      <span class="rchip gold" data-only="idris">Built for the profile Security · sent to Idris</span>
+      <button class="rbtn" data-back>Back to Inbox</button>
+    </div>
+  </header>
+  <div class="rbody">
+    <main class="rdoc"><article id="rart">
+      <div>
+        <h1>What changed, for this profile</h1>
+        <p class="sub" data-only="maja">Shown: 2 of 14 files, 31 lines · select any text to comment on it</p>
+        <p class="sub" data-only="idris">Shown: 3 of 14 files, 38 lines · select any text to comment on it</p>
+        <p style="margin-top:8px"><span class="rchip">Built by a review agent that did not write the code</span></p>
+      </div>
+
+      <section class="sec" data-only="maja">
+        <h2><i>1</i><span>A client over its limit now gets the answer 429, with the number of seconds to wait.</span></h2>
+        <p class="sub">From the diff: <code>api/upload.go</code>, lines 41 to 49</p>
+<pre class="hunk"><span> func (h *Handler) Upload(w http.ResponseWriter, r *http.Request) {</span><span> 	key := keyOf(r)</span><span class="add">+	ok, wait := h.limits.Allow(r.Context(), key)</span><span class="add">+	if !ok {</span><span class="add">+		w.Header().Set("Retry-After", seconds(wait))</span><span class="add">+		http.Error(w, "too many uploads", http.StatusTooManyRequests)</span><span class="add">+		return</span><span class="add">+	}</span><span> 	h.store(w, r, key)</span></pre>
+      </section>
+      <section class="sec" data-only="maja">
+        <h2><i>2</i><span>The limit is 60 uploads a minute for each key. One key can get its own limit.</span></h2>
+        <p class="sub">From the diff: <code>config/limits.yaml</code>, lines 1 to 5</p>
+<pre class="hunk"><span class="add">+uploads:</span><span class="add">+  each_minute: 60</span><span class="add">+  keys:</span><span class="add">+    # a key named here gets its own limit</span><span class="add">+    batch-import: 600</span></pre>
+      </section>
+      <section class="sec" data-only="maja">
+        <h2><i>3</i><span>Nothing changes for a client under its limit.</span></h2>
+        <p class="sub">From the test report, revision 5 · no code shown</p>
+        <p><span class="rchip">31 of 31 pass</span> The 9 tests of the upload path from before the change pass without an edit. 22 tests are new.</p>
+      </section>
+      <div class="out" data-only="maja"><span><b>Not shown: 12 of 14 files.</b> 7 test files, 1 generated file, the limiter and the Redis client.</span><button class="rbtn" data-all>Show all 14 files</button><span data-allnote hidden>In the real page, the whole diff opens here, file by file.</span></div>
+
+      <section class="sec" data-only="idris">
+        <h2><i>1</i><span>No API key is stored in Redis. The key is hashed before it names a counter.</span></h2>
+        <p class="sub">From the diff: <code>limits/redis.go</code>, lines 22 to 25</p>
+<pre class="hunk"><span class="add">+func counterName(key string) string {</span><span class="add">+	sum := sha256.Sum256([]byte(key))</span><span class="add">+	return "uploads:" + hex.EncodeToString(sum[:16])</span><span class="add">+}</span></pre>
+      </section>
+      <section class="sec" data-only="idris">
+        <h2><i>2</i><span>When Redis cannot be reached, each instance counts in its own memory. With 4 instances, a key can get 4 times its limit for that time.</span></h2>
+        <p class="sub">From the diff: <code>limits/limiter.go</code>, lines 58 to 62</p>
+<pre class="hunk"><span> 	n, err := l.redis.Incr(ctx, counterName(key))</span><span class="add">+	if err != nil {</span><span class="add">+		l.log.Warn("limits: redis not reached, counting in memory")</span><span class="add">+		return l.local.Allow(key)</span><span class="add">+	}</span></pre>
+      </section>
+      <section class="sec" data-only="idris">
+        <h2><i>3</i><span>A request with no valid key cannot fill the counters: the key is checked first.</span></h2>
+        <p class="sub">From the diff: <code>api/routes.go</code>, lines 17 to 18</p>
+<pre class="hunk"><span class="del">-	r.Post("/uploads", h.Upload)</span><span class="add">+	r.With(auth.RequireKey).Post("/uploads", h.Upload)</span></pre>
+      </section>
+      <div class="out" data-only="idris"><span><b>Not shown: 11 of 14 files.</b> 7 test files, 1 generated file, the limits in the config.</span><button class="rbtn" data-all>Show all 14 files</button><span data-allnote hidden>In the real page, the whole diff opens here, file by file.</span></div>
+    </article></main>
+
+    <aside class="rside" aria-label="Comments and verdict">
+      <h2>Comments · <span id="rn">0</span></h2>
+      <div id="rcomments"></div>
+      <small id="rhelp">No comment yet. Select any text of the review to comment on it. Nothing reaches the thread until you give a verdict.</small>
+
+      <h2 style="margin-top:8px">How reviews look for this profile</h2>
+      <p style="font-size:13px" data-only="maja">What a client sees first, then the settings, then the tests as one line. Tests are shown only when one fails.</p>
+      <p style="font-size:13px" data-only="idris">Where a key or a secret goes first, then what happens on a failure, then who may call what.</p>
+      <input id="ask" placeholder="Say a change in words" aria-label="Ask for a change to how the reviews of this profile look">
+      <small id="asked">For example: always show the names of new settings.</small>
+
+      <div class="verdict">
+        <button class="send" data-when="some" data-verdict="Sent: changes asked for. The agent reads your comments." hidden>Send feedback · ask for changes</button>
+        <button class="okb" data-when="some" data-verdict="Approved, with your comments for the agent." hidden>Approve with feedback</button>
+        <button class="okb only" data-when="none" data-verdict="Approved.">Approve</button>
+        <small>The verdict returns to the thread as the outcome of this gate.</small>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div id="seltool" hidden><button type="button">Comment</button></div>
+
+<script>
+(function () {
+  var body = document.body;
+  var $ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  var id = function (x) { return document.getElementById(x); };
+
+  // ---------- The checklists. A state is d (done), n (at work now), w (waits for you) or t (to do). ----------
+  function I(s, n, note, by, kids) { return { s: s, n: n, note: note, by: by, kids: kids }; }
+  var PLAN = 'from the plan', AGENT = 'added by the agent', DESIGN = 'from the design of the whole';
+  var VERIFY = [I('t', 'Intake'), I('t', 'Mechanical checks'), I('t', 'Reading checks'), I('t', 'Report and verdict')];
+  var SHIP = [I('t', 'Final review'), I('t', 'Push and checks'), I('t', 'Archive'), I('t', 'Ready and merge')];
+  var IDEA_DONE = [I('d', 'Intake'), I('d', 'Facts'), I('d', 'Product design'), I('d', 'Architecture design'), I('d', 'Program design'),
+    I('d', 'Slices and tests'), I('d', 'Write'), I('d', 'Checks and gate', 'plan gate: approved')];
+  function slice(s, n, note, a, b, bnote) { return I(s, n, note, PLAN, [I(a, 'Tests first'), I(b, 'Code', bnote)]); }
+  var T = {
+    t1: { name: 'Rate limits per API key', project: 'Uploads', repos: 'upload-api', stage: 'Final review', page: true, phases: [
+      ['Idea', [I('d', 'Intake'), I('d', 'Facts', '1 side step: research, returned'), I('d', 'Product design', '2 questions answered'),
+        I('d', 'Architecture design', '1 question answered'), I('d', 'Program design'), I('d', 'Slices and tests'), I('d', 'Write'),
+        I('d', 'Checks and gate', 'plan gate: approved, revision 2')]],
+      ['Build', [I('d', 'Intake'), I('d', 'Set-up'), slice('d', 'S1 the limiter in the upload path', '', 'd', 'd'),
+        slice('d', 'S2 a limit for each key', '1 branch, returned', 'd', 'd'), slice('d', 'S3 when Redis cannot be reached', '', 'd', 'd'),
+        I('d', 'Whole suite and docs'), I('d', 'Report and hand-off')]],
+      ['Verify', [I('d', 'Intake'), I('d', 'Pass 1', '2 findings', '', [I('d', 'Mechanical checks'), I('d', 'Reading checks'), I('d', 'Report and verdict')]),
+        I('d', 'Fix round 1', '2 findings closed', AGENT),
+        I('d', 'Pass 2', 'no finding open', AGENT, [I('d', 'Mechanical checks'), I('d', 'Reading checks'), I('d', 'Report and verdict')])]],
+      ['Ship', [I('w', 'Final review', 'waits for you', '', [I('d', 'Check that verify passed on the newest commit'), I('d', 'Show the report of the last pass'),
+          I('d', 'A fresh agent writes one guided review for each profile'), I('w', 'Wait for the verdict of each review', 'waits for you'), I('t', 'Record the outcome of the gate')]),
+        I('t', 'Push and checks'), I('t', 'Archive'), I('t', 'Ready and merge')]]
+    ] },
+    t2: { name: 'Resume an upload after a lost connection', project: 'Uploads', repos: 'upload-api, upload-client', stage: 'Product design', phases: [
+      ['Idea', [I('d', 'Intake'), I('d', 'Facts', '1 side step: research, returned'),
+        I('w', 'Product design', 'waits for you', '', [I('w', 'Ask the questions of this level', '2 of 3 answered'), I('t', 'Mark the critical behaviours')]),
+        I('t', 'Architecture design'), I('t', 'Program design'), I('t', 'Slices and tests'), I('t', 'Write'), I('t', 'Checks and gate')]],
+      ['Build', [I('t', 'Intake'), I('t', 'Set-up'), I('t', 'Slices', 'the agent writes them here when the plan is ready'), I('t', 'Whole suite and docs'), I('t', 'Report and hand-off')]],
+      ['Verify', VERIFY], ['Ship', SHIP]
+    ] },
+    t3: { name: 'Export invoices as CSV', project: 'Billing', repos: 'billing-export', stage: 'slice 2 of 3 · Code', phases: [
+      ['Idea', IDEA_DONE],
+      ['Build', [I('d', 'Intake'), I('d', 'Set-up'), slice('d', 'S1 the export of one month', '', 'd', 'd'),
+        slice('n', 'S2 the download page', '', 'd', 'n', 'stopped: a branch fixes a bug first'),
+        slice('t', 'S3 the file for a whole year', 'will wait for your answer', 't', 't'),
+        I('t', 'Whole suite and docs'), I('t', 'Report and hand-off')]],
+      ['Verify', VERIFY],
+      ['Ship', [I('t', 'Final review', 'will wait for your review of decision record 7'), I('t', 'Push and checks'), I('t', 'Archive'), I('t', 'Ready and merge')]]
+    ] },
+    t5: { name: 'Virus scan of every upload', project: 'Uploads', repos: '4 repos', stage: '1 of 4 changes merged', phases: [
+      ['Idea of the whole', [I('d', 'Intake'), I('d', 'Facts', '2 side steps: research, returned'), I('d', 'Product design'),
+        I('d', 'Architecture design', 'the contract between the repos: the scan states of a file, revision 2'),
+        I('d', 'Split into changes', '4 changes in 4 repos, 1 repo left alone'), I('d', 'Gate: the plan of the whole', 'approved')]],
+      ['Changes', [
+        I('d', '1 upload-api · the scan state in the API', 'merged', DESIGN, [I('d', 'Idea'), I('d', 'Build'), I('d', 'Verify'), I('d', 'Ship', 'pull request 212, merged')]),
+        I('n', '2 upload-worker · run the scanner', '', DESIGN, [I('d', 'Idea'), I('d', 'Build'), I('n', 'Verify', 'pass 1'), I('t', 'Ship')]),
+        I('n', '3 upload-client · the scan state in the client library', '', DESIGN, [I('d', 'Idea'), I('n', 'Build', 'slice 2 of 4'), I('t', 'Verify'), I('t', 'Ship', 'after change 2')]),
+        I('w', '4 upload-web · the scan state in the page', 'waits for you', DESIGN, [I('w', 'Idea', 'Product design · waits for you'), I('t', 'Build'), I('t', 'Verify'), I('t', 'Ship', 'after change 3')])]],
+      ['Verify the whole', [I('t', 'The four changes together, in a test system'), I('t', 'Report to the people of the project'), I('t', 'Close the thread')]]
+    ] },
+    t4: { name: 'A tax column in the invoice export', project: 'Billing', repos: 'billing-export', stage: 'ended', phases: [
+      ['Idea', IDEA_DONE],
+      ['Build', [I('d', 'Intake'), I('d', 'Set-up'), slice('d', 'S1 the column in the file', '', 'd', 'd'), slice('d', 'S2 the tax rules of two countries', '', 'd', 'd'),
+        slice('d', 'S3 the column in the download page', '', 'd', 'd'), I('d', 'Whole suite and docs'), I('d', 'Report and hand-off')]],
+      ['Verify', VERIFY.map(function (i) { return I('d', i.n); })], ['Ship', SHIP.map(function (i) { return I('d', i.n); })]
+    ] }
+  };
+  function state(list) {
+    if (list.some(function (i) { return i.s === 'w'; })) return 'w';
+    if (list.some(function (i) { return i.s === 'n'; })) return 'n';
+    if (list.every(function (i) { return i.s === 'd'; })) return 'd';
+    return list.some(function (i) { return i.s === 'd'; }) ? 'n' : 't';
+  }
+  var MARK = { d: '<span class="st ok">✓</span>', n: '<span class="st now">●</span>', w: '<span class="st wait">●</span>', t: '<span class="st todo">○</span>' };
+  function line(i) {
+    return MARK[i.s] + '<span>' + i.n + '</span>' + (i.by ? '<span class="by">' + i.by + '</span>' : '') +
+      (i.note ? '<span class="' + (i.s === 'w' ? 'wait' : 'note') + '">· ' + i.note + '</span>' : '');
+  }
+  function rows(list) {
+    return '<ul>' + list.map(function (i) {
+      return '<li>' + (i.kids ? '<details' + (i.s === 'n' || i.s === 'w' ? ' open' : '') + '><summary>' + line(i) + '</summary>' + rows(i.kids) + '</details>'
+        : '<div class="ln">' + line(i) + '</div>') + '</li>';
+    }).join('') + '</ul>';
+  }
+  function strip(el) {
+    var t = T[el.dataset.strip], open = el.hasAttribute('data-open');
+    var chips = t.phases.map(function (p) { var s = state(p[1]); return '<span class="sq ' + s + '">' + (s === 'd' ? '✓ ' : '') + p[0] + '</span>'; }).join('<span class="arrow">›</span>');
+    var list = t.phases.map(function (p) {
+      var s = state(p[1]), done = p[1].filter(function (i) { return i.s === 'd'; }).length;
+      return '<details class="phase"' + (s === 'n' || s === 'w' ? ' open' : '') + '><summary>' + MARK[s] + '<b>' + p[0] + '</b><span class="pr">' + done + ' of ' + p[1].length + '</span></summary>' + rows(p[1]) + '</details>';
+    }).join('');
+    el.innerHTML = '<div class="strip"><b>Thread</b> ' + (t.page ? '<a href="#thread" data-openthread>' + t.name + '</a>' : '<b>' + t.name + '</b>') +
+      '<span>· project ' + t.project + ' · ' + t.repos + ' · Idea to code ·</span>' + chips + '<span>· ' + t.stage + '</span>' +
+      '<button class="btn small clbtn" aria-expanded="' + open + '">Checklist <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button></div>' +
+      '<div class="cl box"' + (open ? '' : ' hidden') + ' style="margin-top:8px">' + list +
+      '<p class="legend">Phase, then stage, then step: open a row to see what is inside it. The harness ticks the list from what happens in the thread, so the model never has to remember it. ' +
+      'The agent wrote the rows that carry a mark such as "' + PLAN + '", and it may add rows later, marked "' + AGENT + '".</p></div>';
+    var b = el.querySelector('.clbtn'), cl = el.querySelector('.cl');
+    b.addEventListener('click', function () { var o = cl.hidden; cl.hidden = !o; b.setAttribute('aria-expanded', String(o)); });
+  }
+  $('[data-strip]').forEach(strip);
+
+  // ---------- The pages: the Inbox, one whole thread, the review. ----------
+  function page(name) {
+    id('review').hidden = name !== 'review';
+    id('app').hidden = name === 'review';
+    id('p-inbox').hidden = name !== 'inbox';
+    id('p-thread').hidden = name !== 'thread';
+    id('nav-threads').classList.toggle('on', name === 'thread');
+    id('crumb').textContent = name === 'thread' ? 'Uploads / Threads' : 'Inbox';
+    id('crumbsub').textContent = name === 'thread' ? 'all messages and artifacts of one thread' : 'all your projects';
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-openthread], [data-openreview], [data-back]');
+    if (!b) return;
+    e.preventDefault();
+    page(b.hasAttribute('data-openthread') ? 'thread' : b.hasAttribute('data-openreview') ? 'review' : 'inbox');
+  });
+
+  // ---------- The Inbox: tabs, rows and counts. ----------
+  var as = 'maja', tabName = 'needs', actN = 0;
+  $('[data-act]').forEach(function (a) { if (!a.id) a.id = 'a-' + (++actN); });
+  function alive(r) { return !r.dataset.gone && (!r.dataset.only || r.dataset.only === as); }
+  function needRows() { return $('#list-needs [data-grp][data-pick]').filter(alive); }
+  function undone(d) { return $('[data-act]', d).filter(function (x) { return !x.dataset.done; }).length; }
+  function things(n) { return n + (n === 1 ? ' thing' : ' things'); }
+  function recount() {
+    var needs = needRows(), blocked = 0;
+    $('#list-needs .grp').forEach(function (g) {
+      var n = needs.filter(function (r) { return r.dataset.grp === g.dataset.grp; }).length;
+      if (g.dataset.grp === 'blocked') blocked = n;
+      g.querySelector('[data-n]').textContent = n;
+      g.hidden = n === 0;
+    });
+    $('#list-needs [data-none]')[0].hidden = needs.length > 0;
+    var done = $('#donelist .ib').filter(alive).length;
+    id('n-done').textContent = done; id('donehead').hidden = done === 0;
+    if (!done) { id('donelist').hidden = true; id('donehead').setAttribute('aria-expanded', 'false'); }
+    id('n-needs').textContent = needs.length;
+    var fy = $('#list-foryou [data-pick]').filter(alive), unread = fy.filter(function (r) { return r.dataset.read === '0'; }).length;
+    $('#list-foryou .grp').forEach(function (g) {
+      var n = g.dataset.fy === '0' ? unread : fy.length - unread;
+      g.querySelector('[data-n]').textContent = n; g.hidden = n === 0;
+    });
+    id('n-foryou').textContent = unread;
+    id('hint-needs').textContent = needs.length ? needs.length + (needs.length === 1 ? ' thread needs you · ' : ' threads need you · ') + blocked + ' blocked because of you' : '';
+  }
+  // A row opens what its thread waits for. A row of "Done" opens that one item again.
+  function pick(row) {
+    $('[data-pick]').forEach(function (r) { if (r === row) r.dataset.on = '1'; else delete r.dataset.on; });
+    var d = row ? id('d-' + row.dataset.pick) : null;
+    $('#p-inbox .detail').forEach(function (x) { x.hidden = x !== d; });
+    if (!d) return;
+    if (row.dataset.read === '0') { row.dataset.read = '1'; id('fy-1').prepend(row); recount(); }
+    var one = row.dataset.act, t = d.querySelector('[data-title]'), left = undone(d);
+    $('[data-act]', d).forEach(function (a) { a.hidden = one ? a.id !== one : a.dataset.done === 'pre'; });
+    sendbar(d);
+    if (!t) return;
+    t.textContent = one ? 'Done. It is kept here so that you can see it again.'
+      : d.dataset.kind === 'blocked' ? 'This thread is blocked. It needs ' + things(left) + ' from you.'
+      : d.dataset.kind === 'later' ? 'This thread is not blocked yet. It needs ' + things(left) + ' from you.'
+      : 'One change of this thread is blocked. It needs ' + things(left) + ' from you.';
+  }
+  function tab(name) {
+    tabName = name;
+    $('[role=tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === name)); });
+    id('list-needs').hidden = name !== 'needs';
+    id('list-foryou').hidden = name !== 'foryou';
+    $('[data-hint]').forEach(function (h) { h.hidden = h.dataset.hint !== name; });
+    pick(name === 'needs' ? needRows()[0] : null);
+  }
+  $('[role=tab]').forEach(function (b) { b.addEventListener('click', function () { tab(b.dataset.tab); }); });
+  $('[data-pick]').forEach(function (r) { r.addEventListener('click', function () { pick(r); }); });
+  $('#as button').forEach(function (b) { b.addEventListener('click', function () { person(b.dataset.as); }); });
+  function person(name) {
+    as = name; body.dataset.as = name;
+    $('#as button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.as === name)); });
+    id('av').textContent = name === 'maja' ? 'MA' : 'ID';
+    recount(); tab(tabName);
+  }
+  id('donehead').addEventListener('click', function () {
+    var open = id('donelist').hidden; id('donelist').hidden = !open; id('donehead').setAttribute('aria-expanded', String(open));
+  });
+  $('[data-unread]').forEach(function (b) { b.addEventListener('click', function () {
+    var row = document.querySelector('#list-foryou [data-pick="' + b.closest('.detail').id.slice(2) + '"]');
+    row.dataset.read = '0'; id('fy-0').prepend(row); pick(null); recount();
+  }); });
+
+  // One thing is done: it moves to "Done". A thread that needs nothing more leaves the list, and the next one opens.
+  function finish(act, text) {
+    act.dataset.done = 'now';
+    var a = act.querySelector('.answer'); a.textContent = text; a.hidden = false;
+    var d = act.closest('.detail'), tid = d.id.slice(2), row = document.querySelector('#list-needs [data-grp][data-pick="' + tid + '"]');
+    var b = document.createElement('button'); b.className = 'ib done'; b.dataset.pick = tid; b.dataset.act = act.id; b.dataset.only = as;
+    b.innerHTML = '<span class="row">' + act.querySelector('.tag').outerHTML + '<span class="t"></span><span class="ago">now</span></span><span class="s"></span>';
+    b.querySelector('.t').textContent = act.querySelector('.row b').textContent;
+    b.querySelector('.s').textContent = text + ' · ' + T[tid].name;
+    b.addEventListener('click', function () { pick(b); });
+    id('donelist').prepend(b);
+    var left = undone(d);
+    if (left) { row.querySelector('[data-left]').textContent = things(left) + ' needed'; recount(); pick(row); return; }
+    row.dataset.gone = '1'; row.hidden = true; recount();
+    pick(needRows()[0]);
+  }
+  // A person picks first and then sends. The answers of one thread go to the agent together.
+  function open(d) { return $('[data-pickbox]', d).map(function (b) { return b.closest('[data-act]'); }).filter(function (a) { return !a.dataset.done; }); }
+  function sendbar(d) {
+    var sb = d.querySelector('[data-sendbar]'); if (!sb) return;
+    var n = open(d).filter(function (a) { return a.dataset.picked; }).length, b = sb.querySelector('button');
+    b.disabled = !n; b.textContent = n > 1 ? 'Send ' + n + ' answers' : 'Send answer';
+    sb.hidden = open(d).length === 0 || open(d).every(function (a) { return a.hidden; });
+  }
+  $('#p-inbox .detail').forEach(function (d) {
+    var acts = open(d); if (!acts.length) return;
+    var sb = document.createElement('div'); sb.className = 'acts'; sb.setAttribute('data-sendbar', '');
+    sb.innerHTML = '<button class="btn main" disabled>Send answer</button><span class="why">Your picks go to the agent together, so that it is interrupted once.</span>';
+    acts[acts.length - 1].after(sb);
+    acts.forEach(function (act) {
+      var box = act.querySelector('[data-pickbox]'), rec = document.createElement('div'); rec.className = 'acts';
+      rec.innerHTML = '<button class="btn small">Take the recommendation</button><span class="why" data-picked-note></span>';
+      box.after(rec);
+      function choose(c) {
+        $('.choice', box).forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); });
+        act.dataset.picked = c.firstChild.textContent.trim();
+        rec.querySelector('[data-picked-note]').textContent = 'Picked. Not sent yet.';
+        sendbar(d);
+      }
+      $('button.choice', box).forEach(function (c) { c.addEventListener('click', function () { choose(c); }); });
+      rec.querySelector('button').addEventListener('click', function () { choose($('button.choice', box).filter(function (c) { return c.querySelector('small'); })[0]); });
+    });
+    sb.querySelector('button').addEventListener('click', function () {
+      open(d).filter(function (a) { return a.dataset.picked; }).forEach(function (a) { finish(a, 'You chose: ' + a.dataset.picked + '.'); });
+      sendbar(d);
+    });
+  });
+
+  // A plain review: with no comment there is only Approve. A comment brings the two other buttons.
+  function buttons(scope, n) { $('[data-when]', scope).forEach(function (b) { b.hidden = (b.dataset.when === 'some') !== (n > 0); }); }
+  $('[data-plain]').forEach(function (act) {
+    var box = act.querySelector('[data-comments]');
+    act.querySelector('[data-comment]').addEventListener('click', function () {
+      if (box.querySelector('form')) return;
+      var f = document.createElement('form'); f.className = 'annform';
+      f.innerHTML = '<textarea placeholder="Say what is good or what should change" aria-label="Your comment"></textarea><div class="acts"><button class="btn" type="submit">Save</button></div>';
+      box.appendChild(f); f.querySelector('textarea').focus();
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var text = f.querySelector('textarea').value.trim(); if (!text) return;
+        var n = document.createElement('div'); n.className = 'ann'; n.style.marginBottom = '6px';
+        n.innerHTML = '<div class="h"><b>You</b></div><div></div>'; n.lastChild.textContent = text;
+        f.replaceWith(n); buttons(act, box.children.length);
+      });
+    });
+    $('[data-say]', act).forEach(function (b) { b.addEventListener('click', function () { finish(act, b.dataset.say); }); });
+  });
+
+  // ---------- The whole thread: what the model wrote, comments on everything, a message to the agent. ----------
+  var wrote = id('wrote');
+  wrote.addEventListener('change', function () { body.classList.toggle('show-wrote', wrote.checked); });
+  function form(item, quote) {
+    if (item.querySelector('.annform')) return;
+    var f = document.createElement('form');
+    f.className = 'annform';
+    f.innerHTML = (quote ? '<div class="ann" style="border:0;padding:0"><div class="q"></div></div>' : '') +
+      '<textarea placeholder="Say what is good or what should change" aria-label="Your comment"></textarea>' +
+      '<label><input type="radio" name="use" value="for this thread now" checked> For this thread now</label>' +
+      '<label><input type="radio" name="use" value="also a lesson for later runs"> Also a lesson for later runs</label>' +
+      '<div class="acts"><button class="btn" type="submit">Save</button><button class="btn small" type="button">Cancel</button></div>';
+    if (quote) f.querySelector('.q').textContent = quote;
+    (item.querySelector(':scope > .acts') || item.lastElementChild).before(f);
+    f.querySelector('textarea').focus();
+    f.querySelector('button[type=button]').addEventListener('click', function () { f.remove(); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = f.querySelector('textarea').value.trim();
+      if (!text) return;
+      var n = document.createElement('div'); n.className = 'ann';
+      var h = document.createElement('div'); h.className = 'h';
+      h.innerHTML = '<b>You</b>'; h.appendChild(document.createTextNode(' · ' + f.querySelector('input:checked').value));
+      n.appendChild(h);
+      if (quote) { var q = document.createElement('div'); q.className = 'q'; q.textContent = quote; n.appendChild(q); }
+      var t = document.createElement('div'); t.textContent = text; n.appendChild(t);
+      f.replaceWith(n);
+    });
+  }
+  $('[data-fbbtn]').forEach(function (b) { b.addEventListener('click', function () { form(b.closest('[data-fb]')); }); });
+  id('composer').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = id('say').value.trim();
+    if (!text) return;
+    var a = document.createElement('article'); a.className = 'msg';
+    a.innerHTML = '<div class="row"><b>You</b><span class="ago">now</span></div><div class="body"><p></p></div>';
+    a.querySelector('p').textContent = text;
+    id('msgs').appendChild(a);
+    id('say').value = '';
+  });
+
+  // ---------- The review: comments on selected text, and the verdict. ----------
+  function rcomment(quote, text) {
+    var n = document.createElement('div'); n.className = 'rann'; n.style.marginBottom = '8px';
+    n.innerHTML = '<div class="q"></div><div></div>'; n.firstChild.textContent = quote; n.lastChild.textContent = text;
+    id('rcomments').appendChild(n); rcount();
+  }
+  function rcount() {
+    var n = $('#rcomments .rann:not(form)').length;
+    id('rn').textContent = n; buttons(id('review'), n);
+    id('rhelp').textContent = n ? 'Not sent yet. A comment stays on the words it was made on. Nothing reaches the thread until you give a verdict.'
+      : 'No comment yet. Select any text of the review to comment on it. Nothing reaches the thread until you give a verdict.';
+  }
+  function rform(quote) {
+    var f = document.createElement('form'); f.className = 'rann'; f.style.marginBottom = '8px';
+    f.innerHTML = '<div class="q"></div><textarea placeholder="Your comment" aria-label="Your comment"></textarea><button class="rbtn" type="submit">Save</button>';
+    f.firstChild.textContent = quote;
+    id('rcomments').appendChild(f); f.querySelector('textarea').focus();
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = f.querySelector('textarea').value.trim(); if (!text) return;
+      f.remove(); rcomment(quote, text);
+    });
+  }
+  $('[data-verdict]').forEach(function (b) { b.addEventListener('click', function () {
+    page('inbox'); tab('needs');
+    finish(id('a-review'), b.dataset.verdict + ' The verdict of the other profile is still open.');
+  }); });
+  $('[data-all]').forEach(function (b) { b.addEventListener('click', function () { b.parentNode.querySelector('[data-allnote]').hidden = false; }); });
+  id('ask').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || !e.target.value.trim()) return;
+    id('asked').textContent = 'Asked: "' + e.target.value.trim() + '". The change goes to the template of this profile.';
+    e.target.value = '';
+  });
+
+  // Selected text gets a Comment button, in the whole thread and in the review.
+  var tool = id('seltool'), pending = null;
+  document.addEventListener('mouseup', function (e) {
+    if (tool.contains(e.target)) return;
+    var sel = window.getSelection(), text = sel.toString().trim();
+    var node = sel.rangeCount && sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentNode);
+    var item = node && node.closest && (node.closest('#msgs [data-fb]') || node.closest('#rart'));
+    if (!text || !item) { tool.hidden = true; return; }
+    var r = sel.getRangeAt(0).getBoundingClientRect();
+    pending = { item: item, text: text, range: sel.getRangeAt(0).cloneRange() };
+    tool.style.left = (r.left + window.scrollX) + 'px';
+    tool.style.top = (r.bottom + window.scrollY + 6) + 'px';
+    tool.hidden = false;
+  });
+  tool.querySelector('button').addEventListener('click', function () {
+    tool.hidden = true;
+    if (!pending) return;
+    try { var m = document.createElement('mark'); pending.range.surroundContents(m); } catch (err) { /* the words span two blocks: keep the quote only */ }
+    window.getSelection().removeAllRanges();
+    if (pending.item.id === 'rart') rform(pending.text); else form(pending.item, pending.text);
+  });
+
+  // The address can set the view, for pictures:
+  // ?as=idris, ?tab=foryou, ?pick=t3, ?checklist, ?done, ?clean, ?wrote, ?commented, and #thread or #review.
+  var q = location.search, m;
+  if ((m = /[?&]as=(\w+)/.exec(q))) person(m[1]); else { recount(); tab('needs'); }
+  if ((m = /[?&]tab=(\w+)/.exec(q))) tab(m[1]);
+  if ((m = /[?&]pick=(\w+)/.exec(q))) { var row = document.querySelector('[data-pick="' + m[1] + '"]'); if (row) pick(row); }
+  if (/[?&]done\b/.test(q)) id('donehead').click();
+  if (/[?&]clean\b/.test(q)) { needRows().forEach(function (r) { r.dataset.gone = '1'; r.hidden = true; }); recount(); pick(null); }
+  if (/[?&]checklist\b/.test(q)) $('#p-inbox .clbtn').forEach(function (b) { b.click(); });
+  if (/[?&]wrote\b/.test(q)) { wrote.checked = true; body.classList.add('show-wrote'); }
+  if (/[?&]commented\b/.test(q)) {
+    var h = $('#rart [data-only="' + as + '"] h2 span')[0];
+    h.innerHTML = '<mark>' + h.innerHTML + '</mark>';
+    rcomment(h.textContent, as === 'maja' ? 'Say the limit in the answer too, so that a client can show it.' : 'Write down who accepted this, and for how long it may last.');
+  }
+  if (location.hash === '#review') page('review');
+  if (location.hash === '#thread') page('thread');
+})();
+</script>
+</body>
+</html>
