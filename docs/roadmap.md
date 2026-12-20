@@ -10,6 +10,8 @@ The engine is being built, for one person.
 
 Part two, the platform for teams, starts when part one works.
 
+Beside the building, the design goes on. The Integration Platform is designed at a high level. The Software Factory has its first ideas and two mocks.
+
 ## The stages
 
 Loom is built in nine milestones, in two parts. A milestone shows one thing, and it is closed when that thing is shown.
@@ -71,18 +73,27 @@ It has three parts. Automation starts a workflow on a timer or when something ha
 What exists today:
 
 - The design documents: [artifacts](artifacts.md), [automation](automation.md), [the Pane](pane.md), [the Platform service](platform-service.md) and [a walk-through](walkthrough-advisories.md).
-- [One mock](../mocks/pane-advisories/) of a Pane, and two mocks of the Software Factory: [its Inbox](../mocks/factory-inbox/) and [its questions](../mocks/factory-questions/). All with invented data.
+- [One mock](../mocks/pane-advisories/) of a Pane, with invented data.
 - [Research notes](../research/topics.md) on the open questions.
 
 Milestones 8 and 9 were written before this design, so they will change.
 
 ### Software Factory Platform
 
-Takes a feature to a pull request.
+Takes an idea to merged code, with agents that work and people who decide.
 
-- **State:** not started
-- **Today:** Its [first ideas](software-factory.md) are written down. It is not designed yet.
+- **State:** first ideas
+- **Today:** First ideas and two mocks. No design and no code.
 - **Part one:** Its first workflow runs on the engine, in milestone 5.
 - **Part two:** Two people share one run, in milestone 8.
+- **After that:** The Software Factory itself. It comes after the Integration Platform, and learns from it.
+
+People work in threads, inside a project. A harness stands between the model and the person, and keeps the context outside the model. The workflow follows Idea to Code: Idea, Build, Verify and Ship. Nothing of this is designed yet.
+
+What exists today:
+
+- [The first ideas](software-factory.md), in one document with diagrams.
+- Two mocks with invented data: [the Inbox, a thread and a review](../mocks/factory-inbox/) and [the three types of question](../mocks/factory-questions/).
+- [Research notes](../research/topics.md) on what must be found out first: the kinds of gates, what a thread is, how a feature is split into changes, and the context of a question.
 
 Its first workflow, from a feature to a signed pull request, runs on the engine.
