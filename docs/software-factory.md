@@ -2,6 +2,8 @@
 
 This document holds the first ideas for the Software Factory Platform. It is not a design yet. The Software Factory comes after the Integration Platform, and it will learn from what is built there. What is still open is listed at the end, and in the [research list](../research/topics.md).
 
+Two mocks show these ideas on a screen: [the Inbox, a thread and a review](../mocks/factory-inbox/) and [the three types of question](../mocks/factory-questions/).
+
 The words are in the [glossary](../GLOSSARY.md). The words thread, branch, project, checklist and profile are not in the glossary yet, because their meaning is not settled.
 
 ## What it is
@@ -77,6 +79,8 @@ Idea to Code keeps each piece of work as an OpenSpec change. A change lives in o
 Open in this picture:
 
 - Whether a change is a branch, a child thread, or a thing of its own. It is much larger than a small fix at the side. This needs a discussion of its own.
+- How large a change should be, and how a feature is split into changes. It is in the [research list](../research/topics.md).
+- How one thread handles a very large feature. One way is that the thread starts branches, and each branch has changes of its own. There may be other ways.
 - Whether a thread that is blocked in part counts as blocked in the inbox.
 - How many changes run at the same time, for the cost and for the attention of the people.
 - Who reviews what: one review of the whole, one for each change, or both, and for which profile.
@@ -93,6 +97,89 @@ The model for this is [Idea to Code](https://github.com/emil-jacero/idea-to-code
 - **A step** is one action of a stage.
 
 Idea to Code also has gates, where a person reviews the work: the plan after the Idea phase, and the result before anything is pushed. And it has room to leave the path for a while: to research a question, to explore, or to try something in a small experiment.
+
+## Three levels of design
+
+The Idea phase of Idea to Code designs at three levels, from the outside in: Product design, Architecture design and Program design. A level starts only when the level above has no open decision. A fourth level, Slices and tests, cuts the work into slices. It designs nothing new.
+
+The first three parts of this section say what Idea to Code does today. The last part is a first picture for the Software Factory.
+
+### What each level holds
+
+**Product design: what the change does for its user.** The owner decides, and every question of this level goes to the owner.
+
+- What the change does for its user, and what it leaves out.
+- The requirements, each with scenarios that say when something happens and what follows.
+- The critical behaviours: the few behaviours that must not fail, each with one criterion and one sentence of reason.
+- User stories, where a user sees the behaviour.
+- The new terms of the project.
+
+**Architecture design: the parts of the change.** The agent asks where a real alternative exists, and decides the rest.
+
+- The parts, their boundaries, and the technology that the change rests on.
+- The seam map, with one row for each part: the interface that the tests of the part go through, what those tests catch and what they miss, and what stands in for each outside system.
+- The gap check: each critical behaviour is held against the seams. A behaviour that no test proves is written down as such, with the reason.
+- The decisions that are worth a decision record.
+
+**Program design: a part, as its callers see it.** The agent decides. It asks only where two real options exist and no written rule settles the point, or where a library is new.
+
+- The interface sheet, with one block for each seam: the exact names that a caller uses, what a caller must know (inputs, results, errors and order), and what the part hides.
+- The libraries that the change adds, each with a check of its public facts.
+- The errors.
+- The layout of the files, and the names.
+- The doubts: one sentence on each of the choices that the agent is least sure of, at most five.
+
+A decision that a lower level finds wrong is replaced at its own level, never at the place where the flaw showed. Each decision that the old one led to is then looked at again.
+
+### Where Idea to Code keeps it
+
+- **The log of the run, outside the repo.** Every question, answer and choice is a record there, marked with its level, and each record names the record that led to it. The log is the source.
+- **The change folder, in the repo.** It is written from the log when the design is settled, and it lives as long as the change.
+- **Lasting files, in the repo.** They outlive the change.
+- **A store outside the repos**, for the design of a large feature of several repos.
+
+| Level | In the change folder | Lasting, in the repo |
+| --- | --- | --- |
+| Product design | The proposal, the requirements with their scenarios, and the critical behaviours | The main specs, which take in the requirements when the change ships, and the glossary |
+| Architecture design | The seam map | The decision records and the test strategy document |
+| Program design | The interface sheet, the libraries and the doubts | The written standards |
+
+The change folder also holds `decisions.md`. It is a print of the log, with one section for each level: what was decided, why, and what was not chosen. No one edits the print.
+
+### How Idea to Code brings it to the right place
+
+- **A level reads the level above.** Each stage names what goes into it. Architecture design gets the settled decisions of Product design, and Program design gets those of Architecture design.
+- **A level reads the lasting files that concern it.** Architecture design reads the test strategy document. Program design reads the written rules first, and asks only what no rule settles.
+- **A writer of the build gets a brief and nothing else.** A writer is a fresh agent. The test writer gets its slice, the full text of the scenarios that the slice makes true, the blocks of the interface sheet for its seams, and the decisions. The code writer gets the tests, the names of the interface sheet, the glossary and the decisions.
+- **An answer of the owner binds a writer.** A choice of the agent is a default: a writer may leave it, and says why.
+- **Verify holds the code against it.** One reader holds the code against each answer of the owner, and another holds it against the written standards.
+- **The gate of the owner opens with the weak points:** the choices that the agent is least sure of, then the critical behaviours.
+
+### In the Software Factory
+
+Where it is kept is decided: it is split between the project and the repos. How the harness brings it to the right place is a first picture, and it is not decided.
+
+Where a thing is kept follows how far it reaches and how long it lives.
+
+- **The project holds what spans repos, and the record of the work:** the product design of a feature, the contracts between the repos, and the journal with every question, answer and decision. Each one is an artifact with revisions.
+- **A repo holds what its code must stay true to:** the specs, the glossary, the decision records, the standards and the test strategy. They travel with the code, they are reviewed in the pull request, and a tool that knows nothing of the Software Factory can read them.
+- **One place is the source, and the other holds a print**, as `decisions.md` is a print of the log. Then the two places cannot drift apart.
+- **So the levels lean two ways.** Product design leans to the project. Program design leans to the repo. Architecture design is in both: between the repos it belongs to the project, and inside a repo it belongs to the repo.
+
+This fits a thread with several changes. The thread settles the product design and the architecture between the repos once. Each change settles the architecture inside its repo, the program design and the slices.
+
+The harness brings it to the right place, because the context stays outside the model.
+
+- **Each stage of a workflow names what it reads.** The harness gives the model those parts and no more.
+- **Each record carries its level and the record that led to it.** So the harness can choose by level, and it knows what to look at again when a decision is replaced.
+- **The harness gives pointers, and the model pulls.** A brief names revisions of artifacts, and parts of them. The model reads a part when it needs it.
+- **One way serves every reader:** a stage, a writer, a branch and a review. Each has a named need, such as a slice for a writer or a profile for a review.
+
+Open in this picture:
+
+- Which place is the source for the product design of a change in one repo: the project or the repo.
+- What a repo holds when people also work on it without the Software Factory.
+- How much a stage reads. This meets the question of what a chosen context costs.
 
 ## The checklist
 
@@ -112,6 +199,7 @@ The inbox of a person shows threads.
 - **One row is one thread.** A row opens what that thread needs from this person, and only that: the questions and the reviews that it waits for.
 - **A thread leaves the list** when the person has acted and it needs nothing more. It comes back when it needs the person again.
 - **Two groups.** The first holds the threads that are blocked because of this person. The second holds the threads that are not blocked now, but need attention and may be blocked later.
+- **Answers are sent together.** A person picks an answer first and then sends it. The answers of one thread go to the agent in one batch, so that the agent is not interrupted for each one.
 - **What is done stays in reach.** A question, a decision or a review that the person has finished moves to a group of its own, which is closed until the person opens it. With nothing left to do, the inbox looks empty and calm.
 - **Notices are unread or read.** A notice or a report blocks nothing. The person can mark one as unread again.
 
@@ -132,5 +220,7 @@ A guided review is a page that an agent builds. It shows only what matters most,
 - **How much each person takes part.** Each person of a project should choose how much they are involved, and in which areas. It is in the research list.
 - **A message as an artifact, or a message system of its own.** An experiment will compare them. It is in the research list.
 - **A running site as an artifact.** It is in the research list.
-- **A thread with several changes.** The section above is a first picture, with its own open points.
+- **A thread with several changes.** The section above is a first picture, with its own open points. Whether a change is a branch needs a discussion of its own.
+- **The size of a change, and how a feature is split into changes**, with the case of a very large feature in one thread. It is in the research list.
+- **How the harness brings the three levels of design to each stage.** The section above is a first picture. Where the levels are kept is decided.
 - **The child thread**, which waits.

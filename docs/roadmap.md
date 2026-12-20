@@ -71,7 +71,7 @@ It has three parts. Automation starts a workflow on a timer or when something ha
 What exists today:
 
 - The design documents: [artifacts](artifacts.md), [automation](automation.md), [the Pane](pane.md), [the Platform service](platform-service.md) and [a walk-through](walkthrough-advisories.md).
-- [One mock](../mocks/pane-advisories/) of a Pane, with invented data.
+- [One mock](../mocks/pane-advisories/) of a Pane, and two mocks of the Software Factory: [its Inbox](../mocks/factory-inbox/) and [its questions](../mocks/factory-questions/). All with invented data.
 - [Research notes](../research/topics.md) on the open questions.
 
 Milestones 8 and 9 were written before this design, so they will change.
