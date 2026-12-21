@@ -41,3 +41,7 @@ The build reads `docs/roadmap.md` of loom-engine. It looks for a clone of loom-e
 
 - A document shows the design itself. Options, rejected alternatives and open questions go to a section named "Open questions" at its end, or to a task file.
 - A file that is a dated copy carries its date in its name, such as `platform-overview-2026-12-16.png`.
+
+## Licence
+
+Apache License 2.0. See [`LICENSE`](LICENSE).
