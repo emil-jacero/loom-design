@@ -79,7 +79,7 @@ These needs are not settled, because the question behind each one is on [the res
 | --- | --- |
 | A short outside call that is not a run, with the sandbox and a limit on cost | Plain Go or Dagger for the work outside a run |
 | Keep an automation as an artifact with revisions | How an automation is built and kept |
-| One door for every outside call, which adds the credential | The gateway and secrets. The roadmap of the engine now holds them as milestone 5. |
+| One door for every outside call, which adds the credential | The gateway and secrets. The roadmap of the engine now holds them as milestone 5. The design, with its own list of needs, is in [Identity and the gateway](identity-and-the-gateway.md). |
 | Serve the view tools to the agents of a workflow | How the view tools are built |
 
 ## What the Integration Platform does not ask

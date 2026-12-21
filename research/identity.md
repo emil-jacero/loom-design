@@ -6,6 +6,8 @@ The question came from the owner on 2026-12-21: how should Loom handle identity?
 
 The owner read the first version on 2026-12-21. The owner liked most of what it proposes, and named the placeholder and the gateway as a model to follow. The proposal as a whole is not yet taken as the working direction. One point is decided: on a git forge, the agent is the author under its own account. It is in the part on acting in the world.
 
+The owner then asked for a design document: [Identity and the gateway](../docs/identity-and-the-gateway.md). On 2026-12-21 the owner took that document as the working direction.
+
 ## The short answer
 
 - **Every call has three questions.** Who acts? For whom? With what leave? Most systems answer the first. Few answer the second, and the makers of the gateways say so themselves.
