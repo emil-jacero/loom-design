@@ -44,7 +44,7 @@ iptables -I CNI-ADMIN -s 10.87.0.0/16 ! -d 10.87.0.0/16 -j DROP
 
 ## Not tested
 
-- A build that fetches packages, on the engine with no way out.
+- A build that fetches packages, on the engine with no way out. Tried later the same day, in [closed-build](../closed-build/): it works when the engine is given one door.
 - A model call on either closed engine.
 - Whether two containers of one engine can reach each other.
 - Whether the rule and the subnet stay the same in a later version of Dagger.

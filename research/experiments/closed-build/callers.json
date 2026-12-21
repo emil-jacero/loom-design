@@ -1,0 +1,12 @@
+{
+  "tok-engine": {
+    "name": "the engine",
+    "hosts": ["mirror.gcr.io", "registry-1.docker.io", "auth.docker.io", "production.cloudflare.docker.com", "production.cloudfront.docker.com",
+              "ghcr.io", "pkg-containers.githubusercontent.com", "pypi.org", "files.pythonhosted.org"]
+  },
+  "tok-step": {
+    "name": "run/r-1/step/build/visit/1/launch/1",
+    "for": "a person",
+    "hosts": ["dl-cdn.alpinelinux.org", "pypi.org", "files.pythonhosted.org"]
+  }
+}

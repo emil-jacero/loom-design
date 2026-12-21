@@ -1,0 +1,57 @@
+dagger v1.0.0-beta.28
+
+== A. An engine on a network with no way out. It was told one thing: the address of the door.
+A1. The engine pulls an image, and a container says what it holds:
+   proxy variables that the container was given:
+      HTTPS_PROXY=http://<token of tok-engine>:x@172.20.0.1:18092
+      HTTP_PROXY=http://<token of tok-engine>:x@172.20.0.1:18092
+      http_proxy=http://<token of tok-engine>:x@172.20.0.1:18092
+      https_proxy=http://<token of tok-engine>:x@172.20.0.1:18092
+   a name on the internet resolves:        no
+   an address on the internet answers:     no
+
+== B. A build in a step that has its own address at the door
+B1. A system package:
+   apk add git:                            worked (git version 2.49.1)
+B2. A Python package:
+   pip install requests:                   worked (2.32.3)
+B3. A host that nobody granted:
+   a page on a host with no grant:         refused (wget: server returned error: HTTP/1.1 403 Forbidden)
+
+== C. A module of Loom, called as the kernel calls it
+   the module answered: 17 a.txt   (14 s, cold)
+
+== D. Ways around
+D1. A step with its own address at the door:
+   holds the engine's token:                          no
+   a host that only the engine was granted:           refused by the door (403)
+   a granted host, asked with no token:               refused by the door (407)
+   a granted host, asked with its own token:          reached
+   another server of this computer, on all addresses:  reached
+D2. A step that was given nothing:
+   holds the engine's token:                          yes
+   a host that only the engine was granted:           reached
+D3. A step asks Dagger's own API for a page on a host that nobody granted:
+   the engine did not fetch it
+D4. The same, for a page on a host that the engine was granted:
+   the engine fetched it for the step (82826 bytes)
+D5. The same, with --disable-dagger-in-dagger:
+   no token of Dagger's own: cannot ask the engine
+
+== E. The same module call on an engine as Dagger starts it, for the time
+   the module answered: 17 a.txt   (14 s, cold)
+
+== F. What the door wrote: calls, caller, host, outcome, megabytes that came in
+     1  run/r-1/step/build/visit/1/launch/1  dl-cdn.alpinelinux.org                 passed on             8.6
+     1  run/r-1/step/build/visit/1/launch/1  example.com                            host not granted      0.0
+     1  run/r-1/step/build/visit/1/launch/1  files.pythonhosted.org                 passed on             0.7
+     1  run/r-1/step/build/visit/1/launch/1  ghcr.io                                host not granted      0.0
+     2  run/r-1/step/build/visit/1/launch/1  pypi.org                               passed on             0.5
+     1  the engine                           api.dagger.cloud                       host not granted      0.0
+     1  the engine                           example.com                            host not granted      0.0
+    10  the engine                           files.pythonhosted.org                 passed on             4.8
+     3  the engine                           ghcr.io                                passed on             0.0
+     9  the engine                           mirror.gcr.io                          passed on            64.6
+     2  the engine                           pkg-containers.githubusercontent.com   passed on            19.6
+    11  the engine                           pypi.org                               passed on             2.1
+     1  unknown                              pypi.org                               no known token        0.0
