@@ -1,6 +1,8 @@
 # Closing the network of a Dagger container
 
-This is a research note, not a design. It answers one question that two other notes left open, [Secrets and the gateway](secrets-and-gateway.md) and [Identity](identity.md):
+This is a research note, not a design. A later note looks at the whole of Dagger's isolation and networking, and corrects one point of this one: [Dagger: isolation and networking](dagger-isolation-and-networking.md).
+
+It answers one question that two other notes left open, [Secrets and the gateway](secrets-and-gateway.md) and [Identity](identity.md):
 
 > Can a container that Dagger runs be kept from reaching anything but one door?
 

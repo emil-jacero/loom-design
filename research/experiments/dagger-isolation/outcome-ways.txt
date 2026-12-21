@@ -1,0 +1,37 @@
+dagger v1.0.0-beta.28
+
+== 1. A closed network on which this computer has no address, a door with two legs, and a hardened engine
+1a. A build in a step with its own address at the door:
+   apk add git:                            worked (git version 2.49.1)
+1b. The other server of this computer, from the step:
+   at the first address of the closed network:          no answer
+   at its address on Docker's ordinary network:         no answer
+   at its address on the local network:                 no answer
+1c. What the door wrote:
+     1  run/r-1/step/build/visit/1/launch/1  dl-cdn.alpinelinux.org             passed on
+     1  the engine                           mirror.gcr.io                      passed on
+
+== 2. A registry mirror in place of the proxy setting, so that the engine has no token that a container could hold
+2a. The engine pulls an image through the mirror, and a container says what it holds:
+   proxy variables that the container was given:
+   a name on the internet resolves:        no
+   an address on the internet answers:     no
+2b. A step with its own address at the door still builds:
+   apk add git:                            worked (git version 2.49.1)
+
+== 3. A limit on the whole engine, because Dagger sets none for a container
+3a. A step that eats memory, on an engine that may use 1 GB:
+   memory limit that the container sees: max
+   the command that ate memory ended with code 137
+3b. Is the engine still there, and does the next step run?
+   engine: running, killed for memory: true, restarts: 0
+   the next step ran
+
+== 4. The engine in a container of an ordinary account, so that root in a step is not root on this computer
+   user namespace of this computer:        4026531837
+   root of the engine is, on this computer: user 1000
+4a. A container on that engine:
+   runs as user:                           0
+   namespaces:                             cgroup=4026585241 ipc=4026585239 mnt=4026585242 net=4026581369 pid=4026585240 user=4026533438 uts=4026583570 
+   can mount a file system:                no
+   can make a device node:                 no

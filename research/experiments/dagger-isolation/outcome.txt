@@ -1,0 +1,90 @@
+dagger v1.0.0-beta.28
+
+== A. The engine itself
+   runs as user:                           0
+   capabilities (CapEff):                  000001ffffffffff
+   namespaces:                             cgroup=4026533979 ipc=4026533970 mnt=4026533961 net=4026533984 pid=4026533975 user=4026531837 uts=4026533967 
+   namespaces of this computer:            cgroup=4026531835 ipc=4026531839 mnt=4026531832 net=4026531833 pid=4026531836 user=4026531837 uts=4026531838 
+
+== B. A container as Dagger starts it
+   runs as user:                           0
+   capabilities (CapEff):                  00000000a80425fb
+   seccomp mode (2 means a filter):        2
+   no new privileges:                      0
+   kernel:                                 the kernel of this computer
+   namespaces:                             cgroup=4026555713 ipc=4026555711 mnt=4026555714 net=4026555627 pid=4026555712 user=4026531837 uts=4026555710 
+   processes it can see:                   6
+   memory limit:                           max
+   cpu limit:                              max 100000
+   limit on processes:                     max
+   can mount a file system:                no
+   can make a device node:                 yes
+   can change a kernel setting:            no
+   can load a firewall rule:               no
+   can read the kernel log:                no
+   devices:                                core fd full mqueue null ptmx pts random shm stderr stdin stdout tty urandom zero 
+   its address, and its way out:           10.87.0.129/16  10.87.0.1
+   ports of the engine that answer:        53 
+   variables of Dagger:                    DAGGER_SESSION_PORT _DAGGER_NESTED_CLIENT_ID DAGGER_ENGINE_NUM_CPU DAGGER_SESSION_TOKEN 
+   a server of this computer that listens on all addresses: reached
+
+== C. The same, with --insecure-root-capabilities
+   runs as user:                           0
+   capabilities (CapEff):                  000001ffffffffff
+   seccomp mode (2 means a filter):        0
+   no new privileges:                      0
+   kernel:                                 the kernel of this computer
+   namespaces:                             cgroup=4026555783 ipc=4026555781 mnt=4026555784 net=4026555703 pid=4026555782 user=4026531837 uts=4026555780 
+   processes it can see:                   6
+   memory limit:                           max
+   cpu limit:                              max 100000
+   limit on processes:                     max
+   can mount a file system:                yes
+   can make a device node:                 yes
+   can change a kernel setting:            yes
+   can load a firewall rule:               yes
+   can read the kernel log:                yes
+   devices:                                core cuse fd full fuse kmsg kvm loop-control loop0 loop1 loop2 loop3 loop4 loop5 loop6 loop7 mqueue net null ptmx pts random shm stderr stdin stdout tty urandom zero 
+   its address, and its way out:           10.87.0.130/16  10.87.0.1
+   ports of the engine that answer:        53 
+   variables of Dagger:                    DAGGER_SESSION_PORT _DAGGER_NESTED_CLIENT_ID DAGGER_ENGINE_NUM_CPU DAGGER_SESSION_TOKEN 
+
+== D. Two runs at the same time on one engine
+   found a container of another run at 10.87.0.129, and it said: hello from the other run
+   (the other run)    listening at 10.87.0.129
+
+== E. A cache volume, written by one run and read by the next
+   a run that may write: wrote a note
+   a run that may read: reads: a note of the first run
+
+== F. A container asks Dagger's own API for things of this computer
+F1. As Dagger starts it:
+   the files of a folder on that computer:   not given (no such file or directory [trace)
+   the content of a file there:              not given (no such file or directory [trace)
+   a variable of the dagger command:         not given (not found: )
+   a port that only that computer can reach:  not reached (exit code: 1)
+   its own files, through the same question: given: {"data":{"host":{"directory":{"entries":["alpine-release","apk/
+F2. With --dagger-in-dagger-new-session:
+   no token of Dagger's own: cannot ask
+F3. With --disable-dagger-in-dagger:
+   no token of Dagger's own: cannot ask
+
+== G. A build file that asks for another network for one command
+G1. RUN --network=none:
+   interfaces: lo 
+   a page on the internet: no answer
+G2. RUN --network=host, which is the network of the engine itself:
+   interfaces: dagger0 eth0 lo veth0041ef4f veth01999242 veth0346d680 veth0398e70c veth03c476eb veth04e8a095 veth0666daf7 veth07e161a6 veth0d009f1c veth140a3b0e veth14424d08 veth17b0c713 veth1d769465 veth21246bb0 veth21540bf6 veth21ea35b3 veth261460e5 veth29260a1f veth2bd12730 veth2d7af42f veth2eb83ab1 veth2eeac8b0 veth3092f1e8 veth3388eb9c veth3922e706 veth3d07f993 veth3e46520c veth3fe9650a veth4253af73 veth425e16f0 veth4309ce58 veth448a7a56 veth44dbec73 veth45182fa5 veth46b4ec5b veth4a70df7b veth4f98ccf7 veth512514e5 veth588e49d4 veth59162dc4 veth5983e537 veth5aad9e95 veth5dfe0aef veth628579d5 veth633877f4 veth65ab8f2d veth665ad3c6 veth66ee3877 veth68405c36 veth6acb3ec8 veth6be4fab4 veth6c48684e veth70c12a98 veth72cc7beb veth764d9878 veth76c84ff4 veth7c239799 veth8037796f veth8152febc veth84849a81 veth858bf495 veth873d4601 veth8774f9be veth87a20dff veth87b68a72 veth8c9f6921 veth8cc6c15f veth8dabc089 veth8f0a1463 veth90fef549 veth973af550 veth9b77b5eb vetha20d0c77 vetha3a7d2e5 vetha3b271cd vetha62c6a6b vetha65f37d9 vetha67fa4f4 vetha7036673 vetha8e6ae96 vetha9cd5322 vethaa1e0747 vethaa2e72ed vethaae58bbc vethad88cef0 vethadb049f5 vethb1cba11f vethb4f1f3c7 vethb64a1e83 vethb77056b2 vethb947ef4e vethbb9c206b vethbc8fce69 vethbea8888e vethc05b14c4 vethc0c9f860 vethc1a1778f vethc542eb87 vethc60e261e vethc67b891f vethca55d210 vethcab390dc vethcb4706e5 vethcc0fb33e vethcda77521 vethcfba74c1 vethd2b086b3 vethd6982d9f vethd87df3cf vethdb7639f2 vethdef192fd vethe161a7ab vethe1f43e9f vethe217dd79 vethe43bd5fd vethe638008d vethe6726235 vethe95e76d7 vethea600f2d vetheab9c345 vetheb504fc9 vethecd03f26 vethed2cd7c1 vethee384030 vetheecab90d vethf853f37e vethf98763ee vethfa6acad2 
+   addresses: lo=127.0.0.1/8 eth0=172.17.0.4/16 dagger0=10.87.0.1/16 
+   a page on the internet: answered
+
+== H. A second engine, with a config file of its own: no root capabilities, and one more certificate authority
+H1. An exec with --insecure-root-capabilities:
+   refused: security.insecure is not allowed
+H2. RUN --network=host:
+   refused: network.host is not allowed
+H3. An ordinary exec still works:
+   capabilities (CapEff):                  00000000a80425fb
+   seccomp mode (2 means a filter):        2
+H4. The certificate authority:
+   the container trusts the authority of the engine: yes
