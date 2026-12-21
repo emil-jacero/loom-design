@@ -46,5 +46,7 @@ The owner asked for one small real run on 2026-12-21, to see if the numbers arri
 | `run.sh` | Starts a Dagger engine of its own, makes the run, and removes the engine |
 | `read.py` | Reads the numbers out of the journal and works out the sums |
 | `outcome.txt` | What `read.py` printed |
+| `reuse.sh` | Seven more real runs, to see if one run reads what another run put into the cache |
+| `reuse.py`, `reuse-outcome.txt` | Prints one line for each call of the seven runs, and what it printed |
 
 The first two tries got no answer, because the login of the local proxy had ended. The third run is the one in `outcome.txt`.
