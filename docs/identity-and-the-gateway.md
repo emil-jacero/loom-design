@@ -4,7 +4,7 @@ This document says how Loom knows who acts, for whom, and with what leave. It al
 
 The owner took this design as the working direction on 2026-12-21. Later work builds on it, and it can still change. Its open questions are at its end.
 
-The reasons, the sources and the experiments are in three research notes: [Identity](../research/identity.md), [Secrets and the gateway](../research/secrets-and-gateway.md) and [Closing the network of a Dagger container](../research/network-of-a-dagger-container.md). This document gives the design and does not repeat them.
+The reasons, the sources and the three experiments are in three research notes: [Identity](../research/identity.md), [Secrets and the gateway](../research/secrets-and-gateway.md) and [Closing the network of a Dagger container](../research/network-of-a-dagger-container.md). This document gives the design and does not repeat them.
 
 The engine already has one piece of this. Its proxy for model calls knows which step is calling (ADR 0007 in [loom-engine](https://github.com/emil-jacero/loom-engine)). Milestone 5 of the [engine's roadmap](https://github.com/emil-jacero/loom-engine/blob/main/docs/roadmap.md), "Gateway and secrets", builds the first part of what is described here.
 
@@ -135,6 +135,21 @@ A call is refused, and the refusal is recorded, when:
 
 A refused call never reaches the outside system.
 
+### A read that needs no credential
+
+A build reads from outside too: a base image, a package. Such a read needs no credential, and its client cannot be pointed at a stand-in for every package server. So the gateway has a second form.
+
+- **The gateway passes the call on by its host.** The step is given the gateway as its proxy, with the token of its launch. The package tools use it by themselves.
+- **The grant names hosts.** A step may read from the hosts that its workflow names, and from no other.
+- **The call stays encrypted from end to end.** The gateway sees who reads, from which host and how much. It does not see what was read.
+
+| | A call to an address of the gateway | A read that is passed on |
+| --- | --- | --- |
+| For | An outside system with a connection | Images and packages |
+| The grant names | A connection, acts, and on what | Hosts |
+| A credential | Added by the gateway | None |
+| The gateway sees | The act, and the reply | The host and the size |
+
 ### What is recorded
 
 Each call is in the journal of the run, with these fields.
@@ -150,6 +165,8 @@ Each call is in the journal of the run, with these fields.
 | The reply | The digest of its capture |
 
 The credential is never in the record. A [capture](artifacts.md) of the reply is an artifact, so a later replay of the run reads the capture and never acts on the world.
+
+For a read that is passed on, the record holds who read, the host and the size. It holds no capture.
 
 ## Connectors and connections
 
@@ -264,10 +281,14 @@ Code that works inside is Dagger. Code that stands at the border, or needs nothi
 
 The gateway protects the credentials by itself, because a step holds none. It does not by itself protect the data: a container with an open network can send private code anywhere. So the sandbox of a step gets one way out.
 
-- **Loom starts its own Dagger engine.** The engine that the Dagger command starts by itself is open, and nothing in Dagger closes the network of one container.
-- **A container reaches the kernel's doors and nothing else.** In milestone 5 this is one firewall rule in the engine that Loom starts. One leak stays and is written down as known: a container can still ask for names on the internet.
+- **Loom starts its own Dagger engine, on a network with no way out.** The engine that the Dagger command starts by itself is open, and nothing in Dagger closes the network of one container.
+- **The gateway is the one address on that network.** The engine is told that address, and pulls its images through it. A step is told its own address there, with the token of its launch.
+- **A container resolves no name.** It hands the name of a host to the gateway, and the gateway resolves it. So nothing leaks through names.
+- **Every step gets its own address.** Dagger hands the engine's address at the gateway to every container that is given nothing. Loom sets the address of the launch on every container of a step, so no step acts in the engine's name.
 - **A command that a model chose cannot call Dagger's own API.** By default such a command holds a token for it, and the engine would then fetch a page for the step. Loom turns this off for every such command.
-- **The target is an engine with no way out at all.** Then the gateway also serves what a build reads from outside: base images and packages. This fits the plan for teams, where each run gets an engine of its own.
+- **A container reaches the gateway and no other server of the computer.** The closed network keeps a container from the internet, and not from the computer that it runs on. That needs a rule of its own.
+
+All of this was tried on one computer. A build with packages and a real module of Loom worked on such an engine.
 
 ## One computer and a team
 
@@ -288,19 +309,20 @@ The numbers are the milestones of the engine's roadmap. This table is a proposal
 
 | Milestone | What it brings of this design |
 | --- | --- |
-| 5. Gateway and secrets | The gateway as a part of the kernel. The name of a launch and its chain on every outside call. Connections in a local file. A grant for each step. A first connector. The record of each call. An engine that Loom starts, with the firewall rule. |
+| 5. Gateway and secrets | The gateway as a part of the kernel, in both forms. The name of a launch and its chain on every outside call. Connections in a local file. A grant for each step. A first connector. The record of each call. An engine that Loom starts, on a network with no way out. |
 | 6. Second workflow | A connector for a git forge. The grants of the workflow from a feature to a pull request. Leave from a gate, bound to a commit. A run inside a run gets at most the grant of its step. |
 | 7. Playback | A replay reads the captures of the gateway and never acts on the world. |
 | 10. The engine can be called | The way in: a name for each caller, and what each may do. |
 | 11. Automations and the Pane | The gateway for a trigger and a live data source. Connections that a person makes on the Pane. |
-| 12. Teams | A sign-in for people. The third side of a grant. Connections of a project. A signing key of the install. The engine with no way out. |
+| 12. Teams | A sign-in for people. The third side of a grant. Connections of a project. A signing key of the install. An engine for each run. |
 
 ## What this design does not solve
 
 - **A wide grant.** A step that is tricked by a hostile page can use its whole grant, with a perfect identity. The grant of each step has to be small, and that is work for every author of a workflow.
 - **A secret that signs.** A gateway can add a header. It cannot stand in for a secret that signs inside the client, such as a push over SSH or a cloud request signature. Such a secret is handed to the step and marked as the riskier kind, until the act itself can run at the gateway.
 - **What comes back.** The gateway swaps credentials on the way out only. A token in a reply reaches the sandbox. So a sign-in and the renewal of a token never run inside a step.
-- **A client that cannot be pointed at another address.** For such a client the gateway would have to open its encrypted call, which needs a certificate authority in every container. This is not designed.
+- **A client that cannot be pointed at another address, for a call that needs a credential.** For such a client the gateway would have to open its encrypted call, which needs a certificate authority in every container. This is not designed.
+- **A host that takes data from anyone.** A read that is passed on is checked by its host only. A granted host that accepts uploads is a way out for data. The list of hosts for each step has to be short.
 - **Trust between organisations.** See the way in.
 
 ## What this asks of the engine
@@ -314,7 +336,8 @@ These needs add to [what the Integration Platform asks of the engine](engine-nee
 | A grant for each step in a workflow: connection, acts, on what | Partly: a step names its secrets. |
 | A gateway in the kernel that runs a connector for each call | Planned: milestone 5 names the gateway. A connector is new. |
 | The record of each outside call, with the capture of the reply | Planned: milestone 5 |
-| An engine that Loom starts, closed to everything but the kernel's doors | Not found. Tried by hand, see the research note. |
+| An engine that Loom starts, on a network where the gateway is the one address | Not found. Tried by hand, see the research note. |
+| The address of the launch at the gateway on every container of a step | Not found |
 | No token of Dagger's own in a command that a model chose | Not found |
 | The gateway for a caller that is no step | Not found. It belongs to milestone 11. |
 | A name and a set of rights for each caller of the way in | Planned in part: milestone 10 builds the way in. |
@@ -331,8 +354,9 @@ These needs add to [what the Integration Platform asks of the engine](engine-nee
 - **A team.** For whom does a run work when a second person answers its gate or writes into its thread?
 - **Text from outside.** The gateway knows which launches have read text that nobody in Loom wrote. Should such a launch make no outward act without a gate?
 - **The address is a secret.** Git writes the address of its remote, with the token of the launch, into the folder of a clone. How is it kept out of what a step writes?
-- **The leak through names.** How is it closed before the engine with no way out exists?
-- **Images and packages.** Can a build work on an engine with no way out, with a mirror at the gateway?
+- **The other servers of the computer.** How is a container kept from them: a rule on the computer, or a gateway that is a container with two networks?
+- **The engine's own address.** The build of a module reads its packages in the engine's name. Should the engine read from a mirror at the gateway, so that it has no token that a container could hold?
+- **What a passed-on read leaves behind.** Playback wants to know what a run read. Is the host and the size enough, with a lock file for the packages, or must the gateway keep a copy?
 - **A key of the install.** Does an install get a key of its own, to sign what its runs made?
 - **No run.** Where is the record of an outside call kept when no run exists, as for the check of a trigger?
 - **The sender of an event.** How is it known before the event may start a run?
