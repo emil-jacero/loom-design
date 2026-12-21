@@ -1,0 +1,51 @@
+dagger v1.0.0-beta.28
+
+== What Dagger itself reports for a conversation of three calls, one of them with a tool
+   "tokenUsage":{"cachedTokenReads":9173,"cachedTokenWrites":4695,"inputTokens":0,"outputTokens":120}
+
+== What the proxy wrote down, and the sums from it
+   launch     call      goes on from  read    written  plain  first word  loom says          api says
+   three      msg_001   -             0       4505     0        303 ms    -                  -
+   three      msg_002   msg_001       4505    163      0        303 ms    -                  unavailable
+   three      msg_003   msg_002       4668    27       0        305 ms    -                  unavailable
+   again      msg_004   -             4490    13       0        303 ms    -                  -
+   again      msg_005   msg_004       4503    27       0        302 ms    -                  unavailable
+   system     msg_006   -             4503    0        0        304 ms    -                  -
+   system     msg_007   msg_006       4490    51       0        303 ms    system_changed     unavailable
+   effort     msg_008   -             4503    0        0        303 ms    -                  -
+   effort     msg_009   msg_008       4503    27       0        303 ms    settings_changed   unavailable
+   model      msg_010   -             4503    0        0        303 ms    -                  -
+   model      msg_011   msg_010       0       4531     0        303 ms    model_changed      unavailable
+   unpriced   msg_012   -             4503    0        0        303 ms    -                  -
+   unpriced   msg_013   msg_012       0       4531     0        302 ms    model_changed      unavailable
+   history    msg_014   -             4503    0        0        303 ms    -                  -
+   history    msg_015   -             4490    13       0        303 ms    -                  -
+   both       msg_016   -             4490    12       0        305 ms    -                  -
+   both       msg_017   -             4490    12       0        304 ms    -                  -
+   both       msg_018   msg_016       4502    28       0        303 ms    -                  unavailable
+   both       msg_019   msg_017       4502    28       0        303 ms    -                  unavailable
+
+   launch     calls  share read from the cache   paid        with no cache   saved
+   three      3         66%                      $0.027710   $0.057872       +52%
+   again      2        100%                      $0.003599   $0.037732       +90%
+   system     2         99%                      $0.003654   $0.037776       +90%
+   effort     2        100%                      $0.003536   $0.037732       +91%
+   model      2         50%                      $0.013428   $0.028274       +53%
+   unpriced   2         50%                      the price of a model is not known, so no sum
+   history    2        100%                      $0.003464   $0.037624       +91%
+   both       4        100%                      $0.007197   $0.075456       +90%
+
+== Are the requests of two launches the same, byte for byte, up to the first message?
+   launches: 8   different starts: 1
+
+== The two conversations at the same time: does each second call go on from the right first call?
+   msg_018 (about apples) goes on from msg_016 (about apples)
+   msg_019 (about pears) goes on from msg_017 (about pears)
+
+== Changes planted by hand in a request that Dagger sent
+   nothing                                      -
+   one more message at the end                  -
+   two tools in another order                   tools_changed
+   one word in an earlier message               messages_changed
+   the keys of a message block in another order messages_changed
+   only the cache marker moved                  -
