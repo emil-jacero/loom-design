@@ -1,0 +1,30 @@
+== In the container. Launch A: clone, commit, push a branch
+   worked
+   worked
+== In the container. Launch B: clone, then try to push
+   worked
+   failed: remote: the door: launch loom://demo/run/r1/step/review/visit/1/launch/1 has no grant for the act "push" on /demo.git
+== In the container. Launch A tries to delete the branch
+   failed: error: RPC failed; HTTP 403 curl 22 The requested URL returned error: 403
+== In the container. What the step holds
+   variables that look like a secret: 1
+   the address of the remote: http://door:18080/launch/tok-A/forge/demo.git
+== In the container. Is the network open besides the door?
+   yes: a page on the internet answered (577 bytes)
+   the forge on the host cannot be reached directly
+exit of dagger: 0
+== On the host afterwards
+   the forge has on agent/dagger: loom-agent[bot] | add the work of the step in Dagger
+   the forge counted: {"served":9,"served GET /demo.git/info/refs":4,"served POST /demo.git/git-receive-pack":1,"served POST /demo.git/git-upload-pack":4}
+   the credential is not in the journal and not in Dagger's output
+   {"launch": "loom://demo/run/r1/step/build/visit/1/launch/1", "for": "person:owner", "act": "read", "status": 200}
+   {"launch": "loom://demo/run/r1/step/build/visit/1/launch/1", "for": "person:owner", "act": "read", "status": 200}
+   {"launch": "loom://demo/run/r1/step/build/visit/1/launch/1", "for": "person:owner", "act": "read", "status": 200}
+   {"launch": "loom://demo/run/r1/step/build/visit/1/launch/1", "for": "person:owner", "act": "push", "status": 200}
+   {"launch": "loom://demo/run/r1/step/build/visit/1/launch/1", "for": "person:owner", "act": "push", "refs": ["refs/heads/agent/dagger"], "status": 200}
+   {"launch": "loom://demo/run/r1/step/review/visit/1/launch/1", "for": "person:owner", "act": "read", "status": 200}
+   {"launch": "loom://demo/run/r1/step/review/visit/1/launch/1", "for": "person:owner", "act": "read", "status": 200}
+   {"launch": "loom://demo/run/r1/step/review/visit/1/launch/1", "for": "person:owner", "act": "read", "status": 200}
+   {"launch": "loom://demo/run/r1/step/review/visit/1/launch/1", "for": "person:owner", "act": "push", "refused": "no grant for this act"}
+   {"launch": "loom://demo/run/r1/step/build/visit/1/launch/1", "for": "person:owner", "act": "push", "status": 200}
+   {"launch": "loom://demo/run/r1/step/build/visit/1/launch/1", "for": "person:owner", "act": "delete-ref", "refs": ["refs/heads/agent/dagger"], "refused": "no grant for this act"}

@@ -11,7 +11,7 @@ The owner read the first version on 2026-12-21. The owner liked most of what it 
 - **Every call has three questions.** Who acts? For whom? With what leave? Most systems answer the first. Few answer the second, and the makers of the gateways say so themselves.
 - **Loom is in a good place to answer all three.** The kernel starts every step, and it keeps the record. So it already knows which launch is calling, which run that launch belongs to, and who started the run. Nobody has to prove it to the kernel.
 - **A step should hold no credential.** A gateway outside the step adds it. In 2025 this was an idea. At the end of 2026 it is how the hosted agents of several makers work, and none of them needs an identity provider for it.
-- **One door for all outside data, and one connector for each outside system.** A tool keeps its one form. A tool in a container sends its calls through the door, and a small module at the door judges each call. The owner asked for this line (2026-12-21), and an experiment on it is the next step.
+- **One door for all outside data, and one connector for each outside system.** A tool keeps its one form. A tool in a container sends its calls through the door, and a small module at the door judges each call. The owner asked for this line (2026-12-21). An experiment built it for a git push, and it held.
 - **"For whom" can be a chain in the record.** Others carry it in a token, because the program that starts the work and the program at the door are two programs. In Loom they are one.
 - **Inside Loom, agents do not talk to each other.** A step starts from the record. So identity between agents inside Loom is a question of authorship: every entry in the record says who wrote it.
 - **Across the border there are two doors.** The gateway is the way out, and the way to call the engine is the way in. How the agents of two organisations trust each other is not settled anywhere. Loom should keep the doors narrow and wait.
@@ -257,7 +257,7 @@ What it does not give, and what was wrong in the first version:
 - **A connector must understand its system well enough.** To tell a push from the removal of a branch, it has to read the body of a git call. A connector that reads too little lets the wrong act through.
 - **The language question comes back.** The earlier research found that Go with wazero and Rust with Wasmtime are two different roads.
 
-This should be tried in an experiment before it is taken as a direction.
+This was tried on the same day. The result is in [The experiment on the door](#the-experiment-on-the-door).
 
 ### One computer and a team
 
@@ -272,10 +272,54 @@ The names and the chain are the same in both. Only the proof changes.
 | A connection | Belongs to the person | Belongs to a person, to a project, or to the agent itself |
 | The outside door | The kernel's proxy, grown, or agentgateway beside it | The same, one for each sandbox |
 
+## The experiment on the door
+
+The owner chose this experiment on 2026-12-21. It asks two things. Can a tool stay one part, with its ordinary client, when every outside call has to pass the door? And can the part that names the act be a WebAssembly module? It calls no model.
+
+**What was built.** Three small programs, about 400 lines of Go together.
+
+- **A fake forge:** repos served by git's own HTTP backend, behind one credential.
+- **A connector for git:** a WebAssembly module with one function. It gets the method, the address and the start of the body of a call. It answers with the act, the repo and the branches. It can make no call.
+- **The door:** a stand-in for the kernel. A tool calls the door in place of the forge, at an address that holds the token of its launch. The door finds the launch, asks the connector, checks the grant, adds the credential, passes the call on and writes one line to a journal.
+
+Two launches were set up. Launch A may read and push one repo. Launch B may only read it. The step ran once as a plain process and once inside a Dagger container.
+
+**What happened.**
+
+| What the step tried | Result |
+| --- | --- |
+| A: clone, commit and push a branch, with plain git | Worked, from a process and from a Dagger container |
+| B: push | Refused by the door |
+| A: remove the branch | Refused. The connector read the commands in the body of the push. |
+| A: push a tag | Refused |
+| A: clone a repo it has no grant for | Refused |
+| A token that the door does not know | Refused |
+| A call around the door, straight to the forge | Refused by the forge. From the Dagger container the forge could not even be reached. |
+
+None of the refused acts reached the forge.
+
+**What it shows.**
+
+- **A tool stays one part.** Nothing was changed in git. Its remote address is the door.
+- **The step held no credential, and not even a placeholder.** Git sends a credential only when it is asked, and the door never asks. The step holds its address at the door, which is what a step holds for the model proxy today.
+- **A module can judge a real protocol.** The connector is 130 lines. It told a read, the push of a branch, the removal of a branch and the push of a tag apart. When it cannot read a call, it says "unknown", and the door refuses.
+- **The record has the three answers.** Each call is one line: the launch, for whom, the connection, the act, the repo, the branches. The credential is in no folder of a step, not in the journal and not in Dagger's output.
+- **The door is cheap.** The connector took a median of 4.4 ms for a call, with a fresh instance each time, so that one call leaves nothing behind for the next. A whole call through the door took 7.5 ms. A clone took 42 ms through the door and 25 ms straight. The module came from the Go toolchain. The earlier research measured a module in Rust that starts thirty times as fast.
+
+**What it found on the way.**
+
+- **The network of a Dagger container is open.** From inside the container, a page on the internet answered. The door protected the credential. It did not keep the step from the internet. This is the weak point named above, now seen.
+- **A Dagger container holds a token of Dagger's own.** Its variables include `DAGGER_SESSION_TOKEN`. What a step could do with it was not looked into.
+- **The address is itself a secret.** Git writes the address of its remote, with the token of the launch in it, into the folder of the clone. The token is worth nothing after the launch and nothing outside the door. But it must not end up in an artifact.
+
+**What it does not show.** The forge was a fake one on the same computer, over plain HTTP. Not tried: an encrypted call to a real forge, a large push, git over SSH, a client that cannot be pointed at another address, a grant for single branches, and a model that calls the tool.
+
+The code and the full output are in [research/experiments/outside-door](https://github.com/emil-jacero/loom-design/tree/main/research/experiments/outside-door).
+
 ## What it costs, and where it is weak
 
 - **A name does not fix a wide grant.** A step that is tricked by a hostile page can use its whole grant, with a perfect identity. The grant for each step has to be small, and that is work for every author of a workflow.
-- **Without a closed network, the outside door is a courtesy for a container.** If a Dagger container can reach a host directly, a step can go around the gateway. Whether it can be stopped is an open research point of milestone 5. The credentials are safe either way, because a step holds only placeholders. What is not safe is the data: a container with an open network can send private code out.
+- **Without a closed network, the outside door is a courtesy for a container.** A Dagger container can reach the internet directly: the experiment saw it. So a step can go around the gateway. Whether Dagger can close this is an open research point of milestone 5. The credentials are safe either way, because a step holds only placeholders. What is not safe is the data: a container with an open network can send private code out.
 - **Some secrets cannot be swapped in.** A placeholder works for a header. It fails for a secret that signs, such as a cloud request signature, a git push over SSH or a signing key. Anthropic lists this limit for its own vaults. Such an act must happen outside the sandbox, or the secret must be handed to the step, which is the riskier kind.
 - **What comes back is not covered.** "Substitution is outbound only", as Anthropic says: a token in a reply reaches the sandbox. So a sign-in and the renewal of a token must never run inside a step.
 - **Opening encrypted calls has a price.** The gateway needs a certificate authority of its own in every container, and a tool that ignores the proxy settings reaches nothing.
@@ -296,6 +340,8 @@ The smallest first step that keeps every road open has three parts, all inside m
 - Whether the part of a connector that acts, such as a push to a forge, can run at the gateway, so that no step needs a secret that signs.
 - Whether an install gets a key of its own: to sign what its runs made, and to be known to an outside system with no shared secret.
 - How a trigger and a live data source, which are no steps, use the outside door.
+- What a step can do with the token of Dagger's own that its container holds.
+- How the address of a launch at the door is kept out of what a step writes.
 - Which acts need a gate before they leave Loom, and who sets that: the author of the workflow, the owner of the connection, or both.
 - Whether a small tool of a step, which only calls an outside system, should be a module or a Dagger module.
 - Where the record of an outside call is kept when no run exists, as for the check of a trigger.
@@ -312,7 +358,9 @@ These add to the experiments in [Secrets and the gateway](secrets-and-gateway.md
 | A push to a git forge from a step that holds no credential, over HTTPS through the gateway. | Whether the most common outward act of the Software Factory works with a placeholder. |
 | A commit with an app as the author and a person as co-author. | What the forge shows, and which review rules then apply. |
 | A workflow in which one step may read through a connection and another may write. | Whether a grant for each step can be written and checked. |
-| A door with a connector for git as a WebAssembly module. A step in a Dagger container pushes with its ordinary git and a placeholder. The door names the act, checks the grant, adds the credential and records the call. | Whether a tool can stay one part, whether a module can judge a real protocol, and what the door costs in time. |
+| Done on 2026-12-21: a door with a connector for git as a WebAssembly module, and a step in a Dagger container that pushes with its ordinary git. See [The experiment on the door](#the-experiment-on-the-door). | A tool can stay one part, a module can judge a real protocol, and a call through the door costs a few milliseconds. |
+| The same door in front of a real forge, over an encrypted connection. | Whether it holds outside a test. |
+| Close the network of a Dagger container to everything but the door. | Whether "all outside data" can be made true. |
 
 ## How this was made
 
@@ -320,4 +368,5 @@ These add to the experiments in [Secrets and the gateway](secrets-and-gateway.md
 - A research agent read the outside sources on 2026-12-21 and wrote a long note with a quote and an address for each claim. That note is in no repo.
 - Every sentence quoted here was then checked by hand against its page, on the same day. The pages are those of Substrate, the IETF draft on AI identity, A2A, the Model Context Protocol, Anthropic, GitHub, Invariant Labs and agentgateway. The sentence from OAuth Token Exchange is quoted from the standard.
 - Not checked by hand, and given as the research agent reported them: what the cloud version of Codex does, the count of competing drafts, the three ways on a git forge beyond GitHub's own agent, and the words of the critic of the workload view.
+- The experiment on the door was written and run on 2026-12-21, with Go 1.27.5, wazero 1.12.0, git 2.56.1 and Dagger v1.0.0-beta.28. The step ran as a plain process and inside a Dagger container. No model was called.
 - Several sources are drafts or beta documents from the last weeks of 2026. They can have changed by the time this is read.
