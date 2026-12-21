@@ -23,6 +23,8 @@ sh run-dagger.sh 18080:18080
 
 The first needs Go 1.24 or later, git and curl. The second also needs Dagger. Both use the ports 18080 and 18081 of this computer.
 
+A Dagger command can leave a file `dagger.lock` at the root of the repo that it runs in. Delete it after the run.
+
 ## Outcome
 
 Full output: `outcome.txt` and `outcome-dagger.txt`. What it means for Loom is in the research note [Identity](../../identity.md).

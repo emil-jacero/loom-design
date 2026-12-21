@@ -319,7 +319,7 @@ The code and the full output are in [research/experiments/outside-door](https://
 ## What it costs, and where it is weak
 
 - **A name does not fix a wide grant.** A step that is tricked by a hostile page can use its whole grant, with a perfect identity. The grant for each step has to be small, and that is work for every author of a workflow.
-- **Without a closed network, the outside door is a courtesy for a container.** A Dagger container can reach the internet directly: the experiment saw it. So a step can go around the gateway. Whether Dagger can close this is an open research point of milestone 5. The credentials are safe either way, because a step holds only placeholders. What is not safe is the data: a container with an open network can send private code out.
+- **Without a closed network, the outside door is a courtesy for a container.** A Dagger container can reach the internet directly: the experiment saw it. So a step can go around the gateway. A second experiment found that the network can be closed, in two ways, and that a step can also go around through Dagger's own API unless that is turned off. See [Closing the network of a Dagger container](network-of-a-dagger-container.md). The credentials are safe either way, because a step holds only placeholders. What is not safe is the data: a container with an open network can send private code out.
 - **Some secrets cannot be swapped in.** A placeholder works for a header. It fails for a secret that signs, such as a cloud request signature, a git push over SSH or a signing key. Anthropic lists this limit for its own vaults. Such an act must happen outside the sandbox, or the secret must be handed to the step, which is the riskier kind.
 - **What comes back is not covered.** "Substitution is outbound only", as Anthropic says: a token in a reply reaches the sandbox. So a sign-in and the renewal of a token must never run inside a step.
 - **Opening encrypted calls has a price.** The gateway needs a certificate authority of its own in every container, and a tool that ignores the proxy settings reaches nothing.
@@ -340,7 +340,7 @@ The smallest first step that keeps every road open has three parts, all inside m
 - Whether the part of a connector that acts, such as a push to a forge, can run at the gateway, so that no step needs a secret that signs.
 - Whether an install gets a key of its own: to sign what its runs made, and to be known to an outside system with no shared secret.
 - How a trigger and a live data source, which are no steps, use the outside door.
-- What a step can do with the token of Dagger's own that its container holds.
+- How Loom makes sure that a command which a model chose never holds the token of Dagger's own. With that token, a step had the engine fetch a page for it.
 - How the address of a launch at the door is kept out of what a step writes.
 - Which acts need a gate before they leave Loom, and who sets that: the author of the workflow, the owner of the connection, or both.
 - Whether a small tool of a step, which only calls an outside system, should be a module or a Dagger module.
@@ -360,7 +360,7 @@ These add to the experiments in [Secrets and the gateway](secrets-and-gateway.md
 | A workflow in which one step may read through a connection and another may write. | Whether a grant for each step can be written and checked. |
 | Done on 2026-12-21: a door with a connector for git as a WebAssembly module, and a step in a Dagger container that pushes with its ordinary git. See [The experiment on the door](#the-experiment-on-the-door). | A tool can stay one part, a module can judge a real protocol, and a call through the door costs a few milliseconds. |
 | The same door in front of a real forge, over an encrypted connection. | Whether it holds outside a test. |
-| Close the network of a Dagger container to everything but the door. | Whether "all outside data" can be made true. |
+| Done on 2026-12-21: close the network of a Dagger container to everything but the door. See [Closing the network of a Dagger container](network-of-a-dagger-container.md). | "All outside data" can be made true on one computer, in two ways. |
 
 ## How this was made
 

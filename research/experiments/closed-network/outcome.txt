@@ -1,0 +1,50 @@
+dagger v1.0.0-beta.28
+
+== A. An engine as Dagger starts it
+A1. Nothing changed:
+   a name on the internet resolves:        yes
+   a page on the internet answers:         yes
+   an address on the internet answers:     yes
+   the door answers (a host service):      yes
+   holds a token of Dagger's own:          yes
+   its own address:                        10.87.0.129/16 
+   its way out:                            10.87.0.1
+A2. The exec with --disable-dagger-in-dagger:
+   a name on the internet resolves:        yes
+   a page on the internet answers:         yes
+   an address on the internet answers:     yes
+   the door answers (a host service):      yes
+   holds a token of Dagger's own:          no
+   its own address:                        10.87.0.129/16 
+   its way out:                            10.87.0.1
+
+== B. The same engine, with one firewall rule in the chain that the engine leaves for an admin
+   -A CNI-ADMIN -s 10.87.0.0/16 ! -d 10.87.0.0/16 -j DROP
+B1. The probe:
+   a name on the internet resolves:        yes
+   a page on the internet answers:         no
+   an address on the internet answers:     no
+   the door answers (a host service):      yes
+   holds a token of Dagger's own:          no
+   its own address:                        10.87.0.129/16 
+   its way out:                            10.87.0.1
+B2. Can the engine itself still pull an image?
+   yes
+B3. A step asks Dagger's own API to fetch a page for it:
+   the engine fetched a page for the step: the closed network was walked around (793 bytes)
+B4. The same, with --disable-dagger-in-dagger:
+   no token of Dagger's own: cannot ask the engine
+
+== C. An engine on a network with no way out
+C1. Can the engine pull an image?
+   no
+C2. The image handed in as a file, then the probe:
+   a name on the internet resolves:        no
+   a page on the internet answers:         no
+   an address on the internet answers:     no
+   the door answers (a host service):      yes
+   holds a token of Dagger's own:          yes
+   its own address:                        10.87.0.129/16 
+   its way out:                            10.87.0.1
+C3. A step asks Dagger's own API to fetch a page for it:
+   the engine did not fetch: wget: download timed out

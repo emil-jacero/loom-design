@@ -53,7 +53,7 @@ Substrate as a whole does not fit Loom: it needs Kubernetes, and it runs long-li
 
 ## Questions to answer
 
-- Can Dagger stop a container from reaching a host directly? If not, the gateway works locally only for steps that choose to use it, and real enforcement waits for the cluster.
+- Can Dagger stop a container from reaching a host directly? If not, the gateway works locally only for steps that choose to use it, and real enforcement waits for the cluster. Answered on 2026-12-21: Dagger has no switch for it, but the engine can be closed from outside, in two ways. See [Closing the network of a Dagger container](network-of-a-dagger-container.md).
 - Does a step call the gateway on purpose, at an address it is given, or is its traffic intercepted as in Substrate? Interception needs a certificate authority inside every container.
 - Build or adopt: does the kernel's proxy grow, or does agentgateway take its place? The proxy already knows Loom's launches and filters tools. agentgateway already knows MCP, rate limits and spend controls.
 - What identity does a call carry: the launch, the run, the workflow, the person who started the run?
@@ -67,7 +67,7 @@ Substrate as a whole does not fit Loom: it needs Kubernetes, and it runs long-li
 | --- | --- |
 | Let the kernel's proxy add the model key, and give Dagger a placeholder key. | Whether a launch can run with no model key at all. |
 | Send the `search` tool's call through the proxy, which adds the search key and stores the response by its digest. | Whether one gateway can serve tools as well as models, and make captures. |
-| Try to block a Dagger container's direct access to the network. | Whether the gateway can be enforced locally. |
+| Try to block a Dagger container's direct access to the network. Done on 2026-12-21: see [Closing the network of a Dagger container](network-of-a-dagger-container.md). | Whether the gateway can be enforced locally. It can. |
 | Run agentgateway in standalone mode in front of the model API, with Dagger's real requests. | Whether streaming, thinking and prompt caching pass through unchanged, and whether it can filter tools as ADR 0007 needs. |
 | Read a secret from Vault or 1Password through a Dagger provider, from the kernel. | Whether secret references work with a real store. |
 
