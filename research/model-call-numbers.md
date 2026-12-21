@@ -14,6 +14,7 @@ Two words first. The **prompt cache** is a store at the provider of a model. Whe
 - **Both now also say why a request missed it.** The request must ask for that and name the call before it.
 - **The journal already keeps most of this.** Since 2026-12-21 the engine writes the numbers of Anthropic, whole, for each call. It also keeps the full request and the full answer.
 - **Three things are not kept today:** the time to the first word, the price on the day of the call, and the provider's own answer to why a call missed the cache. The first and the last can never be worked out later.
+- **In a real run the numbers arrived, and they fit together.** One small run with three calls read 65% of its input from the cache.
 - **The rest is sums over what is there.** The share that came from the cache, the money and the money saved can be worked out by the reader, also for old runs.
 - **Loom can find most reasons for a miss itself,** by comparing a request with the one before it. That needs nothing from the provider, and it works on calls that are already recorded. It was tried here, with no model.
 - **A high share from the cache is not the goal.** A run that drags a large context along has a very high share and can still cost more than one that sends little. The number to judge a change by is what a finished run costs.
@@ -62,7 +63,7 @@ Every model call of a step goes through the model proxy of the kernel. The proxy
 
 ## What was tried
 
-An experiment put a small proxy between [Dagger](https://dagger.io) and a stand-in for the API of Anthropic. No model was called. The stand-in acts out a cache, so its tokens and dollars say nothing about a real bill. What the experiment does show is how Dagger builds its requests, and what a proxy can do with them.
+First, an experiment put a small proxy between [Dagger](https://dagger.io) and a stand-in for the API of Anthropic. No model was called. The stand-in acts out a cache, so its tokens and dollars say nothing about a real bill. What the experiment does show is how Dagger builds its requests, and what a proxy can do with them.
 
 - **Dagger's requests are good for the cache.** Each call that went on from another began with that whole call, byte for byte. Only the mark for the cache moves along. Eight launches sent the same tools and the same system prompt, so a second launch could read what the first one wrote. Dagger marks two places for the cache in each request: the end of the system prompt and the end of the last message. It asks for the lifetime of 5 minutes.
 - **The proxy can ask Anthropic's question for Dagger.** It added the field to each request, and Dagger took the answer with the extra field in it.
@@ -70,6 +71,23 @@ An experiment put a small proxy between [Dagger](https://dagger.io) and a stand-
 - **A comparison of two requests found each planted change:** the model, the system prompt, the tools, an earlier message and the effort. It also saw that a moved cache marker is no change.
 - **It has one blind spot.** When the whole history was thrown away, the next call looked like a new conversation, and no reason was given.
 - **The sums work.** For each launch the report gave the share from the cache, the money paid, the money without a cache, and the money saved.
+
+### One real run
+
+The owner then asked for one small real run. A copy of the engine ran one step with three calls to Claude Sonnet 5.5, on a made-up flaw. The calls went through the local proxy of the owner. These are the numbers in the journal:
+
+| Call | Read from the cache | Written to it | Plain | Output | Of that, thinking | Time |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 0 | 4,221 | 4 | 196 | 0 | 2.2 s |
+| 2 | 4,221 | 240 | 4 | 201 | 159 | 3.6 s |
+| 3 | 4,461 | 221 | 4 | 77 | 11 | 1.6 s |
+
+- **The numbers fit together.** Each call read just what the calls before it had read and written: 4,221, and then 4,221 and 240 more.
+- **Every field of the page of Anthropic for tokens and cache was there,** with the split by lifetime, the thinking tokens, the speed and the region. One more field came that the page does not list, `iterations`. The journal kept it too. A reader must not add it to the sum, because it holds the same tokens once more.
+- **Dagger's own count gave the same four sums,** without the split and the thinking.
+- **At list price the run cost about 1.7 cents, and 3.1 cents with no cache.** That is 45% less. The first call alone was dearer than with no cache, because it only wrote.
+- **A failed call is recorded too.** Two earlier tries were refused, because the login of the local proxy had ended. The journal held the status, the text of the error and the id of the request.
+- **One thing this cannot show:** whether the local proxy changes a request on its way. The journal holds what left the engine, and not what reached Anthropic. If the two differ, a reason for a miss that Loom works out from its own requests can be wrong.
 
 The code is in [research/experiments/model-call-numbers](https://github.com/emil-jacero/loom-design/tree/main/research/experiments/model-call-numbers).
 
@@ -119,7 +137,7 @@ This is the view of this note, and nothing in the engine was changed. One thing 
 
 ## What is still open
 
-- **Do the numbers arrive whole in a real run?** The main store of the engine on this computer holds no recorded model call yet. The model calls here also go through one more local proxy, and it was not looked at. One small real run would answer both. It calls a model, so it needs the owner's word.
+- What does Loom do when a proxy behind it changes the requests? Then the question to Anthropic is the better witness of a miss, because Anthropic compares what it got.
 - Which list of prices does Loom use, who keeps it new, and can a person correct a price?
 - What does a subscription cost? A person who pays by the month has no price for a call. Then the money is only a measure for comparing runs.
 - How are the full requests thrown away one day, when old runs take too much room? What was worked out from them must be in the entry by then.
@@ -131,5 +149,5 @@ This is the view of this note, and nothing in the engine was changed. One thing 
 - The pages of Anthropic on the Messages API, prompt caching, cache diagnostics and prices, and the two pages of OpenAI on prompt caching, were read on 2026-12-21. The pages of OpenAI were read through a tool that sums a page up, so its field names should be checked before code is written.
 - The code of the engine was read, and not changed. Dagger's source was read at `v1.0.0-beta.28`, commit `856a3da`.
 - The two versions of catwalk were downloaded and their lists were compared with a program.
-- The experiment ran on 2026-12-21 with a Dagger engine of its own, which was removed after.
+- The experiment and the real run were made on 2026-12-21 with Dagger engines of their own, which were removed after. The real run used the engine at commit `30e019e` with one step changed.
 - An earlier report on prompt caching, from 2026-11-18, is in the workspace of Loom and in no public repo.

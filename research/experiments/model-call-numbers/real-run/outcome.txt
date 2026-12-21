@@ -1,0 +1,11 @@
+call 1: claude-sonnet-5-5, ok, 2244 ms, changed since the call before: nothing
+  {"cache_creation": {"ephemeral_5m_input_tokens": 4221, "ephemeral_1h_input_tokens": 0}, "cache_creation_input_tokens": 4221, "cache_read_input_tokens": 0, "inference_geo": "global", "input_tokens": 4, "iterations": [{"input_tokens": 4, "output_tokens": 196, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 4221, "cache_creation": {"ephemeral_5m_input_tokens": 4221, "ephemeral_1h_input_tokens": 0}, "type": "message"}], "output_tokens": 196, "output_tokens_details": {"thinking_tokens": 0}, "service_tier": "standard", "speed": "standard"}
+call 2: claude-sonnet-5-5, ok, 3596 ms, changed since the call before: nothing
+  {"cache_creation": {"ephemeral_5m_input_tokens": 240, "ephemeral_1h_input_tokens": 0}, "cache_creation_input_tokens": 240, "cache_read_input_tokens": 4221, "inference_geo": "global", "input_tokens": 4, "iterations": [{"input_tokens": 4, "output_tokens": 201, "cache_read_input_tokens": 4221, "cache_creation_input_tokens": 240, "cache_creation": {"ephemeral_5m_input_tokens": 240, "ephemeral_1h_input_tokens": 0}, "type": "message"}], "output_tokens": 201, "output_tokens_details": {"thinking_tokens": 159}, "service_tier": "standard", "speed": "standard"}
+call 3: claude-sonnet-5-5, ok, 1628 ms, changed since the call before: nothing
+  {"cache_creation": {"ephemeral_5m_input_tokens": 221, "ephemeral_1h_input_tokens": 0}, "cache_creation_input_tokens": 221, "cache_read_input_tokens": 4461, "inference_geo": "global", "input_tokens": 4, "iterations": [{"input_tokens": 4, "output_tokens": 77, "cache_read_input_tokens": 4461, "cache_creation_input_tokens": 221, "cache_creation": {"ephemeral_5m_input_tokens": 221, "ephemeral_1h_input_tokens": 0}, "type": "message"}], "output_tokens": 77, "output_tokens_details": {"thinking_tokens": 11}, "service_tier": "standard", "speed": "standard"}
+
+the run: read 8682, written 4682, plain 12, output 474
+share read from the cache: 65%
+at list price: $0.0173, with no cache $0.0315, saved 45%
+Dagger's own count, in the record of the step: {"input": 12, "output": 474, "cache_read": 8682, "cache_write": 4682}

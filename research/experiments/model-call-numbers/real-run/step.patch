@@ -1,0 +1,27 @@
+--- a/workflows/cve/modules/rate/src/cve_rate/step.py
++++ b/workflows/cve/modules/rate/src/cve_rate/step.py
+@@ -24,10 +24,10 @@
+ 
+ # The model and effort of the role, as in the severity pilot (design A3 of the change cve-recall-test).
+ MODEL = "claude-sonnet-5-5"
+-EFFORT = "high"
++EFFORT = "low"
+ # One model call for the answer, and one more if its check fails.
+-MAX_STEPS = 2
+-MAX_TOKENS = 16000  # for one reply, thinking included
++MAX_STEPS = 4
++MAX_TOKENS = 4000  # for one reply, thinking included
+ # The functions of the module that are not for the model, by the names that Dagger gives them.
+ NOT_TOOLS = ("run",)
+ 
+@@ -132,7 +132,10 @@
+     )
+     outcome, answer, error = await ask(chat, prompt)
+     output, artifacts = None, []
++    # EXPERIMENT: two more calls of the same conversation, so that a later call can read what an earlier one wrote.
+     if outcome == "done":
++        for more in ("Name in one short sentence the word of the text that weighed most.", "Name in one short sentence what would lower the severity."):
++            await chat.send(more)
+         # Only the two arguments of the answer go on, and the severity in lowercase (design A2).
+         output = {"severity": answer["severity"].strip().lower(), "reason": answer["reason"].strip()}
+         artifacts = rating_artifacts(output)
