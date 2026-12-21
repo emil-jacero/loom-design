@@ -4,6 +4,8 @@ This is a research note, not a design. In the [Software Factory](../docs/softwar
 
 > Is a thread an agent of the usual kind, which has the workflows as tools and works as an orchestrator? Or is it something narrower, built from the engine and its workflows?
 
+On 2026-12-21 the owner took the answer of this note, "a thread is a record above runs", as the working direction. It is a direction to work in and to test, and no design yet.
+
 ## The short answer
 
 - **Neither, as the question was put.** The question mixes three jobs: to hold the record of the work, to hold the path, and to do the work of one step. An agent of the usual kind does all three in one conversation. The engine keeps them apart.
@@ -13,6 +15,7 @@ This is a research note, not a design. In the [Software Factory](../docs/softwar
 - **The main path of the flow fits the engine. Its sides do not.** The four phases of Idea to Code, written as one workflow, pass the check of the engine today. Six things could not be written at all.
 - **Other systems meet the same wall.** Wherever code holds the path, a person can speak only where the code asks. The makers of the usual agents now move the plan into code for large tasks, and then put a model above it again, to take what a person says.
 - **So a thread is a record that stands above runs.** What stays open is narrower than the first question: who decides what a message leads to, when no gate asked for it. The engine already has a rule for decisions, and it fits here.
+- **A first test on real messages mostly holds.** In twelve threads of real build work, one message in three of the person was unasked. Three in four of those fit a short list of moves as it was written. The list had to grow from eight moves to ten, and for nearly all of them a model has to choose the move, not a program.
 
 ## The words
 
@@ -170,6 +173,81 @@ This is one thread, and it was design talk, the most open kind of work. A thread
 
 The same thread shows one more thing. It ended when its session was handed over to a new one. The new session read no conversation. It read a handoff note, a memory of earlier decisions, and the repos. The work went on. What carried it was the record.
 
+## Real build threads, sorted into the moves
+
+The list of moves in this note is a guess. It is given below, under [An unasked message opens a gate](#an-unasked-message-opens-a-gate). This test tried it on real messages.
+
+[Idea to Code](https://github.com/emil-jacero/idea-to-code) keeps the Inbox thread of each of its runs. Twelve threads of real work were read, from seven repos, written between 2026-12-07 and 2026-12-21. Two threads of trial runs were left out. The twelve threads hold 221 messages of the person.
+
+### Asked or unasked
+
+| Of the 221 messages of the person | Count |
+| --- | --- |
+| Asked: an answer on a card, a verdict on a review, an action marked as done, or the result of a command that the agent asked for. A note that only gives a reason counts here too. | 144 |
+| Unasked: free words, a note that holds more than a reason, an answer outside the choices, or a comment on a text | 77 |
+
+One message in three was unasked. In the design thread it was two in three, so a thread that builds a planned change is the calmer kind, as expected. The threads differ a lot: one long thread holds 42 of the 77, and without it the share is 35 of 130, about one in four.
+
+### The unasked messages by move
+
+Each of the 77 got the move that fits its main part. A second move was noted when the message held a second, different thing.
+
+| Move | As the main move | As a second move |
+| --- | --- | --- |
+| 1. Answer in words, from the record | 27 | 3 |
+| 2. Hand it to a gate or a question that is open | 5 | 1 |
+| 3. Keep it as feedback on an artifact | 2 | 1 |
+| 4. Send a run back, with the message as a new input | 13 | 3 |
+| 5. Start a side run | 8 | 1 |
+| 6. Start a run, or stop one | 12 | 1 |
+| 7. Write a decision, a note or debt | 6 | 2 |
+| 8. Ask the person what they mean | 0 | 0 |
+| No move fits | 4 | 0 |
+
+Of the 77, 58 fit their move as it was written. 15 fit only when the move was stretched. 4 fit no move.
+
+Move 8 could not be tested. The reader saw the whole thread and what happened next, so the reader always knew what a message meant. A turn that reads the record at that moment may not.
+
+A second reader sorted the same 77 messages, without seeing the first sort. It is a fresh run of the same model. It got each message with the end of the agent's message before it, and the list of moves. The two readers chose the same main move for 59 of the 77. For 66 they had at least one move in common. Both found that no move fits the same four messages, which all make a thread wait for another thread or put it in an order with others. The second reader added two more: an order for a small act outside the path, and a wish for how a parked thread should say that it is parked. Where the readers differ, it is mostly between moves 4, 6 and 7: whether new words are an input to a step, the start of new work, or a note for later. So the borders between those three moves are not sharp.
+
+One thing makes this check weaker than it looks. The second reader got moves 2 and 4 in the wider wording that the first reader had already come to, which is the wording of the list after the test below.
+
+### What the sort shows
+
+- **The list mostly holds.** Three in four of the unasked messages fit a move as written, and every move that could be tested was used.
+- **A question about a question is the most common kind.** In 13 of the 77, the person asks what an open question means, why it is asked, or for an example of each choice before answering. An answer in words is half of what follows. The other half is that the question is often asked again, in new words. The first list has no move for that. This meets an open subject of the Software Factory, the context of a question.
+- **The thread itself is a subject.** 12 messages are about the thread: park it, resume it, close it, or let it wait until another thread is released. Four of them fit no move. To wait for another thread is a kind of gate, but an event answers it, not a person.
+- **"What is the status?" came six times.** Four of them were the same words in one thread. Move 1 holds them. But each one is a sign that the person could not see where the work stood. A thread that shows its state would not get them.
+- **Most new input goes to the step that runs.** Move 4 said "back to an earlier step". In the threads, a new wish or an instruction mostly went to the step that was at work. The move had to be read wider, and it is written wider below.
+- **A person gives orders, and gives leave.** Five messages order a small act that the path did not plan. Three give leave for an act, such as a merge or a release, in a few words. Leave is no move. It is authority that a person hands over, and the record should hold who gave it, for which act, and until when. An agent of the usual kind holds the credential and decides alone whether the words covered the act.
+- **An answer can fall outside the choices.** Three answers were typed because no choice fit. The closed answers of the gate did not hold, and the step that asked had to work again with the words.
+- **One message, several things.** 12 messages needed two moves, and one needed four. So the unit is a part of a message. The gate "what does this lead to?" has to answer with a list of moves, or a message has to be split first.
+- **Rare, but real.** Once the person said that a loop had to end with the next round, after seven rounds. Once the person took an order back a minute later. Both were forced into a move.
+- **A program decides little here.** A program can tell the 144 asked messages by their form, which is two thirds of everything the person wrote. Of the 77 unasked ones it can tell three, the comments on a text. For all the others a model has to choose the move. "A program decides first" holds for the thread as a whole. For the gate of the unasked messages, a model is the main decider.
+
+### The list of moves after the test
+
+1. Answer in words, from the record. Nothing else changes.
+2. Hand it to a gate or a question that is open, because it is an answer after all. This also holds a report that something happened which the thread waited for.
+3. Keep it as feedback on an artifact.
+4. Give it to a step as a new input: the step that runs, or an earlier one.
+5. Start a side run: research, explore or experiment.
+6. Start a run, or stop one.
+7. Write a decision, a note or debt into the record.
+8. Ask an open question again, in new words or with more to look at. *New.*
+9. Change the state of the thread: park it, resume it, let it wait for an event, or close it. *New.*
+10. Ask the person what they mean.
+
+The list grew from eight moves to ten on its first test. The two new moves are for the two largest groups that the first list held badly, 25 of the 77 messages together, so they are no rare cases. But this note says itself that the list must stay short, and one test cannot tell whether it stops growing here.
+
+### What this test cannot say
+
+- **Two readers, one model.** Both sorts were made by the same model, and no person checked them. The first reader could also read what came after each message.
+- **One person, one tool.** All messages come from one person. The forms of the Inbox, such as cards, notes and comments, shape what a person writes.
+- **An agent of the usual kind ran the threads.** Some messages exist because of how that agent worked: it went silent, or it asked a question that was hard to read. Another kind of thread would get other messages.
+- **Two weeks, and one long thread.** The twelve threads are from two weeks, and one of them holds more than half of the unasked messages.
+- **It is no test of the decider.** It says that a short list can hold what follows a message. It does not say that a model picks the right move from the record. That is the test with model calls, which is still open.
+
 ## What other systems do
 
 Twelve systems were read in their own documents, in December 2026. The table holds what matters here.
@@ -242,6 +320,8 @@ An unasked message can be handled by that same rule. It opens a gate with the qu
 7. Write a decision, a note or debt into the record.
 8. Ask the person what they mean.
 
+This list was then tried on real messages, and it changed: see [Real build threads, sorted into the moves](#real-build-threads-sorted-into-the-moves).
+
 A program decides where it can: a comment on a file is feedback, and a reply to a card is an answer. A model decides the rest, in one short turn that starts from the record, as every step does. A person decides when the model is not sure.
 
 So the model can leave the path, as the first ideas ask. It leaves by choosing a move, and the choice is in the record. This is the place of the chief of staff of Idea to Code, with one difference: it is a turn that starts from the record each time, and not a session that lives on.
@@ -267,7 +347,10 @@ So the model can leave the path, as the first ideas ask. It leaves by choosing a
 
 ## What is still open
 
-- Whether the short list of moves holds. A test with no model call: sort the unasked messages of real build threads into the list, and count the ones that fit no move. Idea to Code keeps the Inbox threads of its runs, so the data exists.
+- Whether the list of moves stops growing. The first test added two moves. The same sort on the threads of another person, or of another kind of work, would tell.
+- Whether a model picks the right move from the record. The sort was made by readers who saw what the agent had written before each message, and the first reader also saw what came after.
+- How a thread waits for something outside itself, such as the release of another thread, and who may end the wait.
+- How leave that a person gives in words is kept: who gave it, for which act, and until when. This belongs to the question of identity, which is in the [research list](topics.md).
 - Whether a turn from the record answers as well as a long conversation, and at what cost. A test with model calls: answer the same real messages both ways, and compare.
 - Whether one thread is one run of a workflow of the whole flow with runs inside it, or a set of runs that the thread starts one by one.
 - Whether a change is a child run. This meets the open point of the first ideas, whether a change is a branch.
@@ -283,3 +366,4 @@ So the model can leave the path, as the first ideas ask. It leaves by choosing a
 - Idea to Code was read at commit `6285c65` by a research agent. Every sentence quoted here was then checked by hand against the files.
 - Twelve other systems were read in their own documents on 2026-12-20, by a second research agent. The sentences quoted here from Claude Code, Anthropic, GitHub, Pi and Plannotator were then checked by hand against the pages. The row of the table that groups six products is as the agent reported it, and it is not checked. The full reading is in no repo.
 - The thread was counted from the one-line listing of its newest 63 messages. The kinds were set by hand, from the first words of each message.
+- The build threads were read on 2026-12-21, from the files that Idea to Code keeps for each run. A small program set aside the plain answers by their form. The other messages were read in full and sorted by hand, by the model that wrote this note. A second, fresh run of the same model then sorted the same 77 messages without seeing the first result. No message of the person is quoted. The tables of both sorts and the programs are in no repo.
