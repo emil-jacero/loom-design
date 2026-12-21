@@ -1,6 +1,6 @@
 # Identity and the gateway
 
-This document says how Loom knows who acts, for whom, and with what leave. It also says how a step reaches the outside world: through one door, the gateway, with no credential of its own.
+This document says how Loom knows who acts, for whom, and with what leave. It also says how a step reaches the outside world: through one door, the gateway, with no credential of its own. The picture of this part is in [the gateway diagram](../diagrams/components/gateway-and-secrets.png), and the picture of the whole system is in [the architecture diagram](../diagrams/platform-architecture.png).
 
 The owner took this design as the working direction on 2026-12-21. Later work builds on it, and it can still change. Its open questions are at its end.
 

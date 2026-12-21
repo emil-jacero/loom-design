@@ -100,6 +100,36 @@ _Avoid_: Cron, timer
 A trigger that fires when something happens outside Loom.
 _Avoid_: Source, webhook, listener
 
+### Identity and the gateway
+
+**Actor**:
+Anything that can act: a person, a launch of a step, an automation, a live data source, or a program outside Loom. A model is no actor, because every act goes through the launch that called it.
+_Avoid_: Principal, subject, agent identity
+
+**Chain**:
+The line from one call up to the one who started the work. It answers the question "for whom", and the engine keeps it in the record.
+_Avoid_: Delegation, impersonation
+
+**Gateway**:
+The one door for every call that leaves Loom. It checks the grant, adds the credential and records the call.
+_Avoid_: Proxy, egress gateway, outside door
+
+**Connector**:
+The code that knows one kind of outside system, such as a git forge, and says which act a call is.
+_Avoid_: Integration, plugin, adapter
+
+**Connection**:
+One account at an outside system that a person has connected: its connector, its hosts, and where its credential is found.
+_Avoid_: Integration, account link
+
+**Grant**:
+What an actor may do: through which connection, which acts, on what, and until when. It is set before a run, or by the answer of a gate.
+_Avoid_: Permission, scope, role
+
+**Credential**:
+A secret that an outside system accepts, such as an API key or an access token. A step never holds one.
+_Avoid_: Key, password
+
 ### Data
 
 **Artifact**:

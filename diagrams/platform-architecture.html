@@ -433,7 +433,7 @@ h2 .ic svg { width: 26px; height: 26px; }
           </section>
           <a class="b box" href="#gateway-and-secrets" aria-label="Gateway: open the diagram Gateway and secrets" style="--x:430;--y:910;--w:215;--h:150">
             <h3>Gateway</h3>
-            <p>The one door for every outside call of a step. It adds the credential and records the call.</p>
+            <p>The one door for every call that leaves Loom. It checks the grant and adds the credential.</p>
           </a>
           <a class="b box" href="#engine" aria-label="Run: open the diagram Engine" style="--x:705;--y:910;--w:215;--h:150">
             <h3>Run</h3>
@@ -882,12 +882,12 @@ h2 .ic svg { width: 26px; height: 26px; }
     </figure>
   </section>
 
-  <!-- Gateway and secrets: a stage of 1640 x 980 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
-  <section class="page" id="p-gateway-and-secrets" data-area="en" data-title="The gateway and secrets of Loom" data-w="1640" data-h="980" style="--sw:1640;--sh:980" hidden>
+  <!-- Gateway and secrets: a stage of 1640 x 1080 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-gateway-and-secrets" data-area="en" data-title="The gateway and secrets of Loom" data-w="1640" data-h="1080" style="--sw:1640;--sh:1080" hidden>
     <div class="top">
       <div>
         <h1>The gateway and secrets</h1>
-        <p>How a step calls the outside without holding a credential. The idea comes from the egress gateway of Substrate.</p>
+        <p>How Loom knows who acts, for whom and with what grant, and how a step reaches the outside with no credential of its own.</p>
       </div>
       <ul class="legend">
         <li><span class="sw en"></span>The Loom engine</li>
@@ -903,84 +903,105 @@ h2 .ic svg { width: 26px; height: 26px; }
 
           <div class="b box" style="--x:60;--y:110;--w:360;--h:190">
             <h3>A step of a run</h3>
-            <p>Runs in its sandbox and holds no key. Each launch has its own token, which tells the gateway which step is calling.</p>
+            <p>Holds no credential. It holds one address at the gateway, which ends in the token of its launch. Its tools use their ordinary clients.</p>
           </div>
-          <section class="b zone engine" style="--x:540;--y:20;--w:620;--h:620">
+          <div class="b box ip" style="--x:60;--y:330;--w:360;--h:170">
+            <h3>A trigger or a live data source</h3>
+            <p>No step, so it follows the same rules. It acts for the person who made it, and its one way out is the gateway.</p>
+          </div>
+          <div class="b box" style="--x:60;--y:530;--w:360;--h:204">
+            <h3>Sandbox</h3>
+            <p>The engine that runs the steps is on a network with no way out. The gateway is the one address there, so a container reaches nothing else and resolves no name.</p>
+          </div>
+          <section class="b zone engine" style="--x:540;--y:20;--w:620;--h:714">
             <h2>Gateway</h2>
-            <p>The one door for every outside call of a step.</p>
+            <p>The one door for every call that leaves Loom. A part of the kernel.</p>
           </section>
           <div class="b box" style="--x:570;--y:110;--w:560;--h:88">
-            <h3><span class="num">1</span>Who is calling?</h3>
-            <p>The token names the launch, and so the run and the step.</p>
+            <h3><span class="num">1</span>Who acts, and for whom?</h3>
+            <p>The token names the launch. The kernel looks up its chain, up to the person who started the work.</p>
           </div>
           <div class="b box" style="--x:570;--y:214;--w:560;--h:88">
-            <h3><span class="num">2</span>Is it allowed?</h3>
-            <p>Only the hosts this step is granted. Everything else is refused.</p>
+            <h3><span class="num">2</span>Which act is it?</h3>
+            <p>A connector, a small WebAssembly module, reads the call and names the act and what it acts on.</p>
           </div>
           <div class="b box" style="--x:570;--y:318;--w:560;--h:88">
-            <h3><span class="num">3</span>Add the credential</h3>
-            <p>The gateway puts the key on the call. The step never sees it.</p>
+            <h3><span class="num">3</span>Is it granted?</h3>
+            <p>Only what was granted before the run, or by the answer of a gate. Everything else is refused.</p>
           </div>
           <div class="b box" style="--x:570;--y:422;--w:560;--h:88">
-            <h3><span class="num">4</span>Record</h3>
-            <p>The call goes into the journal. A response a run reads can be kept as a capture.</p>
+            <h3><span class="num">4</span>Add the credential</h3>
+            <p>The gateway puts the credential of the connection on the call. The step never sees it.</p>
           </div>
           <div class="b box" style="--x:570;--y:526;--w:560;--h:88">
-            <h3><span class="num">5</span>Count</h3>
-            <p>The spend of the call goes against the budget.</p>
+            <h3><span class="num">5</span>Record and count</h3>
+            <p>Who, for whom, the act and the grant go into the journal. The reply is kept as a capture, and the spend is counted.</p>
           </div>
-          <section class="b zone ext" style="--x:1280;--y:20;--w:300;--h:620">
+          <div class="b box note" style="--x:570;--y:630;--w:560;--h:88">
+            <h3>A read that needs no credential</h3>
+            <p>An image or a package is passed on by its host. The gateway sees the host and the size, not the content.</p>
+          </div>
+          <section class="b zone ext" style="--x:1280;--y:20;--w:300;--h:470">
             <h2>Outside world</h2>
             <p>Systems that Loom does not own.</p>
             <ul class="chips" style="margin-top:40px"><li>Model providers</li><li>Search and other APIs</li><li>Code hosts</li><li>Chat and mail</li><li>MCP servers</li></ul>
           </section>
-          <div class="b box" style="--x:60;--y:720;--w:360;--h:100">
+          <div class="b box" style="--x:1280;--y:520;--w:300;--h:214">
+            <h3>The name the world sees</h3>
+            <p>The agent acts under an account of its own, the same for every run. The person it works for is named beside it. The connection decides.</p>
+          </div>
+          <div class="b box" style="--x:60;--y:810;--w:360;--h:110">
             <h3>Workflow</h3>
-            <p>Says which step may use which secret reference.</p>
+            <p>Says for each step which connection it needs, which acts, and on what.</p>
           </div>
-          <div class="b box ip" style="--x:60;--y:840;--w:360;--h:110">
+          <div class="b box ip" style="--x:60;--y:940;--w:360;--h:110">
             <h3>Connection</h3>
-            <p>An outside system that a person connected: a secret reference and the hosts it is valid for.</p>
+            <p>One account that a person connected: its connector, its hosts and a secret reference.</p>
           </div>
-          <section class="b zone engine" style="--x:540;--y:720;--w:620;--h:230">
-            <h2>Secrets</h2>
+          <section class="b zone engine" style="--x:540;--y:810;--w:620;--h:240">
+            <h2>Grants and secrets</h2>
             <p>Loom keeps references and never values.</p>
           </section>
-          <div class="b box" style="--x:570;--y:810;--w:250;--h:120">
+          <div class="b box" style="--x:570;--y:896;--w:166;--h:134">
+            <h3>Grant</h3>
+            <p>A connection, acts, and on what. A model can never widen it.</p>
+          </div>
+          <div class="b box" style="--x:752;--y:896;--w:210;--h:134">
             <h3>Secret reference</h3>
             <p>A name such as <code>vault://team/github</code>.</p>
           </div>
-          <div class="b box" style="--x:880;--y:810;--w:250;--h:120">
+          <div class="b box" style="--x:978;--y:896;--w:152;--h:134">
             <h3>Provider</h3>
-            <p>Dagger reads the value: from a variable, a file, Vault or 1Password.</p>
+            <p>Dagger reads the value from a variable, a file or a vault.</p>
           </div>
-          <div class="b box" style="--x:1280;--y:720;--w:300;--h:230">
+          <div class="b box" style="--x:1280;--y:810;--w:300;--h:240">
             <h3>Two classes of secret</h3>
             <dl><dt>Injected</dt><dd>Added by the gateway. The step never sees it.</dd><dt>Handed</dt><dd>Passed to the step, as for a signing key. The riskier kind.</dd></dl>
           </div>
 
-          <svg class="wires" viewBox="0 0 1640 980" role="img" aria-label="Arrows: A step of a run to Gateway (call with token); Gateway to A step of a run (response); Gateway to Outside world (with credential); Outside world to Gateway (response); Secrets to Gateway (the credential); Workflow to Secrets (grants); Connection to Secrets (references); Secret reference to Provider (read by).">
+          <svg class="wires" viewBox="0 0 1640 1080" role="img" aria-label="Arrows: A step of a run to Gateway (call, with its token); Gateway to A step of a run (reply); A trigger or a live data source to Gateway (the same door); Gateway to Outside world (with credential); Outside world to Gateway (reply); Grants and secrets to Gateway (the grant and the credential); Workflow to Grants and secrets (asks); Connection to Grants and secrets (allows); Secret reference to Provider.">
             <path d="M420 170 L540 170" marker-end="url(#ah)"/>
-            <text x="480" y="162" text-anchor="middle">call with token</text>
+            <text x="480" y="162" text-anchor="middle">call, with token</text>
             <path d="M540 250 L420 250" marker-end="url(#ah)"/>
-            <text x="480" y="242" text-anchor="middle">response</text>
+            <text x="480" y="242" text-anchor="middle">reply</text>
+            <path d="M420 415 L540 415" marker-end="url(#ah)"/>
+            <text x="480" y="407" text-anchor="middle">the same door</text>
             <path d="M1160 170 L1280 170" marker-end="url(#ah)"/>
             <text x="1220" y="162" text-anchor="middle">with credential</text>
             <path d="M1280 250 L1160 250" marker-end="url(#ah)"/>
-            <text x="1220" y="242" text-anchor="middle">response</text>
-            <path d="M850 720 L850 640" marker-end="url(#ah)"/>
-            <text x="861" y="684">the credential</text>
-            <path d="M420 770 L540 770" marker-end="url(#ah)"/>
-            <text x="480" y="762" text-anchor="middle">grants</text>
-            <path d="M420 895 L540 895" marker-end="url(#ah)"/>
-            <text x="480" y="887" text-anchor="middle">references</text>
-            <path d="M820 870 L880 870" marker-end="url(#ah)"/>
-            <text x="850" y="862" text-anchor="middle">read by</text>
+            <text x="1220" y="242" text-anchor="middle">reply</text>
+            <path d="M850 810 L850 734" marker-end="url(#ah)"/>
+            <text x="861" y="777">the grant and the credential</text>
+            <path d="M420 865 L540 865" marker-end="url(#ah)"/>
+            <text x="480" y="857" text-anchor="middle">asks</text>
+            <path d="M420 995 L540 995" marker-end="url(#ah)"/>
+            <text x="480" y="987" text-anchor="middle">allows</text>
+            <path d="M962 963 L978 963"/>
           </svg>
           </div>
         </div>
       </div>
-      <figcaption>This part is still being researched, and the diagram shows the idea, not a settled design. The findings, the open questions and the experiments are in the research note <code>research/secrets-and-gateway.md</code>.</figcaption>
+      <figcaption>A step holds no credential. Every call that leaves Loom passes the gateway, which knows who acts and for whom, names the act, checks the grant, adds the credential and records the call. A trigger and a live data source use the same door. The design is in <code>docs/identity-and-the-gateway.md</code>.</figcaption>
     </figure>
   </section>
 
@@ -1716,7 +1737,7 @@ h2 .ic svg { width: 26px; height: 26px; }
     'Software Factory Platform': 'factory', 'Gateway': 'gate',
     'Run': 'run', 'Runs': 'run', 'Start': 'play', 'Start a run': 'play',
     'Artifacts': 'box', 'Artifact': 'box', 'An artifact': 'box', 'What the workflow wrote': 'box', 'Artifact store': 'archive',
-    'Secrets': 'key', 'Secret reference': 'tag', 'Provider': 'lock', 'Two classes of secret': 'split',
+    'Secrets': 'key', 'Grants and secrets': 'key', 'Grant': 'check', 'A trigger or a live data source': 'zap', 'The name the world sees': 'user', 'Secret reference': 'tag', 'Provider': 'lock', 'Two classes of secret': 'split',
     'Workflow': 'flow', 'A workflow': 'flow', 'Workflow, version N': 'flow', 'Workflow, version N+1': 'flow',
     'Loom engine': 'cog', 'Kernel': 'cog', 'From the engine': 'cog', 'Kernel loop': 'refresh',
     'Feedback store': 'msg', 'Feedback': 'msg', 'Recall': 'bulb', 'Recall slot': 'slot', 'Distiller': 'funnel', 'Lessons': 'bookmark',
