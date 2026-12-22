@@ -133,6 +133,8 @@ The work happens in a thread.
 
 - **Text**, such as a message, a document or code: a comment on the chosen words or lines.
 - **A picture:** the person marks or draws on it, and comments.
+- **A video**, such as a recording of a screen: the person comments on a moment or on a stretch of time. On a paused video the person can also mark an area, as on a picture.
+- **Music and other sound**, such as speech: the person comments on a moment or on a stretch of time.
 - **A page**, which is a mocked site or a running site: a comment on the whole, or on one part that the person picks, such as one element or one area.
 - **A diagram:** a diagram that is a picture takes feedback as a picture does. A diagram that is written as text, in Mermaid or something like it, lets the person pick one block or one area of it.
 
