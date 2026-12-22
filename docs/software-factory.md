@@ -131,12 +131,20 @@ The work happens in a thread.
 
 ## Feedback on each kind of artifact
 
-- **Text**, such as a message, a document or code: a comment on the chosen words or lines.
+- **Text**, such as a message, a Markdown file or code: a comment on the chosen words or lines.
+- **A text document**, such as a Word file: a comment on the chosen words or on a paragraph.
+- **A code change:** a comment on a line, as it was before the change or as it is after it.
+- **A table:** a comment on a cell, a row or a column.
+- **A spreadsheet**, which can have several sheets and formulas: a comment on a cell or on a range of cells of one sheet.
+- **A paged document**, such as a PDF or slides: a comment on a page or on an area of it.
 - **A picture:** the person marks or draws on it, and comments.
 - **A video**, such as a recording of a screen: the person comments on a moment or on a stretch of time. On a paused video the person can also mark an area, as on a picture.
 - **Music and other sound**, such as speech: the person comments on a moment or on a stretch of time.
+- **A recording of a terminal:** a comment on a moment or on lines of the output.
+- **A 3D model:** a comment on a point of it.
 - **A page**, which is a mocked site or a running site: a comment on the whole, or on one part that the person picks, such as one element or one area.
 - **A diagram:** a diagram that is a picture takes feedback as a picture does. A diagram that is written as text, in Mermaid or something like it, lets the person pick one block or one area of it.
+- **A set of files** that belong together, such as a site with its pictures: a comment on one file or on the whole.
 
 A running site is a kind of artifact of its own. Something must start the site, in a container or a pod. How that works is open.
 
