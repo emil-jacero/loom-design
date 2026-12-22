@@ -126,10 +126,12 @@ flowchart TD
 
 The work happens in a thread.
 
-- **Everything takes feedback.** A person can give feedback on every message and on every artifact of the agent. How it is given depends on the kind of the artifact, as the next section says.
+- **Everything takes feedback.** A person can give feedback on every message and on every artifact of the agent. How it is given depends on the form of the artifact, as the next section says.
 - **A message is an artifact.** A message of an agent is an artifact with one revision. The message system must not become slow because it stands on the artifact system. An experiment will later compare the two ways: a message as an artifact, and a message system of its own. It measures the cost in speed and how complex each one is.
 
-## Feedback on each kind of artifact
+## Feedback on each form of artifact
+
+The form of an artifact is what it is made of, such as text, a table or a video.
 
 - **Text**, such as a message, a Markdown file or code: a comment on the chosen words or lines.
 - **A text document**, such as a Word file: a comment on the chosen words or on a paragraph.
@@ -146,7 +148,7 @@ The work happens in a thread.
 - **A diagram:** a diagram that is a picture takes feedback as a picture does. A diagram that is written as text, in Mermaid or something like it, lets the person pick one block or one area of it.
 - **A set of files** that belong together, such as a site with its pictures: a comment on one file or on the whole.
 
-A running site is a kind of artifact of its own. Something must start the site, in a container or a pod. How that works is open.
+A running site is a form of its own. Something must start the site, in a container or a pod. How that works is open.
 
 ## A branch and a child thread
 

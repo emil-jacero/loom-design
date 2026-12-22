@@ -12,6 +12,31 @@ An artifact has a name and a list of revisions. A revision is content that is fi
 
 A reference to something that can change is not an artifact. A URL, a branch name and a tag are examples: what is behind them today may be different tomorrow.
 
+## Forms of an artifact
+
+The **form** of an artifact is what it is made of. It can be text, but also something to look at or to listen to. The form is not the kind: the kind says what the artifact is about, such as the score of an advisory, and such a score can have the form of a table.
+
+These are the forms that Loom is to support (owner, 2026-12-22):
+
+| Form | Such as |
+| --- | --- |
+| Text | A message, a Markdown file, code |
+| Text document | A Word file |
+| Code change | The lines that a commit takes away and adds |
+| Table | A list of scores, a CSV file |
+| Spreadsheet | An Excel file, with sheets and formulas |
+| Paged document | A PDF, slides |
+| Picture | A screenshot, a drawing |
+| Diagram | A drawing of a system, as a picture or written in Mermaid |
+| Page | A mocked site, a running site |
+| Video | A recording of a screen |
+| Music and other sound | A song, speech |
+| Terminal recording | The commands of a test and what they printed |
+| 3D model | A part to print |
+| Set of files | A site with its pictures |
+
+Each form takes feedback in its own way, because a comment must point at one part of it: a line, a cell, a moment. How that works for each form is in [the Software Factory](software-factory.md), under "Feedback on each form of artifact".
+
 ## Who keeps artifacts
 
 The engine keeps the artifacts. The Integration Platform reads them and writes new ones through the engine, and keeps no artifact store of its own. A run and the artifacts it wrote are then in one record.
@@ -58,4 +83,6 @@ A card, a panel and a view are drawn by a template. A template is an artifact: a
 - A live data source keeps working after the run that wrote it has ended. The [Platform service](platform-service.md) fetches for it. With which credentials, and under which limit on cost?
 - Who may see which live data source, and what does a live card show when its live data source is down?
 - How is an effect outside Loom recorded, such as a sent message or an opened pull request?
-- What stays of an artifact when its bytes must be deleted?
+- What stays of an artifact when its bytes must be deleted? Video makes this more urgent, because each revision keeps all its bytes.
+- How does feedback on a video or on sound reach an agent? The [Claude models](https://platform.claude.com/docs/en/about-claude/models/overview) take in text and pictures, and no video or sound. Pictures from the video, the words that are spoken, or measurements of the sound could stand in for it.
+- Is a set of files one artifact, or many with one that lists them? The engine keeps one file for each revision today.

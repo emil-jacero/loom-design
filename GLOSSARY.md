@@ -141,8 +141,12 @@ One state of an artifact. It never changes, and it records who made it and why.
 _Avoid_: Version, snapshot
 
 **Kind**:
-What sort of thing an artifact is, such as the score of an advisory. A step says the kind when it writes the artifact, and the workflow declares the fields of that kind.
+What an artifact is about, such as the score of an advisory. A step says the kind when it writes the artifact, and the workflow declares the fields of that kind.
 _Avoid_: Type, class, schema
+
+**Form**:
+What an artifact is made of, such as text, a table, a picture or a video. The form decides how it is shown, and which part of it a comment can point at. It is not the kind: a score of an advisory can have the form of a table.
+_Avoid_: Format, media type, file type
 
 **Capture**:
 A copy of outside data as it was at one moment, kept as an artifact when a run read it.

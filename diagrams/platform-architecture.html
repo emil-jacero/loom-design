@@ -180,6 +180,7 @@ figcaption { margin-top: 18px; max-width: 86ch; color: var(--ink-2); font-size: 
 .card { padding: 9px 11px; border: 1px solid var(--box-line); border-radius: 7px; background: var(--surface); }
 .card p { font-size: 13.5px; }
 .card.live { border-style: dashed; }
+.forms { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 12px; }
 .pills { display: flex; gap: 6px; margin-top: 7px; }
 .pills span { padding: 2px 9px; border: 1px solid var(--accent); border-radius: 999px; font-size: 12.5px; color: var(--accent); }
 .skel { display: grid; gap: 5px; margin-top: 8px; }
@@ -441,7 +442,7 @@ h2 .ic svg { width: 26px; height: 26px; }
           </a>
           <a class="b box" href="#artifacts" aria-label="Artifacts: open the diagram Artifacts" style="--x:980;--y:910;--w:215;--h:150">
             <h3>Artifacts</h3>
-            <p>Every output of a run. A revision is stored by its digest and never changes.</p>
+            <p>Every output of a run, from text to video. A revision never changes.</p>
           </a>
           <a class="b box loop" href="#feedback-loop" aria-label="Feedback store: open the diagram Feedback loop" style="--x:1255;--y:910;--w:215;--h:150">
             <h3>Feedback store</h3>
@@ -679,8 +680,8 @@ h2 .ic svg { width: 26px; height: 26px; }
     </figure>
   </section>
 
-  <!-- Artifacts: a stage of 1520 x 900 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
-  <section class="page" id="p-artifacts" data-area="en" data-title="Artifacts in Loom" data-w="1520" data-h="900" style="--sw:1520;--sh:900" hidden>
+  <!-- Artifacts: a stage of 1520 x 1210 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-artifacts" data-area="en" data-title="Artifacts in Loom" data-w="1520" data-h="1210" style="--sw:1520;--sh:1210" hidden>
     <div class="top">
       <div>
         <h1>Artifacts</h1>
@@ -772,11 +773,32 @@ h2 .ic svg { width: 26px; height: 26px; }
             <p>A URL, a branch name, a tag.</p>
           </div>
           <div class="b box" style="--x:1160;--y:660;--w:300;--h:200">
-            <h3>Kinds of artifact</h3>
-            <ul class="chips row"><li>report</li><li>file</li><li>table</li><li>capture</li><li>live data source</li><li>view layout</li><li>template</li></ul>
+            <h3>Also artifacts</h3>
+            <p>Loom keeps these as artifacts too.</p>
+            <ul class="chips row"><li>capture</li><li>live data source</li><li>view layout</li><li>template</li></ul>
           </div>
+          <section class="b zone sub" style="--x:60;--y:910;--w:1400;--h:280">
+            <h2>Forms of an artifact</h2>
+            <p>A person comments on one part of an artifact. What the part is depends on the form.</p>
+            <div class="forms">
+              <div class="card"><p><b>Text.</b> The chosen words or lines.</p></div>
+              <div class="card"><p><b>Text document.</b> The chosen words, or a paragraph.</p></div>
+              <div class="card"><p><b>Code change.</b> A line, before or after the change.</p></div>
+              <div class="card"><p><b>Table.</b> A cell, a row or a column.</p></div>
+              <div class="card"><p><b>Spreadsheet.</b> A cell or a range, on one sheet.</p></div>
+              <div class="card"><p><b>Paged document.</b> A page, or an area of it.</p></div>
+              <div class="card"><p><b>Set of files.</b> One file, or the whole.</p></div>
+              <div class="card"><p><b>Picture.</b> A mark or a drawing on it.</p></div>
+              <div class="card"><p><b>Diagram.</b> An area, or one block of it.</p></div>
+              <div class="card"><p><b>Page.</b> One element or area, or the whole.</p></div>
+              <div class="card"><p><b>Video.</b> A moment, a stretch, or an area of a frame.</p></div>
+              <div class="card"><p><b>Music and sound.</b> A moment, or a stretch of time.</p></div>
+              <div class="card"><p><b>Terminal recording.</b> A moment, or lines of the output.</p></div>
+              <div class="card"><p><b>3D model.</b> A point of it.</p></div>
+            </div>
+          </section>
 
-          <svg class="wires" viewBox="0 0 1520 900" role="img" aria-label="Arrows: What writes one to Artifact (writes); Name to Revision 2 (has revisions); Revision 2 to Artifact store (stored as); What points at one to Artifact (points at); Outside data to A read of outside data (read by a run); Outside data to Not an artifact (shown live).">
+          <svg class="wires" viewBox="0 0 1520 1210" role="img" aria-label="Arrows: What writes one to Artifact (writes); Name to Revision 2 (has revisions); Revision 2 to Artifact store (stored as); What points at one to Artifact (points at); Outside data to A read of outside data (read by a run); Outside data to Not an artifact (shown live).">
             <path d="M340 300 L440 300" marker-end="url(#ah)"/>
             <text x="390" y="292" text-anchor="middle">writes</text>
             <path d="M750 200 L750 270" marker-end="url(#ah)"/>
@@ -1750,7 +1772,7 @@ h2 .ic svg { width: 26px; height: 26px; }
     'Model proxy': 'route', 'Model provider': 'cloud',
     'What writes one': 'pen', 'What points at one': 'pointer', 'Name': 'tag',
     'Revision 1': 'file', 'Revision 2': 'file', 'Revision 3': 'file',
-    'Not an artifact': 'ban', 'A reference that can change': 'swap', 'Kinds of artifact': 'shapes',
+    'Not an artifact': 'ban', 'A reference that can change': 'swap', 'Forms of an artifact': 'shapes', 'Also artifacts': 'layers',
     'Platform service': 'server', 'Fetches live data': 'pulse', 'Keeps time and listens': 'clock', 'Tells people': 'bell', 'Serves the Pane': 'pane', 'Artifacts, gates and feedback': 'box',
     'Triggers': 'bell', 'Schedule trigger': 'clock', 'Event trigger': 'signal', 'What an automation binds': 'clip',
     'Inbox': 'slot', 'Questions': 'msg', 'Review': 'eye', 'Project': 'shapes', 'Thread': 'route', 'Harness': 'shield',
