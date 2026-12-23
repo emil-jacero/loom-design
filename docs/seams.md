@@ -142,9 +142,9 @@ The other threads build against the two names `takes` and `gives`. How a file re
 **The seam:**
 
 - **A step names what it may reach** in its manifest, under `grants`: a connection, the acts, and on what. For reads with no credential it names hosts.
-- **A step gets an address, never a credential.** The kernel puts the address of a connection into the environment of the step as `LOOM_CONNECTION_<NAME>`.
+- **A step gets an address, never a credential.** The kernel hands it to the function `run` as the argument `connection_<name>`, a Dagger secret, because nothing outside a module can set the environment of its container. The module sets it on its container as `LOOM_CONNECTION_<NAME>`. A step that may read from hosts gets the argument `gateway_proxy`, the address of its web proxy.
 - **A connection** is an entry in a local file of the person, outside every repo. It names the connector, the hosts, and where the credential is found.
-- **Each call is a journal entry,** `loom.outside_call`, with the actor of seam 5, the connection, the act, the thing it acts on, the outcome, and the digest of the kept reply.
+- **Each call is a journal entry,** `loom.outside_call`, with the actor of seam 5, the connection, the acts with the things they act on, the grants that allowed them, the outcome, and the digest of the kept reply. Before a call goes out there is also `loom.outside_call.start`. A step's read by host has no kept reply, because it stays encrypted.
 - **A caller that is no step,** such as a trigger, uses the same gateway through one Go function: a request in, a reply out, with its actor and its grant.
 - **The three fields of a model call** that milestone 5 brings are the time to the first word, what changed since the call before, and the prices of the day. The [note on the numbers of a model call](../research/model-call-numbers.md) holds them.
 
