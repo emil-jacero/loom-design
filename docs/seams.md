@@ -9,7 +9,7 @@ Each seam says what exists today, what the threads build against, and which thre
 - The work covers the roadmap of the engine without milestone 12, Teams. The Lab, milestone 9, comes last.
 - Threads merge into a branch `next` with no approval by the owner. The branch `main` waits for the owner.
 - Threads may make small test runs that call a model. The recall tests of milestone 8 need the word of the owner first.
-- The threads run as a swarm of Plannotator: the agents share one thread with the owner, and have a second thread among themselves.
+- The threads use Towpath. The owner approves the plan of each thread, which is its high-level design. After that the agents are in full control.
 
 ## The threads
 
@@ -23,7 +23,7 @@ Each seam says what exists today, what the threads build against, and which thre
 | 1 | **Recall tests:** the plan and the programs of the experiments | 8 | Nothing. It stops before the first scored run. |
 | 2 | **Platform service:** triggers, automations, live data, and the workflow that scores advisories | 11 | Way in, Gateway |
 | 2 | **Software workflow:** from a feature to a pull request | 6 | Step kinds, Gateway |
-| 2 | **Factory screens:** threads, inbox, questions and reviews | Part three | Way in |
+| Later | **Factory screens:** threads, inbox, questions and reviews. The owner put them off on 2026-12-23, because Towpath and Plannotator do that job for now. | Part three | Way in |
 | 2 | **Playback:** rewind a run, change an input, go on | 7 | Step contract, Gateway, Step kinds |
 | 3 | **Lab:** try a change to a workflow on recorded runs | 9 | Playback |
 
@@ -214,21 +214,15 @@ The other threads build against the two names `takes` and `gives`. How a file re
 
 - Each thread works in a git worktree of its own, on a branch of its own, and with a Dagger engine of its own.
 - It takes in `next` at least before each pull request.
-- A pull request into `next` needs two things: the tests and the checks of the repo pass, and a fresh session that did not write the code has checked it.
+- A pull request into `next` needs two things: the tests and the checks of the repo pass, and the Verify phase of its thread has passed.
 - One pull request merges at a time.
 - When a merge breaks `next`, its thread repairs it before anything else merges.
 
 **A change of a seam.** A thread that must change a seam changes this document first, in a pull request of its own, and tells the threads that use the seam.
 
-**The swarm.** Every agent joins before it does anything else, under the name of its thread, such as `Gateway`.
+**Towpath and the swarm.** Each thread is one or more threads of [Towpath](https://github.com/emil-jacero/towpath), each with an approved plan and a journal of its own. It builds, verifies and ships by itself. The agents may also share a swarm of Plannotator. Then they say four things there: a change of a seam, a file of another thread that they must touch, a pull request that is about to merge, and a merge that broke `next`. With no swarm, the journals of the threads and the pull requests tell the same.
 
-- It sets its status line when it starts a piece of work, when it waits, and when it is done.
-- In the thread of the agents it says four things: a change of a seam, a file of another thread that it must touch, a pull request that is ready to merge, and a merge that broke `next`.
-- The next pull request merges when the last one has passed on `next`. The agent that merges says so before and after.
-- The thread with the owner is for the plan, for what goes to the owner as listed below, and for one short report when a thread is done.
-- An agent whose thread is done leaves the swarm. The owner adds the agents of the next wave.
-
-**What a thread decides alone:** everything that is not a seam. It writes each decision that would surprise a reader into the decisions of its change, with the reason and the choice that it left.
+**What a thread decides alone:** everything that is not a seam. It writes each decision into its journal with the reason, and the ones that a later thread needs into the place for decisions of the repo.
 
 **What goes to the owner:**
 
