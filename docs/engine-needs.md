@@ -51,8 +51,8 @@ Every need below assumes this one.
 | Answer a rule: the newest revision of every artifact of a kind, filtered and sorted by facts and by declared fields | The Pane | Not found: `loom artifact list` lists the project artifacts by name. |
 | One link for each artifact, so that a message can name it | The Pane, feedback | Planned: milestone 4 gives each artifact one URL. |
 | A capture: a copy of outside data, kept as an artifact when a run read it | [Artifacts](artifacts.md) | Open in the roadmap: milestone 4 lists "what a revision holds when the thing lives outside Loom" as a point to settle. A capture is this design's answer. |
-| A step that reads an artifact that is not text, such as a picture or a video | [Artifacts](artifacts.md) | Planned: the first change of milestone 4 lets a person add any file, and a later change of the milestone is to let a step read one. |
-| A step that hands over an artifact that is not text | [Artifacts](artifacts.md) | Not found: a step hands over its artifacts as text, by the code of 2026-12-22. |
+| A step that reads an artifact that is not text, such as a picture or a video | [Artifacts](artifacts.md) | Planned: a person can add any file since the first change of milestone 4, and the files of a git commit or an OCI artifact for a step wait for a workflow that needs them. A step can read only text today. |
+| A step that hands over an artifact that is not text | [Artifacts](artifacts.md) | Planned: the fourth change of milestone 4. Today a step hands over its artifacts as text. |
 | A set of files that belong together, as one artifact | [Artifacts](artifacts.md) | Not found: a revision holds one file, by the code of 2026-12-22. |
 | An artifact that a person approves at a gate before it is used, such as a template | The Pane | Planned: in the design, an approved gate seals the artifacts it approved. Not checked whether it is built. |
 

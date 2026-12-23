@@ -1,0 +1,238 @@
+# Where the threads meet
+
+This document fixes the places where two parts of Loom meet, so that several threads can build at the same time. A **thread** here is one piece of building work, done by one agent. A **seam** is a place where the work of one thread uses the work of another, such as the way in which the Pane reads an artifact from the engine.
+
+Each seam says what exists today, what the threads build against, and which thread owns it. Everything that is not a seam is left to the agent of its thread, which decides it and writes it down.
+
+**Status: a proposal by an agent, 2026-12-23.** The owner decided the frame on that day:
+
+- The work covers the roadmap of the engine without milestone 12, Teams. The Lab, milestone 9, comes last.
+- Threads merge into a branch `next` with no approval by the owner. The branch `main` waits for the owner.
+- Threads may make small test runs that call a model. The recall tests of milestone 8 need the word of the owner first.
+- The threads run as a swarm of Plannotator: the agents share one thread with the owner, and have a second thread among themselves.
+
+## The threads
+
+| Wave | Thread | Milestone | Needs first |
+| --- | --- | --- | --- |
+| 0 | **Step contract:** a step says what it takes in and what it gives out | 4 | The change `gate-link`, which is being built |
+| 1 | **Gateway:** one door to the outside, with secrets and grants | 5 | Step contract |
+| 1 | **Way in:** the web API of the engine, and its news | 10 | Step contract |
+| 1 | **Step kinds:** a plain program as a step, and a workflow inside a workflow | 6 | Step contract |
+| 1 | **Pane:** views, panels, cards and templates | 11 | Nothing. It starts on made-up data. |
+| 1 | **Recall tests:** the plan and the programs of the experiments | 8 | Nothing. It stops before the first scored run. |
+| 2 | **Platform service:** triggers, automations, live data, and the workflow that scores advisories | 11 | Way in, Gateway |
+| 2 | **Software workflow:** from a feature to a pull request | 6 | Step kinds, Gateway |
+| 2 | **Factory screens:** threads, inbox, questions and reviews | Part three | Way in |
+| 2 | **Playback:** rewind a run, change an input, go on | 7 | Step contract, Gateway, Step kinds |
+| 3 | **Lab:** try a change to a workflow on recorded runs | 9 | Playback |
+
+```mermaid
+flowchart LR
+    SC["Step contract"] --> GW["Gateway"]
+    SC --> WI["Way in"]
+    SC --> SK["Step kinds"]
+    WI --> PS["Platform service"]
+    GW --> PS
+    PN["Pane"] --> PS
+    GW --> SW["Software workflow"]
+    SK --> SW
+    WI --> FS["Factory screens"]
+    GW --> PB["Playback"]
+    SK --> PB
+    PB --> LB["Lab"]
+    RT["Recall tests"]
+```
+
+A thread of a later wave may start earlier against the seam, with a stand-in for the part that is missing.
+
+## Seam 1: the web API of the engine
+
+**Owned by** Way in. **Used by** Pane, Platform service, Factory screens.
+
+**Today:** the viewer (`loom view`) has a web API under `/api`. It lists runs, starts and abandons one, follows one as a stream, and lists workflows. The change `gate-link` adds an answer to a gate and the reading of an artifact of a run.
+
+**The seam:** this API grows into the way in. There is no second one. Every program outside the `loom` command uses it, and none reads the store.
+
+| Call | What it does |
+| --- | --- |
+| `POST /api/runs` | Starts a run: the workflow, its inputs, who started it, and a key. A second start with the same key gives back the first run. |
+| `GET /api/runs`, `GET /api/runs/{id}` | As today |
+| `POST /api/runs/{id}/answer` | Answers a gate, as `gate-link` builds it |
+| `GET /api/gates` | The gates that wait, over all runs |
+| `GET /api/artifacts` | A list by rule, see seam 4 |
+| `GET /api/artifacts/{address}` | The facts and the list of revisions |
+| `GET /api/artifacts/{address}/content?revision=N` | The bytes of one revision, with its media type |
+| `POST /api/artifacts/{address}` | A new revision, written by a person or a program |
+| `POST /api/feedback`, `GET /api/feedback?artifact=…` | A record of feedback, and the records on one artifact |
+| `GET /api/news?after=N` | See seam 2 |
+
+- Data is JSON. An error is `{"error": "<a sentence>"}` with a fitting HTTP status.
+- The rules of ADR 0023 hold: the loopback address by default, and a token on every other address.
+- A field may be added at any time. A field is never renamed or removed while the threads are at work.
+
+## Seam 2: news
+
+**Owned by** Way in. **Used by** Pane, Platform service, Factory screens.
+
+**Today:** the stream of one run sends the whole run again each time it changes. Nothing tells of all runs. Every entry of the journal has a number that grows over all runs.
+
+**The seam:** `GET /api/news?after=N` is a stream of server-sent events. The id of each event is the number of its journal entry. A program that was away asks again with the last number that it saw, and misses nothing.
+
+| Event | Fields |
+| --- | --- |
+| `run` | The run, its workflow, its status and its step |
+| `gate` | The run, the step, the gate kind, and whether it opened or closed |
+| `revision` | The address, the number, the kind and the media type |
+| `feedback` | The address and the number of the revision, and the id of the record |
+
+An event says that something changed. The program then reads the thing itself through seam 1.
+
+## Seam 3: what a step takes in and gives out
+
+**Owned by** Step contract. **Used by** every thread that writes a workflow, and Playback.
+
+**Today:** a step gets the output of every earlier step, and hands over its artifacts as text. The last change of milestone 4 is planned to change both.
+
+**The seam:** each step of a manifest gets two new fields.
+
+- **`takes`** names what the step gets: an input of the run, a memory, the answer of a gate, or a thing that a named step gave. The kernel hands over that, and nothing else.
+- **`gives`** names what the step hands over. Each entry has a name, a kind when it has one, and a media type.
+
+A thing that is no text travels as a file and not inside the JSON of the step. The kernel stores it under its digest, as it stores every other artifact.
+
+The other threads build against the two names `takes` and `gives`. How a file reaches a step is up to the thread.
+
+## Seam 4: the kind of an artifact, and a list by rule
+
+**Owned by** Step contract for the declaration, and Way in for the list. **Used by** Pane, Platform service.
+
+**Today:** a revision has open facts. It has no kind.
+
+**The seam:**
+
+- **The kind** is said in `gives`, such as `advisory-score`. The kernel writes it on the revision as the fact `loom.kind`.
+- **The fields of a kind** are declared in the manifest, under `kinds`: a name, a type (`text`, `number`, `time` or `one_of`) and the place of the value in the JSON of the artifact. The kernel reads the values when it stores the revision. An `one_of` sorts in the order in which its values are declared.
+- **The form** of an artifact, such as a table or a video, follows from its media type. It is not declared apart.
+- **A rule** is a query: `GET /api/artifacts?kind=advisory-score&where=severity:important&sort=-severity,-time`. It answers with the newest revision of each artifact, its facts, the values of its fields and its corrections.
+
+## Seam 5: who acts, and for whom
+
+**Owned by** Gateway. **Used by** every thread that writes a record.
+
+**Today:** a record knows "a run" or "a person", with no name.
+
+**The seam:** one form for the author of anything, from [identity and the gateway](identity-and-the-gateway.md):
+
+```json
+{"kind": "launch", "name": "run/r-3fa91c/step/build/visit/2/launch/1", "for": {"kind": "person", "name": "local"}}
+```
+
+- `kind` is `person`, `launch`, `automation`, `live-data` or `program`.
+- `for` is the start of the chain. It is left out when the actor is the start itself.
+- With one person on one computer, the person has the name `local`.
+- A run keeps this form as `started_by`. A run inside a run also keeps the visit that started it, as `parent`.
+
+## Seam 6: a call to the outside
+
+**Owned by** Gateway. **Used by** Software workflow, Platform service, Playback.
+
+**Today:** the proxy of the kernel stands before the model API only. A step gets a secret as a value.
+
+**The seam:**
+
+- **A step names what it may reach** in its manifest, under `grants`: a connection, the acts, and on what. For reads with no credential it names hosts.
+- **A step gets an address, never a credential.** The kernel puts the address of a connection into the environment of the step as `LOOM_CONNECTION_<NAME>`.
+- **A connection** is an entry in a local file of the person, outside every repo. It names the connector, the hosts, and where the credential is found.
+- **Each call is a journal entry,** `loom.outside_call`, with the actor of seam 5, the connection, the act, the thing it acts on, the outcome, and the digest of the kept reply.
+- **A caller that is no step,** such as a trigger, uses the same gateway through one Go function: a request in, a reply out, with its actor and its grant.
+- **The three fields of a model call** that milestone 5 brings are the time to the first word, what changed since the call before, and the prices of the day. The [note on the numbers of a model call](../research/model-call-numbers.md) holds them.
+
+## Seam 7: the kinds of a step
+
+**Owned by** Step kinds. **Used by** Software workflow, Platform service.
+
+**Today:** a step is `agent` or `gate`.
+
+**The seam:** two more kinds.
+
+- **`process`** runs a module with no model. It has the same `takes`, `gives`, `grants` and outcomes as an agent step.
+- **`workflow`** starts a run inside the run. It names a workflow and binds its inputs. The outer step ends when the inner run ends, and gives what the inner run delivered. With `each`, it starts one inner run for every item of a list.
+
+## Seam 8: the digest of a step
+
+**Owned by** Playback. **Used by** Lab.
+
+**Today:** a visit of a step has a place in its run, and no name that holds over runs.
+
+**The seam:** each visit gets a **step digest**, made from the step, the digest of its module, and the digests of what it took in. The word "identity" stays for who acts. The digest is written into the start entry of the step.
+
+## Seam 9: automations, and what the Platform service keeps
+
+**Owned by** Platform service. **Used by** Pane.
+
+**Today:** nothing.
+
+**The seam:**
+
+- **An automation is an artifact** of the kind `automation`: its trigger, its workflow, its inputs and its budget. A change is a new revision, and a run records in `started_by` which revision started it.
+- **A view layout and a template are artifacts too,** of the kinds `view` and `template`.
+- **The Platform service keeps its own small store** for what a trigger has seen and for what waits. It holds no copy of anything that the engine keeps.
+- **The key of a start** (seam 1) is made from the automation and the event. So one event never starts two runs.
+- **A time that was missed** starts one late run, and not one for each missed time.
+- **The Platform service serves the Pane** and passes its calls on to the engine.
+
+## Seam 10: a thread of the Software Factory
+
+**Owned by** Factory screens. **Used by** Software workflow.
+
+**Today:** a direction: a thread is a record above runs ([what a thread is](../research/what-a-thread-is.md)).
+
+**The seam:**
+
+- The Software Factory keeps the thread: its title, its runs, its messages in order, and its checklist.
+- A run that belongs to a thread carries the fact `thread` with its id, set at the start.
+- A gate of such a run shows as a question or a review in the inbox. Its answer goes back through seam 1.
+- A message is an artifact with one revision, as the [design](software-factory.md) says.
+
+## Rules for all threads
+
+**Files of the engine.** Most changes of the last days touched the same few files. So each of these has one owner in each wave. Another thread that needs a change there asks the owner, or makes the smallest change and says so.
+
+| Files in `loom-engine` | Wave 0 | Wave 1 | Wave 2 and 3 |
+| --- | --- | --- | --- |
+| `envelope.go`, `manifest.go`, `topology.go`, `schema/workflow.cue` | Step contract | Step kinds | Playback, then Lab |
+| `loop.go`, `next.go`, `runner.go` | Step contract | Step kinds | Playback, then Lab |
+| `proxy.go`, `calls.go`, `dagger.go` | | Gateway | Gateway |
+| `internal/view/`, the web API | | Way in | Way in |
+
+**The store.** `sqlite.go` belongs to nobody, and every thread needs it. A thread puts its own tables and its own queries into a file of its own beside it. It adds a table or a column, and never changes or removes one.
+
+**`main.go`.** A new command gets a file of its own. `main.go` gets one line for it.
+
+**Merging.**
+
+- Each thread works in a git worktree of its own, on a branch of its own, and with a Dagger engine of its own.
+- It takes in `next` at least before each pull request.
+- A pull request into `next` needs two things: the tests and the checks of the repo pass, and a fresh session that did not write the code has checked it.
+- One pull request merges at a time.
+- When a merge breaks `next`, its thread repairs it before anything else merges.
+
+**A change of a seam.** A thread that must change a seam changes this document first, in a pull request of its own, and tells the threads that use the seam.
+
+**The swarm.** Every agent joins before it does anything else, under the name of its thread, such as `Gateway`.
+
+- It sets its status line when it starts a piece of work, when it waits, and when it is done.
+- In the thread of the agents it says four things: a change of a seam, a file of another thread that it must touch, a pull request that is ready to merge, and a merge that broke `next`.
+- The next pull request merges when the last one has passed on `next`. The agent that merges says so before and after.
+- The thread with the owner is for the plan, for what goes to the owner as listed below, and for one short report when a thread is done.
+- An agent whose thread is done leaves the swarm. The owner adds the agents of the next wave.
+
+**What a thread decides alone:** everything that is not a seam. It writes each decision that would surprise a reader into the decisions of its change, with the reason and the choice that it left.
+
+**What goes to the owner:**
+
+- Something that cannot be undone, or that other people see: a message sent, a release, a new public place.
+- Money beyond the small test runs.
+- A change of what the owner decided before.
+- What a screen looks like, when no mock shows it.
