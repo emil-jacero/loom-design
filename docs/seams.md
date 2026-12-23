@@ -21,7 +21,7 @@ Each seam says what exists today, what the threads build against, and which thre
 | 1 | **Step kinds:** a plain program as a step, and a workflow inside a workflow | 6 | Step contract |
 | 1 | **Pane:** views, panels, cards and templates | 11 | Nothing. It starts on made-up data. |
 | 1 | **Recall tests:** the plan and the programs of the experiments | 8 | Nothing. It stops before the first scored run. |
-| 2 | **Platform service:** triggers, automations, live data, and the workflow that scores advisories | 11 | Way in, Gateway |
+| 2 | **Platform service:** triggers, automations, live data, and the workflow that scores advisories. It is four threads of Towpath: `advisories`, `outside-door`, `automations` and `pane-on-engine`. | 11 | Way in, Gateway. `advisories` needs neither. |
 | 2 | **Software workflow:** from a feature to a pull request | 6 | Step kinds, Gateway |
 | Later | **Factory screens:** threads, inbox, questions and reviews. The owner put them off on 2026-12-23, because Towpath and Plannotator do that job for now. | Part three | Way in |
 | 2 | **Playback:** rewind a run, change an input, go on | 7 | Step contract, Gateway, Step kinds |
@@ -66,6 +66,7 @@ A thread of a later wave may start earlier against the seam, with a stand-in for
 | `POST /api/artifacts/{address}` | A new revision, written by a person or a program |
 | `POST /api/feedback`, `GET /api/feedback?artifact=…` | A record of feedback, and the records on one artifact |
 | `GET /api/news?after=N` | See seam 2 |
+| A call to the outside, and the cost of runs | Two calls that the thread `outside-door` adds, for a program that is no step. It writes their names and shapes here before it builds them. |
 
 - Data is JSON. An error is `{"error": "<a sentence>"}` with a fitting HTTP status.
 - The rules of ADR 0023 hold: the loopback address by default, and a token on every other address.
@@ -179,6 +180,7 @@ The other threads build against the two names `takes` and `gives`. How a file re
 - **A view layout and a template are artifacts too,** of the kinds `view` and `template`.
 - **The Platform service keeps its own small store** for what a trigger has seen and for what waits. It holds no copy of anything that the engine keeps.
 - **The key of a start** (seam 1) is made from the automation and the event. So one event never starts two runs.
+- **Only a revision that a person wrote is followed,** for an automation and for a live data source. What a run writes there waits until a person takes it over.
 - **A time that was missed** starts one late run, and not one for each missed time.
 - **The Platform service serves the Pane** and passes its calls on to the engine.
 
