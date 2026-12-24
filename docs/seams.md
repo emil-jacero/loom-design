@@ -22,9 +22,9 @@ Each seam says what exists today, what the threads build against, and which thre
 | 1 | **Pane:** views, panels, cards and templates | 11 | Nothing. It starts on made-up data. |
 | 1 | **Recall tests:** the plan and the programs of the experiments | 8 | Nothing. It stops before the first scored run. |
 | 2 | **Platform service:** triggers, automations, live data, and the workflow that scores advisories. It is four threads of Towpath: `advisories`, `outside-door`, `automations` and `pane-on-engine`. | 11 | Way in, Gateway. `advisories` needs neither. |
-| 2 | **Software workflow:** from a feature to a pull request | 6 | Step kinds, Gateway |
+| 2 | **Software workflow:** from a feature to a pull request. It is two threads of Towpath: `repo-work`, a step that changes the code of a repo, and `feature-to-pr`, the workflow. | 6 | Step kinds, Gateway |
 | Later | **Factory screens:** threads, inbox, questions and reviews. The owner put them off on 2026-12-23, because Towpath and Plannotator do that job for now. | Part three | Way in |
-| 2 | **Playback:** rewind a run, change an input, go on | 7 | Step contract, Gateway, Step kinds |
+| 2 | **Playback:** go on from a step of a finished run, with something changed. The thread is `playback`. | 7 | Step contract, Gateway, Step kinds |
 | 3 | **Lab:** try a change to a workflow on recorded runs | 9 | Playback |
 
 ```mermaid
@@ -160,6 +160,10 @@ The other threads build against the two names `takes` and `gives`. How a file re
 - **`process`** runs a module with no model. It has the same `takes`, `gives`, `grants` and outcomes as an agent step.
 - **`workflow`** starts a run inside the run. It names a workflow and binds its inputs. The outer step ends when the inner run ends, and gives what the inner run delivered. With `each`, it starts one inner run for every item of a list.
 
+**What `feature-to-pr` adds:** a `process` step can have ways on of its own, such as "next" and "last". It names them in the manifest, as a gate names its answers. With them a program can lead a run round a loop, always under a limit.
+
+**The change of a repo** is an artifact of the kind `change`: text that `git apply` reads, with the commit that it belongs to. `repo-work` owns this kind.
+
 ## Seam 8: the digest of a step
 
 **Owned by** Playback. **Used by** Lab.
@@ -167,6 +171,10 @@ The other threads build against the two names `takes` and `gives`. How a file re
 **Today:** a visit of a step has a place in its run, and no name that holds over runs.
 
 **The seam:** each visit gets a **step digest**, made from the step, the digest of its module, and the digests of what it took in. The word "identity" stays for who acts. The digest is written into the start entry of the step.
+
+- The id of the run stays out of it. The answer of a person at a gate counts with the time at which it was given, so two passes of a loop never have the same digest.
+- The date that a step sees is an input, which the kernel gives.
+- **A run that goes on from a step of another run is a new run.** A table says from which run and which visit each earlier step was taken. The old run never changes.
 
 ## Seam 9: automations, and what the Platform service keeps
 
@@ -203,7 +211,7 @@ The other threads build against the two names `takes` and `gives`. How a file re
 
 | Files in `loom-engine` | Wave 0 | Wave 1 | Wave 2 and 3 |
 | --- | --- | --- | --- |
-| `envelope.go`, `manifest.go`, `topology.go`, `schema/workflow.cue` | Step contract | Step kinds | Playback, then Lab |
+| `envelope.go`, `manifest.go`, `topology.go`, `schema/workflow.cue` | Step contract | Step kinds | Playback, then Lab. `feature-to-pr` adds the ways on of a step. |
 | `loop.go`, `next.go`, `runner.go` | Step contract | Step kinds | Playback, then Lab |
 | `proxy.go`, `calls.go`, `dagger.go` | | Gateway | Gateway |
 | `internal/view/`, the web API | | Way in | Way in |
