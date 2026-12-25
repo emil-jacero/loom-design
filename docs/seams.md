@@ -4,7 +4,7 @@ This document fixes the places where two parts of Loom meet, so that several thr
 
 Each seam says what exists today, what the threads build against, and which thread owns it. Everything that is not a seam is left to the agent of its thread, which decides it and writes it down.
 
-**Status: a proposal by an agent, 2026-12-23.** The owner decided the frame on that day:
+**Status: a proposal by an agent, 2026-12-23.** Brought up to date on 2026-12-25 with what was built. Built and on `next`: Step contract, Gateway, Way in, Step kinds, Pane, Platform service, Playback, and of the Software workflow the thread `repo-work`. Not built: `feature-to-pr`, which the owner left to the Software Factory on 2026-12-24, and the Lab, which the owner paused on that day. The owner decided the frame on 2026-12-23:
 
 - The work covers the roadmap of the engine without milestone 12, Teams. The Lab, milestone 9, comes last.
 - Threads merge into a branch `next` with no approval by the owner. The branch `main` waits for the owner.
@@ -61,13 +61,16 @@ A thread of a later wave may start earlier against the seam, with a stand-in for
 | `POST /api/runs/{id}/answer` | Answers a gate, as `gate-link` builds it |
 | `GET /api/gates` | The gates that wait, over all runs |
 | `GET /api/artifacts` | A list by rule, see seam 4 |
-| `GET /api/artifacts/{address}` | The facts and the list of revisions |
+| `GET /api/artifacts/{address}` | The facts and the list of revisions. For a project artifact, `counts` is the number of the revision that a later run reads when it names none, or `null`. |
 | `GET /api/artifacts/{address}/content?revision=N` | The bytes of one revision, with its media type |
 | `POST /api/artifacts/{address}` | A new revision, written by a person or a program |
 | `POST /api/feedback`, `GET /api/feedback?artifact=…` | A record of feedback, and the records on one artifact |
 | `GET /api/news?after=N` | See seam 2 |
-| A call to the outside, and the cost of runs | Two calls that the thread `outside-door` adds, for a program that is no step. It writes their names and shapes here before it builds them. |
+| `POST /api/outside-calls` | A call to the outside through the gateway, for a program that is no step. It names its actor and its grants. A refusal of the gateway is 403. |
+| `GET /api/costs?run=&started_by=&since=` | What runs cost. `cost` is `null`, and never 0, when the cost of one call is not known. |
+| `GET /api/runs/{id}/go-on`, `POST /api/runs/{id}/go-on` | What can be changed when a finished run goes on from a step, and the start of the new run, see seam 8 |
 
+- Every field stands in the [reference of the engine](https://github.com/emil-jacero/loom-engine/blob/next/docs/reference.md).
 - Data is JSON. An error is `{"error": "<a sentence>"}` with a fitting HTTP status.
 - The rules of ADR 0023 hold: the loopback address by default, and a token on every other address.
 - A field may be added at any time. A field is never renamed or removed while the threads are at work.
@@ -146,7 +149,8 @@ The other threads build against the two names `takes` and `gives`. How a file re
 - **A step gets an address, never a credential.** The kernel hands it to the function `run` as the argument `connection_<name>`, a Dagger secret, because nothing outside a module can set the environment of its container. The module sets it on its container as `LOOM_CONNECTION_<NAME>`. A step that may read from hosts gets the argument `gateway_proxy`, the address of its web proxy.
 - **A connection** is an entry in a local file of the person, outside every repo. It names the connector, the hosts, and where the credential is found.
 - **Each call is a journal entry,** `loom.outside_call`, with the actor of seam 5, the connection, the acts with the things they act on, the grants that allowed them, the outcome, and the digest of the kept reply. Before a call goes out there is also `loom.outside_call.start`. A step's read by host has no kept reply, because it stays encrypted.
-- **A caller that is no step,** such as a trigger, uses the same gateway through one Go function: a request in, a reply out, with its actor and its grant.
+- **A caller that is no step,** such as a trigger, uses the same gateway through `POST /api/outside-calls` of seam 1.
+- **A grant can read a value of a memory,** such as `{memory:repo/repo}`. The kernel puts it in before the step is launched, and only from a revision that a person made. A run that goes on works it out anew.
 - **The three fields of a model call** that milestone 5 brings are the time to the first word, what changed since the call before, and the prices of the day. The [note on the numbers of a model call](../research/model-call-numbers.md) holds them.
 
 ## Seam 7: the kinds of a step
@@ -160,9 +164,15 @@ The other threads build against the two names `takes` and `gives`. How a file re
 - **`process`** runs a module with no model. It has the same `takes`, `gives`, `grants` and outcomes as an agent step.
 - **`workflow`** starts a run inside the run. It names a workflow and binds its inputs. The outer step ends when the inner run ends, and gives what the inner run delivered. With `each`, it starts one inner run for every item of a list.
 
-**What `feature-to-pr` adds:** a `process` step can have ways on of its own, such as "next" and "last". It names them in the manifest, as a gate names its answers. With them a program can lead a run round a loop, always under a limit.
+**What `feature-to-pr` adds, not built:** a `process` step can have ways on of its own, such as "next" and "last". It names them in the manifest, as a gate names its answers. With them a program can lead a run round a loop, always under a limit.
 
-**The change of a repo** is an artifact of the kind `change`: text that `git apply` reads, with the commit that it belongs to. `repo-work` owns this kind.
+**The change of a repo** is an artifact of the kind `change`: text that `git apply` reads, with the commit that it belongs to. `repo-work` owns this kind. It is always the whole change since that commit. Three modules work with it, and any workflow can use them, as `fix-bug` does:
+
+- `code-fetch` reads the repo and gives its files at one commit.
+- `code-build` has a model change the code, and gives the change.
+- `code-check` runs the tests of the repo on the change and gives a verdict: `passed`, `failed`, `weakened`, `does-not-apply` or `empty`.
+
+What a person writes about a repo, such as its image and its test command, is one JSON artifact, bound as the memory `repo`.
 
 ## Seam 8: the digest of a step
 
@@ -170,26 +180,31 @@ The other threads build against the two names `takes` and `gives`. How a file re
 
 **Today:** a visit of a step has a place in its run, and no name that holds over runs.
 
-**The seam:** each visit gets a **step digest**, made from the step, the digest of its module, and the digests of what it took in. The word "identity" stays for who acts. The digest is written into the start entry of the step.
+**The seam:** each visit gets a **step digest**, made from the step, the digest of its module, and the digests of what it took in. The word "identity" stays for who acts. The digest is written into the entry `loom.step.start` of each launch, with `made_from`, the parts that it was made of. To compare visits of two runs, compare these parts.
 
 - The id of the run stays out of it. The answer of a person at a gate counts with the time at which it was given, so two passes of a loop never have the same digest.
 - The date that a step sees is an input, which the kernel gives.
-- **A run that goes on from a step of another run is a new run.** A table says from which run and which visit each earlier step was taken. The old run never changes.
+- **A run that goes on from a step of another run is a new run.** A table says from which run and which visit each earlier step was taken. The old run never changes, and nothing is copied. So the cost of the earlier steps stays with the old run.
+- **It waits for a person** before a step that would change something outside, and before a step that holds a key itself.
+- **A yes in it counts.** The lessons that a person approves in such a run are the ones that later runs read. So Loom refuses to go on where a yes would change nothing, would be about something else than the person sees, or could take away what they approved in between.
 
 ## Seam 9: automations, and what the Platform service keeps
 
 **Owned by** Platform service. **Used by** Pane.
 
-**Today:** nothing.
+**Today:** built, as `loom-platform serve`.
 
 **The seam:**
 
-- **An automation is an artifact** of the kind `automation`: its trigger, its workflow, its inputs and its budget. A change is a new revision, and a run records in `started_by` which revision started it.
+- **An automation is an artifact** of the kind `automation`: its trigger, its workflow, its inputs and its budget. A change is a new revision, and a run records in `started_by` which revision started it, such as `new-advisories@3`. So the cost of an automation is the sum over its revisions.
 - **A view layout and a template are artifacts too,** of the kinds `view` and `template`.
 - **The Platform service keeps its own small store** for what a trigger has seen and for what waits. It holds no copy of anything that the engine keeps.
-- **The key of a start** (seam 1) is made from the automation and the event. So one event never starts two runs.
+- **The key of a start** (seam 1) is made from the automation and the event. So one event never starts two runs. One exception: an item whose run asked the model and never got an answer starts again (owner, 2026-12-25).
 - **Only a revision that a person wrote is followed,** for an automation and for a live data source. What a run writes there waits until a person takes it over.
 - **A time that was missed** starts one late run, and not one for each missed time.
+- **A schedule waits** while its last run asks the person (owner, 2026-12-25).
+- **A run that a person lets go on belongs to the person.** It is in no budget of an automation, and no schedule waits for it.
+- **The card of lessons** shows as learned only what `counts` of seam 1 names.
 - **The Platform service serves the Pane** and passes its calls on to the engine.
 
 ## Seam 10: a thread of the Software Factory
