@@ -1,0 +1,6 @@
+{
+  "title": "The Software Factory: a Project, from the board to Done",
+  "text": "One bug goes the whole way: it is started from the board, asks two questions, hands over from phase to phase, is reviewed and merged.",
+  "picture": "pictures/board.png",
+  "alt": "The board of a Project, with a bug that waits for the person"
+}

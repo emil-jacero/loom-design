@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock: the Software Factory, from a card to merged code</title>
+<style>
+/* The colours and the frame are those of the earlier mocks of Loom. All sizes stand on a grid of 4 px. */
+:root{--ground:#f4f3ee;--bar:#ece9df;--col:#eae7dc;--surface:#fff;--soft:#faf9f5;--ink:#1c1b19;--muted:#5f5e59;--dim:#7d796e;--line:#d6d2c4;--hair:#e6e2d6;
+--teal:#0f6e6e;--teal-ink:#0a4f4f;--teal-tint:#e0f0f0;--teal-line:#b9dada;--need:#9a4a1c;--need-tint:#f7e8dc;--ok:#2f6b3f;--ok-tint:#e3f1e6;--bad:#9c2f24;--blue:#2c4f8f;--grey:#5f5e59;
+--wf:#3f3573;--wf-tint:#eceaf6;--mono:ui-monospace,"Noto Sans Mono",SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font:14px/20px Inter,"Noto Sans",system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0}ul{list-style:none;padding:0}b{font-weight:650}svg{display:block;flex:none}
+button,textarea,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:left}button:disabled{cursor:default}
+a{color:inherit;text-decoration:none}time{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* The bar of the mock itself. It is no part of Loom. */
+.mockbar{display:flex;align-items:center;gap:12px;min-height:40px;padding:4px 20px;background:#2b2a27;color:#d9d5c8;font-size:12.5px}
+.mockbar b{color:#fff}.mockbar .hint{flex:1;min-width:0}
+.mockbar button{height:28px;padding:0 12px;border-radius:6px;background:#fff;color:var(--ink);font-weight:600;white-space:nowrap}.mockbar button.again{background:none;color:#d9d5c8;font-weight:400;padding:0 4px}.mockbar button.again:hover{color:#fff}
+.mockbar button:disabled{background:#45433e;color:#98948a}
+
+/* The frame */
+.top{display:flex;align-items:center;gap:12px;height:56px;padding:0 20px;background:var(--bar);border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700}.logo i{width:28px;height:28px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-style:normal}
+.top .sep{color:#a8a49a}.top .r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.av{width:32px;height:32px;border-radius:16px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.shell{display:grid;grid-template-columns:184px minmax(0,1fr);min-height:calc(100vh - 96px)}
+.side{padding:16px 12px;background:var(--soft);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.side a{display:flex;align-items:center;gap:8px;height:36px;padding:0 11px;border:1px solid transparent;border-radius:8px;color:var(--muted);font-size:13.5px;font-weight:500}
+.side a:hover{background:#fff}.side a.on{background:#fff;border-color:var(--line);color:var(--ink)}
+.side .lbl{padding:0 12px 8px;font-size:12px;line-height:16px;color:var(--dim)}.side .lbl b{display:block;color:var(--ink);font-size:13px;line-height:20px}
+.pg{min-width:0;padding:20px 24px 32px}
+.hd{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}.hd h1{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.01em}.hd span{color:var(--muted)}
+
+/* Board */
+.cols{display:grid;grid-template-columns:minmax(172px,1fr) minmax(172px,1fr) minmax(236px,1.25fr) minmax(236px,1.25fr) minmax(172px,1fr);gap:12px;align-items:stretch;overflow-x:auto}
+.colm{background:var(--col);border-radius:12px;padding:8px;min-height:560px;display:flex;flex-direction:column;gap:8px;outline:2px solid transparent;outline-offset:-2px}
+.colm.over{outline-color:var(--teal)}
+.colm header{display:flex;align-items:center;gap:8px;height:28px;padding:0 8px;font-weight:650;font-size:13.5px}.colm header i{width:8px;height:8px;border-radius:4px}.colm header span{color:var(--muted);font-weight:400}
+.card{--c:var(--grey);background:linear-gradient(90deg,var(--c) 4px,#fff 4px) border-box;border:1px solid var(--line);border-left:0;border-radius:10px;padding:11px 11px 11px 16px;display:grid;gap:8px;cursor:pointer;text-align:left}
+.card[draggable=true]{cursor:grab}.card:hover{border-color:#b7b2a2}.card.drag{opacity:.45}
+.ty{display:flex;align-items:center;gap:8px;font-size:12px;line-height:20px;color:var(--muted);min-width:0}.ty b{color:var(--c)}.ty>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ty .ic{flex:none;width:20px;height:20px;border-radius:5px;background:var(--c);display:grid;place-items:center}
+.card h3{font-size:13.5px;line-height:20px;font-weight:650}
+.tags{display:flex;flex-wrap:wrap;gap:4px}.tags span{border:1px solid var(--line);border-radius:5px;padding:1px 6px 0;font-size:11.5px;line-height:17px;color:var(--muted)}
+
+/* The status of a thread. One element, the same on a card, in the panel, in a thread and in the Inbox. */
+.strip{display:flex;justify-content:space-between;align-items:center;gap:8px;height:32px;padding:0 9px;border:1.5px solid transparent;border-radius:6px;font-size:12px;line-height:16px;white-space:nowrap}
+.strip{--s:var(--grey)}.strip[data-by=you]{--s:var(--need)}.strip[data-by=error]{--s:var(--bad)}
+.strip[data-level=working]{background:var(--teal-tint);color:var(--teal-ink)}
+.strip[data-level=soft-blocked]{background:#fff;color:var(--s);border-color:var(--s)}
+.strip[data-level=blocked]{background:var(--s);color:#fff}
+.strip[data-level=paused]{background:#dedacb;color:var(--ink)}
+.strip[data-level=done]{background:var(--ok-tint);color:var(--ok)}
+.strip.big{display:inline-flex;gap:16px}
+
+/* Buttons and small things */
+.btn{height:36px;padding:0 16px;border-radius:8px;background:var(--teal);color:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}.btn:hover{background:var(--teal-ink)}
+.btn:disabled{background:#dedacb;color:var(--dim)}
+.btn.lt{background:#fff;color:var(--ink);border:1px solid var(--line);padding:0 15px}.btn.lt:hover{border-color:var(--ink)}
+.btn.nd{background:var(--need)}.btn.nd:hover{background:#7f3b14}
+.lnk{color:var(--teal);font-size:13px;line-height:20px}.lnk:hover{text-decoration:underline}
+.file{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px;color:var(--ink)}
+.file button{margin-right:-4px;padding:4px;color:var(--dim)}
+.n{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--need);color:#fff;font-size:12px;font-weight:600;line-height:20px;text-align:center}
+.sq{width:36px;height:36px;border-radius:18px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);background:#fff}.sq:hover{border-color:var(--ink)}
+.x{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--muted)}.x:hover{background:var(--ground)}
+
+/* Start box */
+.veil{position:fixed;inset:0;background:#1c1b1959;z-index:10}
+.dlg{position:fixed;z-index:11;left:50%;top:18vh;transform:translateX(-50%);width:min(680px,calc(100vw - 32px));background:var(--ground);border-radius:16px;padding:20px;display:grid;gap:12px;box-shadow:0 16px 48px #1c1b1940}
+.dlg .h{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:15px;line-height:20px}
+.comp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}.comp:focus-within{border-color:var(--teal)}
+.comp textarea{width:100%;min-height:72px;border:0;padding:0;resize:none;background:none;font-size:15px;line-height:24px;outline:0}.comp textarea::placeholder{color:var(--dim)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row .end{margin-left:auto;display:flex;gap:8px}
+.pick{position:relative;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--soft);display:inline-flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;color:var(--muted)}.pick b{color:var(--ink)}
+.pick select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.pick:focus-within{border-color:var(--teal)}
+.menu{position:absolute;z-index:12;left:0;top:44px;width:248px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 24px #1c1b1926;display:grid}
+.menu button{height:36px;padding:0 12px;border-radius:6px;display:flex;align-items:center;gap:8px}.menu button:hover{background:var(--ground)}
+.thumb{width:56px;height:32px;border-radius:6px;background:linear-gradient(#e6e2d6 0 8px,transparent 8px),repeating-linear-gradient(90deg,#fff 0 12px,#e6e2d6 12px 14px);border:1px solid var(--line)}
+
+/* Panel of a card */
+.panel{position:fixed;z-index:9;right:0;top:96px;bottom:0;width:384px;max-width:100vw;background:#fff;border-left:1px solid var(--line);box-shadow:-8px 0 24px #1c1b1914;padding:16px 20px 20px;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.panel .h{display:flex;justify-content:space-between;align-items:center}.panel h2{font-size:17px;line-height:24px;font-weight:700}
+.kv{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 12px;font-size:13px;align-items:baseline;margin:0}.kv dt{color:var(--dim)}.kv dd{margin:0}
+.est{display:grid;gap:12px;padding:12px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);font-size:13px}.est div{display:grid;gap:4px}.est .l{display:flex;justify-content:space-between}.est .l span{color:var(--muted)}
+.meter{display:block;height:8px;border-radius:4px;background:var(--hair);overflow:hidden}.meter i{display:block;height:100%;border-radius:4px;background:var(--teal)}.meter.y i{background:var(--need)}
+
+/* A thread. All text of the stream begins on one line. */
+.thr{display:grid;grid-template-columns:minmax(0,680px) 264px;gap:48px;justify-content:start;padding-left:16px}
+.thr>div{min-width:0}.s{display:grid;gap:20px;align-content:start}
+.th h1{font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.005em;margin-bottom:12px}
+.sw{display:flex;gap:24px;border-bottom:1px solid var(--line);margin:8px 0 20px}
+.sw a{height:40px;margin-bottom:-1px;border-bottom:2px solid transparent;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--dim)}.sw .on{color:var(--ink);border-color:var(--ink)}
+.cp{position:relative;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:20px}.cp:first-child{border-top:0;padding-top:0}
+.cp .top1{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:16px;width:100%;line-height:20px}.cp h2{font-size:14px;line-height:20px;font-weight:700}.cp h2 span{font-weight:400;color:var(--muted)}
+.cp .sum{grid-column:1/-1;margin-top:4px;color:var(--muted);font-size:13px;line-height:24px}
+time{color:var(--dim);font-size:12.5px;line-height:20px;white-space:nowrap}
+.gut{position:absolute;left:-20px;top:4px;color:var(--dim)}
+.me{justify-self:end;max-width:82%;background:#e6e2d6;border-radius:14px 14px 4px 14px;padding:10px 16px;margin-right:-16px;display:grid;gap:8px;overflow-wrap:anywhere}.me .file{justify-self:start}
+.say p+p{margin-top:8px}.say .file{margin-top:8px}
+.ln{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:16px}.ln.work{color:var(--dim);font-size:12.5px}.ln.ans{color:var(--muted);font-size:13px}.ln.ans b{color:var(--ink)}
+.ln.ask small{grid-column:1/-1;color:var(--need);font-size:12.5px;line-height:20px;justify-self:start}.ln.live{color:var(--teal-ink);font-size:13px}.ln.still{color:var(--need);font-size:13px}
+.dot{position:absolute;left:-19px;top:5px;width:10px;height:10px;border-radius:5px;background:var(--need)}.live .dot{background:var(--teal)}
+.hand{margin:0 -16px;display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 15px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:13px;color:var(--muted)}.hand .lnk{margin-left:auto;white-space:nowrap}
+.bar{margin:4px -16px 0;height:48px;padding:0 6.5px 0 14.5px;border:1.5px solid var(--need);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:space-between;color:var(--need);font-weight:600}.bar .btn{height:34px;border-radius:7px}
+.write{margin:0 -16px;display:flex;align-items:center;gap:8px;min-height:48px;padding:5px 7px 5px 5px;border:1px solid var(--line);border-radius:12px;background:#fff}.write input{flex:1;min-width:0;border:0;outline:0;background:none;height:36px}.write input::placeholder{color:var(--dim)}.write:focus-within{border-color:var(--teal)}.write .sq{border:0}
+.rail{font-size:13px;display:grid;gap:20px;align-content:start;padding-top:4px}.rail h2{font-size:12px;line-height:16px;font-weight:600;color:var(--dim);margin-bottom:8px}.rail .kv{grid-template-columns:72px minmax(0,1fr)}
+.rail ul{display:grid;gap:8px}.rail .file{max-width:100%}
+
+/* What waits */
+.qs{display:grid;gap:12px;margin:0 -16px}.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;display:grid;gap:12px}
+.q .h{display:flex;justify-content:space-between;align-items:center;gap:12px}.q h3{font-size:15px;line-height:24px;font-weight:650}.q .ctx{color:var(--muted);margin-top:4px}
+.pl{height:24px;padding:0 8.5px;border:1.5px solid var(--need);border-radius:6px;color:var(--need);font-size:12px;font-weight:600;display:inline-flex;align-items:center}.pl.f{background:var(--need);color:#fff}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:8px}.op button{min-height:56px;padding:7px 11px;border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:1fr 12px;align-content:start;align-items:center;column-gap:8px}.op button:not([aria-pressed=true]):hover{border-color:var(--ink)}
+.op small{grid-column:1;color:var(--dim);font-size:12.5px;line-height:18px}.op [aria-pressed=true]{border:1.5px solid var(--teal);padding:6.5px 10.5px;background:var(--teal-tint);color:var(--teal-ink)}.op [aria-pressed=true] span{font-weight:600}.op [aria-pressed=true] small{color:var(--teal-ink)}
+.op svg{grid-column:2;grid-row:1;color:var(--teal)}.op em{grid-column:1;font-style:normal;font-size:12.5px;line-height:18px;color:var(--teal)}
+.own{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8px;padding:8px 11px;resize:vertical}
+.fold{position:relative;color:var(--muted);font-size:13px}
+.snd{margin:16px -16px 0;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:16px 0 0 16px;color:var(--muted);font-size:13px}
+.none{margin:0 -16px;padding:40px 16px;text-align:center;color:var(--muted);background:var(--soft);border:1px dashed var(--line);border-radius:12px}.none b{display:block;color:var(--ink);font-size:15px;line-height:24px}
+
+/* Handoff */
+.ho{max-width:720px;display:grid;gap:16px}.ho h1{font-size:20px;line-height:28px}.ho .sub{color:var(--muted)}
+.tb{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.g{padding:8px 0 12px;border-top:1px solid var(--line)}.g:first-child{border-top:0}.g h2{padding:4px 16px;font-size:12.5px;line-height:20px;font-weight:650;color:var(--muted)}
+.g>div{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;padding:4px 16px;align-items:baseline}.g>div>span{color:var(--muted);font-size:13px}.g .no{color:var(--dim)}
+.g[data-id=every]{background:var(--teal-tint)}.g[data-id=every] h2,.g[data-id=every]>div>span{color:var(--teal-ink)}.g[data-id=workflow]{background:var(--wf-tint)}.g[data-id=workflow] h2,.g[data-id=workflow]>div>span{color:var(--wf)}
+.talk{display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px}.talk div{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;align-items:baseline}.talk span{color:var(--muted);font-size:13px}
+code{font:12.5px/20px var(--mono)}
+
+/* The review: dark, as in the first mock of the Factory */
+.rv{background:#17181c;color:#e6e4dc;min-height:calc(100vh - 40px);display:flex;flex-direction:column}
+.rv .rt{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 20px;background:#1d1f24;border-bottom:1px solid #2c2e34;color:#8f929b}.rv .rt b{color:#e6e4dc}.rv .rt a{margin-left:auto;height:36px;padding:0 12px;border:1px solid #3a3d45;border-radius:8px;background:#23252b;color:#e6e4dc;display:flex;align-items:center;white-space:nowrap}
+.rb{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 320px}.rd{padding:32px 40px 64px;display:grid;justify-content:center;grid-template-columns:minmax(0,760px)}.rd article{display:grid;gap:20px;align-content:start}
+.rd h1{font-size:26px;line-height:32px;letter-spacing:-.01em}.rd .sub{color:#8f929b;font-size:13px;margin-top:4px}
+.sec{display:grid;gap:8px}.sec h2{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:16px;line-height:28px;font-weight:600}.sec h2 i{width:28px;height:28px;border-radius:14px;background:#e2b93b;color:#17181c;font-size:13px;font-style:normal;font-weight:700;display:grid;place-items:center}.sec .from{color:#8f929b;font-size:13px}
+.hunk{margin:0;border:1px solid #2c2e34;border-radius:8px;background:#1d1f24;padding:8px 0;overflow-x:auto;font:12.5px/20px var(--mono)}.hunk span{display:block;padding:0 12px;white-space:pre;color:#b5b8c0;min-width:max-content}.hunk .a{background:#173222;color:#a6dbb4}.hunk .d{background:#3a1d1d;color:#f0a8a0}
+.rs{padding:20px;border-left:1px solid #2c2e34;background:#1d1f24;display:flex;flex-direction:column;gap:12px}.rs h2{font-size:13px;font-weight:600;color:#b5b8c0}.rs textarea{width:100%;min-height:112px;padding:8px 11px;border:1px solid #3a3d45;border-radius:8px;background:#17181c;color:#e6e4dc;resize:vertical}.rs small{font-size:12.5px;line-height:16px;color:#8f929b}
+.rs .v{margin-top:auto;display:grid;gap:8px;padding-top:16px;border-top:1px solid #2c2e34}.rs .v .btn{height:44px}.rs .ok{background:#2f8f5b;color:#fff}.rs .ok:hover{background:#287a4e}.rs .fb{background:#e2b93b;color:#17181c}.rs .fb:hover{background:#cfa62b}.rs .sec2{background:#23252b;border:1px solid #3a3d45;color:#e6e4dc}
+.rv :focus-visible{outline-color:#8fd3c7}
+
+@media (max-width:1240px){.thr{grid-template-columns:minmax(0,680px)}.rail{display:none}}
+@media (max-width:820px){.shell{grid-template-columns:minmax(0,1fr)}.side{display:none}.pg{padding:16px 16px 32px}.thr{padding:0 16px}.op{grid-template-columns:1fr}.rb{grid-template-columns:minmax(0,1fr)}.rs{border-left:0;border-top:1px solid #2c2e34}.rd{padding:24px 16px}.rv .rt{flex-wrap:wrap;gap:0 12px;padding:12px 16px}.rv .rt b{flex:1 0 100%}
+.top{padding:0 16px}.top .crumb2{display:none}.mockbar{flex-wrap:wrap;padding:8px 16px}.mockbar .hint{flex-basis:100%}.g>div,.talk div{grid-template-columns:1fr;gap:0}.me{margin-right:0}.panel{top:0;width:100%}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+/* ---------- small helpers ---------- */
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ICON = {
+  bug: '<path d="M6 2v4.6M6 9.6v.2"/>', feature: '<path d="M6 2v8M2 6h8"/>', docs: '<path d="M3 1.5h4L9.5 4v6.5H3z"/>', debt: '<path d="M2 3h8M2 6h8M2 9h5"/>',
+  right: '<path d="M4.5 2.5 8 6 4.5 9.5"/>', down: '<path d="M2.5 4.5 6 8 9.5 4.5"/>', ok: '<path d="M2 6.5 4.8 9.2 10 3.2"/>', plus: '<path d="M6 1.5v9M1.5 6h9"/>', x: '<path d="M2.5 2.5l7 7m0-7l-7 7"/>',
+  file: '<path d="M3 1.5h4L9.5 4v6.5H3z"/>', pic: '<path d="M1.5 2.5h9v7h-9zM1.5 8 4.5 5.5 6.5 7.5 8 6.5 10.5 8.5"/>', item: '<circle cx="6" cy="6" r="4.2"/>', send: '<path d="M6 10V2M2.5 5.5 6 2l3.5 3.5"/>',
+  home: '<path d="M1.5 6.2 6 2l4.5 4.2M2.8 5.4V10h6.4V5.4"/>', board: '<path d="M1.5 2h2.4v8H1.5zM4.8 2h2.4v5H4.8zM8.1 2h2.4v6.5H8.1z"/>',
+};
+const ic = (n, s = 12, w = 2, c = 'currentColor') => `<svg width="${s}" height="${s}" viewBox="0 0 12 12" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+const file = (n, extra = '', attr = '') => `<span class="file" ${attr}>${ic(/\.(png|jpg)$/.test(n) ? 'pic' : 'file', 14, 1.4, '#5f5e59')}${esc(n)}${extra}</span>`;
+const by = { you: 'you', agent: 'an agent', outside: 'something outside', error: 'an error' };
+
+/* ---------- the invented data ---------- */
+const TYPES = { bug: ['Bug', 'var(--bad)'], feature: ['Feature', 'var(--blue)'], docs: ['Docs', 'var(--grey)'] };
+const COLS = [['backlog', 'Backlog', '#a8a49a'], ['ready', 'Ready', 'var(--blue)'], ['in-progress', 'In progress', 'var(--teal)'], ['in-review', 'In review', 'var(--need)'], ['done', 'Done', 'var(--ok)']];
+const WORKFLOWS = { bugfix: ['Reproduce', 'Fix', 'Test', 'Ship'], towpath: ['Idea', 'Build', 'Verify', 'Ship'], research: ['Question', 'Search', 'Report'] };
+const items = () => [
+  { id: 'web-42', type: 'bug', title: 'Two tenants can book the same hour', col: 'ready', tags: ['High', 'Small', 'v1.1'], text: 'Mira and Jonas both had the machine on Sunday at 10:00. The app had said yes to both of them.' },
+  { id: 'web-47', type: 'feature', title: 'Swap a booking with a neighbour', col: 'in-progress', tags: ['High', 'v1.1'] },
+  { id: 'api-19', type: 'feature', title: 'Send a reminder one hour before', col: 'in-progress', tags: ['Medium', 'v1.1'] },
+  { id: 'web-51', type: 'feature', title: 'Show the free hours of the whole week', col: 'ready', tags: ['Medium', 'v1.1'], text: 'Today the page shows one day at a time.' },
+  { id: 'api-31', type: 'bug', title: 'A reminder comes twice when the clocks change', col: 'ready', tags: ['Low'], text: 'It happened once, on the last Sunday in October.' },
+  { id: 'draft-1', type: 'feature', title: 'Try the page with a screen reader', col: 'backlog', tags: [], text: 'A draft. It stands only in Loom until you make it an issue.' },
+  { id: 'web-58', type: 'feature', title: 'Book the drying room too', col: 'backlog', tags: ['v1.2'], text: 'The same rules as for the washing machines.' },
+  { id: 'docs-6', type: 'docs', title: 'A page for new tenants', col: 'backlog', tags: ['Small'], text: 'How to book, how to cancel, whom to ask.' },
+  { id: 'web-39', type: 'bug', title: 'The calendar begins on Sunday', col: 'done', tags: ['Small', 'v1.1'] },
+  { id: 'docs-4', type: 'docs', title: 'Say how a booking is cancelled', col: 'done', tags: ['v1.1'] },
+];
+const source = id => id.startsWith('draft') ? 'draft' : id.replace('-', ' #');
+
+/* ---------- the way of the bug web-42 ---------- */
+/* t: { beat, text, files, workflow, ans: { see, old }, approved, merged, feedback, sent } */
+const FIRST = 'Mira and Jonas both had the machine on Sunday at 10:00. The app had said yes to both of them.';
+const answer = (t, q) => t.ans[q] && t.ans[q].text;
+const decided = t => ['see', 'old'].filter(q => t.ans[q]).map(q => t.ans[q].as);
+function bug(t) {
+  const b = t.beat, see = answer(t, 'see'), old = answer(t, 'old'), W = 'web-42';
+  const fixDone = b === 'ship' || b === 'done', C = [];
+  const open = [], said = in_ => { const L = (t.said || []).filter(x => x.in === in_); return L.length ? [...L.map(x => ({ k: 'me', text: x.text })), { k: 'say', b: '', text: 'I take that along.' }] : []; };
+  if (b === 'fix' && !see) open.push({ id: 'see', title: 'What does the second tenant see?', ctx: 'Two tenants press Book for the same hour. The first one gets it. Until now the second one also read "Booked".', stops: true, pill: 'The work stands still until you answer', since: '10:34',
+    choices: [['The next free hour', 'With a button to book it', 'the second tenant sees the next free hour'], ['Only that the hour is taken', 'They look for another hour by themselves', 'the second tenant sees only that the hour is taken']] });
+  if (b === 'fix' && !old) open.push({ id: 'old', title: 'What happens to the double bookings that exist?', ctx: 'There are 4 of them in the next two weeks. The agent does not touch them without your word.', stops: false, pill: 'Needed before Ship', since: '10:36',
+    choices: [['Show me a list', 'You talk to the tenants yourself', 'show me a list of the double bookings that exist'], ['Keep the older one of each', 'The other tenant gets a message', 'keep the older one of each double booking that exists']] });
+  if (b === 'ship' && !t.approved) open.push({ id: 'review', kind: 'review', title: 'Is the change right?', ctx: t.feedback ? 'Your comment is answered in the change.' : '5 files, 61 lines. All 64 tests pass.', stops: true, pill: 'The work stands still until you look', since: t.feedback ? '11:52' : '11:21' });
+  if (b === 'ship' && t.approved && !t.merged) open.push({ id: 'merge', kind: 'merge', title: 'Merge pull request 118 into main?', ctx: 'The tenants get it with the next release. The way back is one more commit that undoes it.', stops: true, pill: 'The work stands still until you press', since: t.feedback ? '11:55' : '11:26' });
+
+  C.push({ id: 'reproduce', name: 'Reproduce', done: b !== 'reproduce', time: b === 'reproduce' ? '10:02' : '10:02 to 10:20',
+    sum: ['Found: the app looks whether the hour is free, and saves the booking a moment later. In between, somebody else can do the same.'],
+    lines: [{ k: 'me', text: t.text || FIRST, files: t.files }, ...(b === 'reproduce' ? [...said('reproduce'), { k: 'live', text: 'Trying two bookings in the same moment' }]
+      : [{ k: 'work', text: 'Worked 18 min: read 6 files, wrote 1 test', at: '10:20' }, { k: 'say', b: 'I can make it happen.', text: 'When two tenants press Book in the same moment, both get the hour. A test shows it.', files: ['double-booking.test.ts'] }, ...said('reproduce')])],
+    hand: b === 'reproduce' ? null : { n: 1, text: 'Handed over to a fresh agent. It asked the old one 1 question.' } });
+
+  if (b !== 'reproduce') {
+    const L = [{ k: 'work', text: 'Worked 14 min: 2 commits', at: '10:34' }, { k: 'say', b: 'The database now refuses a second booking for the same hour.', text: 'Two things are yours to decide.' }];
+    const Q = (id, title, at) => answer(t, id) ? { k: 'ans', id, q: title, a: answer(t, id), at } : { k: 'ask', id, title, at };
+    L.push(Q('see', 'What does the second tenant see?', '10:34'), Q('old', 'What happens to the double bookings that exist?', '10:36'));
+    L.push(...said('fix'));
+    if (b === 'fix') L.push(!see ? { k: 'still', text: 'Stands still until you answer the first question' } : { k: 'live', text: 'Writing the message for the second tenant' });
+    if (b === 'feedback') L.push({ k: 'me', text: t.feedback, files: [], at: 'on the change' }, { k: 'live', text: 'Changing it as you wrote' });
+    if (fixDone && t.feedback) L.push({ k: 'me', text: t.feedback, files: [], at: 'on the change' }, { k: 'work', text: 'Worked 9 min: 1 commit', at: '11:41' });
+    const sum = decided(t).map(x => 'You decided: ' + x);
+    C.push({ id: 'fix', name: 'Fix', done: fixDone, sub: b === 'feedback' ? 'again, after your comment' : '', time: fixDone ? '10:20 to ' + (t.feedback ? '11:41' : '10:58') : '10:20', sum, lines: L,
+      hand: fixDone ? { n: 2, text: 'Handed over to a fresh agent. It asked nothing.' } : null });
+  }
+  if (fixDone) {
+    C.push({ id: 'test', name: 'Test', done: true, time: t.feedback ? '11:41 to 11:52' : '10:58 to 11:20', sum: ['All 64 tests pass. 200 people pressed Book in the same moment, and one of them got the hour.'],
+      lines: [{ k: 'work', text: 'Worked 22 min: ran 64 tests, wrote 3', at: '11:20' }, { k: 'say', b: 'It holds.', text: '200 people pressed Book in the same moment, and one of them got the hour.', files: ['test-report.md'] }], hand: { n: 3, text: 'Handed over to a fresh agent. It asked nothing.' } });
+    const L = [{ k: 'say', b: 'The change is ready.', text: 'It is pull request 118 in web.' }];
+    L.push(t.approved ? { k: 'ans', id: 'review', q: 'Is the change right?', a: 'Approved', at: t.feedback ? '11:55' : '11:26' } : { k: 'ask', id: 'review', title: 'Is the change right?', at: t.feedback ? '11:52' : '11:21' });
+    if (t.approved) L.push(t.merged ? { k: 'ans', id: 'merge', q: 'Merge pull request 118 into main?', a: 'Merged', at: '11:58' } : { k: 'ask', id: 'merge', title: 'Merge pull request 118 into main?', at: '11:26' });
+    L.push(...said('ship'));
+    if (!t.merged) L.push({ k: 'still', text: t.approved ? 'Stands still until you press Merge' : 'Stands still until you look at the change' });
+    C.push({ id: 'ship', name: 'Ship', done: !!t.merged, time: t.merged ? '11:20 to 11:58' : '11:20', sum: ['You approved the change and merged pull request 118.'], lines: L });
+  }
+  const stops = open.some(q => q.stops), phase = { reproduce: 'Reproduce', fix: 'Fix', feedback: 'Fix', ship: 'Ship', done: 'Ship' }[b];
+  const status = t.merged ? { phase, level: 'done', text: 'Merged' } : open.length ? { phase, level: stops ? 'blocked' : 'soft-blocked', by: 'you' } : { phase, level: 'working' };
+  return { id: W, status, chapters: C, questions: open, itself: b === 'reproduce' ? 0 : fixDone ? 3 : 2,
+    step: { reproduce: 'Trying two bookings in the same moment', fix: see ? 'Writing the message for the second tenant' : 'Waits for your answer', feedback: 'Changing it as you wrote', ship: t.approved ? 'Waits for your press' : 'Waits for your review' }[b] || 'Merged',
+    est: { agent: [2, { reproduce: .1, fix: .6, feedback: 1, ship: t.feedback ? 1.3 : 1 }[b] || (t.feedback ? 1.3 : 1)], you: [10, { reproduce: 1, fix: 1 + (see ? 1 : 0) + (old ? 1 : 0), feedback: 6, ship: t.approved ? 6 : 3 }[b] || 7] },
+    branch: 'double-booking', pr: b === 'ship' || t.merged ? 'web, pull request 118' : 'none yet', docs: b === 'reproduce' ? [] : fixDone ? ['double-booking.test.ts', 'test-report.md'] : ['double-booking.test.ts'] };
+}
+
+const HANDOFF = {
+  1: t => ({ from: 'Reproduce', to: 'Fix', loom: [['Goal', 'One hour has one booking'], ['You decided', null], ['Read first', 'double-booking.test.ts, which fails today'], ['Waits for you', null]],
+    every: [['Where it stands', 'One test makes the fault happen each time. Nothing is changed yet.'], ['Next', 'Let the database refuse the second booking'], ['Did not work', 'To look once more just before saving. Two bookings in the same moment still pass.'], ['Runs now', 'The test database in the box, started with task db'], ['Never', 'Delete or move the booking of a tenant'], ['Mention later', 'The second tenant sees a message that is new to them']],
+    workflow: [['Cause', 'The app looks whether the hour is free, and saves a moment later'], ['How to repeat it', 'npm test double-booking'], ['Since when', 'Since the first version']],
+    talk: [['The fresh agent asked', 'I will add a rule to the database, so that one hour takes one booking. What does the test need to run?'], ['The old agent answered', 'The test database. Start it with task db. I forgot to write that, and it stands under "Runs now" now.']] }),
+  2: t => ({ from: 'Fix', to: 'Test', loom: [['Goal', 'One hour has one booking'], ['You decided', decided(t).map(x => x.charAt(0).toUpperCase() + x.slice(1)).join('. ') + '.'], ['Read first', 'double-booking.test.ts'], ['Waits for you', null]],
+    every: [['Where it stands', 'The change is written, in 5 files. The test of the fault passes.'], ['Next', 'Test it with many people at once'], ['Did not work', 'To lock the whole table. Booking took 3 seconds then.'], ['Runs now', 'The test database in the box, started with task db'], ['Never', 'Delete or move the booking of a tenant'], ['Mention later', 'The second tenant sees a message that is new to them']],
+    workflow: [['How to try it', 'task dev, then press Book in two windows'], ['Held back', 'What the agent of Fix thinks of its own work. Test gets it when its own findings stand.']],
+    talk: [['The fresh agent said', 'I will press Book from many places in the same moment, and then run all tests. I have all that I need.']] }),
+  3: t => ({ from: 'Test', to: 'Ship', loom: [['Goal', 'One hour has one booking'], ['You decided', decided(t).map(x => x.charAt(0).toUpperCase() + x.slice(1)).join('. ') + '.'], ['Read first', 'test-report.md'], ['Waits for you', null]],
+    every: [['Where it stands', 'All 64 tests pass'], ['Next', 'Ask for the review of pull request 118'], ['Did not work', null], ['Runs now', null], ['Never', 'Merge without a yes'], ['Mention later', 'The second tenant sees a message that is new to them']],
+    workflow: [['Not checked', 'How it looks on a very old phone'], ['Faults that are left', null]],
+    talk: [['The fresh agent said', 'I will show the change for review, and say what is new for the tenants. I have all that I need.']] }),
+};
+const REVIEW = t => {
+  const free = answer(t, 'see') === 'Only that the hour is taken', list = answer(t, 'old') === 'Keep the older one of each';
+  return [
+    ['The database takes one booking for each hour.', 'db/007-one-booking.sql, lines 1 to 3', ' alter table bookings\n+  add constraint one_booking_for_an_hour\n+  unique (room, hour);'],
+    [free ? 'The second tenant reads that the hour is taken.' : 'The second tenant gets the next free hour, with a button to book it.', 'src/book.ts, lines 31 to 38',
+      ' const saved = await save(booking);\n-return booked(booking);\n+if (saved) return booked(booking);\n' + (free ? '+return taken(booking.hour);' : '+const next = await nextFree(booking.room, booking.hour);\n+return taken(booking.hour, next);')],
+    [list ? 'Of each double booking that exists, the older one stays. The other tenant gets a message.' : 'The double bookings that exist are shown to you, and none is changed.', list ? 'scripts/clean-up.ts, lines 4 to 9' : 'scripts/list-double.ts, lines 4 to 7',
+      list ? '+for (const pair of await doubles()) {\n+  await cancel(pair.younger);\n+  await tell(pair.younger.tenant, "taken");\n+}' : '+for (const pair of await doubles()) {\n+  console.log(pair.hour, pair.tenants);\n+}'],
+  ];
+};
+/* ---------- state ---------- */
+const S = { items: items(), bug: null, start: null, menu: false, panel: null, open: {}, picks: {}, own: {}, comment: '', draft: '', drag: null };
+const FIXED = {
+  'web-47': { status: { phase: 'Build', level: 'soft-blocked', by: 'you' } }, 'api-19': { status: { phase: 'Build', level: 'working' } },
+  'web-39': { status: { phase: 'Ship', level: 'done', text: 'Merged' } }, 'docs-4': { status: { phase: 'Ship', level: 'done', text: 'Merged' } },
+};
+const thread = id => id === 'web-42' ? (S.bug ? bug(S.bug) : null) : FIXED[id] || null;
+const item = id => S.items.find(i => i.id === id);
+const place = () => { const h = decodeURIComponent(location.hash.slice(1)).split('/'); return { page: h[0] || 'board', id: h[1], sub: h[2], n: h[3] }; };
+const go = h => { if (location.hash === '#' + h) render(); else location.hash = h; };
+
+/* ---------- parts that several screens use ---------- */
+const strip = (st, big) => `<span class="strip${big ? ' big' : ''}" data-ui="strip" data-level="${st.level}"${st.by ? ` data-by="${st.by}"` : ''}><span>${st.phase}</span><span>${st.text || ({ working: 'Working', paused: 'Paused', 'soft-blocked': 'Soft-blocked by ', blocked: 'Blocked by ' }[st.level] + (st.by ? st.what || by[st.by] : ''))}</span></span>`;
+const typeLine = i => `<span class="ty"><span class="ic">${ic(i.type, 12, 2, '#fff')}</span><span><b data-ui="card-type">${TYPES[i.type][0]}</b>&ensp;${source(i.id)}</span></span>`;
+const tags = i => i.tags.length ? `<span class="tags">${i.tags.map(x => `<span>${x}</span>`).join('')}</span>` : '';
+const color = i => `--c:${TYPES[i.type][1]}`;
+
+/* ---------- the frame ---------- */
+const NAV = [['board', 'Board', 'board']];
+const frame = (crumb, on, body) => `<header class="top"><a class="logo" href="#board"><i>L</i>Loom</a><span class="sep">/</span><b data-ui="project-name">Laundry booking</b><span class="sep crumb2">/</span><span class="crumb2">${crumb}</span><span class="r"><span class="av" aria-label="You">Y</span></span></header>
+<div class="shell"><nav class="side" aria-label="Project"><div class="lbl"><b>Laundry booking</b>3 repos</div>${NAV.map(([h, n, i]) => `<a href="#${h}" class="${on === h ? 'on' : ''}">${ic(i, 16, 1.2)}${n}</a>`).join('')}</nav><main class="pg">${body}</main></div>`;
+
+/* ---------- board ---------- */
+function card(i) {
+  const t = thread(i.id);
+  return `<div class="card${S.drag === i.id ? ' drag' : ''}" role="button" tabindex="0" data-ui="card" data-id="${i.id}" data-do="panel:${i.id}"${t ? '' : ' draggable="true"'} style="${color(i)}">${typeLine(i)}<h3 data-ui="card-title">${esc(i.title)}</h3>${tags(i)}${t ? strip(t.status) : ''}</div>`;
+}
+function board() {
+  return frame('Board', 'board', `<div class="hd"><h1>Board</h1><span>${S.items.length} items from 3 repos</span></div><div class="cols">${COLS.map(([id, name, c]) => {
+    const L = S.items.filter(i => i.col === id);
+    return `<section class="colm" data-ui="column" data-id="${id}" aria-label="${name}"><header><i style="background:${c}"></i>${name}<span data-ui="column-count">${L.length}</span></header>${L.map(card).join('')}</section>`;
+  }).join('')}</div>`) + (S.start ? startBox() : '') + (S.panel ? panel() : '');
+}
+function startBox() {
+  const i = item(S.start.id), W = S.start.workflow;
+  return `<div class="veil" data-do="start-cancel"></div><div class="dlg" role="dialog" aria-modal="true" aria-label="Start work" data-ui="start-box" data-drop="start">
+<div class="h"><b>Start work on: ${esc(i.title)}</b><button class="x" data-ui="start-cancel" data-do="start-cancel" aria-label="Cancel">${ic('x', 14, 1.6)}</button></div>
+<div class="comp">${S.start.files.length ? `<div class="row">${S.start.files.map((f, n) => file(f, `<button data-do="detach:${n}" aria-label="Take ${esc(f)} away">${ic('x', 10, 1.6)}</button>`, 'data-ui="start-attachment"')).join('')}</div>` : ''}
+<textarea data-ui="start-text" data-bind="start" aria-label="Anything to add?" placeholder="Anything to add? You can also drop pictures here.">${esc(S.start.text)}</textarea>
+<div class="row"><span style="position:relative"><button class="sq" data-ui="start-add" data-do="menu" aria-label="Add something" aria-expanded="${S.menu}">${ic('plus', 14, 1.6)}</button>${S.menu ? `<span class="menu" data-ui="start-add-menu">${[['pic', 'Picture from this computer', 'two-bookings.png'], ['file', 'Artifact of this Project', 'booking-rules.md'], ['item', 'Another item', 'web #51']].map(([k, n, f]) => `<button data-ui="start-add-item" data-do="attach:${f}">${ic(k, 14, 1.4, '#5f5e59')}${n}</button>`).join('')}</span>` : ''}</span>
+<label class="pick">Workflow: <b>${W}</b>${ic('down', 10, 1.6)}<select data-ui="start-workflow" data-bind="workflow" aria-label="Workflow">${Object.keys(WORKFLOWS).map(w => `<option${w === W ? ' selected' : ''}>${w}</option>`).join('')}</select></label>
+<span class="pick" style="color:var(--ink)">${ic('item', 12, 1.6, '#5f5e59')}${source(i.id)} goes along</span><span class="end"><button class="btn" data-ui="start-press" data-do="start">Start</button></span></div></div></div>`;
+}
+function panel() {
+  const i = item(S.panel), t = thread(S.panel);
+  const bar = (n, [e, a], unit, you) => `<div><span class="l"><b>${n}</b><span>${unit === 'h' ? hours(a) : a + ' min'} of about ${unit === 'h' ? hours(e) : e + ' min'}</span></span><span class="meter${you ? ' y' : ''}"><i style="width:${Math.min(100, a / e * 100)}%"></i></span></div>`;
+  const body = !t ? `<p>${esc(i.text || '')}</p><div><button class="btn" data-do="ask-start:${i.id}">Start work</button></div>`
+    : `${strip(t.status)}${t.est ? `<div class="est" data-ui="panel-estimate">${bar('The agent', t.est.agent, 'h')}${bar('You', t.est.you, 'min', 1)}</div>
+<dl class="kv"><dt>Now</dt><dd data-ui="panel-step">${esc(t.step)}</dd><dt>Workflow</dt><dd>${S.bug.workflow}</dd><dt>Account</dt><dd>Claude A</dd><dt>Branch</dt><dd><code>${t.branch}</code></dd></dl><div><a class="btn" data-ui="panel-open-thread" href="#thread/${i.id}">Open the thread</a></div>` : ''}`;
+  return `<aside class="panel" data-ui="panel" aria-label="${esc(i.title)}" style="${color(i)}"><div class="h">${typeLine(i)}<button class="x" data-ui="panel-close" data-do="panel-close" aria-label="Close">${ic('x', 14, 1.6)}</button></div><h2>${esc(i.title)}</h2>${tags(i)}${body}</aside>`;
+}
+const hours = h => h < 1 ? Math.round(h * 60) + ' min' : h === 1 ? '1 hour' : (h % 1 ? Math.floor(h) + ' h ' + Math.round(h % 1 * 60) + ' min' : h + ' hours');
+
+/* ---------- a thread ---------- */
+const at = m => m ? `<time>${m}</time>` : '<span></span>';
+const LINE = {
+  me: l => `<div class="me"><span>${esc(l.text)}</span>${(l.files || []).map(f => file(f)).join('')}${l.at ? `<time>${l.at}</time>` : ''}</div>`,
+  work: l => `<div class="ln work"><span>${l.text}</span>${at(l.at)}</div>`,
+  say: l => `<div class="say"><p>${l.b ? `<b>${esc(l.b)}</b> ` : ''}${esc(l.text)}</p>${(l.files || []).map(f => file(f)).join('')}</div>`,
+  ans: l => `<div class="ln ans" data-ui="question-line" data-id="${l.id}"><span class="gut" style="color:var(--ok)">${ic('ok')}</span><span>${esc(l.q)} <b>${esc(l.a)}</b></span>${at(l.at)}</div>`,
+  ask: (l, id) => `<div class="ln ask" data-ui="question-line" data-id="${l.id}" id="asked-${l.id}"><i class="dot"></i><b>${esc(l.title)}</b>${at(l.at)}<small><a href="#thread/${id}/waits">Waits for your answer</a></small></div>`,
+  live: l => `<div class="ln live"><i class="dot"></i><span>${esc(l.text)}</span><time>now</time></div>`,
+  still: l => `<div class="ln still"><span>${esc(l.text)}</span><time>now</time></div>`,
+};
+function chapter(c, id) {
+  const key = id + c.id, open = S.open[key] === undefined ? !c.done : S.open[key], last = c.lines[c.lines.length - 1], sum = c.done || !last ? c.sum : [last.text];
+  return `<section class="cp" data-ui="chapter" data-id="${c.id}" data-open="${open}"><button data-do="chapter:${key}:${open ? 0 : 1}" aria-expanded="${open}" data-ui="chapter-toggle" class="top1"><span class="gut">${ic(open ? 'down' : 'right')}</span><h2>${c.name}${c.done ? ' <span>· done</span>' : c.sub ? ` <span>· ${c.sub}</span>` : ''}</h2><time>${c.time}</time>${open ? '' : `<span class="sum">${sum.map(x => `<span style="display:block">${esc(x)}</span>`).join('')}</span>`}</button>
+${open ? c.lines.map(l => LINE[l.k](l, id)).join('') : ''}${c.hand ? `<div class="hand" data-ui="handoff-line"><span>${c.hand.text}</span><a class="lnk" data-ui="handoff-open" href="#thread/${id}/handoff/${c.hand.n}">Open the handoff</a></div>` : ''}</section>`;
+}
+function head(id, t, on) {
+  const n = t.questions.length;
+  return `<div class="th"><h1 data-ui="thread-title">${esc(item(id).title)}</h1>${strip(t.status, 1)}</div><nav class="sw" aria-label="Views of the thread"><a href="#thread/${id}" class="${on ? '' : 'on'}" data-ui="tab-in-order">In order</a><a href="#thread/${id}/waits" class="${on ? 'on' : ''}" data-ui="tab-waits">Waits for you${n ? `<span class="n" data-ui="waits-count">${n}</span>` : ''}</a></nav>`;
+}
+function rail(id, t) {
+  const i = item(id);
+  return `<aside class="rail" aria-label="About this thread"><div><h2>About this thread</h2><dl class="kv"><dt>Item</dt><dd>${source(id)}</dd><dt>Workflow</dt><dd>${S.bug.workflow}</dd><dt>Account</dt><dd>Claude A</dd><dt>Branch</dt><dd><code>${t.branch}</code></dd><dt>Change</dt><dd>${t.pr}</dd></dl></div>
+<div><h2>Hours</h2><dl class="kv"><dt>The agent</dt><dd>${hours(t.est.agent[1])} of about ${hours(t.est.agent[0])}</dd><dt>You</dt><dd>${t.est.you[1]} min of about ${t.est.you[0]} min</dd></dl></div>
+${t.docs.length ? `<div><h2>Documents</h2><ul>${t.docs.map(d => `<li>${file(d)}</li>`).join('')}</ul></div>` : ''}</aside>`;
+}
+const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+function inOrder(id, t) {
+  const n = t.questions.length;
+  return `<div class="s">${t.chapters.map(c => chapter(c, id)).join('')}</div>
+<div class="s" style="gap:12px;margin-top:20px">${n ? `<div class="bar" data-ui="waits-bar"><span>${plural(n, 'thing waits', 'things wait')} for you</span><a class="btn nd" data-ui="waits-bar-show" href="#thread/${id}/waits">Show ${n === 1 ? 'it' : 'them'}</a></div>` : ''}
+${t.status.level === 'done' ? '' : `<div class="write"><button class="sq" aria-label="Add something">${ic('plus', 14, 1.6)}</button><input data-bind="draft" data-ui="thread-text" aria-label="Write to the thread" placeholder="Write to the thread" value="${esc(S.draft)}"><button class="btn" data-do="say" data-ui="thread-send" style="height:34px;border-radius:7px">Send</button></div>`}</div>`;
+}
+function questionCard(q, id) {
+  const pick = S.picks[q.id];
+  const body = q.kind === 'review' ? `<div class="row">${file('pull request 118')}<a class="btn" href="#thread/${id}/review" style="margin-left:auto">Open the review</a></div>`
+    : q.kind === 'merge' ? `<div class="row"><button class="btn nd" data-ui="merge-press" data-do="merge">Merge</button></div>`
+      : `<div class="op">${q.choices.map(([a, b], n) => `<button data-ui="choice" data-do="pick:${q.id}:${n}" aria-pressed="${pick === n}"><span>${esc(a)}</span>${pick === n ? ic('ok') : ''}<small>${esc(b)}</small>${n === 0 ? '<em>The agent recommends this</em>' : ''}</button>`).join('')}</div>${pick === 'own' ? `<textarea class="own" data-bind="own:${q.id}" aria-label="Your own words" placeholder="Your own words">${esc(S.own[q.id] || '')}</textarea>` : ''}`;
+  return `<article class="q" data-ui="question" data-id="${q.id}" data-stops="${q.stops ? 'yes' : 'no'}"><div class="h"><span class="pl${q.stops ? ' f' : ''}">${q.pill}</span><time>since ${q.since}</time></div><div><h3>${esc(q.title)}</h3><p class="ctx">${esc(q.ctx)}</p></div>${body}
+<div class="row" style="gap:20px"><a class="lnk" data-ui="show-place" data-do="place:${q.id}" href="#thread/${id}">Show where it came up</a>${q.choices && pick !== 'own' ? `<button class="lnk" data-do="pick:${q.id}:own">Answer in your own words</button>` : ''}</div></article>`;
+}
+const picked = q => { const p = S.picks[q.id]; return p === 'own' ? (S.own[q.id] || '').trim() : p === undefined ? '' : q.choices[p][0]; };
+function waits(id, t) {
+  const Q = [...t.questions].sort((a, b) => b.stops - a.stops), ch = Q.filter(q => q.choices), n = ch.filter(picked).length;
+  if (!Q.length) return `<div class="none"><b>Nothing waits for you</b>${t.status.level === 'done' ? 'This thread is done.' : 'The agent works on. You hear of it when it needs you.'}</div>`;
+  return `<div class="qs">${Q.map(q => questionCard(q, id)).join('')}</div>${t.itself ? `<p class="fold" style="margin-top:16px">The agent decided ${plural(t.itself, 'thing', 'things')} itself. You can still change ${t.itself === 1 ? 'it' : 'them'}.</p>` : ''}
+${ch.length ? `<div class="snd"><span data-ui="answered">${n} of ${ch.length} answered</span><button class="btn" data-ui="send-answers" data-do="send"${n ? '' : ' disabled'}>${n ? `Send ${plural(n, 'answer', 'answers')}` : 'Send answers'}</button></div>` : ''}`;
+}
+function threadPage(p) {
+  const t = thread(p.id);
+  if (!item(p.id) || !t || !t.chapters) return frame('Thread', '', `<div class="none" style="margin:0"><b>This thread is not there yet</b>The mock begins again with each reload. <a class="lnk" href="#board">Go to the board</a></div>`);
+  if (p.sub === 'handoff' && HANDOFF[p.n] && t.chapters.some(c => c.hand && c.hand.n == p.n)) return handoff(p, HANDOFF[p.n](S.bug));
+  if (p.sub === 'review' && S.bug.beat === 'ship') return review(p.id);
+  return frame(`<a href="#board">Board</a> / ${source(p.id)}`, '', `<div class="thr"><div>${head(p.id, t, p.sub === 'waits')}${p.sub === 'waits' ? waits(p.id, t) : inOrder(p.id, t)}</div>${rail(p.id, t)}</div>`);
+}
+function handoff(p, h) {
+  const g = (id, title, L) => `<section class="g" data-ui="handoff-group" data-id="${id}"><h2>${title}</h2>${L.map(([k, v]) => `<div data-ui="handoff-field" data-id="${k.toLowerCase().replace(/ /g, '-')}"><span>${k}</span><p>${v === null ? '<span class="no">Nothing</span>' : esc(v)}</p></div>`).join('')}</section>`;
+  return frame(`<a href="#board">Board</a> / <a href="#thread/${p.id}">${source(p.id)}</a> / Handoff`, '', `<div class="ho" data-ui="handoff"><div><a class="lnk" href="#thread/${p.id}">Back to the thread</a><h1 style="margin-top:8px">The handoff from ${h.from} to ${h.to}</h1><p class="sub">${esc(item(p.id).title)}</p></div>
+<div class="tb">${g('loom', 'Loom fills in', h.loom)}${g('every', 'The agent fills in, in every workflow', h.every)}${g('workflow', `The agent fills in, because ${S.bug.workflow} asks`, h.workflow)}</div>
+<div class="talk" data-ui="handoff-talk">${h.talk.map(([w, x]) => `<div><span>${w}</span><p>${esc(x)}</p></div>`).join('')}</div></div>`);
+}
+function review(id) {
+  const c = S.comment.trim();
+  return `<div class="rv" data-ui="review"><div class="rt"><b>${esc(item(id).title)}</b><span>pull request 118 in web</span><a href="#thread/${id}/waits">Back to the thread</a></div><div class="rb"><div class="rd"><article><div><h1>What changed</h1><p class="sub">Shown: 3 of 5 files. The other two are tests.</p></div>
+${REVIEW(S.bug).map(([h, f, d], n) => `<section class="sec"><h2><i>${n + 1}</i>${esc(h)}</h2><p class="from"><code>${f}</code></p><pre class="hunk">${d.split('\n').map(l => `<span class="${l[0] === '+' ? 'a' : l[0] === '-' ? 'd' : ''}">${esc(l)}</span>`).join('')}</pre></section>`).join('')}
+${S.bug.feedback ? `<section class="sec"><h2><i>4</i>Your comment is taken in.</h2><p class="from">You wrote: ${esc(S.bug.feedback)}</p></section>` : ''}<p class="sub">All 64 tests pass. 3 of them are new.</p></article></div>
+<aside class="rs"><h2>Your comment</h2><textarea data-ui="review-comment-text" data-bind="comment" aria-label="Your comment" placeholder="Leave it empty when all is right">${esc(S.comment)}</textarea><small>Nothing reaches the thread until you press.</small>
+<div class="v">${c ? `<button class="btn fb" data-ui="review-send" data-do="feedback">Send feedback</button><button class="btn sec2" data-ui="review-approve-with" data-do="approve">Approve with feedback</button>` : `<button class="btn ok" data-ui="review-approve" data-do="approve">Approve</button>`}</div></aside></div></div>`;
+}
+
+/* ---------- the bar of the mock ---------- */
+function moment() {
+  const b = S.bug;
+  if (!b) return [false, 'Drag "Two tenants can book the same hour" to In progress.'];
+  const t = bug(b);
+  if (b.merged) return [false, 'The bug is out. Its card stands in Done.'];
+  if (t.questions.some(q => q.stops)) return [false, { fix: 'The agent stands still. Open the thread, and answer what waits for you.', ship: b.approved ? 'One press is left: Merge, under "Waits for you".' : 'The change waits for your review.' }[b.beat]];
+  if (b.beat === 'fix' && !b.ans.old) return [false, 'The agent works again. One question is left, and it is needed before Ship.'];
+  return [true, 'The agent works. Let time pass, and see what it brings.'];
+}
+function bar() {
+  const [can, hint] = moment();
+  return `<div class="mockbar" role="region" aria-label="Mock only"><b>Mock only</b><span class="hint">${esc(hint)}</span><button data-ui="next-moment" data-do="moment"${can ? '' : ' disabled'}>Let time pass</button><button class="again" data-do="again">Begin again</button></div>`;
+}
+
+/* ---------- drawing and pressing ---------- */
+function render(focus) {
+  const p = place(), y = document.querySelector('.cols') ? document.querySelector('.cols').scrollLeft : 0;
+  document.getElementById('app').innerHTML = bar() + (p.page === 'thread' ? threadPage(p) : board());
+  const c = document.querySelector('.cols'); if (c) c.scrollLeft = y;
+  if (focus) { const e = document.querySelector(focus); if (e) e.focus(); }
+}
+const sync = () => { const i = item('web-42'); if (S.bug) i.col = S.bug.merged ? 'done' : S.bug.beat === 'ship' ? 'in-review' : 'in-progress'; };
+const DO = {
+  panel(id) { S.panel = id; render('[data-ui=panel-close]'); },
+  'panel-close'() { S.panel = null; render(); },
+  'ask-start'(id) { S.panel = null; S.start = { id, text: '', files: [], workflow: item(id).type === 'bug' ? 'bugfix' : 'towpath' }; S.menu = false; render('[data-ui=start-text]'); },
+  'start-cancel'() { S.start = null; S.menu = false; render(); },
+  menu() { S.menu = !S.menu; render(S.menu ? '[data-ui=start-add-item]' : '[data-ui=start-add]'); },
+  attach(f) { S.start.files.push(f); S.menu = false; render('[data-ui=start-text]'); },
+  detach(n) { S.start.files.splice(+n, 1); render('[data-ui=start-text]'); },
+  start() {
+    const s = S.start; S.start = null; S.menu = false;
+    const i = item(s.id); S.items = [i, ...S.items.filter(x => x !== i)]; i.col = 'in-progress';
+    if (s.id === 'web-42') S.bug = { beat: 'reproduce', text: s.text.trim(), files: s.files, workflow: s.workflow, ans: {} };
+    else FIXED[s.id] = { status: { phase: WORKFLOWS[s.workflow][0], level: 'working' } };
+    render(`[data-ui=card][data-id=${s.id}]`);
+  },
+  chapter(k, on) { S.open[k] = on === '1'; render(`[data-do^="chapter:${k}:"]`); },
+  pick(q, n) { S.picks[q] = n === 'own' ? 'own' : S.picks[q] === +n ? undefined : +n; render(n === 'own' ? '.own' : `[data-do="pick:${q}:${n}"]`); },
+  place(q) { S.jump = q; },
+  send() { for (const q of bug(S.bug).questions) if (q.choices && picked(q)) S.bug.ans[q.id] = { text: picked(q), as: S.picks[q.id] === 'own' ? `"${q.title}" ${picked(q)}` : q.choices[S.picks[q.id]][2] }; S.picks = {}; render('[data-ui=tab-waits]'); },
+  say() { const x = S.draft.trim(); if (!x) return; (S.bug.said = S.bug.said || []).push({ in: S.bug.beat === 'feedback' ? 'fix' : S.bug.beat, text: x }); S.draft = ''; render('[data-ui=thread-text]'); },
+  approve() { S.bug.approved = true; S.comment = ''; go('thread/web-42/waits'); },
+  feedback() { S.bug.feedback = S.comment.trim(); S.bug.beat = 'feedback'; S.comment = ''; sync(); go('thread/web-42'); },
+  merge() { S.bug.merged = true; S.bug.beat = 'done'; sync(); render(); },
+  moment() { const b = S.bug; b.beat = b.beat === 'reproduce' ? 'fix' : 'ship'; sync(); render(); },
+  again() { location.hash = 'board'; location.reload(); },
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-do]'); if (!el || el.disabled) return;
+  const [a, ...r] = el.dataset.do.split(':'); DO[a](...r);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && S.menu) return DO.menu();
+  if (e.key === 'Escape' && S.start) return DO['start-cancel']();
+  if (e.key === 'Escape' && S.panel) return DO['panel-close']();
+  if (e.key === 'Enter' && e.target.matches('.card')) return e.target.click();
+  if (e.key === 'Enter' && e.target.matches('[data-ui=thread-text]')) return DO.say();
+});
+document.addEventListener('input', e => {
+  const [b, q] = (e.target.dataset.bind || '').split(':'), v = e.target.value;
+  if (b === 'start') S.start.text = v;
+  if (b === 'draft') S.draft = v;
+  if (b === 'workflow') { S.start.workflow = v; render('[data-ui=start-workflow]'); }
+  if (b === 'own' || b === 'comment') {
+    const was = b === 'own' ? !!(S.own[q] || '').trim() : !!S.comment.trim();
+    if (b === 'own') S.own[q] = v; else S.comment = v;
+    if (was !== !!v.trim()) { const at = e.target.selectionStart; render(b === 'own' ? '.own' : '[data-bind=comment]'); document.activeElement.setSelectionRange(at, at); }
+  }
+});
+/* Dragging a card, and dropping a picture into the start box. */
+const over = el => { document.querySelectorAll('.over').forEach(x => x.classList.remove('over')); if (el) el.classList.add('over'); };
+document.addEventListener('dragstart', e => { const c = e.target.closest && e.target.closest('.card'); if (!c) return; S.drag = c.dataset.id; e.dataTransfer.setData('text/plain', S.drag); e.dataTransfer.effectAllowed = 'move'; setTimeout(() => c.classList.add('drag')); });
+document.addEventListener('dragover', e => { const c = S.drag && e.target.closest('.colm'); if (c || e.target.closest('[data-drop=start]')) e.preventDefault(); over(c); });
+document.addEventListener('dragend', () => { S.drag = null; over(); document.querySelectorAll('.drag').forEach(x => x.classList.remove('drag')); });
+document.addEventListener('drop', e => {
+  if (S.start && e.target.closest('[data-drop=start]')) { e.preventDefault(); for (const f of e.dataTransfer.files) S.start.files.push(f.name); return render('[data-ui=start-text]'); }
+  const c = e.target.closest('.colm'); if (!c || !S.drag) return; e.preventDefault();
+  const id = S.drag; S.drag = null; if (c.dataset.id === 'in-progress') return DO['ask-start'](id);
+  if (c.dataset.id === 'in-review') return render();
+  const i = item(id); S.items = [...S.items.filter(x => x !== i), i]; i.col = c.dataset.id; render();
+});
+window.addEventListener('hashchange', () => {
+  S.panel = null; S.start = null; render(); window.scrollTo(0, 0);
+  if (S.jump) { const e = document.getElementById('asked-' + S.jump); S.jump = null; if (e) e.scrollIntoView({ block: 'center' }); }
+});
+render();
+</script>
+</body>
+</html>
