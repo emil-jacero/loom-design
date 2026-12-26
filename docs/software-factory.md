@@ -106,7 +106,7 @@ A thread has two views: by time, and "Waits for you", a tab with a number.
 | Level | What it means | How it looks |
 | --- | --- | --- |
 | Working | The agent works. What it does, such as testing, stands only in the panel. | Light teal |
-| Need you, Need an agent, Need something outside | It goes on for now, but not to the end: a later piece needs what the status names | An outline |
+| Need you, Need an agent, Need something outside | It goes on for now, and waits for what the status names | An outline |
 | Blocked | It stands still: by the person, by an agent, by something outside, or by an error | Filled |
 | Paused | The person stopped it, and can let it go on | Beige |
 
@@ -150,7 +150,7 @@ A thread asks for three things: an answer, a review, or a merge. All of them sta
 
 - **The number is the number of open things.** It falls with each answer that is sent.
 - **The Inbox gathers it from all Projects, and is laid out like an inbox.** The threads stand on the left. A click opens one on the right, with what happened in it and the decisions that it needs. The picture below still shows an earlier form, with everything in one list.
-- **Both also work on a phone.**
+- **"Waits for you" and the Inbox also work on a phone.** How the two panes look there is open.
 - **A question says what it stops:** the whole thread, a later piece of the work, or nothing yet. This decides whether the thread says "Blocked by you" or "Need you".
 - **Home gathers it for one Project.** What needs the person comes first and stands out. What runs, what changed since the last visit and what comes next stand below it. The mock still gives all four the same weight.
 - **Nothing goes out without a yes.** The person presses each merge. This is the default, and the person can loosen it. So it is not one of the rules under "Never".
