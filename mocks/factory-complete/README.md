@@ -66,4 +66,4 @@ Every part of a screen that a description needs has a name in the attribute `dat
 - A screen for artifacts. Documents show in their thread.
 - The moment when the person approves a plan. The threads that are past it say so, and the plan opens from the thread.
 - How a draft becomes an issue on GitHub.
-- A phone, except for the Inbox and "Waits for you", with the review that opens from there.
+- A phone, except for the Inbox and "Waits for you", with the review that opens from there. The documents of a thread cannot be opened on it.

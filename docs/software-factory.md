@@ -511,6 +511,8 @@ The [research list](../research/topics.md) holds these and more. The rest hangs 
 - **Secrets:** how they are stored, how an agent uses one that it never sees, and in whose name Loom writes on GitHub.
 - **What a fresh agent at every phase costs,** how much it reads when it begins, and whether the handoff carries enough. If it does not, a fresh agent takes over only when it must, and the handoff stays.
 - **A question that is open in two places,** such as the computer and the phone: what the second one shows when the first one has answered.
+- **What a person sets for themselves,** outside the Projects. When a review goes out is the first such setting.
+- **How much works on a phone.** The Inbox and "Waits for you" do. Reading a plan there and approving it is not designed.
 - **What the wait costs** when an agent begins its next step only after the last one is saved.
 - **The tests of the Software Factory itself,** with agents that try each part of a screen against its written description.
 - **How the context of a question is made,** and how much of it is enough.
