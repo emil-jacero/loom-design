@@ -219,6 +219,9 @@ button.ln{width:100%}.ln.work:hover{color:var(--ink)}.did{margin-top:-12px;paddi
 .rows li{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 0;border-top:1px solid var(--hair)}.rows li:first-child{border-top:0}.rows b{font-weight:600}.tagx{font-size:12px;line-height:20px;padding:0 8px;border-radius:5px;background:var(--teal-tint);color:var(--teal-ink)}.tagx.g{background:var(--ground);color:var(--muted)}.mt{display:grid;grid-template-columns:160px 40px;gap:12px;align-items:center;text-align:right;font-variant-numeric:tabular-nums}.lnk0{color:var(--teal);font-size:13px}.st .inl{display:flex;align-items:center;gap:8px;font-size:14px}.st .inl input{width:72px}
 .ibx{max-width:712px}.ith{margin-bottom:28px}.ith header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px;padding:0 16px}.ith header small{display:block;color:var(--dim);font-size:12.5px;line-height:16px}.ith header a{font-size:16px;line-height:24px;font-weight:650}.ith header a:hover{text-decoration:underline}.ibx .hd{padding:0 16px}.ibx .q,.ibx .qs,.ibx .snd,.ibx .none{margin-left:0;margin-right:0}
 .hb[data-id=still]{grid-column:1/-1}.stl{margin-top:28px}.fold{margin-top:16px}.fold button:first-child{color:var(--muted);line-height:20px}.fold button:first-child:hover{color:var(--ink)}.fold .gut{left:-16px}.fold ul{margin-top:8px;display:grid;gap:4px}.fold li{display:flex;justify-content:space-between;gap:16px;color:var(--ink);line-height:24px}.fold li .lnk{flex:none}.ibx .fold{margin-left:16px;margin-right:16px}
+.row .vd{align-items:center;gap:8px 16px;flex-wrap:wrap;justify-content:flex-end}.vd b{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:1.5px solid var(--teal);border-radius:8px;background:var(--teal-tint);color:var(--teal-ink);font-weight:600}
+@media (max-width:820px){.row .vd.sd{margin-left:0;justify-content:flex-start}}.ibx .stl{padding-left:15px;padding-right:15px}
+.menu.pop[data-ui=you-menu]{width:280px}.menu[data-ui=you-menu] small{padding:8px 12px 4px;font-size:12px;font-weight:600;color:var(--dim)}.menu[data-ui=you-menu] p{padding:0 12px 8px 38px;font-size:12.5px;line-height:18px;color:var(--muted)}
 .op1:hover{border-color:var(--ink)}.doc{margin:0;padding:16px;max-height:56vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;font:14px/22px inherit;font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.doc.cd{font:12.5px/20px var(--mono)}.doc.pc{display:flex;align-items:center;gap:12px;color:var(--muted)}
 button.ni{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;border-radius:8px;color:var(--muted);font-size:13px}button.ni:hover{background:#fff;color:var(--ink)}input.ni{height:36px;width:100%;padding:0 11px;border:1px solid var(--teal);border-radius:8px;background:#fff;outline:0;font-size:13.5px}
 .pick.sm{height:28px;padding:0 8px;margin:-4px 0;background:#fff;color:var(--ink)}.rows li .sv{justify-content:flex-end}.rows .sv input,.st .sv input{flex:1 1 120px;min-width:0}.rows .sv,.st .sv{min-width:0;flex-wrap:wrap}.goes{display:flex;align-items:center;gap:6px}.goes svg{flex:none}.doc.cd{tab-size:2}
@@ -472,7 +475,7 @@ const S = {
   project: 'laundry', projects: projects(), items: items(), threads: threads(), bug: null, rem: { bad: null, beat: 0, acc: 'a', t: 822, log: [] },
   ans: {}, over: { 'shop-15': 'paused' }, pop: null, start: null, menu: false, panel: null, open: {}, picks: {}, own: {}, comment: '', drag: null, sure: null,
   quick: null, saving: null, np: null, file: null, texts: {}, yours: {}, made: 0,
-  acc: { a: { used: 62, reset: 900 }, b: { used: 31, reset: 1050 } }, drafts: {}, doc: null, adding: null, secret: null, kept: null, fresh: null,
+  acc: { a: { used: 62, reset: 900 }, b: { used: 31, reset: 1050 } }, drafts: {}, verdict: null, atOnce: false, back: '', doc: null, adding: null, secret: null, kept: null, fresh: null,
 };
 /* The account that Loom suggests: the one with the most left. */
 const best = p => [...P(p).accounts].sort((x, y) => S.acc[x].used - S.acc[y].used)[0];
@@ -616,7 +619,7 @@ function frame(crumb, o, body) {
   const p = P();
   const side = o.all ? `<div class="lbl"><b>All Projects</b>${plural(S.projects.length, 'Project', 'Projects')}</div>${S.projects.map(x => `<a href="#home" data-do="to-project:${x.id}"><span class="sqr">${esc(x.name[0])}</span><span class="grow">${esc(x.name)}</span>${count(x.id)}</a>`).join('')}<a href="#new/1" data-do="new-blank" class="${o.id === 'new' ? 'on' : ''}"><span class="sqr e">${ic('plus', 12, 1.6)}</span>New Project</a>`
     : `<div class="lbl"><b>${esc(p.name)}</b>${p.repos.length ? plural(p.repos.length, 'repo', 'repos') : 'no repos yet'}</div>${NAV.filter(n => n[0] !== 'charts' || p.charts).map(([h, n, i]) => `<a href="#${h}" data-ui="nav" data-id="${h}" class="${o.on === h ? 'on' : ''}">${ic(i, 16, 1.2)}${n}</a>`).join('')}<hr><button data-ui="quick-open" data-do="quick">${ic('ask', 16, 1.2)}Ask a question</button>`;
-  return `<header class="top"><a class="logo" href="#home"><i>L</i><span class="t">Loom</span></a><span class="sep">/</span><span class="pop"><button class="psw" data-ui="project-switch" data-do="pop:project" aria-expanded="${S.pop === 'project'}"><b data-ui="project-name">${o.all ? 'All Projects' : esc(p.name)}</b>${ic('down', 10, 1.6)}</button>${S.pop === 'project' ? projectMenu(o.all) : ''}</span><span class="sep crumb2">/</span><span class="crumb2">${crumb}</span><span class="r">${inboxLink(o.id === 'inbox')}<span class="av" aria-label="You">Y</span></span></header>
+  return `<header class="top"><a class="logo" href="#home"><i>L</i><span class="t">Loom</span></a><span class="sep">/</span><span class="pop"><button class="psw" data-ui="project-switch" data-do="pop:project" aria-expanded="${S.pop === 'project'}"><b data-ui="project-name">${o.all ? 'All Projects' : esc(p.name)}</b>${ic('down', 10, 1.6)}</button>${S.pop === 'project' ? projectMenu(o.all) : ''}</span><span class="sep crumb2">/</span><span class="crumb2">${crumb}</span><span class="r">${inboxLink(o.id === 'inbox')}<span class="pop"><button class="av" data-ui="you-open" data-do="pop:you" aria-label="You" aria-expanded="${S.pop === 'you'}">Y</button>${S.pop === 'you' ? `<span class="menu pop rt" data-ui="you-menu"><small>For you, in every Project</small><button role="menuitemcheckbox" aria-checked="${S.atOnce}" data-ui="review-at-once" data-do="at-once"><span class="ck">${S.atOnce ? ic('ok', 12, 1.8) : ''}</span><span class="grow">A review goes out at once</span></button><p>${S.atOnce ? 'It reaches the agent when you press Approve or Send feedback.' : 'Now it goes out with your other answers.'}</p></span>` : ''}</span></span></header>
 <div class="shell"><nav class="side" aria-label="${o.all ? 'Projects' : 'Project'}">${side}</nav><main class="pg${o.bare ? ' bare' : ''}" data-ui="screen" data-id="${o.id}">${body}</main></div>${S.quick ? quick() : ''}${S.doc ? docBox() : ''}`;
 }
 const missing = (id, title, text, crumb = 'Not there', to = ['board', 'Go to the board']) => frame(crumb, { id }, `<div class="none" style="margin:0"><b>${title}</b>${text} <a class="lnk" href="#${to[0]}">${to[1]}</a></div>`);
@@ -767,7 +770,7 @@ ${['done', 'dropped', 'paused'].includes(t.status.level) ? '' : `<div class="wri
 }
 function questionCard(q, id) {
   const key = id + '/' + q.id, pick = S.picks[key], pr = file('pull request 118');
-  const body = q.kind === 'review' ? `<div class="row">${pr}<a class="btn" href="#thread/${id}/review" style="margin-left:auto">Open the review</a></div>`
+  const body = q.kind === 'review' ? `<div class="row">${pr}<span class="end vd${picked(q, id) ? ' sd' : ''}">${picked(q, id) ? `<b data-ui="review-said">${ic('ok', 14, 1.6)}${picked(q, id)}</b><a class="lnk" href="#thread/${id}/review">Open the review again</a>` : `<a class="btn" href="#thread/${id}/review">Open the review</a>`}</span></div>`
     : q.kind === 'merge' ? `<div class="row"><button class="btn nd" data-ui="merge-press" data-do="merge">Merge</button></div>`
       : `<div class="op">${q.choices.map(([a, b], n) => `<button data-ui="choice" data-do="pick:${key}:${n}" aria-pressed="${pick === n}"><span>${esc(a)}</span>${pick === n ? ic('ok') : ''}<small>${esc(b)}</small>${n === 0 ? '<em>The agent recommends this</em>' : ''}</button>`).join('')}</div>${pick === 'own' ? `<textarea class="own" data-bind="own:${key}" aria-label="Your own words" placeholder="Your own words">${esc(S.own[key] || '')}</textarea>` : ''}`;
   return `<article class="q" data-ui="question" data-id="${q.id}" data-stops="${q.stops ? 'yes' : 'no'}"><div class="h"><span class="pl${q.stops ? ' f' : ''}">${q.pill}</span><time>${ago(q.since)}</time></div><div><h3>${esc(q.title)}</h3><p class="ctx">${esc(q.ctx)}</p></div>${body}
@@ -779,9 +782,11 @@ function itself(id, t) {
   return `<div class="fold"><button data-ui="itself" data-id="${id}" data-do="itself:${id}" aria-expanded="${!!open}"><span class="gut">${ic(open ? 'down' : 'right')}</span>The agent decided ${plural(L.length, 'thing', 'things')} itself. You can still change ${L.length === 1 ? 'it' : 'them'}.</button>${open ? `<ul>${L.map((x, n) => `<li data-ui="itself-entry"><span>${esc(x)}</span><button class="lnk" data-ui="itself-change" data-do="change:${id}:${n}">Change it</button></li>`).join('')}</ul>` : ''}</div>`;
 }
 const ago = x => x === 'now' ? 'just now' : 'since ' + x;
-const picked = (q, id) => { const p = S.picks[id + '/' + q.id]; return p === 'own' ? (S.own[id + '/' + q.id] || '').trim() : p === undefined ? '' : q.choices[p][0]; };
+/* A review is an answer like the others, and goes out with them. The person can let it go out at once. */
+const counts = q => q.choices || (q.kind === 'review' && (!S.atOnce || S.verdict));
+const picked = (q, id) => { if (q.kind === 'review') return !S.verdict ? '' : S.verdict === 'back' ? 'You gave feedback' : S.comment.trim() ? 'You approved it, with feedback' : 'You approved it'; const p = S.picks[id + '/' + q.id]; return p === 'own' ? (S.own[id + '/' + q.id] || '').trim() : p === undefined ? '' : q.choices[p][0]; };
 function waits(id, t) {
-  const Q = [...t.questions].sort((a, b) => b.stops - a.stops), ch = Q.filter(q => q.choices), n = ch.filter(q => picked(q, id)).length;
+  const Q = [...t.questions].sort((a, b) => b.stops - a.stops), ch = Q.filter(counts), n = ch.filter(q => picked(q, id)).length;
   if (!Q.length) return `<div class="none"><b>Nothing waits for you</b>${{ done: 'This thread is done.', dropped: 'You dropped this thread.', paused: t.away ? `This thread is paused. ${plural(t.away, 'question comes', 'questions come')} back when it goes on.` : 'This thread is paused.', blocked: `Nothing is asked of you here. ${esc(t.step)}.` }[t.status.level] || 'The agent works on. You hear of it when it needs you.'}</div>${itself(id, t)}`;
   return `<div class="qs">${Q.map(q => questionCard(q, id)).join('')}</div>${itself(id, t)}
 ${ch.length ? `<div class="snd"><span data-ui="answered">${n} of ${ch.length} answered</span><button class="btn" data-ui="send-answers" data-do="send:${id}"${n ? '' : ' disabled'}>${n ? `Send ${plural(n, 'answer', 'answers')}` : 'Send answers'}</button></div>` : ''}`;
@@ -801,11 +806,11 @@ function handoff(p, h, t) {
 }
 function review(id) {
   const c = S.comment.trim();
-  return `<div data-ui="screen" data-id="review"><div class="rv" data-ui="review"><div class="rt"><b>${esc(item(id).title)}</b><span>pull request 118 in web</span><a href="#thread/${id}/waits">Back to the thread</a></div><div class="rb"><div class="rd"><article><div><h1>What changed</h1><p class="sub">Shown: 3 of 5 files. The other two are tests.</p></div>
+  return `<div data-ui="screen" data-id="review"><div class="rv" data-ui="review"><div class="rt"><b>${esc(item(id).title)}</b><span>pull request 118 in web</span><a href="#${S.back}">${S.back === 'inbox' ? 'Back to the Inbox' : 'Back to the thread'}</a></div><div class="rb"><div class="rd"><article><div><h1>What changed</h1><p class="sub">Shown: 3 of 5 files. The other two are tests.</p></div>
 ${REVIEW(S.bug).map(([h, f, d], n) => `<section class="sec"><h2><i>${n + 1}</i>${esc(h)}</h2><p class="from"><code>${f}</code></p><pre class="hunk">${d.split('\n').map(l => `<span class="${l[0] === '+' ? 'a' : l[0] === '-' ? 'd' : ''}">${esc(l)}</span>`).join('')}</pre></section>`).join('')}
 ${S.bug.rounds.length ? `<section class="sec"><h2><i>4</i>Your ${S.bug.rounds.length === 1 ? 'comment is' : 'comments are'} taken in.</h2>${S.bug.rounds.map(x => `<p class="from">You wrote: ${esc(x)}</p>`).join('')}</section>` : ''}<p class="sub">All 64 tests pass. 3 of them are new.</p></article></div>
-<aside class="rs"><h2>Your comment</h2><textarea data-ui="review-comment-text" data-bind="comment" aria-label="Your comment" placeholder="Leave it empty when all is right">${esc(S.comment)}</textarea><small>Nothing reaches the thread until you press.</small>
-<div class="v">${c ? `<button class="btn fb" data-ui="review-send" data-do="feedback">Send feedback</button><button class="btn sec2" data-ui="review-approve-with" data-do="approve">Approve with feedback</button>` : `<button class="btn ok" data-ui="review-approve" data-do="approve">Approve</button>`}</div></aside></div></div></div>`;
+<aside class="rs"><h2>Your comment</h2><textarea data-ui="review-comment-text" data-bind="comment" aria-label="Your comment" placeholder="Leave it empty when all is right">${esc(S.comment)}</textarea><small>${S.verdict ? picked({ kind: 'review' }) + '. ' : ''}${S.atOnce && !S.verdict ? 'It reaches the agent when you press.' : 'It goes out when you send your answers.'}</small>
+<div class="v">${c ? `<button class="btn fb" data-ui="review-send" data-do="feedback">${S.atOnce ? 'Send feedback' : 'Give feedback'}</button><button class="btn sec2" data-ui="review-approve-with" data-do="approve">Approve with feedback</button>` : `<button class="btn ok" data-ui="review-approve" data-do="approve">Approve</button>`}</div></aside></div></div></div>`;
 }
 /* ---------- a document of a thread ---------- */
 const PIECES = { 'web-47': ['Ask for a swap, and accept one', 'A list of the open swaps', 'What the one who asked reads after a no'], 'api-19': ['One mail, one hour before', 'A booking that is moved or cancelled'], 'shop-12': ['The page of one bike', 'A mail with its address'], 'shop-9': ['Read both lists', 'Parts that stand in one list only', 'Parts that stand in both', 'Take the old lists away'], 'stock-7': ['The button', 'The order to the supplier'], 'shop-18': ['The label', 'Print it'] };
@@ -904,7 +909,7 @@ ${part('charts', 'Charts', 'How good the estimates were. A page of its own, in t
 
 /* ---------- the Inbox, for all Projects ---------- */
 function inbox() {
-  const L = waitingAll(), ids = [...new Set(L.map(x => x.id))], ch = L.filter(x => x.q.choices), n = ch.filter(x => picked(x.q, x.id)).length, still = S.projects.flatMap(p => stillIn(p.id));
+  const L = waitingAll(), ids = [...new Set(L.map(x => x.id))], ch = L.filter(x => counts(x.q)), n = ch.filter(x => picked(x.q, x.id)).length, still = S.projects.flatMap(p => stillIn(p.id));
   return frame('Inbox', { all: 1, id: 'inbox' }, `<div class="ibx"><div class="hd"><h1>Waits for you</h1><span>${L.length ? `${plural(L.length, 'thing', 'things')} in ${plural(new Set(ids.map(i => item(i).p)).size, 'Project', 'Projects')}` : ''}</span></div>
 ${L.length ? `${ids.map(id => { const i = item(id), T = L.filter(x => x.id === id), t = T[0].t; return `<section class="ith" data-ui="inbox-thread" data-id="${id}"><header><span><small>${esc(P(i.p).name)}</small><a href="#thread/${id}">${esc(i.title)}</a></span>${strip(t.status, 1)}</header><div class="qs">${T.map(x => questionCard(x.q, id)).join('')}</div>${itself(id, t)}</section>`; }).join('')}
 ${ch.length ? `<div class="snd"><span data-ui="answered">${n} of ${ch.length} answered</span><button class="btn" data-ui="send-answers" data-do="send:all"${n ? '' : ' disabled'}>${n ? `Send ${plural(n, 'answer', 'answers')}` : 'Send answers'}</button></div>` : ''}` : '<div class="none" data-ui="inbox-empty"><b>Nothing waits for you</b>In none of your Projects.</div>'}${still.length ? `<section class="hb stl" data-ui="inbox-still"><h2>Stands still, with nothing to answer</h2><ul>${still.map(([i, t]) => `<li><a data-ui="still-entry" data-id="${i.id}" href="#thread/${i.id}"><i style="background:var(--${t.status.by === 'error' ? 'bad' : 'grey'})"></i><span>${esc(i.title)} <span class="mut">${esc(t.step)}</span></span><small>${esc(P(i.p).name)}</small></a></li>`).join('')}</ul></section>` : ''}</div>`);
@@ -921,7 +926,7 @@ function moment() {
   if (!b) return [false, 'Drag "Two tenants can book the same hour" to In progress.'];
   if (S.over['web-42']) return [false, S.over['web-42'] === 'paused' ? 'You paused the bug. "Go on" stands in the same menu.' : 'You dropped the bug. Start it again from its card, in the backlog.'];
   if (b.merged) return [false, 'The bug is out. Its card stands in Done.'];
-  if (bug(b).questions.some(q => q.stops)) return [false, { fix: 'The agent stands still. Open the thread, and answer what waits for you.', ship: b.approved ? 'One press is left: Merge, under "Waits for you".' : 'The change waits for your review.' }[b.beat]];
+  if (bug(b).questions.some(q => q.stops)) return [false, { fix: 'The agent stands still. Open the thread, and answer what waits for you.', ship: b.approved ? 'One press is left: Merge, under "Waits for you".' : S.verdict ? 'Your review is not sent yet. Press "Send answers".' : 'The change waits for your review.' }[b.beat]];
   if (b.beat === 'fix' && !b.ans.old) return [false, 'The agent works again. One question is left, and it is needed before Ship.'];
   return [true, 'The agent works. Let time pass, and see what it brings.'];
 }
@@ -945,6 +950,12 @@ function render(focus) {
 }
 const sync = () => { const i = item('web-42'); if (S.bug) i.col = S.over['web-42'] === 'dropped' ? 'backlog' : S.bug.merged ? 'done' : S.bug.beat === 'ship' ? 'in-review' : 'in-progress'; };
 const words = (q, key) => S.picks[key] === 'own' ? `"${q.title}" ${S.own[key].trim()}` : q.choices[S.picks[key]][2];
+/* What the person said in the review reaches the agent. */
+function settle() {
+  const b = S.bug, x = S.comment.trim();
+  if (S.verdict === 'ok') { b.approved = true; b.note = x; } else { b.feedback = x; b.rounds.push(x); b.beat = 'feedback'; }
+  S.comment = ''; S.verdict = null; sync();
+}
 const DO = {
   pop(n) { S.pop = S.pop === n ? null : n; S.sure = null; S.newField = ''; render(); },
   project(id) { S.pop = null; if (location.hash === '#home' && id !== S.project) history.pushState(null, ''); S.project = id; S.panel = null; S.saving = null; go('home'); },
@@ -1003,7 +1014,7 @@ const DO = {
   start() {
     const s = S.start; if (!s || !s.workflow || !s.acc) return; S.start = null; S.menu = false;
     const i = item(s.id), again = !!thread(s.id); S.items = [i, ...S.items.filter(x => x !== i)]; i.col = 'in-progress'; delete S.over[s.id]; delete S.ans[s.id];
-    if (s.id === 'web-42') S.bug = null; if (s.id === 'api-19') S.rem.gone = true;
+    if (s.id === 'web-42') { S.bug = null; S.verdict = null; S.comment = ''; } if (s.id === 'api-19') S.rem.gone = true;
     /* The mock tells the way of the bug with the workflow bugfix. With another one it begins like every other item. */
     if (s.id === 'web-42' && s.workflow === 'bugfix') S.bug = { beat: 'reproduce', text: s.text.trim(), files: s.files, workflow: s.workflow, acc: s.acc, ans: {}, rounds: [], again };
     else S.threads[s.id] = Object.assign(began(s.workflow, s.text.trim(), s.files, i.p, s.acc), { again });
@@ -1015,6 +1026,7 @@ const DO = {
   place(q) { S.jump = q; },
   send(which) {
     for (const { q, id } of which === 'all' ? waitingAll() : waitingAll().filter(x => x.id === which)) {
+      if (q.kind === 'review') { if (S.verdict) settle(); continue; }
       const text = q.choices && picked(q, id), key = id + '/' + q.id; if (!text) continue;
       if (id === 'web-42' && S.bug) S.bug.ans[q.id] = { text, as: words(q, key) }; else if (id === 'api-19' && !S.rem.gone) answerReminder(q.id, text, S.picks[key]); else (S.ans[id] = S.ans[id] || {})[q.id] = { text };
       if (q.id === 'lost' && S.picks[key] === 1) { S.over[id] = 'dropped'; item(id).col = 'backlog'; }
@@ -1030,8 +1042,9 @@ const DO = {
   change(id, n) { S.drafts[id] = `Please change this: ${thread(id).itself[+n]}. `; go('thread/' + id); const e = document.querySelector('[data-ui=thread-text]'); if (e) { e.focus(); e.setSelectionRange(e.value.length, e.value.length); } },
   doc(id, name) { S.doc = { id, name }; render('[data-ui=doc-close]'); },
   'doc-close'() { S.doc = null; render(); },
-  approve() { S.bug.approved = true; S.bug.note = S.comment.trim(); S.comment = ''; go('thread/web-42/waits'); },
-  feedback() { S.bug.feedback = S.comment.trim(); S.bug.rounds.push(S.bug.feedback); S.bug.beat = 'feedback'; S.comment = ''; sync(); go('thread/web-42'); },
+  approve() { S.verdict = 'ok'; if (S.atOnce) settle(); go(S.back); },
+  feedback() { S.verdict = 'back'; if (S.atOnce) settle(); go(S.back); },
+  'at-once'() { S.atOnce = !S.atOnce; render('[data-ui=review-at-once]'); },
   merge() { S.bug.merged = true; S.bug.beat = 'done'; sync(); render(); },
   moment() { if (mover() === 'rem') moveReminder(); else { const b = S.bug; b.beat = b.beat === 'reproduce' ? 'fix' : 'ship'; sync(); } render(); },
   again() { location.hash = 'board'; location.reload(); },
@@ -1078,9 +1091,9 @@ document.addEventListener('input', e => {
   if (b === 'limit' && v >= 50 && v <= 99) P().limitAsk = +v;
   if (b === 'code') { const first = !S.yours[q], rows = v.split('\n').length; S.texts[q] = v; S.yours[q] = true; S.committed = null; if (first || rows !== +el.getAttribute('rows')) redraw(el, sel); }
   if (b === 'own' || b === 'comment') {
-    const was = b === 'own' ? !!(S.own[q] || '').trim() : !!S.comment.trim();
-    if (b === 'own') S.own[q] = v; else S.comment = v;
-    if (was !== !!v.trim()) redraw(el, sel);
+    const was = b === 'own' ? !!(S.own[q] || '').trim() : !!S.comment.trim(), said = b === 'comment' && S.verdict;
+    if (b === 'own') S.own[q] = v; else { S.comment = v; S.verdict = null; }
+    if (said || was !== !!v.trim()) redraw(el, sel);
   }
 });
 /* Dragging a card, and dropping a picture into the start box. */
@@ -1098,6 +1111,7 @@ document.addEventListener('drop', e => {
 /* The history keeps the Project of each page, because the address does not name it. */
 const keep = () => history.replaceState({ project: S.project }, '');
 function arrive() {
+  if (/\/review$/.test(location.hash) && !/\/review$/.test(S.at)) S.back = S.at === '#inbox' ? 'inbox' : location.hash.slice(1).replace(/review$/, 'waits');
   S.adding = S.secret = S.kept = S.fresh = S.doc = null; S.at = location.hash; S.panel = S.then || null; S.then = null; S.start = null; S.quick = null; S.pop = null; S.saving = null; render(); window.scrollTo(0, 0);
   if (S.jump) { const e = document.getElementById('asked-' + S.jump); S.jump = null; if (e) e.scrollIntoView({ block: 'center' }); }
   keep();

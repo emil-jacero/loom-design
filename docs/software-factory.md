@@ -61,7 +61,7 @@ A Project holds everything that its agents may work on and use: repos, documents
 - **Agents may change every repo of the Project,** each on a branch of its own. A repo of somebody else can be added to read. It is never changed, and it does not show on the board.
 - **A new Project takes five steps:** name and description, repos, Claude accounts, workflows, secrets. Only the name is needed, and the rest can come later.
 - **Every repo is on GitHub at first.** Loom makes a new private one after it has asked.
-- **The settings** hold the same five parts, and the limits of the agents: what they may do, and what they ask before they do it. An agent cannot change them. The rules that the person wants everywhere stand outside the Projects and hold in all of them.
+- **The settings** hold the same five parts, and the limits of the agents: what they may do, and what they ask before they do it. An agent cannot change them. The rules that the person wants everywhere stand outside the Projects and hold in all of them. So does what they set for themselves, such as when a review goes out.
 - **An archived Project** stops its agents and stays readable. It changes nothing on GitHub.
 
 ## Items and the board
@@ -164,7 +164,7 @@ A question is one of three types: one choice, several choices, or free words.
 - **A person who still does not understand asks back.** The answer is added above the question.
 - **The answer that the agent recommends is marked,** when it recommends one.
 - **A choice can carry what speaks for and against it.** That stays folded until the person opens it.
-- **Answers are sent together.** The person picks first and then sends. The answers of one thread reach the agent in one batch.
+- **Answers are sent together.** The person picks first and then sends. The answers of one thread reach the agent in one batch, and until then each of them can be changed.
 
 The picture shows the way of one question.
 
@@ -191,7 +191,8 @@ A guided review is a page that an agent builds. It shows what matters most, and 
 
 ![A guided review, with the change beside its explanation](../mocks/factory-complete/pictures/review.png)
 
-- **The buttons follow the feedback.** With no feedback, a review shows only "Approve". With feedback, it shows "Send feedback" and "Approve with feedback". The second one approves the change as it is, and Loom keeps the feedback for later work.
+- **A review is an answer too, and goes out with the others.** "Approve" or "Give feedback" marks it, and it can be changed until the person sends. A person who wants the agent to go on at once can turn this around for all their reviews. Then the press in the review sends it. A merge is no part of this: it always has a press of its own.
+- **The buttons follow the feedback.** With no feedback, a review shows only "Approve". With feedback, it shows "Give feedback" and "Approve with feedback". The second one approves the change as it is, and Loom keeps the feedback for later work.
 - **A person can change how their reviews look and work,** by asking for it.
 - **It has a review framework of its own.** It is not built with the Pane framework. What the Pane framework teaches will help its design.
 - **A review can be built for a profile,** such as the owner of an API, or security. This matters most when several people take part.

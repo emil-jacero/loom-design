@@ -14,7 +14,8 @@ The two Projects, their repos and all numbers are invented. The page keeps every
 | Press "Open the handoff" | A fresh agent takes over at each phase. The page shows what it was given, and what it asked the agent before it. |
 | Open "Waits for you" | All open questions in one place. The one that stops the work comes first. |
 | Pick an answer and send it | The status changes from blocked to soft-blocked, and then to working. |
-| Press "Let time pass" and open the review | With no comment there is "Approve". With a comment there are "Send feedback", which sends the thread back to its phase Fix, and "Approve with feedback", which keeps the comment for later. |
+| Press "Let time pass" and open the review | With no comment there is "Approve". With a comment there are "Give feedback", which sends the thread back to its phase Fix, and "Approve with feedback", which keeps the comment for later. |
+| Press one of them, then "Send 1 answer" | A review is an answer like the others, and goes out with them. Until then it can be changed. |
 | Press "Merge" | The person presses it, and the card moves to Done. The last handoff goes to the Project: what to remember, and the way back. |
 
 With another workflow than "bugfix", the thread begins and shows the phases of that workflow, but the mock does not tell its story further.
@@ -36,6 +37,7 @@ With another workflow than "bugfix", the thread begins and shows the phases of t
 | Settings | The five parts of a Project, which can also be filled later, and the limits of the agents. Five rules have no switch. |
 | Name of the Project, at the top | The other Project, and "New Project" with its five steps. Only the name is needed. |
 | Inbox | Everything that waits, from all Projects, with one button that sends all answers. Below it: threads that stand still with nothing to answer. The number does not count them. |
+| The round button at the top right | A setting of the person that holds in every Project: a review can go out at once, and not with the other answers. |
 
 ## Three bad moments
 
