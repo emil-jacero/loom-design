@@ -54,7 +54,7 @@ So Loom has one working piece of identity, the token of a launch, and it is in t
 | A launch of a step | Yes | The kernel, at the moment it starts the launch. |
 | A run, and a run inside a run | Runs yes, runs inside runs in milestone 6 | The kernel. |
 | An automation | Milestone 11 | The Platform service, with the person who made it. |
-| A thread of the Software Factory | Not yet | It is a record, not an actor. The turns that read its messages are launches. |
+| A thread of the Software Factory | Not yet | It is a record, not an actor. Since the design of 2026-12-26 its agents do not run on the engine, so they are no launches. |
 | A program or an agent outside Loom that calls the engine | Milestone 10 | The install, when a person lets the program in. |
 | An outside system that a step calls | Yes, with secrets | Itself. Loom holds a connection to it. |
 

@@ -1,17 +1,17 @@
 # Loom design
 
-The design of Loom as a whole: the products that are built on the Loom engine, and how their parts fit together. This glossary holds the words that the documents and diagrams of this repo use with one meaning. The words of the engine itself, such as run, workflow, step and gate, are in the glossary of [loom-engine](https://github.com/emil-jacero/loom-engine).
+The design of Loom as a whole: the Loom engine, the products beside it, and how their parts fit together. This glossary holds the words that the documents and diagrams of this repo use with one meaning. The words of the engine itself, such as run, workflow, step and gate, are in the glossary of [loom-engine](https://github.com/emil-jacero/loom-engine).
 
 ## Language
 
 ### Parts of Loom
 
 **Loom**:
-The whole: the Loom engine, the Lab, and the products that are built on the engine.
+The whole: the Loom engine, the Lab, and the products, which are the Integration Platform and the Software Factory Platform.
 _Avoid_: Loom Platform, AI platform
 
 **Loom engine**:
-The part that defines and runs workflows and records every run. Every product of Loom is built on it.
+The part that defines and runs workflows and records every run. The Integration Platform is built on it.
 _Avoid_: Framework, runtime, kernel
 
 **Integration Platform**:
@@ -23,7 +23,7 @@ The one part of the Integration Platform that is always on. It keeps time and li
 _Avoid_: Platform, loom-platform, server, backend
 
 **Software Factory Platform**:
-The product that takes an idea from start to finish in a project. It is built on the Loom engine too. It is not designed yet: its first ideas are in [the Software Factory document](docs/software-factory.md).
+The product that takes an idea to merged code in a Project, with agents that do the work and a person who decides. It runs on Kubernetes and has a store of its own, so it is not built on the Loom engine. Its design is in [the Software Factory document](docs/software-factory.md).
 _Avoid_: Development Platform
 
 **Lab**:
@@ -111,7 +111,7 @@ The line from one call up to the one who started the work. It answers the questi
 _Avoid_: Delegation, impersonation
 
 **Gateway**:
-The one door for every call that leaves Loom. It checks the grant, adds the credential and records the call.
+The one door for every call that leaves the engine and the Integration Platform. It checks the grant, adds the credential and records the call. The Software Factory has a gateway of its own, for every call that leaves a box.
 _Avoid_: Proxy, egress gateway, outside door
 
 **Connector**:
@@ -127,8 +127,52 @@ What an actor may do: through which connection, which acts, on what, and until w
 _Avoid_: Permission, scope, role
 
 **Credential**:
-A secret that an outside system accepts, such as an API key or an access token. A step never holds one.
+A secret that an outside system accepts, such as an API key or an access token. A step never holds one. The documents of the Software Factory call it a login.
 _Avoid_: Key, password
+
+### Software Factory
+
+These words belong to the Software Factory. Some of them mean something else in the engine or in the Pane, and their entries say so.
+
+**Project**:
+The place that holds everything that agents may work on and use: repos, documents, secrets, Claude accounts, threads and sessions. It is a tenant: nothing of one Project can be seen from another. With a capital letter it is always this one, and not the project of the engine.
+_Avoid_: Workspace, tenant, space
+
+**Item**:
+A piece of work on the board of a Project: an issue of one of its repos, or a draft that exists only in Loom. The board shows it as a card, and a press on it opens its panel. This card and this panel are not the ones of the Pane.
+_Avoid_: Task, ticket, issue
+
+**Thread**:
+What tracks one item from start to finish. It holds a record and a state, and it outlives every agent that works in it.
+_Avoid_: Session, conversation, chat, run
+
+**Workflow of the Software Factory**:
+A folder that says how a thread runs: its phases, where it stops for the person, and what each phase hands over. A workflow of the engine is something else: a flow of steps that the engine runs.
+_Avoid_: Process, template, flow
+
+**Record**:
+All that a thread leaves for a person to read: its messages, questions, decisions and documents.
+_Avoid_: History, log
+
+**State**:
+The structured facts of a thread, kept beside its record: its phase, its status, its branch, its box and its handoffs.
+_Avoid_: Metadata, status
+
+**Store**:
+Where the Software Factory keeps the record and the state of every thread, and the documents. It belongs to the Software Factory, and not to the engine.
+_Avoid_: Database, backend
+
+**Handoff**:
+What a phase gives to the fresh agent of the next one. It is a set of fields, and none of them may be empty. The last phase hands over to the Project.
+_Avoid_: Summary, briefing
+
+**Box**:
+The closed place where one agent works, with its own copy of the repos and with no login.
+_Avoid_: Sandbox, container, pod
+
+**Step of an agent**:
+One thing that an agent does, such as a change of a file or a run of the tests. Loom saves it before the next one begins. A step of the engine is something else: a part of a workflow.
+_Avoid_: Action, turn
 
 ### Data
 

@@ -20,7 +20,7 @@ These are the forms that Loom is to support (owner, 2026-12-22):
 
 | Form | Such as |
 | --- | --- |
-| Text | A message, a Markdown file, code |
+| Text | A Markdown file, code |
 | Text document | A Word file |
 | Code change | The lines that a commit takes away and adds |
 | Table | A list of scores, a CSV file |
@@ -40,6 +40,8 @@ Each form takes feedback in its own way, because a comment must point at one par
 ## Who keeps artifacts
 
 The engine keeps the artifacts. The Integration Platform reads them and writes new ones through the engine, and keeps no artifact store of its own. A run and the artifacts it wrote are then in one record.
+
+[The Software Factory](software-factory.md) is another case. It runs on Kubernetes and holds several Projects, which the engine cannot do yet, and its agents do not run on the engine. So it has a store of its own, which inherits the system of this document and refines it.
 
 ## Outside data
 

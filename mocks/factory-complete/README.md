@@ -15,7 +15,7 @@ The two Projects, their repos and all numbers are invented. The page keeps every
 | Open "Waits for you" | All open questions in one place. The one that stops the work comes first. |
 | Pick an answer and send it | The status changes from blocked to soft-blocked, and then to working. |
 | Press "Let time pass" and open the review | With no comment there is "Approve". With a comment there is "Send feedback", and the thread goes back to its phase Fix. |
-| Press "Merge" | The person presses it, never an agent. The card moves to Done. |
+| Press "Merge" | The person presses it, and the card moves to Done. |
 
 ## The other screens
 

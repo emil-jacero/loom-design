@@ -17,7 +17,7 @@ The engine already has one piece of this. Its proxy for model calls knows which 
 | Actor | Anything that can act: a person, a launch, an automation, a live data source, a program outside Loom. |
 | Chain | The line from one call up to the one who started the work. It answers "for whom". |
 | Credential | A secret that an outside system accepts: an API key, an access token. |
-| Gateway | The one door for every call that leaves Loom. It checks the grant, adds the credential and records the call. |
+| Gateway | The one door for every call that leaves the engine and the Integration Platform. It checks the grant, adds the credential and records the call. |
 | Connector | The code that knows one kind of outside system, such as a git forge, and can say which act a call is. |
 | Connection | One account at an outside system that a person has connected. |
 | Grant | What an actor may do: through which connection, which acts, on what, until when. |
@@ -71,7 +71,7 @@ The kernel gives every actor inside Loom its name. It does not have to find out 
 
 A model is no actor. A model chooses, but every act goes through the launch that called it.
 
-A thread of the Software Factory is no actor either. It is a record. The turns that read its messages are launches.
+A thread of [the Software Factory](software-factory.md) is no actor either. It is a record. The agents that work in it do not run on the engine, so they are no launches, and how they are named is not designed yet.
 
 **The name of a launch** is written as one line, for example `run/r-3fa91c/step/build/visit/2/launch/1`. The names of the install and of the project come before it once Loom has them. The form is chosen so that it can later become an identifier of [SPIFFE](https://spiffe.io), the common standard for the names of workloads. Nothing else of that standard is needed on one computer.
 
@@ -205,7 +205,7 @@ A call needs the leave of three sides.
 
 A run inside a run gets at most what the step that started it had.
 
-For the first workflow of the Software Factory, from a feature to a pull request, the grants could read like this:
+For a workflow of the engine that goes from a feature to a pull request, the grants could read like this:
 
 | Step | Connection | Acts | On what |
 | --- | --- | --- | --- |
@@ -239,7 +239,7 @@ A line in a commit is a claim that anyone can write. The proof is the forge's ow
 
 ## Inside Loom: who wrote what
 
-Inside one install, agents do not call each other. A step starts from the record, the kernel starts a run inside a run, and a thread is a record above runs. So between agents there is no call that would need a credential. What is needed is authorship.
+Inside one install of the engine, agents do not call each other. A step starts from the record, and the kernel starts a run inside a run. So between agents there is no call that would need a credential. What is needed is authorship.
 
 **Every entry in the record names its author in one form:** an actor, and the chain it hangs on. For a person, the form also holds the method through which the entry came, such as the command line or a page.
 
