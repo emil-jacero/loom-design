@@ -509,19 +509,31 @@ const began = (wf, text, files, p, acc) => ({ wf, text, files, p, acc, branch: '
 /* The clock of this thread: the first bad moment is at 14:02, each later one 20 minutes after the one before. */
 const clock = more => hm(S.rem.t + more);
 const accounts = () => { const from = S.rem.acc, to = from === 'a' ? 'b' : 'a'; return { from: ACCOUNTS[from], to: ACCOUNTS[to], id: to, used: S.acc[to].used, reset: hm(S.acc[from].reset) }; };
-/* All threads that use an account and are not over, beside this one. */
-const onAccount = k => S.items.filter(i => i.id !== 'api-19').map(i => [i.id, thread(i.id)]).filter(([, t]) => t && t.acc === k && !['done', 'dropped', 'paused'].includes(t.status.level)).map(([id]) => id);
+/* A thread as its story tells it, before Pause, Drop and the limit of its account change it. */
+const isRem = id => id === 'api-19' && !S.rem.gone;
+const tale = id => id === 'web-42' && S.bug ? bug(S.bug) : isRem(id) ? reminder() : S.threads[id] ? plain(id) : null;
+/* The other threads that use an account and are not over. A paused one asks nothing, but it moves along. */
+const onAccount = (k, paused) => S.items.filter(i => !isRem(i.id)).map(i => [i.id, tale(i.id)]).filter(([id, t]) => t && t.acc === k && !['done', 'dropped', ...(paused ? [] : ['paused'])].includes(S.over[id] || t.status.level)).map(([id]) => id);
+const other = k => k === 'a' ? 'b' : 'a', canMove = (id, k) => P(item(id).p).accounts.includes(k);
+/* A limit is asked about once, in one thread. When that one is paused or dropped, the next one that stands still asks. */
+const asker = () => { const R = S.rem; return R.bad !== 'limit' ? '' : !R.gone && !S.over['api-19'] ? 'api-19' : onAccount(R.acc).find(id => canMove(id, other(R.acc)) && ['working', 'soft-blocked'].includes(tale(id).status.level)) || ''; };
+const some = (n, one, more) => n ? (n === 1 ? one : more.replace('#', n)) : '';
+function aboutLimit(id) {
+  const { beat, acc } = S.rem, A = accounts(), O = onAccount(acc).filter(x => x !== id), go = O.filter(x => canMove(x, A.id)).length;
+  return { id: 'account', title: beat ? `The limit of ${A.from} is reached. Go on with ${A.to}?` : `${A.from} is at ${P('laundry').limitAsk}% of its limit. Go on with ${A.to}?`,
+    ctx: `${isRem(id) ? 'This thread needs about one hour more. ' : ''}${some(go, '1 other thread uses the same account, and your answer holds for it too. ', '# other threads use the same account, and your answer holds for them too. ')}${some(O.length - go, 'One more stays on it, because its Project has no other account. ', '# more stay on it, because their Projects have no other account. ')}The limit is reset today at ${A.reset}.`,
+    stops: !!beat, since: clock(0), pill: beat ? 'The work stands still until you answer' : 'Needed before the limit is reached', choices: [[`Go on with ${A.to}`, `${A.used}% of its limit is used`], [`Wait until ${A.reset}`, beat ? 'The thread stands still until then' : 'The agent works on until the limit is reached']] };
+}
 const logOf = id => { const t = id === 'web-42' && S.bug ? S.bug : S.threads[id]; return t.log = t.log || []; };
 function toAccount(id, k) {
-  if (id === 'api-19' && !S.rem.gone) { S.rem.acc = k; if (['limit', 'wait'].includes(S.rem.bad)) { S.rem.bad = null; S.rem.beat = 0; } S.rem.log.push({ k: 'note', text: `The thread moved to ${ACCOUNTS[k]}, with the whole conversation.`, at: clock(3) }); return; }
+  if (isRem(id)) { S.rem.acc = k; if (['limit', 'wait'].includes(S.rem.bad)) { S.rem.bad = null; S.rem.beat = 0; } S.rem.log.push({ k: 'note', text: `The thread moved to ${ACCOUNTS[k]}, with the whole conversation.`, at: clock(3) }); return; }
   (id === 'web-42' && S.bug ? S.bug : S.threads[id]).acc = k; logOf(id).push({ k: 'note', text: `The thread moved to ${ACCOUNTS[k]}, with the whole conversation.`, at: 'now' });
 }
 function reminder() {
   const { bad, beat, acc, log } = S.rem, A = accounts(), Q = [], L = [{ k: 'work', text: 'Worked 1 h 20 min: 3 commits', at: '13:35' }, { k: 'say', b: 'The reminder goes out one hour before.', text: 'Now I look at what happens when a booking is moved.' }, ...log];
   let status = { phase: 'Build', level: 'working' }, step = 'Testing what happens when a booking is moved', last = { k: 'live', text: step };
   if (bad === 'limit') {
-    Q.push({ id: 'account', title: beat ? `The limit of ${A.from} is reached. Go on with ${A.to}?` : `${A.from} is at ${P('laundry').limitAsk}% of its limit. Go on with ${A.to}?`, ctx: `This thread needs about one hour more. ${(n => n ? `${plural(n, 'other thread uses', 'other threads use')} the same account, and your answer holds for ${n === 1 ? 'it' : 'them'} too. ` : '')(onAccount(acc).length)}The limit is reset today at ${A.reset}.`, stops: !!beat, since: clock(0),
-      pill: beat ? 'The work stands still until you answer' : 'Needed before the limit is reached', choices: [[`Go on with ${A.to}`, `${A.used}% of its limit is used`], [`Wait until ${A.reset}`, beat ? 'The thread stands still until then' : 'The agent works on until the limit is reached']] });
+    Q.push(aboutLimit('api-19'));
     L.push({ k: 'ask', id: 'account', title: Q[0].title, at: clock(0) });
     status = { phase: 'Build', level: beat ? 'blocked' : 'soft-blocked', by: 'you' }; if (beat) { step = `Stands still: the limit of ${A.from} is reached`; last = { k: 'still', text: step }; }
   }
@@ -542,35 +554,44 @@ function reminder() {
     est: { agent: [3, 1.9], you: [15, 6] }, branch: 'reminder-by-mail', pr: 'none yet', docs: ['plan.md'] };
 }
 /* n is the choice that was picked, or 'own' for the person's own words. */
-function answerReminder(q, text, n) {
-  const R = S.rem, A = accounts(), say = (k, o) => R.log.push({ k, ...o });
+function answerReminder(q, text, n, id) {
+  const R = S.rem, A = accounts(), log = isRem(id) ? R.log : logOf(id), say = (k, o) => log.push({ k, ...o });
   if (q === 'account') {
     say('ans', { id: 'account', q: R.beat ? `The limit of ${A.from} is reached.` : `${A.from} is at ${P('laundry').limitAsk}% of its limit.`, a: text, at: clock(3) });
     if (n === 1) { R.bad = 'wait'; return; }
-    R.bad = null; R.beat = 0; if (n === 0) { for (const x of onAccount(R.acc)) toAccount(x, A.id); toAccount('api-19', A.id); } else say('say', { b: '', text: 'I do it as you wrote.' });
+    R.bad = null; R.beat = 0; if (n === 0) { const from = R.acc; for (const x of onAccount(from, true)) if (canMove(x, A.id)) toAccount(x, A.id); if (!R.gone && S.over['api-19'] !== 'dropped') toAccount('api-19', A.id); } else say('say', { b: '', text: 'I do it as you wrote.' });
   }
   if (q === 'silent') {
     say('ans', { id: 'silent', q: 'The agent does not answer.', a: text, at: clock(18) }); R.bad = null; R.beat = 0;
     if (n === 1) S.over['api-19'] = 'paused'; else say('note', { text: 'A fresh agent went on after the last saved step.', at: clock(19) });
   }
 }
+/* An account at its limit that a thread still uses, and the time when nothing is left but to wait for the reset. */
+const full = () => Object.keys(S.acc).find(k => S.acc[k].used >= 100 && (onAccount(k).length || (!S.rem.gone && !S.over['api-19'] && S.rem.acc === k)));
+const waitsForReset = () => { const R = S.rem; return R.bad ? !!R.beat && (R.bad === 'wait' || (R.bad === 'limit' && !asker())) : !!full(); };
 function moveReminder() {
   const R = S.rem;
   if (R.bad === 'crash') { R.bad = null; R.crashed = true; R.log.push({ k: 'note', ui: 'crash-line', text: `The sandbox stopped at ${clock(0)}. A fresh agent went on at ${clock(2)}, and did one step again: the test of a moved booking.`, at: clock(2), hand: 'crash' }); return; }
-  if (R.bad === 'wait' && R.beat) { const A = accounts(), x = S.acc[R.acc]; R.bad = null; R.beat = 0; R.log.push({ k: 'note', text: `The limit of ${A.from} was reset, and the agent went on.`, at: A.reset }); R.t = Math.max(R.t, x.reset - 18); x.used = 3; x.reset += 300; return; }
+  if (waitsForReset()) { const k = R.bad ? R.acc : full(), x = S.acc[k]; if (R.bad) R.log.push({ k: 'note', text: `The limit of ${ACCOUNTS[k]} was reset, and the agent went on.`, at: hm(x.reset) }); R.bad = null; R.beat = 0; R.t = Math.max(R.t, x.reset - 18); x.used = 3; x.reset += 300; return; }
   R.beat = 1; if (['limit', 'wait'].includes(R.bad)) S.acc[R.acc].used = 100;
 }
 
 const branchOf = t => t.branch.startsWith('none') ? t.branch : `<code>${esc(t.branch)}</code>`;
 /* ---------- every thread, and what the person did to it ---------- */
 function thread(id) {
-  const t = id === 'web-42' && S.bug ? bug(S.bug) : id === 'api-19' && !S.rem.gone ? reminder() : S.threads[id] ? plain(id) : null, o = S.over[id]; if (!t) return null;
+  const t = tale(id), o = S.over[id]; if (!t) return null;
   t.away = 0;
   /* At the limit of an account every thread on it stands still, and not only the one that asked. */
   if (!o && S.acc[t.acc].used >= 100 && ['working', 'soft-blocked'].includes(t.status.level)) {
-    const wait = S.rem.bad === 'limit' && S.rem.acc === t.acc, c = t.chapters.find(x => !x.done);
-    t.status = { phase: t.status.phase, level: 'blocked', by: 'outside' }; t.step = wait ? `The limit of ${ACCOUNTS[t.acc]} is reached. Loom asked you what to do` : `The limit of ${ACCOUNTS[t.acc]} is reached. It goes on at ${hm(S.acc[t.acc].reset)}`;
+    const alone = !canMove(id, other(t.acc)), wait = asker() && S.rem.acc === t.acc && !alone, c = t.chapters.find(x => !x.done);
+    t.status = { phase: t.status.phase, level: 'blocked', by: 'outside' }; t.step = wait ? `The limit of ${ACCOUNTS[t.acc]} is reached. Loom asked you what to do` : `The limit of ${ACCOUNTS[t.acc]} is reached${alone ? ', and this Project has no other account' : ''}. It goes on at ${hm(S.acc[t.acc].reset)}`;
     if (c) c.lines = [...c.lines.filter(l => !['live', 'still'].includes(l.k)), { k: 'still', by: 'outside', text: t.step }];
+  }
+  if (!o && !isRem(id) && asker() === id) {
+    const q = aboutLimit(id), c = t.chapters.find(x => !x.done), ask = { k: 'ask', id: 'account', title: q.title, at: q.since };
+    t.questions = [q, ...t.questions]; t.status = { phase: t.status.phase, level: q.stops ? 'blocked' : 'soft-blocked', by: 'you' };
+    if (q.stops) t.step = `Stands still: the limit of ${ACCOUNTS[t.acc]} is reached`;
+    if (c) c.lines = q.stops ? [...c.lines.filter(l => !['live', 'still'].includes(l.k)), ask, { k: 'still', by: 'you', text: t.step }] : [...c.lines.slice(0, -1), ask, ...c.lines.slice(-1)];
   }
   if (o) { t.away = t.questions.length; t.questions = []; t.status = { phase: t.status.phase, level: o };
     const c = t.chapters.find(x => !x.done); if (c) c.lines = [...c.lines.filter(l => !['live', 'still', 'ask'].includes(l.k)), { k: 'still', text: o === 'dropped' ? 'You dropped this thread. Its record and its branch stay, and its card is back in the backlog.' : 'You paused this thread', at: S.threads[id] && S.threads[id].now.paused }];
@@ -916,11 +937,12 @@ ${ch.length ? `<div class="snd"><span data-ui="answered">${n} of ${ch.length} an
 }
 
 /* ---------- the bar of the mock ---------- */
-const canBug = () => { const b = S.bug; if (!b || S.over['web-42'] || b.merged) return false; const t = bug(b); return !t.questions.some(q => q.stops) && !(b.beat === 'fix' && !b.ans.old); };
-const canRem = () => { const R = S.rem; return !!R.bad && !R.gone && !S.over['api-19'] && !(['limit', 'silent'].includes(R.bad) && R.beat); };
-function mover() { const p = place(), here = ['thread', 'editor'].includes(p.page) ? p.id : ''; return here === 'web-42' ? 'bug' : S.rem.bad && !S.over['api-19'] && (here === 'api-19' || canRem() || !canBug()) ? 'rem' : 'bug'; }
+const canBug = () => { const b = S.bug; if (!b || S.over['web-42'] || b.merged || S.acc[b.acc].used >= 100) return false; const t = bug(b); return !t.questions.some(q => q.stops) && !(b.beat === 'fix' && !b.ans.old); };
+const limited = () => ['limit', 'wait'].includes(S.rem.bad) && onAccount(S.rem.acc).length > 0, tells = () => !!S.rem.bad && ((!S.rem.gone && !S.over['api-19']) || limited());
+const canRem = () => waitsForReset() || (tells() && !(['limit', 'silent'].includes(S.rem.bad) && S.rem.beat));
+function mover() { const p = place(), here = ['thread', 'editor'].includes(p.page) ? p.id : ''; if (here === 'web-42' && !(S.bug && S.acc[S.bug.acc].used >= 100)) return 'bug'; return (tells() && (here === 'api-19' || canRem() || !canBug())) || (canRem() && !canBug()) ? 'rem' : 'bug'; }
 function moment() {
-  if (mover() === 'rem') return [canRem(), { limit: S.rem.beat ? 'The limit is reached and nobody answered. Answer what waits for you.' : ACCOUNTS[S.rem.acc] + ' is nearly used up, and the agent works on. Answer, or let time pass.', wait: S.rem.beat ? 'The agent waits for the limit to be reset. Let time pass.' : 'The agent works on until the limit is reached. Let time pass.', crash: 'The sandbox stopped. Let time pass, and see what Loom does by itself.', silent: S.rem.beat ? 'The agent did not answer Loom. Now it is yours to choose.' : 'The agent went silent, and Loom asked it once. Let time pass.' }[S.rem.bad]];
+  if (mover() === 'rem') return [canRem(), waitsForReset() ? 'The limit must be reset before the work goes on. Let time pass.' : { limit: S.rem.beat ? 'The limit is reached and nobody answered. Answer what waits for you.' : ACCOUNTS[S.rem.acc] + ' is nearly used up, and the agent works on. Answer, or let time pass.', wait: 'The agent works on until the limit is reached. Let time pass.', crash: 'The sandbox stopped. Let time pass, and see what Loom does by itself.', silent: S.rem.beat ? 'The agent did not answer Loom. Now it is yours to choose.' : 'The agent went silent, and Loom asked it once. Let time pass.' }[S.rem.bad]];
   const b = S.bug;
   if (!b && S.threads['web-42']) return [false, 'This mock tells the way of the bug with the workflow "bugfix" only. "Begin again" brings it back.'];
   if (!b) return [false, 'Drag "Two tenants can book the same hour" to In progress.'];
@@ -1028,7 +1050,7 @@ const DO = {
     for (const { q, id } of which === 'all' ? waitingAll() : waitingAll().filter(x => x.id === which)) {
       if (q.kind === 'review') { if (S.verdict) settle(); continue; }
       const text = q.choices && picked(q, id), key = id + '/' + q.id; if (!text) continue;
-      if (id === 'web-42' && S.bug) S.bug.ans[q.id] = { text, as: words(q, key) }; else if (id === 'api-19' && !S.rem.gone) answerReminder(q.id, text, S.picks[key]); else (S.ans[id] = S.ans[id] || {})[q.id] = { text };
+      if (q.id === 'account') answerReminder(q.id, text, S.picks[key], id); else if (id === 'web-42' && S.bug) S.bug.ans[q.id] = { text, as: words(q, key) }; else if (isRem(id)) answerReminder(q.id, text, S.picks[key], id); else (S.ans[id] = S.ans[id] || {})[q.id] = { text };
       if (q.id === 'lost' && S.picks[key] === 1) { S.over[id] = 'dropped'; item(id).col = 'backlog'; }
       delete S.picks[key]; delete S.own[key];
     }

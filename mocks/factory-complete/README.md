@@ -45,7 +45,7 @@ Under "Bad moments" in the dark bar. Each happens to the thread "Send a reminder
 
 | Moment | What Loom does |
 | --- | --- |
-| An account is nearly used up | It asks once at 90% of the limit, while the agents work on. The answer holds for every thread that uses the account. Without one, all of them stand still at the limit. |
+| An account is nearly used up | It asks once at 90% of the limit, while the agents work on. The answer holds for every thread that uses the account, when its Project has the other account too. Without an answer, all of them stand still at the limit. |
 | The sandbox of an agent stops | A fresh agent goes on after the last saved step. The handoff shows which fields were empty and where the fresh agent found the answers. |
 | An agent goes silent | Loom asks it once. When it does not answer, the thread waits for the person, in the Inbox too. |
 
@@ -65,5 +65,6 @@ Every part of a screen that a description needs has a name in the attribute `dat
 - Large work in several parts. At first it is several threads with lines between them.
 - A screen for artifacts. Documents show in their thread.
 - The moment when the person approves a plan. The threads that are past it say so, and the plan opens from the thread.
+- What the switches under "An agent asks before" change. They can be pressed, and the agents of the mock ask all the same.
 - How a draft becomes an issue on GitHub.
 - A phone, except for the Inbox and "Waits for you", with the review that opens from there. The documents of a thread cannot be opened on it.

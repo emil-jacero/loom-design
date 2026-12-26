@@ -77,6 +77,8 @@ An **item** is a piece of work. It is an issue of one of the repos, or a draft t
 - **Agents estimate two things apart:** their own hours, and the part of the person. Loom measures both, so the estimates can get better.
 - **Debt is a type of item,** and no view shows it until the person turns it on. There can be hundreds of entries, and they would bury the rest.
 
+![The window that asks before work begins](../mocks/factory-complete/pictures/start.png)
+
 The timeline groups the threads by milestone. It shows the hours of the agents and the part of the person, what is estimated, which thread waits for which, and when a milestone might be done.
 
 That day is always a range. The first day holds when the person answers at once, and the last one when an answer takes longer. While a thread of the milestone is paused, no day stands there. Work that has not begun is not counted, and the timeline says how much of it there is.
@@ -191,7 +193,7 @@ A guided review is a page that an agent builds. It shows what matters most, and 
 
 ![A guided review, with the change beside its explanation](../mocks/factory-complete/pictures/review.png)
 
-- **A review is an answer too, and goes out with the others.** "Approve" or "Give feedback" marks it, and it can be changed until the person sends. A person who wants the agent to go on at once can turn this around for all their reviews. Then the press in the review sends it. A merge is no part of this: it always has a press of its own.
+- **A review is an answer too, and goes out with the others.** "Approve" or "Give feedback" marks it, and it can be changed until the person sends. A person who wants the agent to go on at once can turn this around for all their reviews. Then the press in the review sends it. A merge is no part of this: as long as it needs a yes, it has a press of its own.
 - **The buttons follow the feedback.** With no feedback, a review shows only "Approve". With feedback, it shows "Give feedback" and "Approve with feedback". The second one approves the change as it is, and Loom keeps the feedback for later work.
 - **A person can change how their reviews look and work,** by asking for it.
 - **It has a review framework of its own.** It is not built with the Pane framework. What the Pane framework teaches will help its design.
@@ -259,7 +261,8 @@ The sandboxes and the gateway come from [Agent Substrate](https://github.com/age
 A Project can hold several Claude subscriptions of the person, which are called accounts here. Each thread uses one of them, so the work is spread over all. Loom suggests the one with the most left.
 
 - **Loom asks the person at about 90% of a limit,** because at the limit itself the agent has stopped already. The person can change the number. The choices are to go on with another account, or to wait until the limit starts again.
-- **It asks once for an account, and not once for each thread.** The answer holds for every thread that uses the account. The question says how many there are. It does not name those of another Project. Without an answer, all of them stand still at the limit.
+- **It asks once for an account, and not once for each thread.** The answer holds for every thread that uses the account. The question says how many there are. It does not name those of another Project. Without an answer, all of them stand still at the limit. The question belongs to the account: when the thread that shows it is paused or dropped, the next one shows it.
+- **An answer moves only threads whose Project has the other account.** The others stay where they are. At the limit they stand still, say why, and go on when it starts again. The person can also give the Project another account.
 - **The person can move a thread to another account at any time,** and chooses the account when work starts.
 - **The session moves with the thread.** A session is the conversation of the agent, and it goes on under the other account. Each move is a line in the thread. When the other account cannot take the session, a fresh agent begins there, from the handoff and the record. Loom never tries to get past a refusal.
 - **When no account can go on,** the thread waits until a limit starts again. An API key is the other way. It costs money and needs a yes.
