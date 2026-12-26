@@ -1,5 +1,7 @@
 # Mock of the Software Factory: three types of question
 
+This mock is older. The design is shown by [the complete mock](../factory-complete/README.md).
+
 How a question reaches a person, and how the model asks it. It belongs to [the Software Factory document](../../docs/software-factory.md), and its fields follow the question blocks of [Plannotator](https://github.com/backnotprop/plannotator). Open `index.html` in a browser. The page is one file and needs nothing else.
 
 All data and numbers are invented, and nothing in the mock is decided.

@@ -27,13 +27,13 @@ a{color:inherit;text-decoration:none}time{font-variant-numeric:tabular-nums}
 .logo{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700}.logo i{width:28px;height:28px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-style:normal}
 .top .sep{color:#a8a49a}.top .r{margin-left:auto;display:flex;align-items:center;gap:12px}
 .av{width:32px;height:32px;border-radius:16px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
-.shell{display:grid;grid-template-columns:184px minmax(0,1fr);min-height:calc(100vh - 96px)}
+.shell{display:grid;grid-template-columns:208px minmax(0,1fr);min-height:calc(100vh - 96px)}
 .side{padding:16px 12px;background:var(--soft);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
 .side a{display:flex;align-items:center;gap:8px;height:36px;padding:0 11px;border:1px solid transparent;border-radius:8px;color:var(--muted);font-size:13.5px;font-weight:500}
 .side a:hover{background:#fff}.side a.on{background:#fff;border-color:var(--line);color:var(--ink)}
 .side .lbl{padding:0 12px 8px;font-size:12px;line-height:16px;color:var(--dim)}.side .lbl b{display:block;color:var(--ink);font-size:13px;line-height:20px}
 .pg{min-width:0;padding:20px 24px 32px}
-.hd{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}.hd h1{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.01em}.hd span{color:var(--muted)}
+.hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-bottom:16px}.hd h1{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.01em}.hd span{color:var(--muted)}
 
 /* Board */
 .cols{display:grid;grid-template-columns:minmax(172px,1fr) minmax(172px,1fr) minmax(236px,1.25fr) minmax(236px,1.25fr) minmax(172px,1fr);gap:12px;align-items:stretch;overflow-x:auto}
@@ -102,7 +102,7 @@ time{color:var(--dim);font-size:12.5px;line-height:20px;white-space:nowrap}
 .me{justify-self:end;max-width:82%;background:#e6e2d6;border-radius:14px 14px 4px 14px;padding:10px 16px;margin-right:-16px;display:grid;gap:8px;overflow-wrap:anywhere}.me .file{justify-self:start}
 .say p+p{margin-top:8px}.say .file{margin-top:8px}
 .ln{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:16px}.ln.work{color:var(--dim);font-size:12.5px}.ln.ans{color:var(--muted);font-size:13px}.ln.ans b{color:var(--ink)}
-.ln.ask small{grid-column:1/-1;color:var(--need);font-size:12.5px;line-height:20px;justify-self:start}.ln.live{color:var(--teal-ink);font-size:13px}.ln.still{color:var(--need);font-size:13px}
+.ln.ask small{grid-column:1/-1;color:var(--need);font-size:12.5px;line-height:20px;justify-self:start}.ln.live{color:var(--teal-ink);font-size:13px}.ln.still{color:var(--muted);font-size:13px}.ln.still[data-by=you]{color:var(--need)}.ln.still[data-by=error]{color:var(--bad)}
 .dot{position:absolute;left:-19px;top:5px;width:10px;height:10px;border-radius:5px;background:var(--need)}.live .dot{background:var(--teal)}
 .hand{margin:0 -16px;display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 15px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:13px;color:var(--muted)}.hand .lnk{margin-left:auto;white-space:nowrap}
 .bar{margin:4px -16px 0;height:48px;padding:0 6.5px 0 14.5px;border:1.5px solid var(--need);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:space-between;color:var(--need);font-weight:600}.bar .btn{height:34px;border-radius:7px}
@@ -144,6 +144,82 @@ code{font:12.5px/20px var(--mono)}
 @media (max-width:1240px){.thr{grid-template-columns:minmax(0,680px)}.rail{display:none}}
 @media (max-width:820px){.shell{grid-template-columns:minmax(0,1fr)}.side{display:none}.pg{padding:16px 16px 32px}.thr{padding:0 16px}.op{grid-template-columns:1fr}.rb{grid-template-columns:minmax(0,1fr)}.rs{border-left:0;border-top:1px solid #2c2e34}.rd{padding:24px 16px}.rv .rt{flex-wrap:wrap;gap:0 12px;padding:12px 16px}.rv .rt b{flex:1 0 100%}
 .top{padding:0 16px}.top .crumb2{display:none}.mockbar{flex-wrap:wrap;padding:8px 16px}.mockbar .hint{flex-basis:100%}.g>div,.talk div{grid-template-columns:1fr;gap:0}.me{margin-right:0}.panel{top:0;width:100%}}
+/* Menus, switches and small numbers */
+.pop{position:relative;display:inline-flex}.menu.pop{position:absolute;display:grid;top:calc(100% + 4px);left:0;bottom:auto;min-width:240px;z-index:30}.menu.rt{left:auto;right:0}.menu.pop{grid-template-columns:minmax(0,1fr);width:max-content}.menu.pop[data-ui=fields-menu]{width:288px}
+.menu hr,.side hr{width:100%;height:1px;margin:4px 0;border:0;background:var(--hair)}.menu .mh{padding:8px 12px 4px;font-size:12px;line-height:16px;color:var(--dim);font-weight:600}.menu small{color:var(--dim)}
+.menu button:disabled{color:var(--dim);background:none}.menu .sure{color:var(--bad);font-weight:600}.grow{flex:1;min-width:0}
+.mockbar .menu button{background:none;color:var(--ink);font-weight:400;height:36px;font-size:13px}.mockbar .menu button:hover{background:var(--ground)}.mockbar .menu button:disabled{color:var(--dim)}
+.sqr{flex:none;width:20px;height:20px;border-radius:5px;background:var(--col);color:var(--ink);display:grid;place-items:center;font-size:11px;font-weight:700;line-height:20px}.sqr.e{background:none;border:1px solid var(--line)}
+.ck{flex:none;width:18px;height:18px;border:1.5px solid #b7b2a2;border-radius:5px;display:grid;place-items:center;color:#fff}[aria-checked=true]>.ck{background:var(--teal);border-color:var(--teal)}
+.nf{display:flex;gap:8px;padding:8px 12px}.nf input{flex:1;min-width:0}.nf .btn{height:32px;padding:0 11px}
+.sw2{flex:none;width:36px;height:20px;border-radius:10px;background:#b7b2a2;padding:2px}.sw2 i{display:block;width:16px;height:16px;border-radius:8px;background:#fff}.sw2[aria-checked=true]{background:var(--teal)}.sw2[aria-checked=true] i{margin-left:16px}
+.nf input,.fl input,.sv input,.st input,.st textarea,.np input,.np textarea,.ed2 input{border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 11px;height:36px;outline:0}.nf input{height:32px}.st textarea,.np textarea{height:auto;padding:7px 11px;resize:vertical;display:block}
+.nf input:focus,.fl input:focus,.st input:focus,.st textarea:focus,.np input:focus,.np textarea:focus,.ed2 input:focus{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}input::placeholder,textarea::placeholder{color:var(--dim);opacity:1}
+.mut{color:var(--muted)}.no{color:var(--dim)}
+
+/* The bar at the top and the list at the left */
+.psw{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;margin:0 -8px;border-radius:8px}.psw:hover,.psw[aria-expanded=true]{background:rgba(255,255,255,.6)}
+.inb{display:flex;align-items:center;gap:8px;height:32px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-weight:500}.inb:hover,.inb.on{border-color:var(--ink)}
+.side button{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:8px;color:var(--muted);font-size:13.5px;font-weight:500}.side button:hover{background:#fff}.n.q0{background:none;color:var(--need);padding:0;min-width:0}
+.strip[data-level=dropped]{background:#fff;color:var(--muted);border-color:var(--line)}
+.pg.bare{padding:0}
+
+/* Home */
+.hbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1200px}.hb{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 19px 11px}.hb h2{font-size:13px;line-height:20px;font-weight:650;color:var(--muted);margin-bottom:4px}.hb p{color:var(--muted);padding:6px 0 8px}
+.hb li a{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:36px;margin:0 -8px;padding:4px 8px;border-radius:8px}.hb li a:hover{background:var(--ground)}.hb i{width:8px;height:8px;border-radius:4px}.hb small{color:var(--dim);font-size:12.5px}
+
+/* Views, filter and fields */
+.vs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px;overflow-x:auto;overflow-y:hidden}.vs button{height:36px;padding:0 12px;border-bottom:2px solid transparent;color:var(--muted);font-weight:500;white-space:nowrap}.vs button:hover{color:var(--ink)}.vs [aria-current]{color:var(--ink);border-color:var(--ink);font-weight:600}
+.vs button:focus-visible{outline-offset:-2px}.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.fl>input{flex:1;min-width:200px;font-family:var(--mono);font-size:12.5px}.sv{display:flex;gap:8px}.fl .btn{height:36px}.fl .nf .btn{height:32px}
+.cols{grid-template-columns:minmax(172px,1fr) minmax(172px,1fr) minmax(248px,1.35fr) minmax(182px,1.1fr) minmax(172px,1fr)}
+
+/* Table */
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}.tw table{border-collapse:collapse;width:100%;font-size:13px}.tw th{height:36px;padding:0 12px;text-align:left;font-size:12px;font-weight:600;color:var(--dim);background:var(--soft);white-space:nowrap}
+.tw td{height:48px;padding:0 12px;border-top:1px solid var(--hair);white-space:nowrap}.tw th:first-child,.tw td:first-child{padding-left:16px}.tw tbody tr{cursor:pointer}.tw tbody tr:hover{background:var(--soft)}.tw tr:focus-visible{outline-offset:-2px}
+.tt{display:flex;align-items:center;gap:8px;min-width:240px;white-space:normal}.tt b{font-size:13.5px}.ic{flex:none;width:20px;height:20px;border-radius:5px;background:var(--c);display:grid;place-items:center}.cn{display:flex;align-items:center;gap:8px}.cn i{width:8px;height:8px;border-radius:4px}.tw .strip{width:224px}.empty{padding:24px 16px;color:var(--muted);border-top:1px solid var(--hair)}
+
+/* Timeline */
+.tml{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}.tw2{min-width:880px;--l:288px}.thd{display:grid;grid-template-columns:var(--l) 1fr;height:36px;background:var(--soft);font-size:12px;line-height:36px;font-weight:600;color:var(--dim)}.thd>span{padding-left:16px}.thd>div{display:grid;grid-template-columns:repeat(6,1fr)}.thd>div span{padding-left:8px;border-left:1px solid var(--hair)}
+.tbody{position:relative}.tg{height:44px;border-top:1px solid var(--hair);background:var(--soft);display:flex;align-items:center;gap:16px;padding:0 16px;position:relative;z-index:3}.tg span{color:var(--muted);font-size:13px}
+.tr{display:grid;grid-template-columns:var(--l) 1fr;height:60px;border-top:1px solid var(--hair)}.tl{padding:9px 16px 0;min-width:0}.tl b{display:block;font-size:13.5px;line-height:20px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl small{display:block;color:var(--dim);font-size:12px;line-height:20px}.tl:hover b{text-decoration:underline}
+.tb2{position:relative;z-index:2}.tb2 i{position:absolute;font-style:normal}.tml .w,.tml .e,.lg .w,.lg .e{height:14px;top:22px;border-radius:4px;background:var(--teal)}.tml .e,.lg .e{background:repeating-linear-gradient(135deg,var(--teal-tint) 0 4px,#fff 4px 7px);border:1px solid var(--teal)}
+.tml .y,.lg .y{width:22px;height:22px;margin-left:-11px;top:18px;border-radius:11px;background:var(--need);color:#fff;font-size:11.5px;line-height:18px;font-weight:600;text-align:center;border:2px solid #fff;box-sizing:border-box}.tml .y.d,.lg .y.d{background:#fff;color:var(--need);border:1.5px dashed var(--need);line-height:19px}
+.ov{position:absolute;left:var(--l);right:0;top:0;bottom:0;pointer-events:none}.ov i{position:absolute}.ov .g1{top:0;bottom:0;width:0;border-left:1px solid var(--hair)}.ov .now{top:0;bottom:0;width:0;margin-left:-1px;border-left:2px solid var(--ink);z-index:1}
+.ln2{border-left:1.5px solid var(--dim);border-bottom:1.5px solid var(--dim);border-bottom-left-radius:6px;z-index:2}.ln2:after{content:"";position:absolute;right:-1px;bottom:-5px;border:4px solid transparent;border-left:6px solid var(--dim);border-right:0}
+.lg{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:12px;font-size:12.5px;color:var(--muted)}.lg li{display:flex;align-items:center;gap:8px}.lg i{display:block;position:static;margin:0}.lg .w,.lg .e{width:24px;height:12px}.lg .y{width:16px;height:16px;border-radius:8px;margin-left:0}.lg .y:not(.d){border:0}.lg .k{width:20px;height:0;border-top:1.5px solid var(--dim)}
+
+/* Charts */
+.chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1200px}.ch{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 19px}.ch figcaption b{display:block;font-size:15px;line-height:24px}.ch figcaption span{color:var(--muted);font-size:13px}.cb{margin-top:12px}
+.cr,.cx{display:grid;grid-template-columns:192px minmax(0,1fr);gap:12px;align-items:center}.cr{height:32px;border-radius:6px}.cl{font-size:12.5px;line-height:16px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ct{position:relative;height:32px;margin-right:56px;background:linear-gradient(90deg,var(--hair) 1px,transparent 1px) 0 0/25% 100%;border-right:1px solid var(--hair)}
+.ct i{position:absolute;top:9px;height:14px;border-radius:0 4px 4px 0;background:var(--teal)}.ct i.you{background:var(--need)}.ct i.mk{width:3px;top:5px;height:22px;margin-left:-2px;border-radius:1px;background:var(--ink);box-shadow:0 0 0 1.5px #fff}.ct em{position:absolute;top:6px;margin-left:4px;padding:0 4px;background:#fff;font-style:normal;font-size:12px;line-height:20px;color:var(--muted);white-space:nowrap}
+.tip{display:none;position:absolute;left:0;bottom:30px;z-index:5;padding:4px 10px;border-radius:6px;background:var(--ink);color:#fff;font-size:12px;line-height:20px;white-space:nowrap}.cr:hover .tip,.cr:focus .tip{display:block}.cr:hover{background:var(--soft)}
+.cx{height:20px}.cx span{position:relative;margin-right:56px}.cx small{position:absolute;top:-6px;transform:translateX(-50%);font-size:11.5px;line-height:16px;color:var(--dim)}.lg i.tk{width:3px;height:16px;border-radius:1px;background:var(--ink)}.lg i.you{background:var(--need)}.ch .lg .w{border-radius:0 4px 4px 0}.lg .u{color:var(--dim)}
+.wk{display:flex;margin-top:20px}.wk>div{flex:1;text-align:center;border-radius:6px}.wb{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:148px;border-bottom:1px solid var(--line)}.wb i{width:24px;border-radius:4px 4px 0 0;background:var(--teal)}.wb em{font-style:normal;font-size:12.5px;line-height:20px;color:var(--muted)}.wk small{display:block;margin-top:4px;font-size:12px;color:var(--dim)}
+
+/* A thread: what is new to it */
+.acts{display:flex;gap:8px}.th .btn.lt{height:32px;padding:0 11px;font-weight:500;font-size:13px}.sq.r8{width:32px;height:32px;border-radius:8px}.ln.note{color:var(--muted);font-size:13px;line-height:20px}.ln.note small{grid-column:1/-1;font-size:13px}.em{display:block;color:var(--bad);font-size:12.5px;line-height:20px}
+.ed2{margin-top:4px;padding-top:16px;border-top:1px solid var(--hair);align-items:center}.ed2 .pick{height:32px;width:100%;justify-content:space-between;background:#fff;color:var(--ink)}.ed2 input{height:32px;width:100%}
+
+button.ln{width:100%}.ln.work:hover{color:var(--ink)}.did{margin-top:-12px;padding-left:12px;border-left:2px solid var(--hair);color:var(--muted);font-size:13px;line-height:24px}
+
+/* A quick question */
+.qa{display:grid;gap:12px}.me2{background:#e5e1d3;border-radius:12px 12px 2px 12px;padding:8px 16px;justify-self:end;max-width:85%}.src{margin-top:8px}
+
+/* The editor */
+.edt{background:#17181c;color:#e6e4dc;min-height:calc(100vh - 96px);display:flex;flex-direction:column}.eh{display:flex;align-items:center;gap:16px;min-height:52px;padding:8px 20px;border-bottom:1px solid #2c2e34;background:#1d1f24;color:#8f929b}.eh b{color:#e6e4dc;margin-right:8px}.eh .btn{margin-left:auto;background:#23252b;border-color:#3a3d45;color:#e6e4dc;font-weight:500;height:32px}
+.eb{flex:1;display:grid;grid-template-columns:264px minmax(0,1fr)}.cut{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.et{padding:12px 8px;border-right:1px solid #2c2e34;background:#1d1f24}.et b{padding:0 8px 0 12px}.et li:has(b){display:flex;align-items:baseline;line-height:32px}.et small{color:#8f929b}.et button{width:100%;height:32px;padding:0 12px 0 20px;border-radius:6px;display:flex;align-items:center;gap:8px;color:#b5b8c0;font-size:13px}.et button:hover{background:#23252b}.et .on{background:#2c2e34;color:#fff}
+.dt{flex:none;width:8px;height:8px;border-radius:4px;background:#e2b93b}.dt.lv{background:#8fd3c7}.ef{display:flex;flex-direction:column;min-width:0}.en{display:flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-bottom:1px solid #2c2e34;color:#b5b8c0;font-size:13px}
+.ec{flex:1;position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);padding:12px 0;font:13px/22px var(--mono);align-content:start}.ec pre{position:relative;z-index:1;pointer-events:none;margin:0;padding-right:16px;text-align:right;color:#8f929b;font:inherit}.ec textarea{position:relative;border:0;outline:0;background:none;color:#e6e4dc;font:inherit;padding:0 16px 0 0;resize:none;tab-size:4;overflow-y:hidden}.el{position:absolute;left:0;right:0;height:22px;background:#173a38;border-left:3px solid #8fd3c7}.en small{margin-left:auto;color:#8fd3c7}
+.es{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:8px 20px;border-top:1px solid #2c2e34;background:#1d1f24;color:#8f929b;font-size:13px}.ee{padding:40px 20px;color:#8f929b}.edt :focus-visible{outline-color:#8fd3c7}.edt textarea:focus-visible{outline:0}
+
+/* A new Project, the settings and the Inbox */
+.np{max-width:760px;margin:20px auto 0;display:grid;gap:20px}.np h1{font-size:22px;line-height:28px}.sts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1.5fr .8fr 1.15fr 1fr .8fr;gap:12px}.sts li{border-top:4px solid var(--line);padding-top:8px;color:var(--dim);font-size:13.5px;line-height:20px}.sts .was{border-color:var(--teal-line);color:var(--muted)}.sts .on{border-color:var(--teal);color:var(--ink);font-weight:600}
+.bx{background:#fff;border:1px solid var(--line);border-radius:12px;padding:19px;display:grid;gap:16px}.np label,.st label{display:grid;gap:4px;color:var(--muted);font-size:13px}.np label input,.np label textarea,.st label input,.st label textarea{color:var(--ink);font-size:14px;width:100%}.nl button{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0;border-top:1px solid var(--hair)}.nl button:first-child{border-top:0}.nl b,.nl small,.rows b,.rows small{display:block}.nl small,.rows small{color:var(--muted);font-size:12.5px}
+.sts2{max-width:960px;background:#fff;border:1px solid var(--line);border-radius:12px}.st{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:32px;padding:20px;border-top:1px solid var(--hair)}.st:first-child{border-top:0}.st h2{font-size:15px;line-height:24px}.st>div:first-child p{color:var(--muted);font-size:13px}.st>div:last-child{display:grid;gap:12px;align-content:start}.st h3{font-size:13px;line-height:20px;color:var(--muted);font-weight:600}
+.rows li{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 0;border-top:1px solid var(--hair)}.rows li:first-child{border-top:0}.rows b{font-weight:600}.tagx{font-size:12px;line-height:20px;padding:0 8px;border-radius:5px;background:var(--teal-tint);color:var(--teal-ink)}.tagx.g{background:var(--ground);color:var(--muted)}.mt{display:grid;grid-template-columns:160px 40px;gap:12px;align-items:center;text-align:right;font-variant-numeric:tabular-nums}.lnk0{color:var(--teal);font-size:13px}.st .inl{display:flex;align-items:center;gap:8px;font-size:14px}.st .inl input{width:72px}
+.ibx{max-width:712px}.ith{margin-bottom:28px}.ith header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px;padding:0 16px}.ith header small{display:block;color:var(--dim);font-size:12.5px;line-height:16px}.ith header a{font-size:16px;line-height:24px;font-weight:650}.ith header a:hover{text-decoration:underline}.ibx .hd{padding:0 16px}.ibx .q,.ibx .qs,.ibx .snd,.ibx .none{margin-left:0;margin-right:0}
+@media (max-width:1000px){.hbs,.chs{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.logo .t,.inb .t{display:none}.st{grid-template-columns:minmax(0,1fr);gap:12px}.eb{grid-template-columns:minmax(0,1fr)}.sts li{font-size:0;padding:0}.sts li.on{font-size:13.5px;padding-top:8px;white-space:nowrap}.ith header{align-items:flex-start;flex-direction:column;gap:8px}.mt{grid-template-columns:72px 40px}.fl>input{flex-basis:100%}.mockbar .menu.rt{left:0;right:auto}.fl{position:relative}.fl>.pop{position:static}.fl .menu.rt{left:0;right:auto;top:calc(100% + 4px)}.cols{grid-template-columns:repeat(5,minmax(224px,1fr))}.eh{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -156,29 +232,13 @@ const ICON = {
   bug: '<path d="M6 2v4.6M6 9.6v.2"/>', feature: '<path d="M6 2v8M2 6h8"/>', docs: '<path d="M3 1.5h4L9.5 4v6.5H3z"/>', debt: '<path d="M2 3h8M2 6h8M2 9h5"/>',
   right: '<path d="M4.5 2.5 8 6 4.5 9.5"/>', down: '<path d="M2.5 4.5 6 8 9.5 4.5"/>', ok: '<path d="M2 6.5 4.8 9.2 10 3.2"/>', plus: '<path d="M6 1.5v9M1.5 6h9"/>', x: '<path d="M2.5 2.5l7 7m0-7l-7 7"/>',
   file: '<path d="M3 1.5h4L9.5 4v6.5H3z"/>', pic: '<path d="M1.5 2.5h9v7h-9zM1.5 8 4.5 5.5 6.5 7.5 8 6.5 10.5 8.5"/>', item: '<circle cx="6" cy="6" r="4.2"/>', send: '<path d="M6 10V2M2.5 5.5 6 2l3.5 3.5"/>',
+  table: '<path d="M1.5 2.5h9v7h-9zM1.5 5h9M5 2.5v7"/>', time: '<path d="M1.5 3h4M4 6h4.5M6.5 9h4"/>', chart: '<path d="M2.5 10V6M6 10V2M9.5 10V4.5"/>', code: '<path d="M4 3 1.2 6 4 9M8 3l2.8 3L8 9"/>', gear: '<path d="M1.5 3.5h5M9 3.5h1.5M1.5 8.5H3M5.5 8.5h5"/><circle cx="7.7" cy="3.5" r="1.3"/><circle cx="4.2" cy="8.5" r="1.3"/>',
+  inbox: '<path d="M1.5 6.5 3 2.5h6l1.5 4v3h-9zM1.5 6.5h2.6l.7 1.3h2.4l.7-1.3h2.6"/>', ask: '<path d="M1.5 2h9v6.2H6L3.6 10.4V8.2H1.5z"/>', more: '<path d="M2 6h.01M6 6h.01M10 6h.01"/>', lock: '<path d="M2.8 5.4h6.4v4.8H2.8zM4 5.4V3.8a2 2 0 0 1 4 0v1.6"/>', repo: '<circle cx="3.2" cy="2.8" r="1.2"/><circle cx="3.2" cy="9.2" r="1.2"/><circle cx="8.8" cy="4.2" r="1.2"/><path d="M3.2 4v4M8.8 5.4c0 2-2.4 1.9-5 2.3"/>',
   home: '<path d="M1.5 6.2 6 2l4.5 4.2M2.8 5.4V10h6.4V5.4"/>', board: '<path d="M1.5 2h2.4v8H1.5zM4.8 2h2.4v5H4.8zM8.1 2h2.4v6.5H8.1z"/>',
 };
 const ic = (n, s = 12, w = 2, c = 'currentColor') => `<svg width="${s}" height="${s}" viewBox="0 0 12 12" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 const file = (n, extra = '', attr = '') => `<span class="file" ${attr}>${ic(/\.(png|jpg)$/.test(n) ? 'pic' : 'file', 14, 1.4, '#5f5e59')}${esc(n)}${extra}</span>`;
-const by = { you: 'you', agent: 'an agent', outside: 'something outside', error: 'an error' };
-
-/* ---------- the invented data ---------- */
-const TYPES = { bug: ['Bug', 'var(--bad)'], feature: ['Feature', 'var(--blue)'], docs: ['Docs', 'var(--grey)'] };
-const COLS = [['backlog', 'Backlog', '#a8a49a'], ['ready', 'Ready', 'var(--blue)'], ['in-progress', 'In progress', 'var(--teal)'], ['in-review', 'In review', 'var(--need)'], ['done', 'Done', 'var(--ok)']];
-const WORKFLOWS = { bugfix: ['Reproduce', 'Fix', 'Test', 'Ship'], towpath: ['Idea', 'Build', 'Verify', 'Ship'], research: ['Question', 'Search', 'Report'] };
-const items = () => [
-  { id: 'web-42', type: 'bug', title: 'Two tenants can book the same hour', col: 'ready', tags: ['High', 'Small', 'v1.1'], text: 'Mira and Jonas both had the machine on Sunday at 10:00. The app had said yes to both of them.' },
-  { id: 'web-47', type: 'feature', title: 'Swap a booking with a neighbour', col: 'in-progress', tags: ['High', 'v1.1'] },
-  { id: 'api-19', type: 'feature', title: 'Send a reminder one hour before', col: 'in-progress', tags: ['Medium', 'v1.1'] },
-  { id: 'web-51', type: 'feature', title: 'Show the free hours of the whole week', col: 'ready', tags: ['Medium', 'v1.1'], text: 'Today the page shows one day at a time.' },
-  { id: 'api-31', type: 'bug', title: 'A reminder comes twice when the clocks change', col: 'ready', tags: ['Low'], text: 'It happened once, on the last Sunday in October.' },
-  { id: 'draft-1', type: 'feature', title: 'Try the page with a screen reader', col: 'backlog', tags: [], text: 'A draft. It stands only in Loom until you make it an issue.' },
-  { id: 'web-58', type: 'feature', title: 'Book the drying room too', col: 'backlog', tags: ['v1.2'], text: 'The same rules as for the washing machines.' },
-  { id: 'docs-6', type: 'docs', title: 'A page for new tenants', col: 'backlog', tags: ['Small'], text: 'How to book, how to cancel, whom to ask.' },
-  { id: 'web-39', type: 'bug', title: 'The calendar begins on Sunday', col: 'done', tags: ['Small', 'v1.1'] },
-  { id: 'docs-4', type: 'docs', title: 'Say how a booking is cancelled', col: 'done', tags: ['v1.1'] },
-];
-const source = id => id.startsWith('draft') ? 'draft' : id.replace('-', ' #');
+const by = { you: 'by you', agent: 'by an agent', outside: 'from outside', error: 'by an error' };
 
 /* ---------- the way of the bug web-42 ---------- */
 /* t: { beat, text, files, workflow, ans: { see, old }, approved, merged, feedback, sent } */
@@ -199,15 +259,15 @@ function bug(t) {
   C.push({ id: 'reproduce', name: 'Reproduce', done: b !== 'reproduce', time: b === 'reproduce' ? '10:02' : '10:02 to 10:20',
     sum: ['Found: the app looks whether the hour is free, and saves the booking a moment later. In between, somebody else can do the same.'],
     lines: [{ k: 'me', text: t.text || FIRST, files: t.files }, ...(b === 'reproduce' ? [...said('reproduce'), { k: 'live', text: 'Trying two bookings in the same moment' }]
-      : [{ k: 'work', text: 'Worked 18 min: read 6 files, wrote 1 test', at: '10:20' }, { k: 'say', b: 'I can make it happen.', text: 'When two tenants press Book in the same moment, both get the hour. A test shows it.', files: ['double-booking.test.ts'] }, ...said('reproduce')])],
+      : [{ k: 'work', text: 'Worked 18 min: read 6 files, wrote 1 test', at: '10:20', more: ['Read src/book.ts and 5 more files', 'Started the test database', 'Wrote double-booking.test.ts', 'Ran it 20 times: it fails each time'] }, { k: 'say', b: 'I can make it happen.', text: 'When two tenants press Book in the same moment, both get the hour. A test shows it.', files: ['double-booking.test.ts'] }, ...said('reproduce')])],
     hand: b === 'reproduce' ? null : { n: 1, text: 'Handed over to a fresh agent. It asked the old one 1 question.' } });
 
   if (b !== 'reproduce') {
-    const L = [{ k: 'work', text: 'Worked 14 min: 2 commits', at: '10:34' }, { k: 'say', b: 'The database now refuses a second booking for the same hour.', text: 'Two things are yours to decide.' }];
+    const L = [{ k: 'work', text: 'Worked 14 min: 2 commits', at: '10:34', more: ['Tried to look once more before saving: two bookings still pass', 'Added a rule to the database, and committed it', 'Changed src/book.ts, and committed it', 'Ran the test: it passes'] }, { k: 'say', b: 'The database now refuses a second booking for the same hour.', text: 'Two things are yours to decide.' }];
     const Q = (id, title, at) => answer(t, id) ? { k: 'ans', id, q: title, a: answer(t, id), at } : { k: 'ask', id, title, at };
     L.push(Q('see', 'What does the second tenant see?', '10:34'), Q('old', 'What happens to the double bookings that exist?', '10:36'));
     L.push(...said('fix'));
-    if (b === 'fix') L.push(!see ? { k: 'still', text: 'Stands still until you answer the first question' } : { k: 'live', text: 'Writing the message for the second tenant' });
+    if (b === 'fix') L.push(!see ? { k: 'still', by: 'you', text: 'Stands still until you answer the first question' } : { k: 'live', text: 'Writing the message for the second tenant' });
     if (b === 'feedback') L.push({ k: 'me', text: t.feedback, files: [], at: 'on the change' }, { k: 'live', text: 'Changing it as you wrote' });
     if (fixDone && t.feedback) L.push({ k: 'me', text: t.feedback, files: [], at: 'on the change' }, { k: 'work', text: 'Worked 9 min: 1 commit', at: '11:41' });
     const sum = decided(t).map(x => 'You decided: ' + x);
@@ -221,12 +281,12 @@ function bug(t) {
     L.push(t.approved ? { k: 'ans', id: 'review', q: 'Is the change right?', a: 'Approved', at: t.feedback ? '11:55' : '11:26' } : { k: 'ask', id: 'review', title: 'Is the change right?', at: t.feedback ? '11:52' : '11:21' });
     if (t.approved) L.push(t.merged ? { k: 'ans', id: 'merge', q: 'Merge pull request 118 into main?', a: 'Merged', at: '11:58' } : { k: 'ask', id: 'merge', title: 'Merge pull request 118 into main?', at: '11:26' });
     L.push(...said('ship'));
-    if (!t.merged) L.push({ k: 'still', text: t.approved ? 'Stands still until you press Merge' : 'Stands still until you look at the change' });
+    if (!t.merged) L.push({ k: 'still', by: 'you', text: t.approved ? 'Stands still until you press Merge' : 'Stands still until you look at the change' });
     C.push({ id: 'ship', name: 'Ship', done: !!t.merged, time: t.merged ? '11:20 to 11:58' : '11:20', sum: ['You approved the change and merged pull request 118.'], lines: L });
   }
   const stops = open.some(q => q.stops), phase = { reproduce: 'Reproduce', fix: 'Fix', feedback: 'Fix', ship: 'Ship', done: 'Ship' }[b];
   const status = t.merged ? { phase, level: 'done', text: 'Merged' } : open.length ? { phase, level: stops ? 'blocked' : 'soft-blocked', by: 'you' } : { phase, level: 'working' };
-  return { id: W, status, chapters: C, questions: open, itself: b === 'reproduce' ? 0 : fixDone ? 3 : 2,
+  return { id: W, status, wf: t.workflow, text: t.text, files: t.files, acc: 'a', goal: 'One hour has one booking', chapters: C, questions: open, itself: b === 'reproduce' ? 0 : fixDone ? 3 : 2,
     step: { reproduce: 'Trying two bookings in the same moment', fix: see ? 'Writing the message for the second tenant' : 'Waits for your answer', feedback: 'Changing it as you wrote', ship: t.approved ? 'Waits for your press' : 'Waits for your review' }[b] || 'Merged',
     est: { agent: [2, { reproduce: .1, fix: .6, feedback: 1, ship: t.feedback ? 1.3 : 1 }[b] || (t.feedback ? 1.3 : 1)], you: [10, { reproduce: 1, fix: 1 + (see ? 1 : 0) + (old ? 1 : 0), feedback: 6, ship: t.approved ? 6 : 3 }[b] || 7] },
     branch: 'double-booking', pr: b === 'ship' || t.merged ? 'web, pull request 118' : 'none yet', docs: b === 'reproduce' ? [] : fixDone ? ['double-booking.test.ts', 'test-report.md'] : ['double-booking.test.ts'] };
@@ -256,27 +316,312 @@ const REVIEW = t => {
       list ? '+for (const pair of await doubles()) {\n+  await cancel(pair.younger);\n+  await tell(pair.younger.tenant, "taken");\n+}' : '+for (const pair of await doubles()) {\n+  console.log(pair.hour, pair.tenants);\n+}'],
   ];
 };
-/* ---------- state ---------- */
-const S = { items: items(), bug: null, start: null, menu: false, panel: null, open: {}, picks: {}, own: {}, comment: '', draft: '', drag: null };
-const FIXED = {
-  'web-47': { status: { phase: 'Build', level: 'soft-blocked', by: 'you' } }, 'api-19': { status: { phase: 'Build', level: 'working' } },
-  'web-39': { status: { phase: 'Ship', level: 'done', text: 'Merged' } }, 'docs-4': { status: { phase: 'Ship', level: 'done', text: 'Merged' } },
-};
-const thread = id => id === 'web-42' ? (S.bug ? bug(S.bug) : null) : FIXED[id] || null;
-const item = id => S.items.find(i => i.id === id);
-const place = () => { const h = decodeURIComponent(location.hash.slice(1)).split('/'); return { page: h[0] || 'board', id: h[1], sub: h[2], n: h[3] }; };
-const go = h => { if (location.hash === '#' + h) render(); else location.hash = h; };
+/* ---------- the invented data: two Projects, their items and their threads ---------- */
+const TYPES = { bug: ['Bug', 'var(--bad)'], feature: ['Feature', 'var(--blue)'], docs: ['Docs', 'var(--grey)'], debt: ['Debt', '#7a5c14'] };
+const COLS = [['backlog', 'Backlog', '#a8a49a'], ['ready', 'Ready', 'var(--blue)'], ['in-progress', 'In progress', 'var(--teal)'], ['in-review', 'In review', 'var(--need)'], ['done', 'Done', 'var(--ok)']];
+const WORKFLOWS = { bugfix: ['Reproduce', 'Fix', 'Test', 'Ship'], towpath: ['Idea', 'Build', 'Verify', 'Ship'], research: ['Question', 'Search', 'Report'] };
+const WF_TEXT = { bugfix: 'A fault is made to happen, then fixed, tested and merged.', towpath: 'From an idea to merged code, with two stops for you.', research: 'A question, what was found, and a report.' };
+const ACCOUNTS = { a: ['Claude A', 62, '15:00'], b: ['Claude B', 31, '17:30'] };
+const FIELDS = milestones => [
+  { id: 'priority', name: 'Priority', opts: ['High', 'Medium', 'Low'] }, { id: 'size', name: 'Size', opts: ['Small', 'Medium', 'Large'] },
+  { id: 'milestone', name: 'Milestone', opts: milestones }, { id: 'asked-by', name: 'Asked by', opts: ['A tenant', 'The house', 'A customer', 'The workshop'] },
+];
+const SHOW = ['priority', 'size', 'milestone'];
+const view = (id, name, filter = '', show = SHOW, debt = false) => ({ id, name, filter, show: [...show], debt });
+const project = o => ({ view: 'all', filter: '', show: [...SHOW], debt: false, charts: false, limitAsk: 90, asks: { undo: true, money: true, security: true, dependency: true, breaking: true }, took: [], weeks: [], secrets: [], external: [], accounts: ['a', 'b'], workflows: ['towpath', 'bugfix', 'research'], ...o });
+const projects = () => [
+  project({ id: 'laundry', name: 'Laundry booking', text: 'An app where the tenants of our house book the laundry room.', repos: ['web', 'api', 'docs'], external: ['machine-sensor'], secrets: ['DATABASE_LOGIN', 'MAIL_KEY'],
+    fields: FIELDS(['v1.1', 'v1.2']), views: [view('all', 'All work'), view('v11', 'Version 1.1', 'milestone:v1.1', ['priority', 'size']), view('bugs', 'Bugs', 'type:bug'), view('waits', 'Waits for me', 'is:waiting')],
+    ask: ['Can somebody cancel the booking of another tenant?', 'Yes.', 'The app looks whether the booking exists, and not whose it is. Whoever knows its number can cancel it.', 'src/cancel.ts, line 12', 'Somebody can cancel the booking of another tenant'],
+    took: [['The calendar begins on Sunday', 1, 1.2, 10, 8], ['Say how a booking is cancelled', 1, .7, 10, 6], ['Log in with a link', 4, 6.5, 30, 55], ['Show who has the key', 2, 2.2, 15, 12], ['Send mails in German', 3, 2.6, 20, 25], ['Print the plan of the week', 2, 3.1, 15, 20]], weeks: [['16 Nov', 1], ['23 Nov', 0], ['30 Nov', 2], ['7 Dec', 1], ['14 Dec', 3], ['21 Dec', 2]] }),
+  project({ id: 'bikes', name: 'Bike workshop', text: 'Repairs, parts and prices of a small bike workshop.', repos: ['shop', 'stock'], secrets: ['SUPPLIER_LOGIN'],
+    fields: FIELDS(['Spring', 'Summer']), views: [view('all', 'All work'), view('spring', 'Spring', 'milestone:Spring', ['priority', 'size']), view('bugs', 'Bugs', 'type:bug'), view('waits', 'Waits for me', 'is:waiting')],
+    ask: ['Can a part be ordered twice?', 'Yes.', 'When two people press Order in the same minute, both orders go out.', 'src/order.go, line 40', 'A part can be ordered twice'],
+    took: [['Say what a repair costs', 2, 1.8, 15, 14], ['A list of open repairs', 3, 4.4, 20, 31]], weeks: [['30 Nov', 0], ['7 Dec', 1], ['14 Dec', 0], ['21 Dec', 1]] }),
+];
+const it = (p, id, type, col, title, f = {}, text = '') => ({ p, id, type, col, title, f: { priority: f.p, size: f.s, milestone: f.m, 'asked-by': f.a }, text });
+const items = () => [
+  it('laundry', 'web-42', 'bug', 'ready', 'Two tenants can book the same hour', { p: 'High', s: 'Small', m: 'v1.1', a: 'A tenant' }, 'Mira and Jonas both had the machine on Sunday at 10:00. The app had said yes to both of them.'),
+  it('laundry', 'web-47', 'feature', 'in-progress', 'Swap a booking with a neighbour', { p: 'High', m: 'v1.1', a: 'A tenant' }),
+  it('laundry', 'api-19', 'feature', 'in-progress', 'Send a reminder one hour before', { p: 'Medium', m: 'v1.1' }),
+  it('laundry', 'web-53', 'feature', 'in-progress', 'Undo a swap', { p: 'Low', s: 'Small', m: 'v1.1' }),
+  it('laundry', 'web-51', 'feature', 'ready', 'Show the free hours of the whole week', { p: 'Medium', m: 'v1.1', a: 'The house' }, 'Today the page shows one day at a time.'),
+  it('laundry', 'api-31', 'bug', 'ready', 'A reminder comes twice when the clocks change', { p: 'Low' }, 'It happened once, on the last Sunday in October.'),
+  it('laundry', 'draft-1', 'feature', 'backlog', 'Try the page with a screen reader', {}, 'A draft. It stands only in Loom until you make it an issue.'),
+  it('laundry', 'web-58', 'feature', 'backlog', 'Book the drying room too', { m: 'v1.2', a: 'The house' }, 'The same rules as for the washing machines.'),
+  it('laundry', 'docs-6', 'docs', 'backlog', 'A page for new tenants', { s: 'Small' }, 'How to book, how to cancel, whom to ask.'),
+  it('laundry', 'web-39', 'bug', 'done', 'The calendar begins on Sunday', { s: 'Small', m: 'v1.1' }),
+  it('laundry', 'docs-4', 'docs', 'done', 'Say how a booking is cancelled', { m: 'v1.1' }),
+  it('laundry', 'web-60', 'debt', 'backlog', 'Two ways to write a date', { s: 'Small' }, 'Found while the calendar was changed.'),
+  it('laundry', 'api-34', 'debt', 'backlog', 'The mail text stands in the code', { s: 'Small' }, 'Found while the mails were translated.'),
+  it('laundry', 'web-61', 'debt', 'backlog', 'An old button that nothing uses', { s: 'Small' }, 'Found by a check.'),
+  it('bikes', 'shop-12', 'feature', 'in-progress', 'Show when a bike is ready', { p: 'High', m: 'Spring', a: 'A customer' }),
+  it('bikes', 'shop-9', 'feature', 'in-progress', 'One list of all parts', { p: 'High', m: 'Spring' }),
+  it('bikes', 'stock-7', 'feature', 'in-progress', 'Order missing parts', { p: 'Medium', m: 'Spring' }),
+  it('bikes', 'stock-11', 'bug', 'in-progress', 'Prices with a comma are read wrong', { p: 'High', s: 'Small' }),
+  it('bikes', 'stock-3', 'bug', 'in-progress', 'The stock goes below zero', { p: 'Medium' }),
+  it('bikes', 'shop-18', 'feature', 'in-progress', 'Print a label for each bike', { p: 'Low', a: 'The workshop' }),
+  it('bikes', 'shop-15', 'docs', 'in-progress', 'How to hand in a bike', { s: 'Small' }),
+  it('bikes', 'shop-21', 'feature', 'ready', 'Remind a customer to fetch the bike', { p: 'Medium', m: 'Summer' }, 'Some bikes stand here for weeks.'),
+  it('bikes', 'draft-2', 'feature', 'backlog', 'Rent out two of the bikes', { m: 'Summer' }, 'A draft. It stands only in Loom until you make it an issue.'),
+  it('bikes', 'shop-5', 'feature', 'done', 'Say what a repair costs', { m: 'Spring' }),
+  it('bikes', 'stock-2', 'feature', 'backlog', 'Count the parts by camera', { p: 'Low' }),
+];
+const source = id => id.startsWith('draft') ? 'draft' : id.replace('-', ' #');
 
+/* One entry is one thread that does not change much. `past` are the closed phases, `now` is the open one. */
+const threads = () => ({
+  'web-47': { wf: 'towpath', acc: 'b', branch: 'swap-a-booking', est: [6, 2.5, 30, 12], docs: ['plan.md'], goal: 'Two neighbours swap their hours in the app', text: 'Neighbours swap their hours on paper today. Let them do it in the app.',
+    past: [{ name: 'Idea', time: 'Fri 09:10 to 13:40', sum: ['You decided: a swap needs a yes from both', 'You approved the plan'], stands: 'The plan is approved. It has three pieces.', next: 'Build the first piece: ask for a swap', own: [['Least sure of', 'Whether both need a reminder after a swap']] }],
+    now: { name: 'Build', time: '08:20', lines: [{ k: 'work', text: 'Worked 1 h 50 min: 4 commits', at: '10:20' }, { k: 'say', b: 'A swap can be asked for and accepted.', text: 'Piece 1 of 3 is done.' }], live: 'Building piece 2: the list of open swaps' },
+    st: { phase: 'Build', level: 'soft-blocked', by: 'you' }, step: 'Building piece 2 of 3',
+    q: [{ id: 'no', title: 'Must a neighbour say why they refuse a swap?', ctx: 'The one who asked reads the answer. Pieces 1 and 2 do not need this.', stops: false, pill: 'Needed before piece 3', since: '10:21', choices: [['No reason needed', 'The other one reads "not possible"'], ['A short reason', 'One line, seen by both']] }] },
+  'web-53': { wf: 'towpath', acc: 'a', branch: 'undo-a-swap', est: [2, .3, 10, 2], docs: [], goal: 'A swap can be taken back', text: 'Somebody will press the wrong button. Let them take a swap back for a day.', waits: 'web-47',
+    past: [], now: { name: 'Idea', time: '09:40', lines: [{ k: 'work', text: 'Worked 18 min: read 9 files', at: '09:58' }, { k: 'say', b: 'I write the plan now.', text: 'Before I build I need the swap itself, which web #47 makes.' }], live: 'Writing the plan. Build waits for web #47' },
+    st: { phase: 'Idea', level: 'soft-blocked', by: 'agent' }, step: 'Writing the plan, before web #47 is done', q: [] },
+  'web-39': { wf: 'bugfix', acc: 'a', branch: 'week-begins-monday', pr: 'web, pull request 112', est: [1, 1.2, 10, 8], docs: ['test-report.md'], goal: 'The week begins on Monday', text: 'The calendar begins on Sunday. Here a week begins on Monday.',
+    past: [{ name: 'Reproduce', time: 'Fri 21:10 to 21:18', sum: ['Found: the calendar takes the first day from the browser.'], stands: 'The cause is known. Nothing is changed yet.', next: 'Set the first day in one place', own: [['Cause', 'The first day comes from the browser']] }, { name: 'Fix', time: 'Fri 21:18 to 21:50', sum: ['The first day stands in one place now.'], stands: 'The change is written, in 2 files', next: 'Test it in three languages', own: [['How to try it', 'Open the calendar in English']] }, { name: 'Test', time: 'Fri 21:50 to 22:15', sum: ['All 61 tests pass.'], stands: 'All 61 tests pass', next: 'Ask for the review', own: [['Not checked', 'Nothing']] }, { name: 'Ship', time: 'Fri 22:15 to today 07:32', sum: ['You approved the change and merged pull request 112.'] }],
+    st: { phase: 'Ship', level: 'done', text: 'Merged' }, step: 'Merged', q: [] },
+  'docs-4': { wf: 'towpath', acc: 'b', branch: 'how-to-cancel', pr: 'docs, pull request 21', est: [1, .7, 10, 6], docs: [], goal: 'A tenant finds out how to cancel', text: 'Three people asked me how to cancel. Write it down.',
+    past: [{ name: 'Idea', time: 'Fri 19:00 to 19:20', sum: ['You approved the plan'], stands: 'The plan is approved. It has one piece.', next: 'Write the page', own: [['Least sure of', 'Nothing']] }, { name: 'Build', time: 'Fri 19:20 to 19:38', sum: ['One page with two pictures.'], stands: 'The page is written', next: 'Read it as a new tenant', own: [['Changed on the way', 'Nothing']] }, { name: 'Verify', time: 'Fri 19:38 to 19:45', sum: ['A fresh reader could cancel a booking with it.'], stands: 'The page is right', next: 'Ask for the review', own: [['Not checked', 'Nothing']] }, { name: 'Ship', time: 'Fri 19:45 to today 07:35', sum: ['You approved the page and merged pull request 21.'] }],
+    st: { phase: 'Ship', level: 'done', text: 'Merged' }, step: 'Merged', q: [] },
+  'shop-12': { wf: 'towpath', acc: 'b', branch: 'bike-is-ready', est: [5, 1, 25, 6], docs: ['plan.md'], goal: 'A customer sees that the bike is ready', text: 'People call us all day to ask whether their bike is ready.',
+    past: [], now: { name: 'Idea', time: '09:05', lines: [{ k: 'work', text: 'Worked 1 h: read 14 files, tried 2 ways', at: '10:05' }, { k: 'say', b: 'The page is clear.', text: 'What it says about the price is yours to decide.' }], live: 'Writing the plan with your answer', still: 'Stands still until you answer' },
+    st: { phase: 'Idea', level: 'blocked', by: 'you' }, step: 'Waits for your answer',
+    q: [{ id: 'price', title: 'Does the customer see the price before they come?', ctx: 'The price is known when the bike is ready. Both pages take the same time to build.', stops: true, pill: 'The work stands still until you answer', since: '10:06', choices: [['Yes, the full price', 'Fewer talks at the counter'], ['Only that the bike is ready', 'You name the price at the counter']] }] },
+  'shop-9': { wf: 'towpath', acc: 'a', branch: 'one-list-of-parts', est: [8, 3, 40, 15], docs: ['plan.md'], goal: 'All parts stand in one list', text: 'Parts stand in two lists today, and they do not agree.',
+    past: [{ name: 'Idea', time: 'Fri 14:00 to 17:20', sum: ['You decided: the list of the stock is the right one', 'You approved the plan'], stands: 'The plan is approved. It has four pieces.', next: 'Build the first piece: read both lists', own: [['Least sure of', 'Whether every part has a number']] }],
+    now: { name: 'Build', time: '08:05', lines: [{ k: 'work', text: 'Worked 2 h 10 min: 6 commits', at: '10:15' }], live: 'Building piece 3: parts that stand in both lists' },
+    st: { phase: 'Build', level: 'working' }, step: 'Building piece 3 of 4', q: [] },
+  'stock-7': { wf: 'towpath', acc: 'a', branch: 'order-missing-parts', est: [4, .8, 20, 5], docs: ['plan.md'], goal: 'A missing part is ordered in one press', text: 'When a part is missing, let me order it in one press.', waits: 'shop-9',
+    past: [{ name: 'Idea', time: '08:10 to 08:58', sum: ['You approved the plan'], stands: 'The plan is approved. It has two pieces.', next: 'Wait for the one list, then build the button', own: [['Least sure of', 'How fast the supplier answers']] }],
+    now: { name: 'Build', time: '08:58', lines: [{ k: 'say', b: '', text: 'I need the one list of all parts, which shop #9 makes.' }], still: 'Stands still until shop #9 is done' },
+    st: { phase: 'Build', level: 'blocked', by: 'agent' }, step: 'Waits for shop #9', q: [] },
+  'stock-11': { wf: 'bugfix', acc: 'b', branch: 'prices-with-a-comma', est: [1, .6, 10, 2], docs: ['comma.test.go'], goal: '12,50 is read as twelve and a half', text: '12,50 was read as 1250. We nearly sent that.',
+    past: [{ name: 'Reproduce', time: '09:30 to 09:41', sum: ['Found: the price is read as an English number.'], stands: 'A test shows the fault', next: 'Read the price as the supplier writes it', own: [['Cause', 'The price is read as an English number']] }],
+    now: { name: 'Fix', time: '09:41', lines: [{ k: 'work', text: 'Worked 16 min: 1 commit', at: '09:57' }], live: 'Fixing the other two places. The test server of the supplier does not answer' },
+    st: { phase: 'Fix', level: 'soft-blocked', by: 'outside' }, step: 'Fixing the other two places. Waits for the test server of the supplier', q: [] },
+  'stock-3': { wf: 'bugfix', acc: 'a', branch: 'stock-below-zero', est: [2, 1.1, 15, 4], docs: ['below-zero.test.go'], goal: 'The stock never goes below zero', text: 'We have minus two chains.',
+    past: [{ name: 'Reproduce', time: 'Fri 10:00 to 10:22', sum: ['Found: a part that is given back is taken off twice.'], stands: 'A test shows the fault', next: 'Take it off once', own: [['Cause', 'A part that is given back is taken off twice']] }, { name: 'Fix', time: 'Fri 10:22 to 11:06', sum: ['A part is taken off once now.'], stands: 'The change is written, in 1 file', next: 'Test it with an order at the supplier', own: [['How to try it', 'Give a part back, then look at the stock']] }],
+    now: { name: 'Test', time: 'Fri 11:06', lines: [{ k: 'say', b: '', text: 'The last test needs the test server of the supplier. It has not answered since 09:10. I try it again every ten minutes.' }], still: 'Stands still until the test server answers' },
+    st: { phase: 'Test', level: 'blocked', by: 'outside' }, step: 'Waits for the test server of the supplier', q: [] },
+  'shop-18': { wf: 'towpath', acc: 'a', branch: 'bike-labels', est: [3, 1.4, 15, 3], docs: ['plan.md'], goal: 'Each bike gets a printed label', text: 'We write the labels by hand. Print them.',
+    past: [{ name: 'Idea', time: 'Fri 15:00 to 15:50', sum: ['You approved the plan'], stands: 'The plan is approved. It has two pieces.', next: 'Build the label', own: [['Least sure of', 'Which printer the workshop has']] }],
+    now: { name: 'Build', time: '08:40', lines: [{ k: 'work', text: 'Worked 34 min: 2 commits', at: '09:14' }, { k: 'say', b: 'The box is full.', text: 'The pictures of the test labels took all of its space. Loom started the box again twice, and it stopped twice. Nothing that was saved is lost.' }], live: 'Printing the test labels again', still: 'Stands still until you choose' },
+    st: { phase: 'Build', level: 'blocked', by: 'error' }, step: 'The box is full',
+    q: [{ id: 'full', title: 'The box is full. What should happen?', ctx: 'It has 20 GB, and the test pictures take 14 of them.', stops: true, pill: 'The work stands still until you choose', since: '09:22', choices: [['Delete the test pictures', 'The agent makes them again when it needs them'], ['Give the box 40 GB', 'This computer has 310 GB left']] }] },
+  'shop-15': { wf: 'towpath', acc: 'b', branch: 'hand-in-a-bike', est: [1, .4, 10, 3], docs: [], goal: 'A customer knows how to hand in a bike', text: 'One page: where, when, what to bring.',
+    past: [], now: { name: 'Idea', time: 'Fri 16:10', lines: [{ k: 'work', text: 'Worked 24 min: wrote a first text', at: 'Fri 16:34' }], live: 'Writing the plan', paused: 'Fri 16:40' },
+    st: { phase: 'Idea', level: 'working' }, step: 'Writing the plan', q: [] },
+  'shop-5': { wf: 'towpath', acc: 'a', branch: 'repair-prices', pr: 'shop, pull request 30', est: [2, 1.8, 15, 14], docs: [], goal: 'A customer knows what a repair costs', text: 'Put the prices of the ten usual repairs on the page.',
+    past: [{ name: 'Idea', time: 'Thu 09:00 to 09:40', sum: ['You decided: prices with tax', 'You approved the plan'], stands: 'The plan is approved. It has one piece.', next: 'Build the list', own: [['Least sure of', 'Nothing']] }, { name: 'Build', time: 'Thu 09:40 to 10:30', sum: ['Ten repairs with their prices.'], stands: 'The list is there', next: 'Compare it with the paper list', own: [['Changed on the way', 'Nothing']] }, { name: 'Verify', time: 'Thu 10:30 to 10:48', sum: ['All ten prices are those of the paper list.'], stands: 'All ten prices are right', next: 'Ask for the review', own: [['Not checked', 'Nothing']] }, { name: 'Ship', time: 'Thu 10:48 to 11:30', sum: ['You approved the change and merged pull request 30.'] }],
+    st: { phase: 'Ship', level: 'done', text: 'Merged' }, step: 'Merged', q: [] },
+  'stock-2': { wf: 'research', acc: 'b', branch: 'none', est: [2, 1.5, 10, 9], docs: ['report.md'], goal: 'Know whether a camera can count the parts', text: 'Could a camera count the parts for us?',
+    past: [{ name: 'Question', time: 'Thu 13:00 to 13:10', sum: ['You decided: only cameras below 100 euros'], stands: 'The question is clear', next: 'Look at what others did', own: [['Out of scope', 'Cameras above 100 euros']] }, { name: 'Search', time: 'Thu 13:10 to 14:20', sum: ['Found: small parts look alike to such a camera.'], stands: 'Six reports were read', next: 'Write the report', own: [['Not found', 'A test with chains']] }, { name: 'Report', time: 'Thu 14:20 to 14:31', sum: ['You dropped it: counting by hand is faster.'] }],
+    st: { phase: 'Report', level: 'dropped' }, step: 'Dropped', q: [] },
+});
+/* Where the bars of the timeline stand: 0 is Thursday, 6 is the end of the next Thursday. Saturday and Sunday are left out. */
+const DAYS = ['Thu', 'Fri', 'Mon', 'Tue', 'Wed', 'Thu'], NOW = 2.5;
+const SPANS = {
+  'web-47': { worked: [[1.1, 1.35], [2.1, 2.5]], est: [[2.5, 3.2]], you: [[1.35, 2], [3.2, 1]] }, 'api-19': { worked: [[2.05, 2.5]], est: [[2.5, 2.9]], you: [[2.9, 1]] }, 'web-53': { worked: [[2.25, 2.3]], est: [[3.35, 3.7]], you: [[3.7, 1]] },
+  'web-39': { worked: [[1.7, 1.85]], est: [], you: [[2.06, 1]] }, 'docs-4': { worked: [[1.55, 1.65]], est: [], you: [[2.06, 1]] },
+  'shop-9': { worked: [[1.4, 1.6], [2.05, 2.5]], est: [[2.5, 3.3]], you: [[1.6, 3], [3.3, 1]] }, 'stock-7': { worked: [[2.06, 2.14]], est: [[3.45, 4]], you: [[2.14, 1], [4, 1]] }, 'shop-12': { worked: [[2.15, 2.3]], est: [[2.6, 3.8]], you: [[3.8, 2]] },
+  'stock-11': { worked: [[2.2, 2.5]], est: [[2.5, 2.6]], you: [[2.6, 1]] }, 'stock-3': { worked: [[1.2, 1.35]], est: [[2.6, 2.8]], you: [[2.8, 1]] }, 'shop-18': { worked: [[1.45, 1.6], [2.1, 2.2]], est: [[2.55, 2.9]], you: [[1.6, 1], [2.9, 1]] },
+  'shop-15': { worked: [[1.5, 1.6]], est: [], you: [] }, 'shop-5': { worked: [[.15, .4]], est: [], you: [[.4, 2]] }, 'stock-2': { worked: [[.5, .65]], est: [], you: [[.65, 1]] },
+};
+const FINISH = { laundry: { 'v1.1': ['Tuesday', 'Thursday'] }, bikes: { Spring: ['Wednesday', 'Thursday'] } };
+/* The texts that the editor shows. */
+const CODE = {
+  'web/src/book.ts': 'export async function book(room: Room, hour: Hour) {\n  const free = await isFree(room, hour);\n  if (!free) return taken(hour);\n  const booking = { room, hour, tenant: me() };\n  const saved = await save(booking);\n  return booked(booking);\n}\n',
+  'web/src/cancel.ts': 'export async function cancel(number: string) {\n  const booking = await find(number);\n  if (!booking) return notFound(number);\n  await remove(booking);\n  return cancelled(booking);\n}\n',
+  'web/README.md': '# web\n\nThe page of the laundry booking.\n\n    task dev     starts it on this computer\n    task test    runs all tests\n',
+  'api/src/remind.ts': 'export async function remind(now: Date) {\n  for (const booking of await startingIn(60, now)) {\n    await mail(booking.tenant, "Your hour begins soon");\n  }\n}\n',
+  'docs/cancel.md': '# Cancel a booking\n\nOpen your booking and press Cancel. You can do that until one hour before.\n',
+  'shop/src/repairs.go': 'package shop\n\n// Repairs lists all repairs that are open.\nfunc Repairs(db *DB) ([]Repair, error) {\n\treturn db.Open()\n}\n',
+  'stock/src/order.go': 'package stock\n\n// Order sends one order to the supplier.\nfunc Order(p Part, n int) error {\n\treturn supplier.Send(p.Number, n)\n}\n',
+};
+/* What an agent changed on its branch, and the place where it writes: [the files, the file, the line]. */
+const TWICE = "test('two tenants press Book in the same moment', async () => {\n  const both = await Promise.all([\n    book(room, sunday10, 'Mira'),\n    book(room, sunday10, 'Jonas'),\n  ]);\n  expect(both.filter(isBooked)).toHaveLength(1);\n});\n";
+const FIXED = 'export async function book(room: Room, hour: Hour) {\n  const booking = { room, hour, tenant: me() };\n  const saved = await save(booking);\n  if (saved) return booked(booking);\n  const next = await nextFree(room, hour);\n  return taken(hour, next);\n}\n';
+const WORK = {
+  'web-42': phase => phase === 'Reproduce' ? [{ 'web/src/double-booking.test.ts': TWICE }, 'web/src/double-booking.test.ts', 6] : [{ 'web/src/book.ts': FIXED, 'web/src/double-booking.test.ts': TWICE }, 'web/src/book.ts', 5],
+  'api-19': () => [{ 'api/src/remind.ts': 'export async function remind(now: Date) {\n  for (const booking of await startingIn(60, now)) {\n    if (await reminded(booking)) continue;\n    await mail(booking.tenant, "Your hour begins soon");\n    await markReminded(booking);\n  }\n}\n' }, 'api/src/remind.ts', 5],
+  'web-47': () => [{ 'web/src/swap.ts': 'export async function askForSwap(mine: Booking, theirs: Booking) {\n  const swap = { mine, theirs, state: "asked" };\n  await save(swap);\n  return swap;\n}\n\nexport async function openSwaps(tenant: Tenant) {\n  return swapsOf(tenant).filter(s => s.state === "asked");\n}\n' }, 'web/src/swap.ts', 8],
+  'shop-9': () => [{ 'stock/src/parts.go': 'package stock\n\n// Both lists every part that stands in both old lists.\nfunc Both(shop, stock []Part) []Part {\n\tvar both []Part\n\tfor _, p := range shop {\n\t\tif has(stock, p.Number) {\n\t\t\tboth = append(both, p)\n\t\t}\n\t}\n\treturn both\n}\n' }, 'stock/src/parts.go', 7],
+  'stock-11': () => [{ 'stock/src/price.go': 'package stock\n\n// Price reads "12,50" as twelve and a half.\nfunc Price(s string) (Money, error) {\n\ts = strings.Replace(s, ",", ".", 1)\n\treturn ParseMoney(s)\n}\n' }, 'stock/src/price.go', 5],
+};
+/* ---------- state ---------- */
+const S = {
+  project: 'laundry', projects: projects(), items: items(), threads: threads(), bug: null, rem: { bad: null, beat: 0, acc: 'a', t: 822, log: [] },
+  ans: {}, over: { 'shop-15': 'paused' }, pop: null, start: null, menu: false, panel: null, open: {}, picks: {}, own: {}, comment: '', draft: '', drag: null, sure: null,
+  quick: null, saving: null, np: null, file: null, texts: {}, yours: {}, made: 0,
+};
+const P = (id = S.project) => S.projects.find(p => p.id === id);
+const item = id => S.items.find(i => i.id === id);
+const mine = () => S.items.filter(i => i.p === S.project);
+
+/* ---------- a thread that does not change much ---------- */
+function plain(id) {
+  const d = S.threads[id], a = S.ans[id] || {}, open = d.q.filter(q => !a[q.id]), had = d.q.length > open.length;
+  const status = d.st.level === 'done' || d.st.level === 'dropped' || open.length || !d.q.length ? d.st : { phase: d.st.phase, level: 'working' };
+  const C = d.past.map((c, n) => ({ id: c.name.toLowerCase(), name: c.name, done: true, time: c.time, sum: c.sum, lines: [{ k: 'say', b: '', text: c.sum.join('. ').replace(/\.\./g, '.').replace(/([^.])$/, '$1.') }],
+    hand: c.stands ? { n: n + 1, text: 'Handed over to a fresh agent. It asked nothing.' } : null }));
+  if (d.now) {
+    const L = [...d.now.lines]; for (const q of d.q) L.push(a[q.id] ? { k: 'ans', id: q.id, q: q.title, a: a[q.id].text, at: 'now' } : { k: 'ask', id: q.id, title: q.title, at: q.since });
+    const stands = status.level === 'blocked'; if (d.said) L.push(...d.said.map(x => ({ k: 'me', text: x })), { k: 'say', b: '', text: 'I take that along.' });
+    L.push(stands ? { k: 'still', by: status.by, text: d.now.still } : { k: 'live', text: d.now.live });
+    C.push({ id: d.now.name.toLowerCase(), name: d.now.name, done: false, time: d.now.time, sum: [], lines: L });
+  }
+  C[0].lines = [{ k: 'me', text: d.text || item(id).text || item(id).title, files: d.files || [] }, ...C[0].lines];
+  return { id, status, wf: d.wf, text: d.text, files: d.files || [], acc: d.acc, goal: d.goal, chapters: C, questions: open, itself: d.past.length, step: had && !open.length ? d.now.live : d.step,
+    est: { agent: [d.est[0], d.est[1]], you: [d.est[2], d.est[3]] }, branch: d.branch, pr: d.pr || 'none yet', docs: d.docs };
+}
+const began = (wf, text, files, p) => ({ wf, text, files, p, acc: 'a', branch: 'none yet', est: [2, .05, 10, 1], docs: [], goal: 'Not written yet', past: [],
+  now: { name: WORKFLOWS[wf][0], time: 'now', lines: [], live: 'Reading the item and the repos' }, st: { phase: WORKFLOWS[wf][0], level: 'working' }, step: 'Reading the item and the repos', q: [] });
+
+/* ---------- api #19, to which the three bad moments happen ---------- */
+/* limit: beat 0 asked, 1 the limit is reached. wait: 0 works on, 1 waits for the reset. crash: 0 stopped. silent: 0 asked once, 1 needs the person. */
+/* The clock of this thread: the first bad moment is at 14:02, each later one 20 minutes after the one before. */
+const clock = more => { const m = S.rem.t + more; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+const accounts = () => { const from = S.rem.acc, to = from === 'a' ? 'b' : 'a'; return { from: ACCOUNTS[from][0], to: ACCOUNTS[to][0], id: to, used: ACCOUNTS[to][1], reset: ACCOUNTS[from][2] }; };
+function reminder() {
+  const { bad, beat, acc, log } = S.rem, A = accounts(), Q = [], L = [{ k: 'work', text: 'Worked 1 h 20 min: 3 commits', at: '13:35' }, { k: 'say', b: 'The reminder goes out one hour before.', text: 'Now I look at what happens when a booking is moved.' }, ...log];
+  let status = { phase: 'Build', level: 'working' }, step = 'Testing what happens when a booking is moved', last = { k: 'live', text: step };
+  if (bad === 'limit') {
+    Q.push({ id: 'account', title: beat ? `The limit of ${A.from} is reached. Go on with ${A.to}?` : `${A.from} is at ${P('laundry').limitAsk}% of its limit. Go on with ${A.to}?`, ctx: `This thread needs about one hour more. The limit is reset today at ${A.reset}.`, stops: !!beat, since: clock(0),
+      pill: beat ? 'The work stands still until you answer' : 'Needed before the limit is reached', choices: [[`Go on with ${A.to}`, `${A.used}% of its limit is used`], [`Wait until ${A.reset}`, beat ? 'The thread stands still until then' : 'The agent works on until the limit is reached']] });
+    L.push({ k: 'ask', id: 'account', title: Q[0].title, at: clock(0) });
+    status = { phase: 'Build', level: beat ? 'blocked' : 'soft-blocked', by: 'you' }; if (beat) { step = `Stands still: the limit of ${A.from} is reached`; last = { k: 'still', text: step }; }
+  }
+  if (bad === 'wait' && beat) { status = { phase: 'Build', level: 'blocked', by: 'outside' }; step = `Waits until ${A.reset}, when the limit of ${A.from} is reset`; last = { k: 'still', text: step }; }
+  if (bad === 'crash') { status = { phase: 'Build', level: 'blocked', by: 'error' }; step = 'The box stopped. Loom starts a fresh agent'; last = { k: 'still', text: `The box stopped at ${clock(0)}, in the middle of a step. Loom starts a fresh agent` }; }
+  if (bad === 'silent') {
+    L.push({ k: 'note', ui: 'silent-line', text: 'The agent has said nothing for 10 minutes. Loom asked it once what it needs.', at: clock(10) });
+    if (beat) {
+      Q.push({ id: 'silent', title: 'The agent does not answer. What should happen?', ctx: `Loom asked it at ${clock(10)}, and it said nothing. Its last step is saved.`, stops: true, since: clock(15), pill: 'The work stands still until you choose', choices: [['Start a fresh agent', 'It goes on after the last saved step'], ['Pause the thread', 'You look at it later']] });
+      L.push({ k: 'ask', id: 'silent', title: Q[0].title, at: clock(15) }); status = { phase: 'Build', level: 'blocked', by: 'error' }; step = 'The agent does not answer'; last = { k: 'still', text: 'Stands still until you choose' };
+    } else { step = 'Has said nothing for 10 minutes'; last = null; }
+  }
+  if (S.rem.said) L.push(...S.rem.said.map(x => ({ k: 'me', text: x })), { k: 'say', b: '', text: 'I take that along.' });
+  if (last) L.push({ by: status.by, ...last });
+  return { id: 'api-19', status, wf: 'towpath', text: '', files: [], acc, goal: 'A tenant hears one hour before', questions: Q, itself: 2, step, box: bad === 'silent' ? 'awake, but silent' : '',
+    chapters: [{ id: 'idea', name: 'Idea', done: true, time: '09:15 to 12:10', sum: ['You decided: by mail, and not on the phone', 'You approved the plan'], lines: [{ k: 'me', text: 'I forgot my hour twice. Tell people one hour before.' }, { k: 'say', b: '', text: 'You decided: by mail, and not on the phone. You approved the plan.' }], hand: { n: 1, text: 'Handed over to a fresh agent. It asked nothing.' } },
+      { id: 'build', name: 'Build', done: false, time: '12:10', sum: [], lines: L }],
+    est: { agent: [3, 1.9], you: [15, 6] }, branch: 'reminder-by-mail', pr: 'none yet', docs: ['plan.md'] };
+}
+/* n is the choice that was picked, or 'own' for the person's own words. */
+function answerReminder(q, text, n) {
+  const R = S.rem, A = accounts(), say = (k, o) => R.log.push({ k, ...o });
+  if (q === 'account') {
+    say('ans', { id: 'account', q: R.beat ? `The limit of ${A.from} is reached.` : `${A.from} is at ${P('laundry').limitAsk}% of its limit.`, a: text, at: clock(3) });
+    if (n === 1) { R.bad = 'wait'; return; }
+    R.bad = null; R.beat = 0; if (n === 0) { R.acc = A.id; say('note', { text: `The thread moved to ${A.to}, with the whole conversation.`, at: clock(3) }); } else say('say', { b: '', text: 'I do it as you wrote.' });
+  }
+  if (q === 'silent') {
+    say('ans', { id: 'silent', q: 'The agent does not answer.', a: text, at: clock(18) }); R.bad = null; R.beat = 0;
+    if (n === 1) S.over['api-19'] = 'paused'; else say('note', { text: 'A fresh agent went on after the last saved step.', at: clock(19) });
+  }
+}
+function moveReminder() {
+  const R = S.rem;
+  if (R.bad === 'crash') { R.bad = null; R.crashed = true; R.log.push({ k: 'note', ui: 'crash-line', text: `The box stopped at ${clock(0)}. A fresh agent went on at ${clock(2)}, and did one step again: the test of a moved booking.`, at: clock(2), hand: 'crash' }); return; }
+  if (R.bad === 'wait' && R.beat) { const A = accounts(); R.bad = null; R.beat = 0; R.log.push({ k: 'note', text: `The limit of ${A.from} was reset, and the agent went on.`, at: A.reset }); R.t = Math.max(R.t, +A.reset.slice(0, 2) * 60 + +A.reset.slice(3) - 18); return; }
+  R.beat = 1;
+}
+
+const branchOf = t => t.branch.startsWith('none') ? t.branch : `<code>${esc(t.branch)}</code>`;
+/* ---------- every thread, and what the person did to it ---------- */
+function thread(id) {
+  const t = id === 'web-42' ? S.bug && bug(S.bug) : id === 'api-19' ? reminder() : S.threads[id] ? plain(id) : null, o = S.over[id]; if (!t) return null;
+  t.away = 0;
+  if (o) { t.away = t.questions.length; t.questions = []; t.status = { phase: t.status.phase, level: o };
+    const c = t.chapters.find(x => !x.done); if (c) c.lines = [...c.lines.filter(l => !['live', 'still', 'ask'].includes(l.k)), { k: 'still', text: o === 'dropped' ? 'You dropped this thread. Its record and its branch stay, and its card is back in the backlog.' : 'You paused this thread', at: S.threads[id] && S.threads[id].now.paused }];
+    t.step = o === 'dropped' ? 'Dropped' : 'Paused by you'; }
+  return t;
+}
+const waitingIn = p => S.items.filter(i => i.p === p).flatMap(i => { const t = thread(i.id); return t ? t.questions.map(q => ({ q, id: i.id, t })) : []; }).sort((a, b) => b.q.stops - a.q.stops);
+const waitingAll = () => S.projects.flatMap(p => waitingIn(p.id)).sort((a, b) => b.q.stops - a.q.stops);
+
+/* ---------- handoffs ---------- */
+function handoffOf(id, n) {
+  if (id === 'web-42') return HANDOFF[n] && HANDOFF[n](S.bug);
+  if (id === 'api-19') return n === 'crash' ? (S.rem.crashed ? CRASH : null) : n === '1' ? { from: 'Idea', to: 'Build', loom: [['Goal', 'A tenant hears one hour before'], ['You decided', 'By mail, and not on the phone'], ['Read first', 'plan.md'], ['Waits for you', null]],
+    every: [['Where it stands', 'The plan is approved. It has two pieces.'], ['Next', 'Send one mail, one hour before'], ['Did not work', null], ['Runs now', null], ['Never', 'Send a mail to a real tenant from a test'], ['Mention later', null]],
+    workflow: [['Least sure of', 'What happens when a booking is moved']], talk: [['The fresh agent said', 'I will send one mail, and look at moved bookings after that. I have all that I need.']] } : null;
+  const d = S.threads[id], c = d && d.past[n - 1]; if (!c || !c.stands) return null;
+  const to = d.past[n] ? d.past[n].name : d.now.name, dec = c.sum.filter(x => x.startsWith('You decided: ')).map(x => x.slice(13)).join('. ');
+  return { from: c.name, to, loom: [['Goal', d.goal], ['You decided', dec ? dec[0].toUpperCase() + dec.slice(1) : null], ['Read first', d.docs[0] || null], ['Waits for you', null]],
+    every: [['Where it stands', c.stands], ['Next', c.next], ['Did not work', null], ['Runs now', null], ['Never', 'Merge without a yes'], ['Mention later', null]],
+    workflow: c.own.map(([k, v]) => [k, v === 'Nothing' ? null : v]), talk: [['The fresh agent said', `I read it. Next: ${c.next[0].toLowerCase() + c.next.slice(1)}. I have all that I need.`]] };
+}
+const CRASH = { crash: true, from: 'the agent that stopped', to: 'a fresh one', loom: [['Goal', 'A tenant hears one hour before'], ['You decided', 'By mail, and not on the phone'], ['Read first', 'plan.md'], ['Waits for you', null]],
+  every: [['Where it stands', 'The mail goes out one hour before. What happens to a moved booking is not tested yet.'], ['Next', 'Test a booking that is moved'], ['Did not work', '', 'Found in the record: a timer for each booking. It forgot all of them when the app was started again.'], ['Runs now', '', 'Found in the box: nothing. The test mail server was gone, and was started again.'], ['Never', 'Send a mail to a real tenant from a test'], ['Mention later', null]],
+  workflow: [['Pieces done', '1 of 2']], talk: [['Loom said', 'The agent before you stopped, so nobody can be asked. Two fields are empty: "Did not work" and "Runs now".'], ['The fresh agent said', 'I looked both up. I do the last step again, because it was not saved.']] };
 /* ---------- parts that several screens use ---------- */
-const strip = (st, big) => `<span class="strip${big ? ' big' : ''}" data-ui="strip" data-level="${st.level}"${st.by ? ` data-by="${st.by}"` : ''}><span>${st.phase}</span><span>${st.text || ({ working: 'Working', paused: 'Paused', 'soft-blocked': 'Soft-blocked by ', blocked: 'Blocked by ' }[st.level] + (st.by ? st.what || by[st.by] : ''))}</span></span>`;
-const typeLine = i => `<span class="ty"><span class="ic">${ic(i.type, 12, 2, '#fff')}</span><span><b data-ui="card-type">${TYPES[i.type][0]}</b>&ensp;${source(i.id)}</span></span>`;
-const tags = i => i.tags.length ? `<span class="tags">${i.tags.map(x => `<span>${x}</span>`).join('')}</span>` : '';
+const LEVEL = { working: 'Working', paused: 'Paused', dropped: 'Dropped', 'soft-blocked': 'Soft-blocked ', blocked: 'Blocked ' };
+const strip = (st, big) => `<span class="strip${big ? ' big' : ''}" data-ui="strip" data-level="${st.level}"${st.by ? ` data-by="${st.by}"` : ''}><span>${st.phase}</span><span>${st.text || LEVEL[st.level] + (st.by ? by[st.by] : '')}</span></span>`;
+const typeIcon = i => `<span class="ic" style="${color(i)}">${ic(i.type, 12, 2, '#fff')}</span>`;
+const typeLine = i => `<span class="ty">${typeIcon(i)}<span><b data-ui="card-type">${TYPES[i.type][0]}</b>&ensp;${source(i.id)}</span></span>`;
+const shown = () => P().fields.filter(f => P().show.includes(f.id));
+const tags = i => { const L = shown().filter(f => i.f[f.id]); return L.length ? `<span class="tags">${L.map(f => `<span data-ui="tag" data-id="${f.id}">${esc(i.f[f.id])}</span>`).join('')}</span>` : ''; };
 const color = i => `--c:${TYPES[i.type][1]}`;
+const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+const hours = h => { const m = Math.round(h * 60); return m < 60 ? m + ' min' : m % 60 ? Math.floor(m / 60) + ' h ' + m % 60 + ' min' : m === 60 ? '1 hour' : m / 60 + ' hours'; };
+const sw = (on, act, name, attr = '') => `<button class="sw2" role="switch" aria-checked="${!!on}" aria-label="${esc(name)}" data-do="${act}" ${attr}><i></i></button>`;
 
 /* ---------- the frame ---------- */
-const NAV = [['board', 'Board', 'board']];
-const frame = (crumb, on, body) => `<header class="top"><a class="logo" href="#board"><i>L</i>Loom</a><span class="sep">/</span><b data-ui="project-name">Laundry booking</b><span class="sep crumb2">/</span><span class="crumb2">${crumb}</span><span class="r"><span class="av" aria-label="You">Y</span></span></header>
-<div class="shell"><nav class="side" aria-label="Project"><div class="lbl"><b>Laundry booking</b>3 repos</div>${NAV.map(([h, n, i]) => `<a href="#${h}" class="${on === h ? 'on' : ''}">${ic(i, 16, 1.2)}${n}</a>`).join('')}</nav><main class="pg">${body}</main></div>`;
+const NAV = [['home', 'Home', 'home'], ['board', 'Board', 'board'], ['table', 'Table', 'table'], ['timeline', 'Timeline', 'time'], ['charts', 'Charts', 'chart'], ['editor', 'Editor', 'code'], ['settings', 'Settings', 'gear']];
+const inboxLink = on => { const n = waitingAll().length; return `<a class="inb${on ? ' on' : ''}" data-ui="inbox-open" href="#inbox">${ic('inbox', 16, 1.2)}<span class="t">Inbox</span>${n ? `<span class="n" data-ui="inbox-count">${n}</span>` : ''}</a>`; };
+const count = p => { const n = waitingIn(p).length; return n ? `<span class="n q0">${n}</span>` : ''; };
+const projectMenu = all => `<span class="menu pop" data-ui="project-menu">${S.projects.map(p => `<button data-ui="project-entry" data-id="${p.id}" data-do="project:${p.id}"${p.id === S.project && !all ? ' aria-current="true"' : ''}><span class="sqr">${esc(p.name[0])}</span><span class="grow">${esc(p.name)}</span>${count(p.id)}</button>`).join('')}<hr><button data-ui="project-new" data-do="new-project"><span class="sqr e">${ic('plus', 12, 1.6)}</span>New Project</button></span>`;
+/* o: { on: the entry of the list, id: the name of the screen, all: a page above the Projects, bare: no space around the page } */
+function frame(crumb, o, body) {
+  const p = P();
+  const side = o.all ? `<div class="lbl"><b>All Projects</b>${plural(S.projects.length, 'Project', 'Projects')}</div>${S.projects.map(x => `<a href="#home" data-do="to-project:${x.id}"><span class="sqr">${esc(x.name[0])}</span><span class="grow">${esc(x.name)}</span>${count(x.id)}</a>`).join('')}<a href="#new/1" data-do="new-blank" class="${o.id === 'new' ? 'on' : ''}"><span class="sqr e">${ic('plus', 12, 1.6)}</span>New Project</a>`
+    : `<div class="lbl"><b>${esc(p.name)}</b>${p.repos.length ? plural(p.repos.length, 'repo', 'repos') : 'no repos yet'}</div>${NAV.filter(n => n[0] !== 'charts' || p.charts).map(([h, n, i]) => `<a href="#${h}" data-ui="nav" data-id="${h}" class="${o.on === h ? 'on' : ''}">${ic(i, 16, 1.2)}${n}</a>`).join('')}<hr><button data-ui="quick-open" data-do="quick">${ic('ask', 16, 1.2)}Ask a question</button>`;
+  return `<header class="top"><a class="logo" href="#home"><i>L</i><span class="t">Loom</span></a><span class="sep">/</span><span class="pop"><button class="psw" data-ui="project-switch" data-do="pop:project" aria-expanded="${S.pop === 'project'}"><b data-ui="project-name">${o.all ? 'All Projects' : esc(p.name)}</b>${ic('down', 10, 1.6)}</button>${S.pop === 'project' ? projectMenu(o.all) : ''}</span><span class="sep crumb2">/</span><span class="crumb2">${crumb}</span><span class="r">${inboxLink(o.id === 'inbox')}<span class="av" aria-label="You">Y</span></span></header>
+<div class="shell"><nav class="side" aria-label="${o.all ? 'Projects' : 'Project'}">${side}</nav><main class="pg${o.bare ? ' bare' : ''}" data-ui="screen" data-id="${o.id}">${body}</main></div>${S.quick ? quick() : ''}`;
+}
+const missing = (id, title, text, crumb = 'Not there', to = ['board', 'Go to the board']) => frame(crumb, { id }, `<div class="none" style="margin:0"><b>${title}</b>${text} <a class="lnk" href="#${to[0]}">${to[1]}</a></div>`);
+
+/* ---------- Home ---------- */
+function home() {
+  const p = P(), W = waitingIn(p.id), T = mine().map(i => [i, thread(i.id)]);
+  const run = T.filter(([, t]) => t && ['working', 'soft-blocked'].includes(t.status.level)), next = mine().filter(i => i.col === 'ready');
+  const e = (to, dot, text, end) => `<li><a data-ui="home-entry" ${to}><i style="background:var(--${dot})"></i><span>${text}</span><small>${end}</small></a></li>`;
+  const link = i => thread(i.id) ? `href="#thread/${i.id}"` : `href="#board" data-do="show:${i.id}"`;
+  const done = T.filter(([i, t]) => t && ['done', 'dropped'].includes(t.status.level)), I = p.id === 'laundry' ? item('web-42') : p.id === 'bikes' ? item('shop-21') : null;
+  const block = (id, title, L, none) => `<section class="hb" data-ui="home-block" data-id="${id}"><h2>${title}</h2>${L.length ? `<ul>${L.join('')}</ul>` : `<p>${none}</p>`}</section>`;
+  return frame('Home', { on: 'home', id: 'home' }, `<div class="hd"><h1>${esc(p.name)}</h1><span>${p.fresh ? 'A new Project' : 'You were last here on Friday evening'}</span></div><div class="hbs">
+${block('since', 'Since you were last here', [...done.map(([i, t]) => e(link(i), t.status.level === 'done' ? 'ok' : 'dim', esc(i.title), t.status.level === 'done' ? 'merged' : 'dropped')), ...(I ? [e(link(I), 'blue', `New issue: ${esc(I.title)}`, source(I.id))] : [])], p.repos.length ? 'Nothing happened yet. The issues of your repos stand on the board.' : 'Nothing happened yet. Choose repos in the <a class="lnk" href="#settings">settings</a>, and their issues come onto the board.')}
+${block('waits', 'Waits for you', W.map(({ q, id }) => e(`href="#thread/${id}/waits"`, 'need', esc(q.title), `since ${q.since}`)), 'Nothing. You hear of it when an agent needs you.')}
+${block('running', 'Running now', run.map(([i, t]) => e(link(i), t.status.by === 'you' ? 'need' : t.status.by ? 'grey' : 'teal', esc(i.title), t.status.phase)), 'No agent works at the moment.')}
+${block('next', 'Next, from the board', next.map(i => e(link(i), 'blue', esc(i.title), source(i.id))), 'Nothing stands in Ready.')}</div>`);
+}
+
+/* ---------- views, fields and debt: the same on board, table and timeline ---------- */
+const waitsFor = i => { const t = thread(i.id); return t ? t.questions.length : 0; };
+function match(i, q) {
+  return q.trim().split(/\s+/).filter(Boolean).every(w => {
+    const m = w.match(/^([\w-]+):(.+)$/); if (!m) return i.title.toLowerCase().includes(w.toLowerCase());
+    const k = m[1].toLowerCase(), v = m[2].toLowerCase(), x = String(i.f[k] || '').toLowerCase();
+    return k === 'type' ? i.type === v : k === 'repo' ? i.id.startsWith(v + '-') : k === 'is' ? (v === 'waiting' ? waitsFor(i) > 0 : v === 'done' ? i.col === 'done' : v === 'open' ? i.col !== 'done' : false) : x === v || x.replace(/ /g, '-') === v;
+  });
+}
+const visible = () => mine().filter(i => (i.type !== 'debt' || P().debt) && match(i, P().filter));
+const viewOf = () => P().views.find(v => v.id === P().view) || P().views[0];
+const changed = () => { const p = P(), v = viewOf(); return p.filter.trim() !== v.filter || p.debt !== v.debt || [...p.show].sort().join() !== [...v.show].sort().join(); };
+function viewHead(name, more = '') {
+  const p = P(), n = visible().length, debt = mine().filter(i => i.type === 'debt').length;
+  return `<div class="hd"><h1>${name}</h1><span><span data-ui="item-count">${n}</span> ${n === 1 ? 'item' : 'items'}${p.repos.length ? ` from ${plural(p.repos.length, 'repo', 'repos')}` : ''}${more}</span></div>
+<nav class="vs" aria-label="Saved views">${p.views.map(v => `<button data-ui="view" data-id="${v.id}" data-do="view:${v.id}"${v.id === p.view ? ' aria-current="page"' : ''}>${esc(v.name)}</button>`).join('')}</nav>
+<div class="fl"><input data-ui="filter" data-bind="filter" aria-label="Filter" placeholder="Filter, such as type:bug priority:high" value="${esc(p.filter)}" spellcheck="false">
+${changed() ? S.saving === null ? '<button class="btn lt" data-ui="view-save" data-do="save-view">Save as a view</button>' : `<span class="sv"><input data-ui="view-name" data-bind="view-name" aria-label="Name of the view" placeholder="Name of the view" value="${esc(S.saving)}"><button class="btn" data-ui="view-save-press" data-do="save-view-press"${S.saving.trim() ? '' : ' disabled'}>Save</button></span>` : ''}
+<span class="pop"><button class="btn lt" data-ui="fields-open" data-do="pop:fields" aria-expanded="${S.pop === 'fields'}">Fields${ic('down', 10, 1.6)}</button>${S.pop === 'fields' ? `<span class="menu pop rt" data-ui="fields-menu"><b class="mh">Show on cards and in the table</b>${p.fields.map(f => `<button role="menuitemcheckbox" aria-checked="${p.show.includes(f.id)}" data-ui="field-toggle" data-id="${f.id}" data-do="field:${f.id}"><span class="ck">${p.show.includes(f.id) ? ic('ok', 12, 1.8) : ''}</span>${esc(f.name)}</button>`).join('')}
+<span class="nf"><input data-ui="field-new-name" data-bind="new-field" aria-label="Name of an own field" placeholder="A field of your own" value="${esc(S.newField || '')}"><button class="btn lt" data-ui="field-new-add" data-do="add-field"${(S.newField || '').trim() ? '' : ' disabled'}>Add</button></span><hr>
+<button role="menuitemcheckbox" aria-checked="${p.debt}" data-ui="debt-toggle" data-do="debt"><span class="ck">${p.debt ? ic('ok', 12, 1.8) : ''}</span><span class="grow">Debt</span><small>${debt}</small></button></span>` : ''}</span></div>`;
+}
+const overlays = () => (S.start ? startBox() : '') + (S.panel ? panel() : '');
 
 /* ---------- board ---------- */
 function card(i) {
@@ -284,10 +629,52 @@ function card(i) {
   return `<div class="card${S.drag === i.id ? ' drag' : ''}" role="button" tabindex="0" data-ui="card" data-id="${i.id}" data-do="panel:${i.id}"${t ? '' : ' draggable="true"'} style="${color(i)}">${typeLine(i)}<h3 data-ui="card-title">${esc(i.title)}</h3>${tags(i)}${t ? strip(t.status) : ''}</div>`;
 }
 function board() {
-  return frame('Board', 'board', `<div class="hd"><h1>Board</h1><span>${S.items.length} items from 3 repos</span></div><div class="cols">${COLS.map(([id, name, c]) => {
-    const L = S.items.filter(i => i.col === id);
+  const V = visible();
+  return frame('Board', { on: 'board', id: 'board' }, `${viewHead('Board')}<div class="cols">${COLS.map(([id, name, c]) => {
+    const L = V.filter(i => i.col === id);
     return `<section class="colm" data-ui="column" data-id="${id}" aria-label="${name}"><header><i style="background:${c}"></i>${name}<span data-ui="column-count">${L.length}</span></header>${L.map(card).join('')}</section>`;
-  }).join('')}</div>`) + (S.start ? startBox() : '') + (S.panel ? panel() : '');
+  }).join('')}</div>`) + overlays();
+}
+
+/* ---------- table ---------- */
+function table() {
+  const F = shown();
+  return frame('Table', { on: 'table', id: 'table' }, `${viewHead('Table')}<div class="tw"><table><thead><tr><th>Item</th><th>From</th><th>Column</th><th>Thread</th>${F.map(f => `<th>${esc(f.name)}</th>`).join('')}</tr></thead><tbody>${visible().map(i => { const t = thread(i.id), c = COLS.find(x => x[0] === i.col);
+    return `<tr data-ui="table-row" data-id="${i.id}" data-do="panel:${i.id}" tabindex="0"><td><span class="tt">${typeIcon(i)}<b>${esc(i.title)}</b></span></td><td>${source(i.id)}</td><td><span class="cn"><i style="background:${c[2]}"></i>${c[1]}</span></td><td>${t ? strip(t.status) : ''}</td>${F.map(f => `<td data-ui="cell" data-id="${f.id}">${esc(i.f[f.id] || '')}</td>`).join('')}</tr>`; }).join('')}</tbody></table>${visible().length ? '' : '<p class="empty">No item fits this filter.</p>'}</div>`) + overlays();
+}
+
+/* ---------- timeline ---------- */
+const GROUP = 44, ROW = 60;
+function timeline() {
+  const p = P(), pct = x => +(x / DAYS.length * 100).toFixed(3) + '%', L = visible().filter(i => thread(i.id)), names = [...new Set(L.map(i => i.f.milestone || ''))].sort((a, b) => !a - !b || a.localeCompare(b));
+  const spans = i => i.id === 'web-42' ? { worked: [[2.3, 2.5]], est: S.bug.merged ? [] : [[2.5, 2.7]], you: S.bug.merged ? [[2.5, 1]] : [[2.7, 1]] } : SPANS[i.id] || { worked: [[2.48, 2.5]], est: [[2.5, 2.9]], you: [[2.9, 1]] };
+  let y = 0; const at = {}, rows = names.map(m => {
+    const G = L.filter(i => (i.f.milestone || '') === m), W = G.reduce((n, i) => n + waitsFor(i), 0), fin = (FINISH[p.id] || {})[m], open = G.some(i => i.col !== 'done'); y += GROUP;
+    const head = `<div class="tg"><b>${m || 'No milestone'}</b>${fin && open ? `<span data-ui="timeline-finish">${W ? `Done between ${fin[0]} and ${fin[1]}. ${plural(W, 'answer', 'answers')} from you would make it ${fin[0]}.` : `Done on ${fin[0]}, when nothing new comes up.`}</span>` : fin ? '<span data-ui="timeline-finish">All of it is done.</span>' : ''}</div>`;
+    return `<section data-ui="timeline-group" data-id="${m ? m.toLowerCase() : 'none'}">${head}${G.map(i => { const t = thread(i.id), s = spans(i), live = !['done', 'dropped', 'paused'].includes(t.status.level), n = t.questions.length; at[i.id] = [y + ROW / 2, s]; y += ROW; const est = live ? s.est : [];
+      const end = [...s.worked, ...est].map(x => x[1]).reduce((a, b) => Math.max(a, b), 0);
+      const you = [...s.you.filter(([x]) => x <= NOW), ...(n ? [[NOW, n, 1]] : []), ...(live ? s.you.filter(([x]) => x > NOW) : [])];
+      const says = t.status.level === 'done' ? `Took ${hours(t.est.agent[1])}, estimated ${hours(t.est.agent[0])}` : !live ? LEVEL[t.status.level] : `Agent ${hours(Math.max(0, t.est.agent[0] - t.est.agent[1]))} left, you ${Math.max(0, t.est.you[0] - t.est.you[1])} min`;
+      return `<div class="tr" data-ui="timeline-row" data-id="${i.id}"><a class="tl" href="#thread/${i.id}" title="${esc(i.title)}"><b>${esc(i.title)}</b><small>${says}</small></a><div class="tb2">${s.worked.map(([a, b]) => `<i class="w" data-ui="timeline-worked" style="left:${pct(a)};width:${pct(b - a)}" title="The agent worked"></i>`).join('')}${est.map(([a, b]) => `<i class="e" data-ui="timeline-estimate" style="left:${pct(a)};width:${pct(b - a)}" title="Estimated work of the agent"></i>`).join('')}
+${you.map(([x, k, now]) => `<i class="y${x > NOW ? ' d' : ''}" data-ui="timeline-you" data-when="${now ? 'now' : x > NOW ? 'later' : 'past'}" style="left:${pct(x)}" title="${now ? 'Waits for you now' : x > NOW ? 'Will need you, estimated' : 'Needed you'}: ${plural(k, 'thing', 'things')}">${k}</i>`).join('')}</div></div>`; }).join('')}</section>`;
+  }).join('');
+  const lines = L.map(i => [i.id, (S.threads[i.id] || {}).waits]).filter(([b, a]) => a && at[a] && at[b]).map(([b, a]) => { const x0 = at[a][1].est.length ? at[a][1].est[0][1] : NOW, x1 = at[b][1].est.length ? at[b][1].est[0][0] : NOW, y0 = at[a][0], y1 = at[b][0], gap = at[a][1].you.some(([x]) => x === x0) ? 11 : 7;
+    return `<i class="ln2" data-ui="timeline-line" data-from="${a}" data-to="${b}" title="${source(b)} waits for ${source(a)}" style="left:${pct(x0)};width:${pct(Math.max(.02, x1 - x0))};top:${Math.min(y0, y1) + (y1 > y0 ? gap : 0)}px;height:${Math.abs(y1 - y0) - gap}px"></i>`; }).join('');
+  return frame('Timeline', { on: 'timeline', id: 'timeline' }, `${viewHead('Timeline', `, ${L.length} of them with a thread`)}${L.length ? `<div class="tml"><div class="tw2"><div class="thd"><span>Thread</span><div>${DAYS.map((d, n) => `<span>${d}${n === 2 ? ' (today)' : ''}</span>`).join('')}</div></div><div class="tbody">${rows}<div class="ov">${DAYS.map((d, n) => `<i class="g1" style="left:${pct(n)}"></i>`).join('')}<i class="now" style="left:${pct(NOW)}"></i>${lines}</div></div></div></div>
+<ul class="lg"><li><i class="w"></i>The agent worked</li><li><i class="e"></i>The agent, estimated</li><li><i class="y"></i>Needed you, with how many things</li><li><i class="y d"></i>Will need you, estimated</li><li><i class="k"></i>Waits for the other thread</li></ul>` : '<div class="none" style="margin:0"><b>No thread to show</b>A thread comes onto the timeline when its agent has estimated the work.</div>'}`) + overlays();
+}
+
+/* ---------- charts, switched on by the person ---------- */
+function charts() {
+  const p = P(); if (!p.charts) return missing('charts', 'Charts are off', 'You switch them on in the settings.', 'Charts', ['settings', 'Open the settings']);
+  const fresh = p.id === 'laundry' && S.bug?.merged ? thread('web-42') : null, took = fresh ? [[item('web-42').title, ...fresh.est.agent, ...fresh.est.you], ...p.took] : p.took, weeks = p.weeks.map(([d, n], k) => [d, n + (fresh && k === p.weeks.length - 1 ? 1 : 0)]);
+  const max = L => { const m = Math.max(...L); return [1, 2, 4, 8, 10, 20, 40, 60, 80, 100].find(x => x >= m) || m; };
+  const pair = (id, title, sub, a, b, fmt, unit) => { const M = max(took.flatMap(r => [r[a], r[b]])), T = [0, .25, .5, .75, 1];
+    return `<figure class="ch" data-ui="chart" data-id="${id}"><figcaption><b>${title}</b><span>${sub}</span></figcaption><div class="cb">${took.map(r => `<div class="cr" tabindex="0" aria-label="${esc(r[0])}: took ${fmt(r[b])}, estimated ${fmt(r[a])}"><span class="cl">${esc(r[0])}</span><span class="ct"><i class="${id}" style="width:${r[b] / M * 100}%"></i><i class="mk" style="left:${r[a] / M * 100}%"></i><em style="left:${Math.max(r[a], r[b]) / M * 100}%">${fmt(r[b])}</em><span class="tip">Took ${fmt(r[b])}, estimated ${fmt(r[a])}</span></span></div>`).join('')}
+<div class="cx"><span></span><span>${T.map(t => `<small style="left:${t * 100}%">${+(M * t).toFixed(1)}</small>`).join('')}</span></div></div><ul class="lg"><li><i class="w ${id}"></i>Took</li><li><i class="tk"></i>Estimated</li><li class="u">in ${unit}</li></ul></figure>`; };
+  const W = Math.max(1, ...weeks.map(w => w[1])), off = took.length ? Math.round(took.reduce((n, r) => n + r[2], 0) / took.reduce((n, r) => n + r[1], 0) * 100 - 100) : 0;
+  return frame('Charts', { on: 'charts', id: 'charts' }, `<div class="hd"><h1>Charts</h1><span>${took.length ? `The agents took ${Math.abs(off)}% ${off < 0 ? 'less' : 'more'} than they estimated, over ${plural(took.length, 'thread', 'threads')}` : 'No thread is finished yet'}</span></div>${took.length ? `<div class="chs">${pair('agent', 'Hours of the agent', 'Each finished thread', 1, 2, hours, 'hours')}${pair('you', 'Your part', 'Each finished thread', 3, 4, x => x + ' min', 'minutes')}
+<figure class="ch" data-ui="chart" data-id="finished"><figcaption><b>Threads finished</b><span>In each week, by its Monday</span></figcaption><div class="wk">${weeks.map(([d, n]) => `<div tabindex="0" aria-label="Week of ${d}: ${n}"><span class="wb"><em>${n}</em><i style="height:${n / W * 120}px"></i></span><small>${d}</small></div>`).join('')}</div></figure></div>` : ''}`);
 }
 function startBox() {
   const i = item(S.start.id), W = S.start.workflow;
@@ -295,117 +682,232 @@ function startBox() {
 <div class="h"><b>Start work on: ${esc(i.title)}</b><button class="x" data-ui="start-cancel" data-do="start-cancel" aria-label="Cancel">${ic('x', 14, 1.6)}</button></div>
 <div class="comp">${S.start.files.length ? `<div class="row">${S.start.files.map((f, n) => file(f, `<button data-do="detach:${n}" aria-label="Take ${esc(f)} away">${ic('x', 10, 1.6)}</button>`, 'data-ui="start-attachment"')).join('')}</div>` : ''}
 <textarea data-ui="start-text" data-bind="start" aria-label="Anything to add?" placeholder="Anything to add? You can also drop pictures here.">${esc(S.start.text)}</textarea>
-<div class="row"><span style="position:relative"><button class="sq" data-ui="start-add" data-do="menu" aria-label="Add something" aria-expanded="${S.menu}">${ic('plus', 14, 1.6)}</button>${S.menu ? `<span class="menu" data-ui="start-add-menu">${[['pic', 'Picture from this computer', 'two-bookings.png'], ['file', 'Artifact of this Project', 'booking-rules.md'], ['item', 'Another item', 'web #51']].map(([k, n, f]) => `<button data-ui="start-add-item" data-do="attach:${f}">${ic(k, 14, 1.4, '#5f5e59')}${n}</button>`).join('')}</span>` : ''}</span>
-<label class="pick">Workflow: <b>${W}</b>${ic('down', 10, 1.6)}<select data-ui="start-workflow" data-bind="workflow" aria-label="Workflow">${Object.keys(WORKFLOWS).map(w => `<option${w === W ? ' selected' : ''}>${w}</option>`).join('')}</select></label>
+<div class="row"><span style="position:relative"><button class="sq" data-ui="start-add" data-do="menu" aria-label="Add something" aria-expanded="${S.menu}">${ic('plus', 14, 1.6)}</button>${S.menu ? `<span class="menu" data-ui="start-add-menu">${[['pic', 'Picture from this computer', S.start.id === 'web-42' ? 'two-bookings.png' : 'picture.png'], ['file', 'Artifact of this Project', S.project === 'laundry' ? 'booking-rules.md' : 'notes.md'], ['item', 'Another item', source((mine().find(x => x.id !== i.id && !x.id.startsWith('draft')) || i).id)]].map(([k, n, f]) => `<button data-ui="start-add-item" data-do="attach:${f}">${ic(k, 14, 1.4, '#5f5e59')}${n}</button>`).join('')}</span>` : ''}</span>
+<label class="pick">Workflow: <b>${W}</b>${ic('down', 10, 1.6)}<select data-ui="start-workflow" data-bind="workflow" aria-label="Workflow">${P().workflows.map(w => `<option${w === W ? ' selected' : ''}>${w}</option>`).join('')}</select></label>
 <span class="pick" style="color:var(--ink)">${ic('item', 12, 1.6, '#5f5e59')}${source(i.id)} goes along</span><span class="end"><button class="btn" data-ui="start-press" data-do="start">Start</button></span></div></div></div>`;
 }
-function panel() {
-  const i = item(S.panel), t = thread(S.panel);
-  const bar = (n, [e, a], unit, you) => `<div><span class="l"><b>${n}</b><span>${unit === 'h' ? hours(a) : a + ' min'} of about ${unit === 'h' ? hours(e) : e + ' min'}</span></span><span class="meter${you ? ' y' : ''}"><i style="width:${Math.min(100, a / e * 100)}%"></i></span></div>`;
-  const body = !t ? `<p>${esc(i.text || '')}</p><div><button class="btn" data-do="ask-start:${i.id}">Start work</button></div>`
-    : `${strip(t.status)}${t.est ? `<div class="est" data-ui="panel-estimate">${bar('The agent', t.est.agent, 'h')}${bar('You', t.est.you, 'min', 1)}</div>
-<dl class="kv"><dt>Now</dt><dd data-ui="panel-step">${esc(t.step)}</dd><dt>Workflow</dt><dd>${S.bug.workflow}</dd><dt>Account</dt><dd>Claude A</dd><dt>Branch</dt><dd><code>${t.branch}</code></dd></dl><div><a class="btn" data-ui="panel-open-thread" href="#thread/${i.id}">Open the thread</a></div>` : ''}`;
-  return `<aside class="panel" data-ui="panel" aria-label="${esc(i.title)}" style="${color(i)}"><div class="h">${typeLine(i)}<button class="x" data-ui="panel-close" data-do="panel-close" aria-label="Close">${ic('x', 14, 1.6)}</button></div><h2>${esc(i.title)}</h2>${tags(i)}${body}</aside>`;
-}
-const hours = h => h < 1 ? Math.round(h * 60) + ' min' : h === 1 ? '1 hour' : (h % 1 ? Math.floor(h) + ' h ' + Math.round(h % 1 * 60) + ' min' : h + ' hours');
 
 /* ---------- a thread ---------- */
 const at = m => m ? `<time>${m}</time>` : '<span></span>';
+/* What stands behind a "Worked" line: its own steps, or the parts of its text. */
+const steps = l => l.more || l.text.replace(/^[^:]*: /, '').split(', ').map(x => x[0].toUpperCase() + x.slice(1));
 const LINE = {
   me: l => `<div class="me"><span>${esc(l.text)}</span>${(l.files || []).map(f => file(f)).join('')}${l.at ? `<time>${l.at}</time>` : ''}</div>`,
-  work: l => `<div class="ln work"><span>${l.text}</span>${at(l.at)}</div>`,
+  work: (l, id, key) => `<button class="ln work" data-ui="work-line" data-do="work:${key}" aria-expanded="${!!S.open[key]}"><span class="gut">${ic(S.open[key] ? 'down' : 'right')}</span><span>${l.text}</span>${at(l.at)}</button>${S.open[key] ? `<ul class="did">${steps(l).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`,
   say: l => `<div class="say"><p>${l.b ? `<b>${esc(l.b)}</b> ` : ''}${esc(l.text)}</p>${(l.files || []).map(f => file(f)).join('')}</div>`,
   ans: l => `<div class="ln ans" data-ui="question-line" data-id="${l.id}"><span class="gut" style="color:var(--ok)">${ic('ok')}</span><span>${esc(l.q)} <b>${esc(l.a)}</b></span>${at(l.at)}</div>`,
-  ask: (l, id) => `<div class="ln ask" data-ui="question-line" data-id="${l.id}" id="asked-${l.id}"><i class="dot"></i><b>${esc(l.title)}</b>${at(l.at)}<small><a href="#thread/${id}/waits">Waits for your answer</a></small></div>`,
+  note: l => `<div class="ln note"${l.ui ? ` data-ui="${l.ui}"` : ''}><span>${esc(l.text)}</span>${at(l.at)}${l.hand ? `<small><a class="lnk" data-ui="handoff-open" href="#thread/api-19/handoff/${l.hand}">Open the handoff</a></small>` : ''}</div>`,
+  ask: (l, id) => `<div class="ln ask" data-ui="question-line" data-id="${l.id}" id="asked-${id}-${l.id}"><i class="dot"></i><b>${esc(l.title)}</b>${at(l.at)}<small><a href="#thread/${id}/waits">Waits for your answer</a></small></div>`,
   live: l => `<div class="ln live"><i class="dot"></i><span>${esc(l.text)}</span><time>now</time></div>`,
-  still: l => `<div class="ln still"><span>${esc(l.text)}</span><time>now</time></div>`,
+  still: l => `<div class="ln still" data-by="${l.by || 'none'}"><span>${esc(l.text)}</span><time>${l.at || 'now'}</time></div>`,
 };
 function chapter(c, id) {
   const key = id + c.id, open = S.open[key] === undefined ? !c.done : S.open[key], last = c.lines[c.lines.length - 1], sum = c.done || !last ? c.sum : [last.text];
   return `<section class="cp" data-ui="chapter" data-id="${c.id}" data-open="${open}"><button data-do="chapter:${key}:${open ? 0 : 1}" aria-expanded="${open}" data-ui="chapter-toggle" class="top1"><span class="gut">${ic(open ? 'down' : 'right')}</span><h2>${c.name}${c.done ? ' <span>· done</span>' : c.sub ? ` <span>· ${c.sub}</span>` : ''}</h2><time>${c.time}</time>${open ? '' : `<span class="sum">${sum.map(x => `<span style="display:block">${esc(x)}</span>`).join('')}</span>`}</button>
-${open ? c.lines.map(l => LINE[l.k](l, id)).join('') : ''}${c.hand ? `<div class="hand" data-ui="handoff-line"><span>${c.hand.text}</span><a class="lnk" data-ui="handoff-open" href="#thread/${id}/handoff/${c.hand.n}">Open the handoff</a></div>` : ''}</section>`;
+${open ? c.lines.map((l, n) => LINE[l.k](l, id, 'w' + key + n)).join('') : ''}${c.hand ? `<div class="hand" data-ui="handoff-line"><span>${c.hand.text}</span><a class="lnk" data-ui="handoff-open" href="#thread/${id}/handoff/${c.hand.n}">Open the handoff</a></div>` : ''}</section>`;
 }
 function head(id, t, on) {
-  const n = t.questions.length;
-  return `<div class="th"><h1 data-ui="thread-title">${esc(item(id).title)}</h1>${strip(t.status, 1)}</div><nav class="sw" aria-label="Views of the thread"><a href="#thread/${id}" class="${on ? '' : 'on'}" data-ui="tab-in-order">In order</a><a href="#thread/${id}/waits" class="${on ? 'on' : ''}" data-ui="tab-waits">Waits for you${n ? `<span class="n" data-ui="waits-count">${n}</span>` : ''}</a></nav>`;
+  const n = t.questions.length, over = S.over[id], ended = ['done', 'dropped'].includes(t.status.level);
+  const menu = `<span class="menu pop rt">${over === 'paused' ? `<button data-ui="thread-go-on" data-do="go-on:${id}">Go on</button>` : `<button data-ui="thread-pause" data-do="pause:${id}">Pause</button>`}${S.sure === id ? `<button class="sure" data-ui="thread-drop-yes" data-do="drop-yes:${id}">Yes, stop it for good</button>` : `<button data-ui="thread-drop" data-do="drop:${id}">Drop</button>`}</span>`;
+  return `<div class="th"><h1 data-ui="thread-title">${esc(item(id).title)}</h1><div class="row">${strip(t.status, 1)}<span class="end acts"><a class="btn lt" data-ui="thread-editor" href="#editor/${id}">${ic('code', 14, 1.4)}Editor</a>${ended ? '' : `<span class="pop"><button class="sq r8" data-ui="thread-menu" data-do="pop:thread" aria-label="Pause or drop" aria-expanded="${S.pop === 'thread'}">${ic('more', 14, 2)}</button>${S.pop === 'thread' ? menu : ''}</span>`}</span></div></div><nav class="sw" aria-label="Views of the thread"><a href="#thread/${id}" class="${on ? '' : 'on'}" data-ui="tab-in-order">In order</a><a href="#thread/${id}/waits" class="${on ? 'on' : ''}" data-ui="tab-waits">Waits for you${n ? `<span class="n" data-ui="waits-count">${n}</span>` : ''}</a></nav>`;
 }
 function rail(id, t) {
   const i = item(id);
-  return `<aside class="rail" aria-label="About this thread"><div><h2>About this thread</h2><dl class="kv"><dt>Item</dt><dd>${source(id)}</dd><dt>Workflow</dt><dd>${S.bug.workflow}</dd><dt>Account</dt><dd>Claude A</dd><dt>Branch</dt><dd><code>${t.branch}</code></dd><dt>Change</dt><dd>${t.pr}</dd></dl></div>
+  return `<aside class="rail" aria-label="About this thread"><div><h2>About this thread</h2><dl class="kv"><dt>Item</dt><dd>${source(id)}</dd><dt>Workflow</dt><dd>${t.wf}</dd><dt>Account</dt><dd data-ui="thread-account">${ACCOUNTS[t.acc][0]}</dd><dt>Branch</dt><dd>${branchOf(t)}</dd><dt>Change</dt><dd>${t.status.level === 'dropped' && t.pr === 'none yet' ? 'none' : t.pr}</dd></dl></div>
 <div><h2>Hours</h2><dl class="kv"><dt>The agent</dt><dd>${hours(t.est.agent[1])} of about ${hours(t.est.agent[0])}</dd><dt>You</dt><dd>${t.est.you[1]} min of about ${t.est.you[0]} min</dd></dl></div>
 ${t.docs.length ? `<div><h2>Documents</h2><ul>${t.docs.map(d => `<li>${file(d)}</li>`).join('')}</ul></div>` : ''}</aside>`;
 }
-const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 function inOrder(id, t) {
   const n = t.questions.length;
   return `<div class="s">${t.chapters.map(c => chapter(c, id)).join('')}</div>
 <div class="s" style="gap:12px;margin-top:20px">${n ? `<div class="bar" data-ui="waits-bar"><span>${plural(n, 'thing waits', 'things wait')} for you</span><a class="btn nd" data-ui="waits-bar-show" href="#thread/${id}/waits">Show ${n === 1 ? 'it' : 'them'}</a></div>` : ''}
-${t.status.level === 'done' ? '' : `<div class="write"><button class="sq" aria-label="Add something">${ic('plus', 14, 1.6)}</button><input data-bind="draft" data-ui="thread-text" aria-label="Write to the thread" placeholder="Write to the thread" value="${esc(S.draft)}"><button class="btn" data-do="say" data-ui="thread-send" style="height:34px;border-radius:7px">Send</button></div>`}</div>`;
+${['done', 'dropped', 'paused'].includes(t.status.level) ? '' : `<div class="write"><button class="sq" aria-label="Add something">${ic('plus', 14, 1.6)}</button><input data-bind="draft" data-ui="thread-text" aria-label="Write to the thread" placeholder="Write to the thread" value="${esc(S.draft)}"><button class="btn" data-do="say:${id}" data-ui="thread-send" style="height:34px;border-radius:7px">Send</button></div>`}</div>`;
 }
 function questionCard(q, id) {
-  const pick = S.picks[q.id];
-  const body = q.kind === 'review' ? `<div class="row">${file('pull request 118')}<a class="btn" href="#thread/${id}/review" style="margin-left:auto">Open the review</a></div>`
+  const key = id + '/' + q.id, pick = S.picks[key], pr = file('pull request 118');
+  const body = q.kind === 'review' ? `<div class="row">${pr}<a class="btn" href="#thread/${id}/review" style="margin-left:auto">Open the review</a></div>`
     : q.kind === 'merge' ? `<div class="row"><button class="btn nd" data-ui="merge-press" data-do="merge">Merge</button></div>`
-      : `<div class="op">${q.choices.map(([a, b], n) => `<button data-ui="choice" data-do="pick:${q.id}:${n}" aria-pressed="${pick === n}"><span>${esc(a)}</span>${pick === n ? ic('ok') : ''}<small>${esc(b)}</small>${n === 0 ? '<em>The agent recommends this</em>' : ''}</button>`).join('')}</div>${pick === 'own' ? `<textarea class="own" data-bind="own:${q.id}" aria-label="Your own words" placeholder="Your own words">${esc(S.own[q.id] || '')}</textarea>` : ''}`;
+      : `<div class="op">${q.choices.map(([a, b], n) => `<button data-ui="choice" data-do="pick:${key}:${n}" aria-pressed="${pick === n}"><span>${esc(a)}</span>${pick === n ? ic('ok') : ''}<small>${esc(b)}</small>${n === 0 ? '<em>The agent recommends this</em>' : ''}</button>`).join('')}</div>${pick === 'own' ? `<textarea class="own" data-bind="own:${key}" aria-label="Your own words" placeholder="Your own words">${esc(S.own[key] || '')}</textarea>` : ''}`;
   return `<article class="q" data-ui="question" data-id="${q.id}" data-stops="${q.stops ? 'yes' : 'no'}"><div class="h"><span class="pl${q.stops ? ' f' : ''}">${q.pill}</span><time>since ${q.since}</time></div><div><h3>${esc(q.title)}</h3><p class="ctx">${esc(q.ctx)}</p></div>${body}
-<div class="row" style="gap:20px"><a class="lnk" data-ui="show-place" data-do="place:${q.id}" href="#thread/${id}">Show where it came up</a>${q.choices && pick !== 'own' ? `<button class="lnk" data-do="pick:${q.id}:own">Answer in your own words</button>` : ''}</div></article>`;
+<div class="row" style="gap:20px"><a class="lnk" data-ui="show-place" data-do="place:${id}-${q.id}" href="#thread/${id}">Show where it came up</a>${q.choices && pick !== 'own' ? `<button class="lnk" data-do="pick:${key}:own">Answer in your own words</button>` : ''}</div></article>`;
 }
-const picked = q => { const p = S.picks[q.id]; return p === 'own' ? (S.own[q.id] || '').trim() : p === undefined ? '' : q.choices[p][0]; };
+const picked = (q, id) => { const p = S.picks[id + '/' + q.id]; return p === 'own' ? (S.own[id + '/' + q.id] || '').trim() : p === undefined ? '' : q.choices[p][0]; };
 function waits(id, t) {
-  const Q = [...t.questions].sort((a, b) => b.stops - a.stops), ch = Q.filter(q => q.choices), n = ch.filter(picked).length;
-  if (!Q.length) return `<div class="none"><b>Nothing waits for you</b>${t.status.level === 'done' ? 'This thread is done.' : 'The agent works on. You hear of it when it needs you.'}</div>`;
+  const Q = [...t.questions].sort((a, b) => b.stops - a.stops), ch = Q.filter(q => q.choices), n = ch.filter(q => picked(q, id)).length;
+  if (!Q.length) return `<div class="none"><b>Nothing waits for you</b>${{ done: 'This thread is done.', dropped: 'You dropped this thread.', paused: t.away ? `This thread is paused. ${plural(t.away, 'question comes', 'questions come')} back when it goes on.` : 'This thread is paused.', blocked: 'Nothing is asked of you. The thread waits for something else.' }[t.status.level] || 'The agent works on. You hear of it when it needs you.'}</div>`;
   return `<div class="qs">${Q.map(q => questionCard(q, id)).join('')}</div>${t.itself ? `<p class="fold" style="margin-top:16px">The agent decided ${plural(t.itself, 'thing', 'things')} itself. You can still change ${t.itself === 1 ? 'it' : 'them'}.</p>` : ''}
-${ch.length ? `<div class="snd"><span data-ui="answered">${n} of ${ch.length} answered</span><button class="btn" data-ui="send-answers" data-do="send"${n ? '' : ' disabled'}>${n ? `Send ${plural(n, 'answer', 'answers')}` : 'Send answers'}</button></div>` : ''}`;
+${ch.length ? `<div class="snd"><span data-ui="answered">${n} of ${ch.length} answered</span><button class="btn" data-ui="send-answers" data-do="send:${id}"${n ? '' : ' disabled'}>${n ? `Send ${plural(n, 'answer', 'answers')}` : 'Send answers'}</button></div>` : ''}`;
 }
 function threadPage(p) {
   const t = thread(p.id);
-  if (!item(p.id) || !t || !t.chapters) return frame('Thread', '', `<div class="none" style="margin:0"><b>This thread is not there yet</b>The mock begins again with each reload. <a class="lnk" href="#board">Go to the board</a></div>`);
-  if (p.sub === 'handoff' && HANDOFF[p.n] && t.chapters.some(c => c.hand && c.hand.n == p.n)) return handoff(p, HANDOFF[p.n](S.bug));
-  if (p.sub === 'review' && S.bug.beat === 'ship') return review(p.id);
-  return frame(`<a href="#board">Board</a> / ${source(p.id)}`, '', `<div class="thr"><div>${head(p.id, t, p.sub === 'waits')}${p.sub === 'waits' ? waits(p.id, t) : inOrder(p.id, t)}</div>${rail(p.id, t)}</div>`);
+  if (!item(p.id) || !t) return missing('thread', 'This thread is not there yet', 'The mock begins again with each reload.');
+  const h = p.sub === 'handoff' && (p.n === 'crash' || t.chapters.some(c => c.hand && c.hand.n == p.n)) && handoffOf(p.id, p.n); if (h) return handoff(p, h, t);
+  if (p.sub === 'review' && p.id === 'web-42' && S.bug.beat === 'ship') return review(p.id);
+  return frame(`<a href="#board">Board</a> / ${source(p.id)}`, { on: 'board', id: 'thread' }, `<div class="thr"><div>${head(p.id, t, p.sub === 'waits')}${p.sub === 'waits' ? waits(p.id, t) : inOrder(p.id, t)}</div>${rail(p.id, t)}</div>`);
 }
-function handoff(p, h) {
-  const g = (id, title, L) => `<section class="g" data-ui="handoff-group" data-id="${id}"><h2>${title}</h2>${L.map(([k, v]) => `<div data-ui="handoff-field" data-id="${k.toLowerCase().replace(/ /g, '-')}"><span>${k}</span><p>${v === null ? '<span class="no">Nothing</span>' : esc(v)}</p></div>`).join('')}</section>`;
-  return frame(`<a href="#board">Board</a> / <a href="#thread/${p.id}">${source(p.id)}</a> / Handoff`, '', `<div class="ho" data-ui="handoff"><div><a class="lnk" href="#thread/${p.id}">Back to the thread</a><h1 style="margin-top:8px">The handoff from ${h.from} to ${h.to}</h1><p class="sub">${esc(item(p.id).title)}</p></div>
-<div class="tb">${g('loom', 'Loom fills in', h.loom)}${g('every', 'The agent fills in, in every workflow', h.every)}${g('workflow', `The agent fills in, because ${S.bug.workflow} asks`, h.workflow)}</div>
+function handoff(p, h, t) {
+  const g = (id, title, L) => `<section class="g" data-ui="handoff-group" data-id="${id}"><h2>${title}</h2>${L.map(([k, v, x]) => `<div data-ui="handoff-field" data-id="${k.toLowerCase().replace(/ /g, '-')}" data-empty="${v === '' ? 'yes' : 'no'}"><span>${k}</span><p>${v === null ? '<span class="no">Nothing</span>' : v === '' ? `<span class="em">Empty when the agent stopped</span>${esc(x)}` : esc(v)}</p></div>`).join('')}</section>`;
+  return frame(`<a href="#board">Board</a> / <a href="#thread/${p.id}">${source(p.id)}</a> / Handoff`, { on: 'board', id: 'handoff' }, `<div class="ho" data-ui="handoff"><div><a class="lnk" href="#thread/${p.id}">Back to the thread</a><h1 style="margin-top:8px">The handoff from ${h.from} to ${h.to}</h1><p class="sub">${esc(item(p.id).title)}</p></div>
+<div class="tb">${g('loom', 'Loom fills in', h.loom)}${g('every', 'The agent fills in, in every workflow', h.every)}${g('workflow', `The agent fills in, because ${t.wf} asks`, h.workflow)}</div>
 <div class="talk" data-ui="handoff-talk">${h.talk.map(([w, x]) => `<div><span>${w}</span><p>${esc(x)}</p></div>`).join('')}</div></div>`);
 }
 function review(id) {
   const c = S.comment.trim();
-  return `<div class="rv" data-ui="review"><div class="rt"><b>${esc(item(id).title)}</b><span>pull request 118 in web</span><a href="#thread/${id}/waits">Back to the thread</a></div><div class="rb"><div class="rd"><article><div><h1>What changed</h1><p class="sub">Shown: 3 of 5 files. The other two are tests.</p></div>
+  return `<div data-ui="screen" data-id="review"><div class="rv" data-ui="review"><div class="rt"><b>${esc(item(id).title)}</b><span>pull request 118 in web</span><a href="#thread/${id}/waits">Back to the thread</a></div><div class="rb"><div class="rd"><article><div><h1>What changed</h1><p class="sub">Shown: 3 of 5 files. The other two are tests.</p></div>
 ${REVIEW(S.bug).map(([h, f, d], n) => `<section class="sec"><h2><i>${n + 1}</i>${esc(h)}</h2><p class="from"><code>${f}</code></p><pre class="hunk">${d.split('\n').map(l => `<span class="${l[0] === '+' ? 'a' : l[0] === '-' ? 'd' : ''}">${esc(l)}</span>`).join('')}</pre></section>`).join('')}
 ${S.bug.feedback ? `<section class="sec"><h2><i>4</i>Your comment is taken in.</h2><p class="from">You wrote: ${esc(S.bug.feedback)}</p></section>` : ''}<p class="sub">All 64 tests pass. 3 of them are new.</p></article></div>
 <aside class="rs"><h2>Your comment</h2><textarea data-ui="review-comment-text" data-bind="comment" aria-label="Your comment" placeholder="Leave it empty when all is right">${esc(S.comment)}</textarea><small>Nothing reaches the thread until you press.</small>
-<div class="v">${c ? `<button class="btn fb" data-ui="review-send" data-do="feedback">Send feedback</button><button class="btn sec2" data-ui="review-approve-with" data-do="approve">Approve with feedback</button>` : `<button class="btn ok" data-ui="review-approve" data-do="approve">Approve</button>`}</div></aside></div></div>`;
+<div class="v">${c ? `<button class="btn fb" data-ui="review-send" data-do="feedback">Send feedback</button><button class="btn sec2" data-ui="review-approve-with" data-do="approve">Approve with feedback</button>` : `<button class="btn ok" data-ui="review-approve" data-do="approve">Approve</button>`}</div></aside></div></div></div>`;
+}
+/* ---------- the panel of a card ---------- */
+const boxOf = t => t.box || { blocked: t.status.by === 'error' ? 'stopped' : 'asleep, everything is saved', paused: 'asleep, everything is saved', done: 'gone, the work is out', dropped: 'gone, the record stays' }[t.status.level] || 'awake, uses 1.4 GB of memory';
+function panel() {
+  const i = item(S.panel), t = i && thread(S.panel); if (!i) return '';
+  const bar = (n, [e, a], f, you) => `<div><span class="l"><b>${n}</b><span>${f(a)} of about ${f(e)}</span></span><span class="meter${you ? ' y' : ''}"><i style="width:${Math.min(100, a / e * 100)}%"></i></span></div>`;
+  const fields = `<dl class="kv ed2">${P().fields.map(f => { const v = i.f[f.id] || '', d = `data-ui="panel-field" data-id="${f.id}" data-bind="field:${f.id}" aria-label="${esc(f.name)}"`;
+    return `<dt>${esc(f.name)}</dt><dd>${f.opts ? `<span class="pick">${v ? esc(v) : '<span class="no">None</span>'}${ic('down', 10, 1.6)}<select ${d}><option value="">None</option>${f.opts.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></span>` : `<input ${d} value="${esc(v)}" placeholder="Empty">`}</dd>`; }).join('')}</dl>`;
+  const body = !t ? `<p>${esc(i.text || '')}</p>${i.type === 'debt' || i.col === 'done' ? '' : `<div><button class="btn" data-ui="panel-start" data-do="ask-start:${i.id}">Start work</button></div>`}${fields}`
+    : `${strip(t.status)}<div class="est" data-ui="panel-estimate">${bar('The agent', t.est.agent, hours)}${bar('You', t.est.you, m => m + ' min', 1)}</div>
+<dl class="kv"><dt>Now</dt> <dd data-ui="panel-step">${esc(t.step)}</dd> <dt>Workflow</dt> <dd>${t.wf}</dd> <dt>Account</dt> <dd>${ACCOUNTS[t.acc][0]}</dd> <dt>Branch</dt> <dd>${branchOf(t)}</dd> <dt>Box</dt> <dd data-ui="panel-box">${boxOf(t)}</dd></dl><div><a class="btn" data-ui="panel-open-thread" href="#thread/${i.id}">Open the thread</a></div>${fields}`;
+  return `<aside class="panel" data-ui="panel" aria-label="${esc(i.title)}" style="${color(i)}"><div class="h">${typeLine(i)}<button class="x" data-ui="panel-close" data-do="panel-close" aria-label="Close">${ic('x', 14, 1.6)}</button></div><h2>${esc(i.title)}</h2>${body}</aside>`;
+}
+
+/* ---------- a quick question ---------- */
+function quick() {
+  const Q = S.quick, A = P().ask;
+  return `<div class="veil" data-do="quick-close"></div><div class="dlg" role="dialog" aria-modal="true" aria-label="Ask a question" data-ui="quick"><div class="h"><b>Ask about ${esc(P().name)}</b><button class="x" data-ui="quick-close" data-do="quick-close" aria-label="Close">${ic('x', 14, 1.6)}</button></div>
+${Q.asked ? `<div class="qa"><p class="me2">${esc(Q.asked)}</p>${Q.known ? `<div data-ui="quick-answer"><p><b>${esc(A[1])}</b> ${esc(A[2])}</p><p class="src">${file(A[3])}</p></div><div class="row"><span class="mut">This looks like a fault.</span><span class="end"><button class="btn" data-ui="quick-thread" data-do="quick-thread">Make it a thread</button></span></div>` : `<div data-ui="quick-answer"><p>The mock has an answer to one question only. ${A ? 'Press the example below.' : 'Go to one of the other Projects to see it.'}</p></div>`}</div>` : ''}
+<div class="comp"><textarea data-ui="quick-text" data-bind="quick" aria-label="Your question" placeholder="The agent reads and answers. It changes nothing.">${esc(Q.text)}</textarea><div class="row">${A ? `<button class="lnk" data-ui="quick-example" data-do="quick-example">${esc(A[0])}</button>` : ''}<span class="end"><button class="btn" data-ui="quick-ask" data-do="quick-ask"${Q.text.trim() ? '' : ' disabled'}>Ask</button></span></div></div></div>`;
+}
+
+/* ---------- the editor ---------- */
+function editor(p) {
+  const t = p.id ? thread(p.id) : null; if (p.id && !t) return missing('editor', 'This thread is not there yet', 'The mock begins again with each reload.');
+  const main = S.bug?.merged ? { ...CODE, ...WORK['web-42']()[0] } : CODE, [changed, file, line] = t && WORK[p.id] ? WORK[p.id](t.status.phase) : [{}];
+  const all = { ...(t ? CODE : main), ...changed }, key = p.id || S.project, base = P().repos.flatMap(r => Object.keys(all).filter(f => f.startsWith(r + '/')).sort((a, b) => a.endsWith('.md') - b.endsWith('.md') || a.localeCompare(b))), live = file && ['working', 'soft-blocked'].includes(t.status.level) ? file : null;
+  const name = S.file && base.includes(S.file) ? S.file : file || base[0], own = S.texts[key + '|' + name], was = all[name] || '', text = own === undefined ? was : own;
+  const mark = f => S.yours[key + '|' + f], n = base.filter(mark).length, rows = text.split('\n').length;
+  const tree = P().repos.map(r => `<li><b>${r}</b><small>${t ? (t.branch === 'none yet' || t.branch === 'none' ? 'main' : esc(t.branch)) : 'main'}</small></li>${base.filter(f => f.startsWith(r + '/')).map(f => `<li><button data-ui="editor-file" data-id="${f}" data-do="file:${f}" class="${f === name ? 'on' : ''}">${ic('file', 13, 1.3)}<span class="grow cut">${f.slice(r.length + 1)}</span>${mark(f) ? '<i class="dt" title="Changed by you"></i>' : live === f ? '<i class="dt lv" title="The agent writes here"></i>' : ''}</button></li>`).join('')}`).join('');
+  return frame(t ? `<a href="#board">Board</a> / <a href="#thread/${p.id}">${source(p.id)}</a> / Editor` : 'Editor', { on: t ? 'board' : 'editor', id: 'editor', bare: 1 }, `<div class="edt"><div class="eh"><span data-ui="editor-about">${t ? `<b>${esc(item(p.id).title)}</b> The files of the agent, live` : `<b>${esc(P().name)}</b> The default branch of each repo`}</span>${t ? `<a class="btn lt" href="#thread/${p.id}">Back to the thread</a>` : ''}</div>
+${base.length ? `<div class="eb"><ul class="et" data-ui="editor-tree">${tree}</ul><div class="ef"><div class="en"><span>${name}</span>${mark(name) ? '<i class="dt"></i>' : ''}${live === name && own === undefined ? `<small>The agent writes in line ${line}</small>` : ''}</div><div class="ec">${live === name && own === undefined ? `<span class="el" data-ui="editor-live" style="top:${(line - 1) * 22 + 12}px"></span>` : ''}<pre aria-hidden="true">${Array.from({ length: rows }, (_, k) => k + 1).join('\n')}</pre><textarea data-ui="editor-text" data-bind="code:${key}|${name}" aria-label="${name}" spellcheck="false" rows="${rows}" wrap="off">${esc(text)}</textarea></div>
+<div class="es">${n ? `<span data-ui="editor-yours">${plural(n, 'file', 'files')} changed by you. ${n === 1 ? 'It stays' : 'They stay'} yours until you commit.</span><button class="btn" data-ui="editor-commit" data-do="commit:${key}">Commit</button>` : `<span>${S.committed === key ? 'Committed, on a branch of yours.' : t ? 'You can change a file too. The agent sees it at once.' : 'Change a file to try it.'}</span>`}</div></div></div>` : '<p class="ee">This Project has no repos yet.</p>'}</div>`);
+}
+
+/* ---------- a new Project ---------- */
+const STEPS = ['Name and description', 'Repos', 'Claude accounts', 'Workflows', 'Secrets'];
+const OFFER = {
+  2: [['balcony-app', 'balcony-app', 'private, changed 2 days ago'], ['balcony-sensor', 'balcony-sensor', 'private, changed 3 weeks ago'], ['plant-list', 'plant-list', 'public, changed in May']],
+  3: [['a', 'Claude A', `${ACCOUNTS.a[1]}% of its limit is used`], ['b', 'Claude B', `${ACCOUNTS.b[1]}% of its limit is used`]],
+  4: Object.keys(WORKFLOWS).map(w => [w, w[0].toUpperCase() + w.slice(1), WF_TEXT[w]]),
+  5: [['WEATHER_KEY', 'WEATHER_KEY', 'found in balcony-app, has no value yet'], ['MAIL_KEY', 'MAIL_KEY', 'found in balcony-app, has no value yet']],
+};
+const SAYS = { 2: 'Agents may change these repos, each on a branch of its own.', 3: 'Each thread uses one of them. Loom suggests the one with the most left.', 4: 'A workflow is a folder. You can write one of your own later.', 5: 'Agents can use a secret and never see it. You type the value once.' };
+function fresh(p) {
+  const N = S.np, n = Math.min(5, Math.max(1, +p.id || 1)), ok = N.name.trim();
+  const body = n === 1 ? `<label>Name<input data-ui="new-name" data-bind="np:name" value="${esc(N.name)}" placeholder="Balcony garden"></label><label>Description<textarea data-ui="new-description" data-bind="np:text" rows="3" placeholder="What is it for? Agents read this first.">${esc(N.text)}</textarea></label>`
+    : `<p class="mut">${SAYS[n]}</p><div class="nl">${OFFER[n].map(([id, a, b]) => `<button role="checkbox" aria-checked="${!!N[n][id]}" data-ui="new-choice" data-id="${id}" data-do="choice:${n}:${id}"><span class="ck">${N[n][id] ? ic('ok', 12, 1.8) : ''}</span><span class="grow"><b>${esc(a)}</b><small>${esc(b)}</small></span></button>`).join('')}</div>`;
+  return frame('New Project', { all: 1, id: 'new' }, `<div class="np"><h1>New Project</h1><ol class="sts">${STEPS.map((s, k) => `<li data-ui="new-step" data-id="${k + 1}" class="${k + 1 === n ? 'on' : k + 1 < n ? 'was' : ''}"${k + 1 === n ? ' aria-current="step"' : ''}>${ok || k + 1 <= n ? `<a href="#new/${k + 1}">${s}</a>` : `<span>${s}</span>`}</li>`).join('')}</ol><div class="bx">${body}</div>
+<div class="row"><span class="mut">Step ${n} of 5${ok ? '' : '. Only the name is needed'}</span><span class="end">${n > 1 ? `<a class="btn lt" data-ui="new-back" href="#new/${n - 1}">Back</a>` : ''}<button class="btn ${n < 5 ? 'lt' : ''}" data-ui="new-create" data-do="create"${ok ? '' : ' disabled'}>${n < 5 ? 'Create now' : 'Create'}</button>${n < 5 ? `<button class="btn" data-ui="new-next" data-do="go:new/${n + 1}"${ok ? '' : ' disabled'}>Next</button>` : ''}</span></div></div>`);
+}
+
+/* ---------- settings ---------- */
+const NEVER = ['No work is lost when an agent or the computer stops', 'No agent sees anything of another Project', 'No secret in a message, a commit or a log', 'No thread stands still unnoticed', 'No money beyond the subscriptions without your yes'];
+const ASKS = { undo: 'What cannot be undone', money: 'What costs money', security: 'What touches logins or security', dependency: 'A new library or tool', breaking: 'A change that breaks what others use' };
+function settings() {
+  const p = P(), part = (id, title, text, body) => `<section class="st" data-ui="settings-part" data-id="${id}"><div><h2>${title}</h2><p>${text}</p></div><div>${body}</div></section>`;
+  const rows = L => `<ul class="rows">${L.join('\n')}</ul>`, row = (a, b, end = '', attr = '') => `<li ${attr}><span class="grow"><b>${a}</b> ${b ? `<small>${b}</small>` : ''}</span> ${end}</li>`, none = x => `<p class="mut">${x}</p>`;
+  const used = k => k === S.rem.acc && ['limit', 'wait'].includes(S.rem.bad) ? (S.rem.beat ? 100 : P('laundry').limitAsk) : ACCOUNTS[k][1];
+  return frame('Settings', { on: 'settings', id: 'settings' }, `<div class="hd"><h1>Settings</h1><span>${esc(p.name)}</span></div><div class="sts2">
+${part('name', 'Name', 'What this Project is for. Agents read it first.', `<label>Name<input data-bind="p:name" value="${esc(p.name)}"></label><label>Description<textarea data-bind="p:text" rows="2">${esc(p.text)}</textarea></label>`)}
+${part('repos', 'Repos', 'Agents may change them, each thread on a branch of its own. Repos of others are only read.', p.repos.length ? rows([...p.repos.map(r => row(r, 'main', '<span class="tagx">may be changed</span>')), ...p.external.map(r => row(r, 'of somebody else', '<span class="tagx g">only read</span>'))]) : none('No repos yet.'))}
+${part('accounts', 'Claude accounts', 'Each thread uses one of them. Loom asks you before an account reaches its limit.', p.accounts.length ? rows(p.accounts.map(k => row(ACCOUNTS[k][0], `reset today at ${ACCOUNTS[k][2]}`, `<span class="mt"><span class="meter${used(k) >= p.limitAsk ? ' y' : ''}"><i style="width:${used(k)}%"></i></span><span>${used(k)}%</span></span>`, `data-ui="account" data-id="${k}"`))) + `<label class="inl">Ask me at <input type="number" min="50" max="99" data-ui="limit-ask" data-bind="limit" value="${p.limitAsk}"> % of a limit</label>` : none('No account yet. No agent can work before there is one.'))}
+${part('workflows', 'Workflows', 'Each is a folder that says how a thread runs and where it stops for you.', rows(p.workflows.map(w => row(w, WORKFLOWS[w].join(', ')))))}
+${part('secrets', 'Secrets', 'An agent can use them and never sees them. Nobody can read a value here again.', p.secrets.length ? rows(p.secrets.map(s => row(`<code>${s}</code>`, '', '<span class="lnk0">Type a new value</span>', 'data-ui="secret"'))) : none('No secrets.'))}
+${part('limits', 'Limits of the agents', 'Agents cannot change these. A thread can be stricter than its Project.', `<h3>Never, and nothing turns it off</h3>${rows(NEVER.map(x => `<li data-ui="never-rule">${ic('lock', 14, 1.3, '#5f5e59')}<span class="grow">${x}</span></li>`))}<h3>An agent asks before</h3>${rows(Object.entries(ASKS).map(([k, x]) => `<li data-ui="ask-kind" data-id="${k}"><span class="grow">${x}</span>${sw(p.asks[k], 'ask-kind:' + k, x)}</li>`))}`)}
+${part('charts', 'Charts', 'How good the estimates were. A page of its own, in the list at the left.', rows([`<li><span class="grow">Show charts</span>${sw(p.charts, 'charts', 'Show charts', 'data-ui="charts-switch"')}</li>`]))}</div>`);
+}
+
+/* ---------- the Inbox, for all Projects ---------- */
+function inbox() {
+  const L = waitingAll(), ids = [...new Set(L.map(x => x.id))], ch = L.filter(x => x.q.choices), n = ch.filter(x => picked(x.q, x.id)).length;
+  return frame('Inbox', { all: 1, id: 'inbox' }, `<div class="ibx"><div class="hd"><h1>Waits for you</h1><span>${L.length ? `${plural(L.length, 'thing', 'things')} in ${plural(new Set(ids.map(i => item(i).p)).size, 'Project', 'Projects')}` : ''}</span></div>
+${L.length ? `${ids.map(id => { const i = item(id), T = L.filter(x => x.id === id), t = T[0].t; return `<section class="ith" data-ui="inbox-thread" data-id="${id}"><header><span><small>${esc(P(i.p).name)}</small><a href="#thread/${id}">${esc(i.title)}</a></span>${strip(t.status, 1)}</header><div class="qs">${T.map(x => questionCard(x.q, id)).join('')}</div></section>`; }).join('')}
+${ch.length ? `<div class="snd"><span data-ui="answered">${n} of ${ch.length} answered</span><button class="btn" data-ui="send-answers" data-do="send:all"${n ? '' : ' disabled'}>${n ? `Send ${plural(n, 'answer', 'answers')}` : 'Send answers'}</button></div>` : ''}` : '<div class="none" data-ui="inbox-empty"><b>Nothing waits for you</b>In none of your Projects.</div>'}</div>`);
 }
 
 /* ---------- the bar of the mock ---------- */
+const canBug = () => { const b = S.bug; if (!b || S.over['web-42'] || b.merged) return false; const t = bug(b); return !t.questions.some(q => q.stops) && !(b.beat === 'fix' && !b.ans.old); };
+const canRem = () => { const R = S.rem; return !!R.bad && !S.over['api-19'] && !(['limit', 'silent'].includes(R.bad) && R.beat); };
+function mover() { const p = place(), here = ['thread', 'editor'].includes(p.page) ? p.id : ''; return here === 'web-42' ? 'bug' : S.rem.bad && !S.over['api-19'] && (here === 'api-19' || canRem() || !canBug()) ? 'rem' : 'bug'; }
 function moment() {
+  if (mover() === 'rem') return [canRem(), { limit: S.rem.beat ? 'The limit is reached and nobody answered. Answer what waits for you.' : ACCOUNTS[S.rem.acc][0] + ' is nearly used up, and the agent works on. Answer, or let time pass.', wait: S.rem.beat ? 'The agent waits for the limit to be reset. Let time pass.' : 'The agent works on until the limit is reached. Let time pass.', crash: 'The box stopped. Let time pass, and see what Loom does by itself.', silent: S.rem.beat ? 'The agent did not answer Loom. Now it is yours to choose.' : 'The agent went silent, and Loom asked it once. Let time pass.' }[S.rem.bad]];
   const b = S.bug;
   if (!b) return [false, 'Drag "Two tenants can book the same hour" to In progress.'];
-  const t = bug(b);
+  if (S.over['web-42']) return [false, S.over['web-42'] === 'paused' ? 'You paused the bug. "Go on" stands in the same menu.' : 'You dropped the bug. "Begin again" brings it back.'];
   if (b.merged) return [false, 'The bug is out. Its card stands in Done.'];
-  if (t.questions.some(q => q.stops)) return [false, { fix: 'The agent stands still. Open the thread, and answer what waits for you.', ship: b.approved ? 'One press is left: Merge, under "Waits for you".' : 'The change waits for your review.' }[b.beat]];
+  if (bug(b).questions.some(q => q.stops)) return [false, { fix: 'The agent stands still. Open the thread, and answer what waits for you.', ship: b.approved ? 'One press is left: Merge, under "Waits for you".' : 'The change waits for your review.' }[b.beat]];
   if (b.beat === 'fix' && !b.ans.old) return [false, 'The agent works again. One question is left, and it is needed before Ship.'];
   return [true, 'The agent works. Let time pass, and see what it brings.'];
 }
+const BAD = [['limit', 'An account is nearly used up'], ['crash', 'The box of an agent stops'], ['silent', 'An agent goes silent']];
 function bar() {
-  const [can, hint] = moment();
-  return `<div class="mockbar" role="region" aria-label="Mock only"><b>Mock only</b><span class="hint">${esc(hint)}</span><button data-ui="next-moment" data-do="moment"${can ? '' : ' disabled'}>Let time pass</button><button class="again" data-do="again">Begin again</button></div>`;
+  const [can, hint] = moment(), ok = thread('api-19').status.level === 'working' && !S.rem.bad;
+  return `<div class="mockbar" role="region" aria-label="Mock only"><b>Mock only</b><span class="hint">${esc(hint)}</span><button data-ui="next-moment" data-do="moment"${can ? '' : ' disabled'}>Let time pass</button><span class="pop"><button class="again" data-ui="mock-bad" data-do="pop:bad" aria-expanded="${S.pop === 'bad'}">Bad moments</button>${S.pop === 'bad' ? `<span class="menu pop rt">${BAD.map(([id, x]) => `<button data-ui="mock-bad-entry" data-id="${id}" data-do="bad:${id}"${ok ? '' : ' disabled'}>${x}</button>`).join('')}</span>` : ''}</span><button class="again" data-do="again">Begin again</button></div>`;
 }
-
 /* ---------- drawing and pressing ---------- */
+const place = () => { const h = decodeURIComponent(location.hash.slice(1)).split('/'); return { page: h[0] || 'home', id: h[1], sub: h[2], n: h[3] }; };
+const go = h => { location.hash = h; arrive(); };
+const blank = () => ({ name: '', text: '', 2: {}, 3: { a: 1 }, 4: { towpath: 1, bugfix: 1, research: 1 }, 5: {} });
+const PAGE = { home, board, table, timeline, charts, settings, inbox, thread: threadPage, editor, new: p => p.id && !STEPS[p.id - 1] ? missing('new', 'This step is not there', 'A new Project has five steps.') : fresh(p) };
 function render(focus) {
-  const p = place(), y = document.querySelector('.cols') ? document.querySelector('.cols').scrollLeft : 0;
-  document.getElementById('app').innerHTML = bar() + (p.page === 'thread' ? threadPage(p) : board());
-  const c = document.querySelector('.cols'); if (c) c.scrollLeft = y;
+  const p = place(), keep = ['.cols', '.tw', '.tml'].map(c => [c, (document.querySelector(c) || {}).scrollLeft || 0]);
+  if (['thread', 'editor'].includes(p.page) && item(p.id)) S.project = item(p.id).p;
+  if (p.page === 'new' && !S.np) S.np = blank();
+  document.getElementById('app').innerHTML = bar() + (PAGE[p.page] || home)(p);
+  for (const [c, x] of keep) { const e = document.querySelector(c); if (e) e.scrollLeft = x; }
   if (focus) { const e = document.querySelector(focus); if (e) e.focus(); }
 }
-const sync = () => { const i = item('web-42'); if (S.bug) i.col = S.bug.merged ? 'done' : S.bug.beat === 'ship' ? 'in-review' : 'in-progress'; };
+const sync = () => { const i = item('web-42'); if (S.bug) i.col = S.over['web-42'] === 'dropped' ? 'backlog' : S.bug.merged ? 'done' : S.bug.beat === 'ship' ? 'in-review' : 'in-progress'; };
+const words = (q, key) => S.picks[key] === 'own' ? `"${q.title}" ${S.own[key].trim()}` : q.choices[S.picks[key]][2];
 const DO = {
+  pop(n) { S.pop = S.pop === n ? null : n; S.sure = null; S.newField = ''; render(); },
+  project(id) { S.pop = null; S.project = id; S.panel = null; S.saving = null; go('home'); },
+  'to-project'(id) { S.project = id; },
+  'new-project'() { S.pop = null; S.np = blank(); go('new/1'); }, 'new-blank'() { S.np = blank(); },
+  go(h) { go(h); },
+  show(id) { S.then = id; },
   panel(id) { S.panel = id; render('[data-ui=panel-close]'); },
   'panel-close'() { S.panel = null; render(); },
-  'ask-start'(id) { S.panel = null; S.start = { id, text: '', files: [], workflow: item(id).type === 'bug' ? 'bugfix' : 'towpath' }; S.menu = false; render('[data-ui=start-text]'); },
+  view(id) { const p = P(), v = p.views.find(x => x.id === id); Object.assign(p, { view: id, filter: v.filter, show: [...v.show], debt: v.debt }); S.saving = null; render(`[data-ui=view][data-id="${id}"]`); },
+  'save-view'() { S.saving = ''; render('[data-ui=view-name]'); },
+  'save-view-press'() { const p = P(), name = S.saving.trim(); if (!name) return; let id = name.toLowerCase().replace(/\s+/g, '-'); while (p.views.some(v => v.id === id)) id += '-2'; p.views.push(view(id, name, p.filter.trim(), p.show, p.debt)); p.view = id; S.saving = null; render(`[data-ui=view][data-id="${id}"]`); },
+  field(id) { const p = P(); p.show = p.show.includes(id) ? p.show.filter(x => x !== id) : [...p.show, id]; render(`[data-ui=field-toggle][data-id="${id}"]`); },
+  'add-field'() { const p = P(), name = (S.newField || '').trim(); if (!name) return; const id = name.toLowerCase().replace(/\s+/g, '-'); if (!p.fields.some(f => f.id === id)) p.fields.push({ id, name }); if (!p.show.includes(id)) p.show.push(id); S.newField = ''; render('[data-ui=field-new-name]'); },
+  debt() { P().debt = !P().debt; render('[data-ui=debt-toggle]'); },
+  charts() { P().charts = !P().charts; render('[data-ui=charts-switch]'); },
+  'ask-kind'(k) { P().asks[k] = !P().asks[k]; render(`[data-do="ask-kind:${k}"]`); },
+  file(f) { S.file = f; S.committed = null; render(`[data-ui=editor-file][data-id="${f}"]`); },
+  commit(key) { for (const k of Object.keys(S.yours)) if (k.startsWith(key + '|')) delete S.yours[k]; S.committed = key; render('[data-ui=editor-text]'); },
+  choice(n, id) { S.np[n][id] = !S.np[n][id]; render(`[data-ui=new-choice][data-id="${id}"]`); },
+  create() {
+    const N = S.np, on = k => Object.keys(N[k]).filter(x => N[k][x]), id = 'new-' + ++S.made;
+    S.projects.push(project({ id, fresh: true, name: N.name.trim(), text: N.text.trim(), repos: on(2), accounts: on(3), workflows: on(4), secrets: on(5), fields: FIELDS(['v1']), views: [view('all', 'All work'), view('bugs', 'Bugs', 'type:bug'), view('waits', 'Waits for me', 'is:waiting')], ask: null }));
+    S.project = id; S.np = null; go('home');
+  },
+  quick() { S.quick = { text: '', asked: '', known: false }; S.pop = null; render('[data-ui=quick-text]'); },
+  'quick-close'() { S.quick = null; render('[data-ui=quick-open]'); },
+  'quick-example'() { S.quick.text = P().ask[0]; render('[data-ui=quick-ask]'); },
+  'quick-ask'() { const Q = S.quick, x = Q.text.trim(); if (!x) return; Q.asked = x; Q.known = !!P().ask && x === P().ask[0]; Q.text = ''; render(Q.known ? '[data-ui=quick-thread]' : '[data-ui=quick-text]'); },
+  'quick-thread'() {
+    if (!S.quick) return; const A = P().ask, id = 'draft-' + (10 + ++S.made); S.items.unshift({ p: S.project, id, type: 'bug', col: 'in-progress', title: A[4], f: {}, text: A[0] });
+    S.threads[id] = began('bugfix', `${A[0]} ${A[1]} ${A[2]}`, [A[3]], S.project); S.quick = null; go('thread/' + id);
+  },
+  pause(id) { S.over[id] = 'paused'; S.pop = null; render('[data-ui=thread-menu]'); },
+  'go-on'(id) { delete S.over[id]; S.pop = null; render('[data-ui=thread-menu]'); },
+  drop(id) { S.sure = id; render('[data-ui=thread-drop-yes]'); },
+  'drop-yes'(id) { S.over[id] = 'dropped'; S.pop = S.sure = null; item(id).col = 'backlog'; render(); },
+  bad(k) { S.rem.t += 20; S.rem.bad = k; S.rem.beat = 0; S.pop = null; go('thread/api-19'); },
+  'ask-start'(id) { const w = P().workflows, best = item(id).type === 'bug' ? 'bugfix' : 'towpath'; S.panel = null; S.start = { id, text: '', files: [], workflow: w.includes(best) ? best : w[0] }; S.menu = false; render('[data-ui=start-text]'); },
   'start-cancel'() { S.start = null; S.menu = false; render(); },
   menu() { S.menu = !S.menu; render(S.menu ? '[data-ui=start-add-item]' : '[data-ui=start-add]'); },
   attach(f) { S.start.files.push(f); S.menu = false; render('[data-ui=start-text]'); },
@@ -414,40 +916,65 @@ const DO = {
     const s = S.start; S.start = null; S.menu = false;
     const i = item(s.id); S.items = [i, ...S.items.filter(x => x !== i)]; i.col = 'in-progress';
     if (s.id === 'web-42') S.bug = { beat: 'reproduce', text: s.text.trim(), files: s.files, workflow: s.workflow, ans: {} };
-    else FIXED[s.id] = { status: { phase: WORKFLOWS[s.workflow][0], level: 'working' } };
-    render(`[data-ui=card][data-id=${s.id}]`);
+    else S.threads[s.id] = began(s.workflow, s.text.trim(), s.files, i.p);
+    render(`[data-ui=card][data-id="${s.id}"]`);
   },
   chapter(k, on) { S.open[k] = on === '1'; render(`[data-do^="chapter:${k}:"]`); },
-  pick(q, n) { S.picks[q] = n === 'own' ? 'own' : S.picks[q] === +n ? undefined : +n; render(n === 'own' ? '.own' : `[data-do="pick:${q}:${n}"]`); },
+  work(k) { S.open[k] = !S.open[k]; render(`[data-do="work:${k}"]`); },
+  pick(q, n) { S.picks[q] = n === 'own' ? 'own' : S.picks[q] === +n ? undefined : +n; render(n === 'own' ? `[data-bind="own:${q}"]` : `[data-do="pick:${q}:${n}"]`); },
   place(q) { S.jump = q; },
-  send() { for (const q of bug(S.bug).questions) if (q.choices && picked(q)) S.bug.ans[q.id] = { text: picked(q), as: S.picks[q.id] === 'own' ? `"${q.title}" ${picked(q)}` : q.choices[S.picks[q.id]][2] }; S.picks = {}; render('[data-ui=tab-waits]'); },
-  say() { const x = S.draft.trim(); if (!x) return; (S.bug.said = S.bug.said || []).push({ in: S.bug.beat === 'feedback' ? 'fix' : S.bug.beat, text: x }); S.draft = ''; render('[data-ui=thread-text]'); },
+  send(which) {
+    for (const { q, id } of which === 'all' ? waitingAll() : waitingAll().filter(x => x.id === which)) {
+      const text = q.choices && picked(q, id), key = id + '/' + q.id; if (!text) continue;
+      if (id === 'web-42') S.bug.ans[q.id] = { text, as: words(q, key) }; else if (id === 'api-19') answerReminder(q.id, text, S.picks[key]); else (S.ans[id] = S.ans[id] || {})[q.id] = { text };
+      delete S.picks[key]; delete S.own[key];
+    }
+    render(which === 'all' ? '[data-ui=inbox-open]' : '[data-ui=tab-waits]');
+  },
+  say(id) { const x = S.draft.trim(), t = id === 'web-42' ? S.bug : id === 'api-19' ? S.rem : S.threads[id]; if (!x) return; (t.said = t.said || []).push(id === 'web-42' ? { in: t.beat === 'feedback' ? 'fix' : t.beat, text: x } : x); S.draft = ''; render('[data-ui=thread-text]'); },
   approve() { S.bug.approved = true; S.comment = ''; go('thread/web-42/waits'); },
   feedback() { S.bug.feedback = S.comment.trim(); S.bug.beat = 'feedback'; S.comment = ''; sync(); go('thread/web-42'); },
   merge() { S.bug.merged = true; S.bug.beat = 'done'; sync(); render(); },
-  moment() { const b = S.bug; b.beat = b.beat === 'reproduce' ? 'fix' : 'ship'; sync(); render(); },
+  moment() { if (mover() === 'rem') moveReminder(); else { const b = S.bug; b.beat = b.beat === 'reproduce' ? 'fix' : 'ship'; sync(); } render(); },
   again() { location.hash = 'board'; location.reload(); },
 };
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-do]'); if (!el || el.disabled) return;
+  const el = e.target.closest('[data-do]');
+  if (S.pop && !e.target.closest('.pop')) { S.pop = null; if (!el) return render(); }
+  if (!el || el.disabled) return;
   const [a, ...r] = el.dataset.do.split(':'); DO[a](...r);
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && S.menu) return DO.menu();
-  if (e.key === 'Escape' && S.start) return DO['start-cancel']();
-  if (e.key === 'Escape' && S.panel) return DO['panel-close']();
-  if (e.key === 'Enter' && e.target.matches('.card')) return e.target.click();
-  if (e.key === 'Enter' && e.target.matches('[data-ui=thread-text]')) return DO.say();
+  if (e.key === 'Escape') {
+    if (S.pop) return DO.pop(S.pop); if (S.quick) return DO['quick-close'](); if (S.menu) return DO.menu(); if (S.start) return DO['start-cancel'](); if (S.saving !== null) { S.saving = null; return render('[data-ui=view-save]'); } if (S.panel) return DO['panel-close']();
+  }
+  if (e.key !== 'Enter') return;
+  const ui = e.target.dataset && e.target.dataset.ui;
+  if (ui === 'card' || ui === 'table-row') return e.target.click();
+  if (ui === 'thread-text') return DO.say(place().id);
+  if (ui === 'view-name') return DO['save-view-press']();
+  if (ui === 'field-new-name') return DO['add-field']();
 });
+/* Draws the page again and leaves the cursor where it was. */
+const redraw = (el, sel) => { const at = el.type === 'number' ? null : el.selectionStart; render(sel); if (at !== null && document.activeElement.setSelectionRange) document.activeElement.setSelectionRange(at, at); };
 document.addEventListener('input', e => {
-  const [b, q] = (e.target.dataset.bind || '').split(':'), v = e.target.value;
+  const el = e.target, [b, ...r] = (el.dataset.bind || '').split(':'), q = r.join(':'), v = el.value, sel = `[data-bind="${el.dataset.bind}"]`;
   if (b === 'start') S.start.text = v;
   if (b === 'draft') S.draft = v;
   if (b === 'workflow') { S.start.workflow = v; render('[data-ui=start-workflow]'); }
+  if (b === 'filter') { P().filter = v; redraw(el, sel); }
+  if (b === 'view-name') { S.saving = v; redraw(el, sel); }
+  if (b === 'new-field') { S.newField = v; redraw(el, sel); }
+  if (b === 'field') { item(S.panel).f[q] = v.trim() ? v : ''; if (el.tagName === 'SELECT') render(sel); else redraw(el, sel); }
+  if (b === 'quick') { const was = !!S.quick.text.trim(); S.quick.text = v; if (was !== !!v.trim()) redraw(el, sel); }
+  if (b === 'np') { const was = !!S.np.name.trim(); S.np[q] = v; if (was !== !!S.np.name.trim()) redraw(el, sel); }
+  if (b === 'p') { P()[q] = v; if (q === 'name') redraw(el, sel); }
+  if (b === 'limit' && v >= 50 && v <= 99) P().limitAsk = +v;
+  if (b === 'code') { const first = !S.yours[q], rows = v.split('\n').length; S.texts[q] = v; S.yours[q] = true; S.committed = null; if (first || rows !== +el.getAttribute('rows')) redraw(el, sel); }
   if (b === 'own' || b === 'comment') {
     const was = b === 'own' ? !!(S.own[q] || '').trim() : !!S.comment.trim();
     if (b === 'own') S.own[q] = v; else S.comment = v;
-    if (was !== !!v.trim()) { const at = e.target.selectionStart; render(b === 'own' ? '.own' : '[data-bind=comment]'); document.activeElement.setSelectionRange(at, at); }
+    if (was !== !!v.trim()) redraw(el, sel);
   }
 });
 /* Dragging a card, and dropping a picture into the start box. */
@@ -462,11 +989,12 @@ document.addEventListener('drop', e => {
   if (c.dataset.id === 'in-review') return render();
   const i = item(id); S.items = [...S.items.filter(x => x !== i), i]; i.col = c.dataset.id; render();
 });
-window.addEventListener('hashchange', () => {
-  S.panel = null; S.start = null; render(); window.scrollTo(0, 0);
+function arrive() {
+  S.at = location.hash; S.panel = S.then || null; S.then = null; S.start = null; S.quick = null; S.pop = null; S.saving = null; render(); window.scrollTo(0, 0);
   if (S.jump) { const e = document.getElementById('asked-' + S.jump); S.jump = null; if (e) e.scrollIntoView({ block: 'center' }); }
-});
-render();
+}
+window.addEventListener('hashchange', () => { if (location.hash !== S.at) arrive(); });
+arrive();
 </script>
 </body>
 </html>

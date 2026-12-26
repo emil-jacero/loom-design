@@ -1,5 +1,7 @@
 # Mock of the Software Factory: the Inbox, a thread and a review
 
+This mock is older. The design is shown by [the complete mock](../factory-complete/README.md).
+
 A first screen for the ideas in [the Software Factory document](../../docs/software-factory.md). It follows the earlier design of the Loom Inbox, and it uses Idea to Code as its workflow. Open `index.html` in a browser. The page is one file and needs nothing else.
 
 All data and numbers are invented, and nothing in the mock is decided. The page keeps everything in memory, so a reload brings back the first state.
