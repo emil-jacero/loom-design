@@ -17,7 +17,7 @@ The engine already has one piece of this. Its proxy for model calls knows which 
 | Actor | Anything that can act: a person, a launch, an automation, a live data source, a program outside Loom. |
 | Chain | The line from one call up to the one who started the work. It answers "for whom". |
 | Credential | A secret that an outside system accepts: an API key, an access token. |
-| Gateway | The one door for every call that leaves Loom. It checks the grant, adds the credential and records the call. |
+| Gateway | The one door for every call that leaves the engine and the Integration Platform. It checks the grant, adds the credential and records the call. |
 | Connector | The code that knows one kind of outside system, such as a git forge, and can say which act a call is. |
 | Connection | One account at an outside system that a person has connected. |
 | Grant | What an actor may do: through which connection, which acts, on what, until when. |
@@ -51,7 +51,7 @@ flowchart LR
 | --- | --- | --- |
 | The model door | Every model call of a step | Knows the launch, filters the tools, adds the model key. |
 | The gateway | Every other call of a step to the outside | Names the act, checks the grant, adds the credential, records the call. |
-| The record door | What a step writes: its output, an artifact, a message in a thread, the start of a run inside a run | Writes the entry, with its author. |
+| The record door | What a step writes: its output, an artifact, the start of a run inside a run | Writes the entry, with its author. |
 | The way in | A person or a program that starts a run, answers a gate or reads an artifact | Knows the caller by a name that the install gave it. |
 
 The model door and the gateway are one part of the kernel. The gateway grows from the proxy that the kernel runs today, and a model API is one more outside system.
@@ -71,7 +71,7 @@ The kernel gives every actor inside Loom its name. It does not have to find out 
 
 A model is no actor. A model chooses, but every act goes through the launch that called it.
 
-A thread of the Software Factory is no actor either. It is a record. The turns that read its messages are launches.
+A thread of [the Software Factory](software-factory.md) is no actor either. It is a record. The agents that work in it do not run on the engine, so they are no launches, and how they are named is not designed yet.
 
 **The name of a launch** is written as one line, for example `run/r-3fa91c/step/build/visit/2/launch/1`. The names of the install and of the project come before it once Loom has them. The form is chosen so that it can later become an identifier of [SPIFFE](https://spiffe.io), the common standard for the names of workloads. Nothing else of that standard is needed on one computer.
 
@@ -205,7 +205,7 @@ A call needs the leave of three sides.
 
 A run inside a run gets at most what the step that started it had.
 
-For the first workflow of the Software Factory, from a feature to a pull request, the grants could read like this:
+For a workflow of the engine that goes from a feature to a pull request, the grants could read like this:
 
 | Step | Connection | Acts | On what |
 | --- | --- | --- | --- |
@@ -239,11 +239,11 @@ A line in a commit is a claim that anyone can write. The proof is the forge's ow
 
 ## Inside Loom: who wrote what
 
-Inside one install, agents do not call each other. A step starts from the record, the kernel starts a run inside a run, and a thread is a record above runs. So between agents there is no call that would need a credential. What is needed is authorship.
+Inside one install of the engine, agents do not call each other. A step starts from the record, and the kernel starts a run inside a run. So between agents there is no call that would need a credential. What is needed is authorship.
 
 **Every entry in the record names its author in one form:** an actor, and the chain it hangs on. For a person, the form also holds the method through which the entry came, such as the command line or a page.
 
-A reader of an artifact, a gate answer or a message in a thread can then tell what a person wrote, what a program wrote and what a model wrote.
+A reader of an artifact or of the answer of a gate can then tell what a person wrote, what a program wrote and what a model wrote.
 
 ## The way in
 
@@ -351,7 +351,7 @@ These needs add to [what the Integration Platform asks of the engine](engine-nee
 - **A new version of a workflow.** Is the owner of a connection asked again when the workflow that uses it changes?
 - **How long leave from a gate lives:** one act, one run or one thread?
 - **Which acts need a gate,** and who sets that: the author of the workflow, the owner of the connection, or both?
-- **A team.** For whom does a run work when a second person answers its gate or writes into its thread?
+- **A team.** For whom does a run work when a second person answers its gate?
 - **Text from outside.** The gateway knows which launches have read text that nobody in Loom wrote. Should such a launch make no outward act without a gate?
 - **The address is a secret.** Git writes the address of its remote, with the token of the launch, into the folder of a clone. How is it kept out of what a step writes?
 - **The other servers of the computer.** How is a container kept from them: a rule on the computer, or a gateway that is a container with two networks?

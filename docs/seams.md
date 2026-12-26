@@ -4,7 +4,7 @@ This document fixes the places where two parts of Loom meet, so that several thr
 
 Each seam says what exists today, what the threads build against, and which thread owns it. Everything that is not a seam is left to the agent of its thread, which decides it and writes it down.
 
-**Status: a proposal by an agent, 2026-12-23.** Brought up to date on 2026-12-25 with what was built. Built and on `next`: Step contract, Gateway, Way in, Step kinds, Pane, Platform service, Playback, and of the Software workflow the thread `repo-work`. Not built: `feature-to-pr`, which the owner left to the Software Factory on 2026-12-24, and the Lab, which the owner paused on that day. The owner decided the frame on 2026-12-23:
+**Status: a proposal by an agent, 2026-12-23.** Brought up to date on 2026-12-25 with what was built. Built and on `next`: Step contract, Gateway, Way in, Step kinds, Pane, Platform service, Playback, and of the Software workflow the thread `repo-work`. Not built: `feature-to-pr`, which the owner left to the Software Factory on 2026-12-24, and the Lab, which the owner paused on that day. Seam 10 was written anew on 2026-12-26, after the design of the Software Factory. The owner decided the frame on 2026-12-23:
 
 - The work covers the roadmap of the engine without milestone 12, Teams. The Lab, milestone 9, comes last.
 - Threads merge into a branch `next` with no approval by the owner. The branch `main` waits for the owner.
@@ -23,7 +23,7 @@ Each seam says what exists today, what the threads build against, and which thre
 | 1 | **Recall tests:** the plan and the programs of the experiments | 8 | Nothing. It stops before the first scored run. |
 | 2 | **Platform service:** triggers, automations, live data, and the workflow that scores advisories. It is four threads of Towpath: `advisories`, `outside-door`, `automations` and `pane-on-engine`. | 11 | Way in, Gateway. `advisories` needs neither. |
 | 2 | **Software workflow:** from a feature to a pull request. It is two threads of Towpath: `repo-work`, a step that changes the code of a repo, and `feature-to-pr`, the workflow. | 6 | Step kinds, Gateway |
-| Later | **Factory screens:** threads, inbox, questions and reviews. The owner put them off on 2026-12-23, because Towpath and Plannotator do that job for now. | Part three | Way in |
+| Later | **Factory screens:** threads, inbox, questions and reviews. The owner put them off on 2026-12-23, because Towpath and Plannotator do that job for now. Since 2026-12-26 they have a [design](software-factory.md) with a store of its own, so they need no seam of the engine. | Part three | Nothing of the engine |
 | 2 | **Playback:** go on from a step of a finished run, with something changed. The thread is `playback`. | 7 | Step contract, Gateway, Step kinds |
 | 3 | **Lab:** try a change to a workflow on recorded runs | 9 | Playback |
 
@@ -37,7 +37,7 @@ flowchart LR
     PN["Pane"] --> PS
     GW --> SW["Software workflow"]
     SK --> SW
-    WI --> FS["Factory screens"]
+    FS["Factory screens"]
     GW --> PB["Playback"]
     SK --> PB
     PB --> LB["Lab"]
@@ -48,7 +48,7 @@ A thread of a later wave may start earlier against the seam, with a stand-in for
 
 ## Seam 1: the web API of the engine
 
-**Owned by** Way in. **Used by** Pane, Platform service, Factory screens.
+**Owned by** Way in. **Used by** Pane, Platform service.
 
 **Today:** the viewer (`loom view`) has a web API under `/api`. It lists runs, starts and abandons one, follows one as a stream, and lists workflows. The change `gate-link` adds an answer to a gate and the reading of an artifact of a run.
 
@@ -77,7 +77,7 @@ A thread of a later wave may start earlier against the seam, with a stand-in for
 
 ## Seam 2: news
 
-**Owned by** Way in. **Used by** Pane, Platform service, Factory screens.
+**Owned by** Way in. **Used by** Pane, Platform service.
 
 **Today:** the stream of one run sends the whole run again each time it changes. Nothing tells of all runs. Every entry of the journal has a number that grows over all runs.
 
@@ -209,16 +209,15 @@ What a person writes about a repo, such as its image and its test command, is on
 
 ## Seam 10: a thread of the Software Factory
 
-**Owned by** Factory screens. **Used by** Software workflow.
+**Owned by** the Software Factory. **Used by** nothing yet.
 
-**Today:** a direction: a thread is a record above runs ([what a thread is](../research/what-a-thread-is.md)).
+**Today:** a [design](software-factory.md) of 2026-12-26. The agents of the Software Factory are Claude Code in sandboxes of its own, and not runs of the engine. So this seam is smaller than it was first drawn.
 
 **The seam:**
 
-- The Software Factory keeps the thread: its title, its runs, its messages in order, and its checklist.
-- A run that belongs to a thread carries the fact `thread` with its id, set at the start.
-- A gate of such a run shows as a question or a review in the inbox. Its answer goes back through seam 1.
-- A message is an artifact with one revision, as the [design](software-factory.md) says.
+- The Software Factory keeps the thread, with its record and its state, in a store of its own. The engine knows nothing of it.
+- That store inherits the artifact system of the engine and refines it. What it takes over is not designed yet. It is a subject in the [research list](../research/topics.md).
+- An agent that is built on the engine can join later. Then a run that belongs to a thread carries the fact `thread` with its id, set at the start. A gate of such a run reaches the person as a question or a review in the Inbox, and the answer goes back through seam 1.
 
 ## Rules for all threads
 

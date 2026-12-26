@@ -6,6 +6,8 @@ This is a research note, not a design. In the [Software Factory](../docs/softwar
 
 On 2026-12-21 the owner took the answer of this note, "a thread is a record above runs", as the working direction. It is a direction to work in and to test, and no design yet.
 
+The [design of the Software Factory](../docs/software-factory.md) of 2026-12-26 keeps this direction: a thread is a record, and agents come and go. In one point it goes another way. Its agents are sessions of Claude Code, and not runs of the engine. So what this note says about the engine holds for an agent that is built on it, which may join later. Whether the parts of the record are artifacts is open again.
+
 ## The short answer
 
 - **Neither, as the question was put.** The question mixes three jobs: to hold the record of the work, to hold the path, and to do the work of one step. An agent of the usual kind does all three in one conversation. The engine keeps them apart.
@@ -61,7 +63,7 @@ The second one names its own violation: "a step that continues an earlier conver
 
 ## What a thread must do
 
-The table holds what [the first ideas](../docs/software-factory.md) ask of a thread, and how each of the two ways meets it.
+The table holds what the first ideas asked of a thread, and how each of the two ways meets it.
 
 | A thread must | An agent of the usual kind | One run of the engine, today |
 | --- | --- | --- |
@@ -300,7 +302,7 @@ flowchart TD
     R --> D
 ```
 
-- **The thread holds the record,** and it outlives every run and every model call. Its parts are artifacts with revisions.
+- **The thread holds the record,** and it outlives every run and every model call. Its parts are artifacts with revisions. (The design of 2026-12-26 leaves this open again: what is an artifact and what stands in a journal is not decided.)
 - **The work on the path is done by runs.** A phase, a change in one repo and a side step are each a run of a workflow, or a run inside a run. The kernel holds the path, as it does today.
 - **An answer goes to the gate that asked.** Nothing new is needed for it.
 - **An unasked message is the new part.** Something must decide what it leads to.

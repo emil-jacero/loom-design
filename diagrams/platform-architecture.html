@@ -337,7 +337,7 @@ h2 .ic svg { width: 26px; height: 26px; }
     <div class="top">
       <div>
         <h1>Loom architecture</h1>
-        <p>The Loom engine runs workflows and records every run. Products are built on it. The Integration Platform connects the outside world, the runs and the people.</p>
+        <p>The Loom engine runs workflows and records every run. The Integration Platform is built on it, and connects the outside world, the runs and the people. The Software Factory stands beside them, with a store of its own.</p>
       <p class="hint">Click a part to open its diagram, or use the tabs at the top.</p>
       </div>
       <ul class="legend">
@@ -427,14 +427,14 @@ h2 .ic svg { width: 26px; height: 26px; }
           </div>
           <a class="b zone ext sf" href="#software-factory" aria-label="Software Factory Platform: open its diagram" style="--x:1540;--y:510;--w:320;--h:250">
             <h2>Software Factory Platform</h2>
-            <p>Another product on the same engine. It takes an idea to merged code, in threads inside a project.</p>
-            <ul class="chips row" style="margin-top:14px"><li>Project</li><li>Thread</li><li>Inbox</li><li>Review</li><li>Questions</li><li>Checklist</li><li>Debt</li></ul>
+            <p>Another product of Loom, with a store of its own. It takes an idea to merged code, in threads inside a Project.</p>
+            <ul class="chips row" style="margin-top:14px"><li>Project</li><li>Board</li><li>Thread</li><li>Inbox</li><li>Review</li><li>Questions</li><li>Debt</li></ul>
           </a>
           <section class="b zone engine" style="--x:400;--y:880;--w:1100;--h:600">
           </section>
           <a class="b box" href="#gateway-and-secrets" aria-label="Gateway: open the diagram Gateway and secrets" style="--x:430;--y:910;--w:215;--h:150">
             <h3>Gateway</h3>
-            <p>The one door for every call that leaves Loom. It checks the grant and adds the credential.</p>
+            <p>The one door to the outside. It checks the grant and adds the credential.</p>
           </a>
           <a class="b box" href="#engine" aria-label="Run: open the diagram Engine" style="--x:705;--y:910;--w:215;--h:150">
             <h3>Run</h3>
@@ -489,7 +489,7 @@ h2 .ic svg { width: 26px; height: 26px; }
             <p>Replays real or made-up cases to test a change before it ships.</p>
           </a>
 
-          <svg class="wires" viewBox="0 0 1920 1510" role="img" aria-label="Arrows: Outside world to Live data sources (data); Live data sources to Pane (live data); Outside world to Automation (events); Automation to Run (starts a run); Connections to Gateway (connections); Artifacts to Pane (artifacts and open gates); Pane to Feedback store (gate answers and feedback); Pane to People (views, questions); People to Pane (answers, feedback); People to Software Factory Platform (also work in); Software Factory Platform to Loom engine (built on); Run to Gateway (calls); Gateway to Outside world (outside calls); Secrets to Gateway (credentials); Workflow to Run (one version runs); Run to Artifacts (writes); Feedback store to Artifacts (about); Feedback store to Distiller (raw feedback); Distiller to Recall (writes); Recall to Workflow (guides); Loom engine to Insight (recorded runs); Experiment to Loom engine (better version); Insight to Experiment (findings).">
+          <svg class="wires" viewBox="0 0 1920 1510" role="img" aria-label="Arrows: Outside world to Live data sources (data); Live data sources to Pane (live data); Outside world to Automation (events); Automation to Run (starts a run); Connections to Gateway (connections); Artifacts to Pane (artifacts and open gates); Pane to Feedback store (gate answers and feedback); Pane to People (views, questions); People to Pane (answers, feedback); People to Software Factory Platform (also work in); Run to Gateway (calls); Gateway to Outside world (outside calls); Secrets to Gateway (credentials); Workflow to Run (one version runs); Run to Artifacts (writes); Feedback store to Artifacts (about); Feedback store to Distiller (raw feedback); Distiller to Recall (writes); Recall to Workflow (guides); Loom engine to Insight (recorded runs); Experiment to Loom engine (better version); Insight to Experiment (findings).">
             <path d="M280 290 L430 290" marker-end="url(#ah)"/>
             <text x="355" y="282" text-anchor="middle">data</text>
             <path class="dash" d="M700 290 L760 290" marker-end="url(#ah)"/>
@@ -510,8 +510,6 @@ h2 .ic svg { width: 26px; height: 26px; }
             <text class="lp" x="1470" y="372" text-anchor="middle">answers, feedback</text>
             <path class="dash" d="M1700 440 L1700 510" marker-end="url(#ah)"/>
             <text x="1711" y="479">also work in</text>
-            <path class="dash" d="M1580 760 L1580 850 L1450 850 L1450 880" marker-end="url(#ah)"/>
-            <text x="1592" y="810">built on</text>
             <path d="M705 985 L645 985" marker-end="url(#ah)"/>
             <text x="675" y="977" text-anchor="middle">calls</text>
             <path d="M430 985 L280 985" marker-end="url(#ah)"/>
@@ -937,7 +935,7 @@ h2 .ic svg { width: 26px; height: 26px; }
           </div>
           <section class="b zone engine" style="--x:540;--y:20;--w:620;--h:714">
             <h2>Gateway</h2>
-            <p>The one door for every call that leaves Loom. A part of the kernel.</p>
+            <p>The one door of the engine and the Integration Platform. A part of the kernel.</p>
           </section>
           <div class="b box" style="--x:570;--y:110;--w:560;--h:88">
             <h3><span class="num">1</span>Who acts, and for whom?</h3>
@@ -1023,7 +1021,7 @@ h2 .ic svg { width: 26px; height: 26px; }
           </div>
         </div>
       </div>
-      <figcaption>A step holds no credential. Every call that leaves Loom passes the gateway, which knows who acts and for whom, names the act, checks the grant, adds the credential and records the call. A trigger and a live data source use the same door. The design is in <code>docs/identity-and-the-gateway.md</code>.</figcaption>
+      <figcaption>A step holds no credential. Every call that leaves the engine or the Integration Platform passes the gateway, which knows who acts and for whom, names the act, checks the grant, adds the credential and records the call. A trigger and a live data source use the same door. The design is in <code>docs/identity-and-the-gateway.md</code>.</figcaption>
     </figure>
   </section>
 
@@ -1509,17 +1507,16 @@ h2 .ic svg { width: 26px; height: 26px; }
       <figcaption>A card draws one revision of an artifact, or live data. The rule of a panel chooses its cards, by the kind of an artifact and the fields its workflow declares. A workflow creates and maintains templates, but never code that runs on this screen: people answer gates here, so what it draws must come from parts that a person has checked.</figcaption>
     </figure>
   </section>
-  <!-- Software Factory: a stage of 1860 x 1600 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
-  <section class="page" id="p-software-factory" data-area="sf" data-title="The Software Factory of Loom" data-w="1860" data-h="1600" style="--sw:1860;--sh:1600" hidden>
+  <!-- Software Factory: a stage of 1860 x 1230 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-software-factory" data-area="sf" data-title="The Software Factory of Loom" data-w="1860" data-h="1230" style="--sw:1860;--sh:1230" hidden>
     <div class="top">
       <div>
         <h1>The Software Factory</h1>
-        <p>How an idea becomes merged code. Agents do the work in threads, and people decide. This is a first picture: the Software Factory is not designed yet.</p>
+        <p>How an idea becomes merged code. Agents do the work in threads, and a person decides. Designed for one person, and not built yet.</p>
       </div>
       <ul class="legend">
         <li><span class="sw sf on"></span>The Software Factory</li>
-        <li><span class="sw en"></span>The Loom engine</li>
-        <li><span class="sw lp"></span>The feedback loop</li>
+        <li><span class="sw lp"></span>What the person says</li>
         <li><span class="sw ds"></span>Outside the Software Factory</li>
       </ul>
     </div>
@@ -1529,132 +1526,107 @@ h2 .ic svg { width: 26px; height: 26px; }
         <div class="fit">
           <div class="stage">
 
-          <section class="b zone ext" style="--x:60;--y:20;--w:1740;--h:200">
-            <h2>People</h2>
-            <p>They decide.</p>
-          </section>
-          <div class="b box" style="--x:420;--y:60;--w:520;--h:120">
-            <h3>A person</h3>
-            <p>Sees only what a thread needs from them: a question, a review or a message. The rest of the work stays out of the way.</p>
-          </div>
-          <div class="b box" style="--x:960;--y:60;--w:520;--h:120">
-            <h3>Profile</h3>
-            <p>What a person looks after, such as the product, the architecture or security. A review is aimed at a profile, and reaches the inbox of each person who has it.</p>
-          </div>
-
-          <section class="b zone sf" style="--x:60;--y:300;--w:1280;--h:920">
+          <section class="b zone sf" style="--x:380;--y:20;--w:1100;--h:1190">
             <h2>Software Factory Platform</h2>
-            <p>From an idea to merged code.</p>
+            <p>In one Kubernetes cluster. One computer is enough at first.</p>
           </section>
-          <div class="b box" style="--x:90;--y:400;--w:700;--h:190">
-            <h3>Inbox</h3>
-            <p>One row for each thread that needs a person. A click shows only what that thread needs. A row leaves when nothing more is needed.</p>
-            <ul class="chips row"><li>blocked: waiting for you</li><li>not blocked yet</li><li>for you: unread and read</li><li>done</li></ul>
-          </div>
-          <div class="b box" style="--x:810;--y:400;--w:240;--h:190">
-            <h3>Questions</h3>
-            <p>Single choice, multi choice and free form. Each brings the context to decide. The answers go back in one batch.</p>
-          </div>
-          <div class="b box" style="--x:1070;--y:400;--w:240;--h:190">
-            <h3>Review</h3>
-            <p>A review framework of its own. A guided review is aimed at a profile, and takes comments on any artifact.</p>
+
+          <section class="b zone ext" style="--x:60;--y:120;--w:230;--h:180">
+            <h2>Person</h2>
+            <p>Decides. Sees what a thread needs from them, and as much of the rest as they want.</p>
+          </section>
+          <section class="b zone ext" style="--x:60;--y:820;--w:230;--h:140">
+            <h2>Backup</h2>
+            <p>A copy of the store, in a folder that the person chooses.</p>
+          </section>
+          <section class="b zone ext" style="--x:1580;--y:790;--w:220;--h:200">
+            <h2>Outside world</h2>
+            <p>Reached only through the gateway.</p>
+            <ul class="chips" style="margin-top:14px"><li>Claude, several accounts</li><li>GitHub</li></ul>
+          </section>
+
+          <div class="b box" style="--x:410;--y:120;--w:440;--h:180">
+            <h3>Page</h3>
+            <p>Shows everything, and keeps nothing.</p>
+            <ul class="chips row"><li>Home</li><li>Board</li><li>Timeline</li><li>Thread</li><li>Waits for you</li><li>Inbox</li><li>Review</li><li>Editor</li></ul>
           </div>
 
-          <section class="b zone sub" style="--x:90;--y:630;--w:1220;--h:560">
+          <section class="b zone sub" style="--x:410;--y:370;--w:440;--h:370">
+            <h2>Loom server</h2>
+            <p>Holds the rules. Only it writes into the store.</p>
+          </section>
+          <div class="b box" style="--x:430;--y:470;--w:400;--h:115">
+            <h3>Supervisor</h3>
+            <p>Starts the sandboxes. Sees one that died, a limit that is near, and a thread that stands still.</p>
+          </div>
+          <div class="b box" style="--x:430;--y:605;--w:400;--h:115">
+            <h3>Workflows</h3>
+            <p>Folders that say how a thread runs: Towpath, bugfix, research, and those of the person.</p>
+          </div>
+
+          <div class="b box" style="--x:410;--y:820;--w:440;--h:140">
+            <h3>Store</h3>
+            <p>The record and the state of every thread, and the documents. PostgreSQL and a place for files.</p>
+          </div>
+
+          <section class="b zone sub" style="--x:1000;--y:120;--w:450;--h:620">
             <h2>Project</h2>
-            <p>A tenant: it keeps the work of one project apart from every other.</p>
+            <p>A tenant. Nothing of it can be seen from another Project.</p>
           </section>
-          <div class="b box" style="--x:120;--y:720;--w:240;--h:170">
-            <h3>Checklist</h3>
-            <p>Phases and stages, with steps as details. The model writes it from the plan. The harness keeps it up to date.</p>
+          <div class="b box sf" style="--x:1020;--y:220;--w:410;--h:135">
+            <h3>Sandbox of a thread</h3>
+            <p>Claude Code, with its own copy of the repos on its own branch. It never holds a login, and it cannot change its own limits.</p>
           </div>
-          <div class="b box" style="--x:380;--y:720;--w:240;--h:170">
-            <h3>Notes</h3>
-            <p>Improvements found on the way. At the end of each phase a person decides: fix now, fix later, or keep as debt.</p>
+          <div class="b box" style="--x:1020;--y:375;--w:410;--h:95">
+            <h3>Sandbox of another thread</h3>
+            <p>Two threads never write into the same files.</p>
           </div>
-          <div class="b box" style="--x:640;--y:720;--w:270;--h:170">
+          <div class="b box" style="--x:1020;--y:490;--w:410;--h:95">
+            <h3>Sandbox of the editor</h3>
+            <p>The default branch of each repo.</p>
+          </div>
+          <div class="b box" style="--x:1020;--y:605;--w:410;--h:115">
+            <h3>Sandbox of the GitHub sync</h3>
+            <p>Reads issues and pull requests, and writes what Loom says.</p>
+          </div>
+
+          <div class="b box" style="--x:1000;--y:820;--w:450;--h:140">
+            <h3>Gateway</h3>
+            <p>The one door to the outside. Only it holds logins, and it adds one to a call that leaves a sandbox. It lets nothing out that is not named.</p>
+          </div>
+
+          <div class="b box" style="--x:410;--y:1030;--w:1040;--h:150">
             <h3>Thread</h3>
-            <p>Where the work happens, from an idea to merged code. A branch leaves it for one task, and returns.</p>
-          </div>
-          <div class="b box sf" style="--x:930;--y:720;--w:350;--h:170">
-            <h3>Harness</h3>
-            <p>Stands between the model and the person. It writes the messages, diagrams and reviews, leads the model along the workflow, and applies the gates.</p>
-          </div>
-          <div class="b box" style="--x:120;--y:910;--w:1160;--h:135">
-            <h3>Workflow</h3>
-            <p>The path of a thread, after Idea to Code. A side step for research or an experiment can leave any phase, and returns to it.</p>
-            <ul class="chips row"><li>Idea</li><li class="gate">plan gate</li><li>Build</li><li>Verify</li><li class="gate">result gate</li><li>Ship</li></ul>
-          </div>
-          <div class="b box" style="--x:120;--y:1065;--w:373;--h:105">
-            <h3>Record of the work</h3>
-            <p>Every message, question, answer and decision.</p>
-          </div>
-          <div class="b box" style="--x:513;--y:1065;--w:373;--h:105">
-            <h3>Design across repos</h3>
-            <p>The contracts between the repos, and how the work is split.</p>
-          </div>
-          <div class="b box" style="--x:906;--y:1065;--w:374;--h:105">
-            <h3>Debt log</h3>
-            <p>What the work found and did not fix, of every kind.</p>
+            <p>One piece of work, from its card to merged code. The workflow names its phases, here those of Towpath. At each phase a fresh agent takes over from the handoff, and asks the old one what it misses. The same handoff brings a thread back after a crash. The last phase hands over to the Project.</p>
+            <ul class="chips row"><li>Idea</li><li class="gate">handoff</li><li>Build</li><li class="gate">handoff</li><li>Verify</li><li class="gate">handoff</li><li>Ship</li></ul>
           </div>
 
-          <section class="b zone ext outside" style="--x:1500;--y:300;--w:300;--h:600">
-            <h2>Model</h2>
-            <p>The harness asks it for as little as it can.</p>
-            <ul class="chips"><li>short calls of tools</li><li>a small, chosen context</li><li>writes fewer words, and reads fewer</li><li>may pause, or change direction</li></ul>
-          </section>
-          <section class="b zone ext outside" style="--x:1500;--y:930;--w:300;--h:290">
-            <h2>Repos</h2>
-            <p>What the code must stay true to.</p>
-            <ul class="chips"><li>code and specs</li><li>the glossary and decision records</li><li>the changes of a thread</li></ul>
-          </section>
-
-          <section class="b zone engine" style="--x:60;--y:1310;--w:1280;--h:260">
-            <h2>Loom engine</h2>
-            <p>Runs the workflows and keeps the record.</p>
-          </section>
-          <div class="b box" style="--x:90;--y:1410;--w:293;--h:130">
-            <h3>Runs</h3>
-            <p>The workflows of a thread run here.</p>
-          </div>
-          <div class="b box" style="--x:399;--y:1410;--w:293;--h:130">
-            <h3>Gates</h3>
-            <p>Where a run waits for a person.</p>
-          </div>
-          <div class="b box" style="--x:708;--y:1410;--w:293;--h:130">
-            <h3>Artifacts</h3>
-            <p>What an agent wrote. A message is an artifact too, with one revision.</p>
-          </div>
-          <div class="b box loop" style="--x:1017;--y:1410;--w:293;--h:130">
-            <h3>Feedback store</h3>
-            <p>What people said about an artifact.</p>
-          </div>
-
-          <svg class="wires" viewBox="0 0 1860 1600" role="img" aria-label="Arrows: Inbox to People (what needs a person); People to Questions (answers, in one batch); People to Review (comments and a verdict); Thread to Inbox (a row when it needs a person); Harness to Questions (questions); Harness to Review (reviews); Harness to Model (short calls of tools, a small, chosen context); Workflow to Repos (changes and code); Software Factory Platform to Loom engine (built on).">
-            <path d="M600 400 L600 220" marker-end="url(#ah)"/>
-            <text x="612" y="266">what needs a person</text>
-            <path class="lp" d="M930 220 L930 400" marker-end="url(#ah-lp)"/>
-            <text class="lp" x="942" y="266">answers, in one batch</text>
-            <path class="lp" d="M1190 220 L1190 400" marker-end="url(#ah-lp)"/>
-            <text class="lp" x="1202" y="266">comments and a verdict</text>
-            <path d="M775 720 L775 590" marker-end="url(#ah)"/>
-            <text x="763" y="662" text-anchor="end">a row when it needs a person</text>
-            <path d="M990 720 L990 590" marker-end="url(#ah)"/>
-            <text x="1002" y="662">questions</text>
-            <path d="M1175 720 L1175 590" marker-end="url(#ah)"/>
-            <text x="1187" y="662">reviews</text>
-            <path d="M1280 805 L1500 805" marker-end="url(#ah)"/>
-            <text x="1420" y="797" text-anchor="middle">short calls of tools</text>
-            <text x="1420" y="823" text-anchor="middle">a small, chosen context</text>
-            <path d="M1280 978 L1500 978" marker-end="url(#ah)"/>
-            <text x="1420" y="970" text-anchor="middle">changes and code</text>
-            <path class="dash" d="M700 1220 L700 1310" marker-end="url(#ah)"/>
-            <text x="712" y="1270">built on</text>
+          <svg class="wires" viewBox="0 0 1860 1230" role="img" aria-label="Arrows: Page to Person (what waits); Person to Page (answers); Page to Loom server (asks); Loom server to the sandboxes of a Project (starts, puts to sleep, wakes); Sandboxes to Loom server (each message, each change); Loom server to Store (saves each step); Store to Backup (each hour); Sandboxes to Gateway (calls with no login); Gateway to Outside world (login added).">
+            <path d="M410 185 L290 185" marker-end="url(#ah)"/>
+            <text x="336" y="175" text-anchor="middle">what waits</text>
+            <path class="lp" d="M290 240 L410 240" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="336" y="262" text-anchor="middle">answers</text>
+            <path d="M630 300 L630 370" marker-end="url(#ah)"/>
+            <text x="642" y="340">every press</text>
+            <path d="M850 440 L1000 440" marker-end="url(#ah)"/>
+            <text x="925" y="430" text-anchor="middle">starts, puts to</text>
+            <text x="925" y="460" text-anchor="middle">sleep, wakes</text>
+            <path d="M1000 550 L850 550" marker-end="url(#ah)"/>
+            <text x="925" y="540" text-anchor="middle">each message,</text>
+            <text x="925" y="570" text-anchor="middle">each change</text>
+            <path d="M630 740 L630 820" marker-end="url(#ah)"/>
+            <text x="642" y="785">saves each step</text>
+            <path d="M410 890 L290 890" marker-end="url(#ah)"/>
+            <text x="336" y="880" text-anchor="middle">each hour</text>
+            <path d="M1225 740 L1225 820" marker-end="url(#ah)"/>
+            <text x="1237" y="785">calls with no login</text>
+            <path d="M1450 890 L1580 890" marker-end="url(#ah)"/>
+            <text x="1530" y="880" text-anchor="middle">login added</text>
           </svg>
           </div>
         </div>
       </div>
-      <figcaption>A thread does the work of one idea, inside a project. Its harness stands between the model and the person: the model gets short calls of tools and a small context, and the person gets only what needs them, in an inbox. The workflow goes from Idea to Ship, with a gate after the plan and a gate after the result. The project keeps the record of the work, and each repo keeps what its code must stay true to. All of it is built on the Loom engine.</figcaption>
+      <figcaption>Each agent works in a sandbox and holds no login. The Loom server saves each step before the agent begins the next one, so a sandbox can stop at any moment and a fresh agent goes on. The sandboxes and the gateway come from Agent Substrate, which runs agents in sandboxes on Kubernetes. The store inherits the artifact system of the Loom engine and refines it. The Software Factory is not built on the engine.</figcaption>
     </figure>
   </section>
 </main>
@@ -1775,9 +1747,9 @@ h2 .ic svg { width: 26px; height: 26px; }
     'Not an artifact': 'ban', 'A reference that can change': 'swap', 'Forms of an artifact': 'shapes', 'Also artifacts': 'layers',
     'Platform service': 'server', 'Fetches live data': 'pulse', 'Keeps time and listens': 'clock', 'Tells people': 'bell', 'Serves the Pane': 'pane', 'Artifacts, gates and feedback': 'box',
     'Triggers': 'bell', 'Schedule trigger': 'clock', 'Event trigger': 'signal', 'What an automation binds': 'clip',
-    'Inbox': 'slot', 'Questions': 'msg', 'Review': 'eye', 'Project': 'shapes', 'Thread': 'route', 'Harness': 'shield',
-    'Checklist': 'check', 'Notes': 'pen', 'Record of the work': 'book', 'Design across repos': 'layers', 'Debt log': 'clip',
-    'Profile': 'tag', 'Model': 'cloud', 'Repos': 'code', 'Gates': 'diamond',
+    'Project': 'shapes', 'Thread': 'route', 'Page': 'pane', 'Loom server': 'server', 'Supervisor': 'eye', 'Workflows': 'flow',
+    'Store': 'book', 'Backup': 'archive', 'Sandbox of a thread': 'bot', 'Sandbox of another thread': 'bot',
+    'Sandbox of the editor': 'code', 'Sandbox of the GitHub sync': 'link',
     'Templates and layouts': 'template', 'A new template': 'template', 'The layout of this view': 'grid'
   };
   function geo(el) {

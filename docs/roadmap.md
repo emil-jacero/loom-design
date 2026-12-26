@@ -10,7 +10,7 @@ The engine is being built, for one person.
 
 Part two, the platform, starts when part one works.
 
-Beside the building, the design goes on. The Integration Platform is designed at a high level. The Software Factory has its first ideas and two mocks.
+Beside the building, the design goes on. The Integration Platform and the Software Factory are designed at a high level, and the Software Factory has a complete mock.
 
 ## The stages
 
@@ -30,7 +30,7 @@ First a program can drive the engine. Then Loom does routine work on its own and
 
 ### Part three: The Software Factory
 
-The Software Factory itself: an idea becomes merged code, with agents that do the work and people who decide. It has no milestone yet.
+The Software Factory itself: an idea becomes merged code, with agents that do the work and people who decide. It has a store of its own and is not built on the engine. It has no milestone yet.
 
 ### After that
 
@@ -86,18 +86,17 @@ Milestone 11 follows this design: automations and the Pane, for one person. Mile
 
 Takes an idea to merged code, with agents that work and people who decide.
 
-- **State:** first ideas
-- **Today:** First ideas and two mocks. No design and no code.
-- **Part one:** Its first workflow, from a feature to a pull request, runs on the engine, in milestone 6.
-- **Part two:** Two people share one run, in milestone 12.
-- **Part three:** The Software Factory itself. It comes after the Integration Platform, and learns from it.
+- **State:** being designed
+- **Today:** A design at a high level and a complete mock. No code.
+- **Part three:** The first version, for one person. So far the plan is that it comes after the Integration Platform, and learns from it.
+- **After that:** Several people, other agents than Claude Code, and what happens to the software after the merge.
 
-People work in threads, inside a project. A harness stands between the model and the person, and keeps the context outside the model. The workflow follows Idea to Code: Idea, Build, Verify and Ship. Nothing of this is designed yet.
+A person brings repos into a Project, starts work from a board, and follows it in threads. Each agent is Claude Code in a sandbox of its own, and a fresh one takes over at every phase. Loom keeps the record outside the agent, so nothing is lost when an agent stops. The Software Factory runs on Kubernetes. It has a store of its own, which inherits the artifact system of the engine and refines it.
 
 What exists today:
 
-- [The first ideas](software-factory.md), in one document with diagrams.
-- Two mocks with invented data: [the Inbox, a thread and a review](../mocks/factory-inbox/) and [the three types of question](../mocks/factory-questions/).
-- [Research notes](../research/topics.md) on what must be found out first: the kinds of gates, what a thread is, how a feature is split into changes, and the context of a question.
+- [The design](software-factory.md), in one document with diagrams.
+- [The complete mock](../mocks/factory-complete/), with invented data. Two older mocks show the first ideas: [the Inbox, a thread and a review](../mocks/factory-inbox/) and [the three types of question](../mocks/factory-questions/).
+- [Research subjects](../research/topics.md). Most of the rest hangs on four of them: the store, the definition of a workflow, the sandbox of Claude Code, and secrets.
 
-Its first workflow, from a feature to a signed pull request, runs on the engine.
+The first version is good enough when one real Project ran only in Loom for two weeks.

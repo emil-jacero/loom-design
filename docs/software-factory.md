@@ -1,46 +1,331 @@
-# The Software Factory: first ideas
+# The Software Factory
 
-This document holds the first ideas for the Software Factory Platform. It is not a design yet. The Software Factory comes after the Integration Platform, and it will learn from what is built there. What is still open is listed at the end, and in the [research list](../research/topics.md).
+The Software Factory takes an idea to merged code. Agents do the work, and a person decides.
 
-The picture of this part is in [the Software Factory diagram](../diagrams/components/software-factory.png), and the picture of the whole system is in [the architecture diagram](../diagrams/platform-architecture.png).
+This document is its design at a high level, for one person. Nothing of it is built yet. The design for several people comes after this one. What is not designed yet stands at the end and in the [research list](../research/topics.md).
 
-Two mocks show these ideas on a screen: [the Inbox, a thread and a review](../mocks/factory-inbox/) and [the three types of question](../mocks/factory-questions/).
+**Loom** in this document means the Software Factory. The Loom engine and the other parts of Loom are named when they are meant.
 
-The words are in the [glossary](../GLOSSARY.md). The words thread, branch, project, checklist and profile are not in the glossary yet, because their meaning is not settled.
+- **[The complete mock](../mocks/factory-complete/)** shows every screen, with invented data. It opens in a browser, and one bug can be taken through it from the board to Done.
+- **[The diagram](../diagrams/components/software-factory.png)** shows the parts. The [architecture diagram](../diagrams/platform-architecture.png) shows Loom as a whole.
+- **[The glossary](../GLOSSARY.md)** holds the words.
 
 ## What it is
 
-The Software Factory takes an idea to merged code, with agents that do the work and people who decide.
+Work on software is spread over many repos, sessions and folders. Agents work fast, and then wait for an answer that nobody knows they need. The Software Factory puts the work into Projects, takes each piece of it from a card to merged code, and shows what waits for the person.
 
-It is based on [Plannotator](https://github.com/backnotprop/plannotator). It is built on the Loom engine and on the principles of Loom.
+- **Its agents are Claude Code,** which is not changed. Each one works in a **sandbox** of its own: a closed place, from which it reaches only what Loom lets it reach.
+- **It runs on Kubernetes,** also on one computer.
+- **It keeps its threads and documents in a store of its own.** That store inherits the artifact system of the Loom engine and refines it. The Software Factory is not built on the engine, because Kubernetes and several Projects are what the engine cannot do yet. An agent that is built on the engine may join much later.
+- **It learned from three things:** the board from GitHub Projects, the questions and reviews from [Plannotator](https://github.com/backnotprop/plannotator), and the way of a thread from [Towpath](https://github.com/emil-jacero/towpath) and [Idea to Code](https://github.com/emil-jacero/idea-to-code).
 
-## The context stays outside the model
+## A day with it
 
-This is the main principle. The harness stands between the model and the person.
+An invented Project, a booking app for a shared laundry room:
+
+1. **Morning.** Home says that two threads finished in the night, that one is blocked by the person, and that a new issue came from GitHub.
+2. The person opens what waits for them, answers two questions, approves a review, and sends it all at once. The blocked thread goes on.
+3. The new issue is already a card of the type Bug. The person drags it to In progress. Loom asks whether there is anything to add. They drop in a screenshot, keep the workflow "bugfix" and press Start. The agent estimates 2 hours for itself and 10 minutes for the person.
+4. They ask a quick question about the code. The answer shows a real problem, and one press makes it a thread.
+5. **Noon.** An account is at 90% of its limit. Loom asks whether to go on with another account. The agent works on meanwhile.
+6. **Afternoon.** The computer restarts. Fresh agents pick up each thread where it was.
+7. **Evening.** The timeline says when the next version is done, and which answers would make it sooner. The bug is merged, and its card stands in Done.
+
+![Home, which is what the person sees first](../mocks/factory-complete/pictures/home.png)
+
+## The main principle: the context stays outside the agent
+
+A model forgets, and the record does not. So nothing that matters may live only in the head of one agent.
+
+- **Any session can be stopped, and a fresh agent goes on without loss.** This holds for a crash, for a limit, and for the end of a phase. At most one step is done again. A step is one thing that an agent does, such as a change of a file or a run of the tests.
+- **Loom stands between the agent and the person.** It keeps every message, every question with its answer, every decision, and all debt that the work found.
+- **Loom keeps the agent on the path.** The workflow is the path. The agent may leave it, pause, or change the direction when that is needed.
+- **Loom writes what it can.** It makes cards, summaries and reviews from short calls of the agent. The agent writes less, and it reads less.
 
 The picture shows who talks to whom.
 
 ```mermaid
 flowchart LR
-    P["Person"] <-->|"questions, reviews, feedback"| H["Harness"]
-    H <-->|"short calls of tools, and a small, chosen context"| M["Model"]
-    H --- J[("Journal, artifacts, checklist")]
-    H --- R[("Repos")]
+    P["Person"] <-->|"questions, reviews, feedback"| L["Loom"]
+    L <-->|"the handoff, and short calls of tools"| A["Agent in its sandbox"]
+    L --- R[("Record and state of the thread")]
+    A --- G[("Its own copy of the repos")]
 ```
 
-- **The harness writes what it can.** It makes messages, diagrams and reviews from short calls of the model. The model writes fewer words, and it reads fewer.
-- **The tools are made for this.** Each tool asks the model for as little as it can.
-- **The harness keeps the model on the path.** A workflow has a main path, and the harness leads the model along it.
-- **The model can leave the path.** It may pause, or change the work or its direction, when that is needed.
-- **The harness keeps a journal.** It holds every message, every question with its answer, every decision, and all debt that the work found. Debt is of every kind: technical, security and others.
+## A Project
+
+A Project holds everything that its agents may work on and use: repos, documents, secrets, Claude accounts, threads and sessions. It is a tenant: nothing of one Project can be seen from another.
+
+- **Each idea starts in a Project of its own.** There is no personal space beside the Projects.
+- **A repo can be in two Projects.** Only the repo itself is shared. Everything else stays apart.
+- **Agents may change every repo of the Project,** each on a branch of its own. A repo of somebody else can be added to read. It is never changed, and it does not show on the board.
+- **A new Project takes five steps:** name and description, repos, Claude accounts, workflows, secrets. Only the name is needed, and the rest can come later.
+- **Every repo is on GitHub at first.** Loom makes a new private one after it has asked.
+- **The settings** hold the same five parts, and the limits of the agents: what they may do, and what they ask before they do it. An agent cannot change them. The rules that the person wants everywhere stand outside the Projects and hold in all of them. So does what they set for themselves, such as when a review goes out.
+- **An archived Project** stops its agents and stays readable. It changes nothing on GitHub.
+
+## Items and the board
+
+An **item** is a piece of work. It is an issue of one of the repos, or a draft that exists only in Loom. A change of an issue in Loom changes the issue on GitHub. A **card** is how an item looks on the board.
+
+![The board of a Project, with the strip of each thread on its card](../mocks/factory-complete/pictures/board.png)
+
+- **One card for each piece of work,** with a type and, when work has begun, a strip for its thread. The strip shows the phase and the status. Only Loom changes it, so it stays calm. What moves all the time, such as the step, the hours and the sandbox, stands in the panel that opens beside the board.
+- **The board follows GitHub Projects:** columns, fields that the person makes, and saved views. The same items can be seen as a table, on a timeline and in charts. The person switches the charts on.
+- **A new item** is written at the foot of the columns Backlog and Ready. It is a draft until the person makes it an issue.
+- **Dragging a card to In progress asks first.** A window opens, as in a chat. The person adds words, pictures and documents, picks the workflow and the account, and presses Start.
+- **Agents estimate two things apart:** their own hours, and the part of the person. Loom measures both, so the estimates can get better.
+- **Debt is a type of item,** and no view shows it until the person turns it on. There can be hundreds of entries, and they would bury the rest.
+
+![The window that asks before work begins](../mocks/factory-complete/pictures/start.png)
+
+The timeline groups the threads by milestone. It shows the hours of the agents and the part of the person, what is estimated, which thread waits for which, and when a milestone might be done.
+
+That day is always a range. The first day holds when the person answers at once, and the last one when an answer takes longer. While a thread of the milestone is paused, no day stands there. Work that has not begun is not counted, and the timeline says how much of it there is.
+
+![The timeline: what the agents did, what is estimated, and when the person is needed](../mocks/factory-complete/pictures/timeline.png)
+
+## A thread
+
+A **thread** tracks one piece of work from start to finish. It always has an item.
+
+### A chat in chapters
+
+A thread reads as a chat, and its chapters are the phases of its workflow. A closed chapter shows what was decided in it. The work of the agent is one line that can be opened.
+
+![A thread in its chapters](../mocks/factory-complete/pictures/thread.png)
+
+A thread leaves two things. The **record** is what a person would read: messages, questions, decisions and documents. The **state** is the structured part beside it: the workflow, the phase, the status, the branch, the pull request, the last commit that was saved, the sandbox, the account, and the handoff of each phase.
+
+An agent can read the other threads of its Project, and it cannot change them.
+
+A thread has two views: by time, and "Waits for you", a tab with a number.
+
+### The status
+
+| Level | What it means | How it looks |
+| --- | --- | --- |
+| Working | The agent works. What it does, such as testing, stands only in the panel. | Light teal |
+| Need you, Need an agent, Need something outside | It goes on for now, and waits for what the status names | An outline |
+| Blocked | It stands still: by the person, by an agent, by something outside, or by an error | Filled |
+| Paused | The person stopped it, and can let it go on | Beige |
+
+The colour of an outline or of a filled strip says who must act: brown is the person, grey is an agent or something outside, red is an error.
+
+A thread ends as **Done**, when its work is out, or as **Dropped**, when the person stopped it for good. The record and the branch of a dropped thread stay, and its card goes back to the backlog. The work can start again from there, with a fresh thread. A thread that waited for the dropped one asks the person whether it goes on without it.
+
+**A silent agent is asked once.** When it does not answer, the thread shows an error and comes to the person.
+
+**No thread stands still unnoticed.** Some stand still and ask nothing, because they wait for an agent or for something outside, or because Loom is starting a fresh agent after a crash. Home and the Inbox name them apart from the questions, and the number does not count them.
+
+### The handoff
+
+At the end of every phase a fresh agent takes over, and also when it must: after a crash, when a conversation got too long, or when a session cannot go on under another account. So every thread tests the handoff several times, and the case of a crash is nothing special.
+
+![The handoff between two phases](../mocks/factory-complete/pictures/handoff.png)
+
+| Group of fields | Fields | Who writes them |
+| --- | --- | --- |
+| From the record | The goal, what the person decided, what to read first, what waits for the person, how the person wants to work | Loom |
+| In every workflow | Where it stands, what is next, what did not work, what runs now, what must never happen, what to mention later | The agent |
+| From this workflow | What the phase asks for, such as where the plan was left and why | The agent |
+
+- **The workflow must ask for it.** Loom does not load a workflow in which a phase has no handoff.
+- **The agent fills it in while it works,** from the first minute of a phase. So there is one form for the end of a phase and for a crash.
+- **A field may say "nothing". It may not be empty,** because then nobody knows whether somebody forgot. Loom does not close a phase with an empty field.
+- **The next agent asks the old one.** It reads the handoff, says in its own words what it will do, and asks what it misses. The answers go into the handoff. After a crash nobody can be asked, and neither when a session was refused. Then Loom names the empty fields, and the fresh agent looks them up in the record.
+- **A phase can ask to get less.** In the workflow Towpath, the phase Verify checks what the phase Build made. It does not hear at first what the agent of Build thinks of the result, because it must look with fresh eyes. It gets the rest when its own findings stand.
+- **The person can read every handoff.** When something in it is wrong, they write it to the thread, and Loom keeps that beside it.
+- **The last phase hands over to the Project:** what the Project must remember, and how the work is undone.
+
+### The editor
+
+The person can open an editor in the browser. On a thread it shows the files of the agent, live, and the person can change them too. On the Project it shows the default branch of each repo. What the person changes there stays theirs until they commit it, and Loom fetches new commits only when nothing is uncommitted. The editor has an address of its own, and it never gets the login of Loom.
+
+## What waits for the person
+
+A thread asks for three things: an answer, a review, or a merge. All of them stand in "Waits for you", in the order in which they hold up work.
+
+![What waits for the person in one thread](../mocks/factory-complete/pictures/waits.png)
+
+- **The number is the number of open things.** It falls with each answer that is sent.
+- **The Inbox gathers it from all Projects, and is laid out like an inbox.** The threads stand on the left. A click opens one on the right, with what happened in it and the decisions that it needs. The picture below still shows an earlier form, with everything in one list.
+- **"Waits for you" and the Inbox also work on a phone.** How the two panes look there is open.
+- **A question says what it stops:** the whole thread, a later piece of the work, or nothing yet. This decides whether the thread says "Blocked by you" or "Need you".
+- **Home gathers it for one Project.** What needs the person comes first and stands out. What runs, what changed since the last visit and what comes next stand below it. The mock still gives all four the same weight.
+- **Nothing goes out without a yes.** The person presses each merge. This is the default, and the person can loosen it. So it is not one of the rules under "Never".
+- **What the agent decided by itself** is one line under the questions. It opens into a list, and the person can still change each entry.
+- **What is done stays in reach.** With nothing left to do, the Inbox looks empty and calm.
+
+![The Inbox, with what waits in two Projects](../mocks/factory-complete/pictures/inbox.png)
+
+### Questions
+
+A question is one of three types: one choice, several choices, or free words.
+
+- **It brings what the person needs to decide.** The person has not seen the plan or the reports of the agent. So the background is in plain words, it names things and never an id, and it says what exists today and why the choice matters. Pictures and extra words stand above the question, so that the person reads them first.
+- **A person who still does not understand asks back.** The answer is added above the question.
+- **The answer that the agent recommends is marked,** when it recommends one.
+- **A choice can carry what speaks for and against it.** That stays folded until the person opens it.
+- **Answers are sent together.** The person picks first and then sends. The answers of one thread reach the agent in one batch, and until then each of them can be changed.
+
+The picture shows the way of one question.
+
+```mermaid
+sequenceDiagram
+    participant A as Agent
+    participant L as Loom
+    participant P as Person
+    A->>L: ask, with a few fields and pointers
+    L->>P: a card, with the context above the question
+    P->>L: I do not understand
+    L->>A: clarify
+    A->>L: explain
+    L->>P: the answer, added above the question
+    P->>L: picks, then sends all answers of the thread
+    L->>A: one short message with the answers
+```
+
+An [older mock](../mocks/factory-questions/) shows each type of question beside the call of the agent.
+
+### Reviews
+
+A guided review is a page that an agent builds. It shows what matters most, and only as much as the reader needs, so that the review goes faster.
+
+![A guided review, with the change beside its explanation](../mocks/factory-complete/pictures/review.png)
+
+- **A review is an answer too, and goes out with the others.** "Approve" or "Give feedback" marks it, and it can be changed until the person sends. A person who wants the agent to go on at once can turn this around for all their reviews. Then the press in the review sends it. A merge is no part of this: as long as it needs a yes, it has a press of its own.
+- **The buttons follow the feedback.** With no feedback, a review shows only "Approve". With feedback, it shows "Give feedback" and "Approve with feedback". The second one approves the change as it is, and Loom keeps the feedback for later work.
+- **A person can change how their reviews look and work,** by asking for it.
+- **It has a review framework of its own.** It is not built with the Pane framework. What the Pane framework teaches will help its design.
+- **A review can be built for a profile,** such as the owner of an API, or security. This matters most when several people take part.
+
+### A quick question
+
+A person can ask about the code without starting work. An agent reads and answers, and it changes nothing. One press makes the answer a thread.
+
+## Workflows
+
+A workflow is a folder. It says how a thread runs: its phases with a guide for each, where it stops for the person, and what each phase hands over. A person can write one of their own.
+
+Loom comes with three:
+
+| Workflow | Phases |
+| --- | --- |
+| **Towpath** | Idea, Build, Verify, Ship |
+| **bugfix** | Reproduce, Fix, Test, Ship |
+| **research** | Question, Search, Report |
+
+A thread can be made stricter than its Project at once. It is made looser only after a press of the person.
+
+A thread may leave its path for a while, in any phase: to research a question, to explore, or to try something in a small experiment. It then returns to the place that it left.
+
+## Never
+
+No setting turns these rules off, and each one gets a test of its own.
+
+| Rule | The test |
+| --- | --- |
+| No work is lost when an agent or the computer stops | Kill a sandbox in the middle of a step, and switch off the whole cluster. Each thread goes on, and at most one step is done again. |
+| No agent sees anything of another Project | From a sandbox of one Project, try to reach the files, sandboxes, logins and record of another. |
+| No secret stands in a message, a commit or a log | Search all of them, and the saved sandboxes, for marked secrets. |
+| No thread stands still unnoticed | Stop an agent in every way there is. The thread shows it and comes into the Inbox. |
+| No money is spent beyond the subscriptions without a yes | Let every account reach its limit. Nothing is called that costs money. |
+
+## How it is built
+
+![The parts of the Software Factory](../diagrams/components/software-factory.png)
+
+Everything runs in one Kubernetes cluster. On one computer the cluster runs in Docker, and that is enough at first. A move to another cluster is then an install and a copy of the data.
+
+| Part | What it does | What it never gets | When it fails |
+| --- | --- | --- | --- |
+| **Page** | Shows Loom, and keeps nothing | A login, the store | Reload it. Nothing is lost. |
+| **Loom server** | Holds the rules, and writes into the store. Nothing else writes there. | A login | It starts again and reads the store. Until then the agents wait after their step. |
+| **Supervisor,** at first a part of the server | Starts the sandboxes, puts them to sleep and wakes them. Sees a sandbox that died, a limit that is near, and a thread that stands still. | A login | As the server. When it is back, it looks at every sandbox. |
+| **Store** | Holds the record and the state of every thread, and the documents. PostgreSQL and a place for files. | A login | Loom stops and says so. It comes back from the backup. |
+| **Sandbox of a thread** | Claude Code, with its own copy of the repos on its own branch | A login, another Project, its own limits to change | A fresh agent goes on. At most the last step is done again. |
+| **Sandbox of the editor,** one for each Project | The editor on the default branches | A login, another Project | It starts again. |
+| **Sandbox of the GitHub sync,** one for each Project | Reads issues and pull requests, and writes what Loom says | The login itself | The board says since when it is not fresh. The agents go on. |
+| **Gateway** | Adds the login to a call that leaves a sandbox | The store | Calls fail, the agents wait, and the threads show that something outside blocks them. |
+
+The sandboxes and the gateway come from [Agent Substrate](https://github.com/agent-substrate/substrate), which runs agents in sandboxes on Kubernetes. A sandbox that waits is put to sleep and gives its memory back.
+
+- **An agent begins its next step only when Loom has saved the last one.** A sandbox that dies loses what stood only in it. So a sleeping sandbox is a quick way to go on, and never the only copy.
+- **Only the gateway holds logins,** also for the GitHub sync. So there is one place to guard, and one place to test.
+- **Loom makes a backup of the store each hour,** in a folder outside the cluster that the person chooses. It is for the day when the whole cluster is deleted or a disk breaks. Then at most an hour is lost. A crash or a restart does not need it. The logins are not in it. Bringing the backup back is a test.
+- **The server knows from the sandbox who speaks,** which Project and which thread. It does not take the word of an agent for it.
+- **The Project as files is a folder that Loom makes:** `repos/`, `threads/` and `documents/`. What an agent may do and spend does not stand in it, because an agent could change it there.
+
+### Several Claude accounts
+
+A Project can hold several Claude subscriptions of the person, which are called accounts here. Each thread uses one of them, so the work is spread over all. Loom suggests the one with the most left.
+
+- **Loom asks the person at about 90% of a limit,** because at the limit itself the agent has stopped already. The person can change the number. The choices are to go on with another account, or to wait until the limit starts again.
+- **It asks once for an account, and not once for each thread.** The answer holds for every thread that uses the account. The question says how many there are. It does not name those of another Project. Without an answer, all of them stand still at the limit. The question belongs to the account: when the thread that shows it is paused, dropped or moved, the next one shows it.
+- **An answer moves only threads whose Project has the other account.** The others stay where they are. At the limit they stand still, say why, and go on when it starts again. The person can also give the Project another account.
+- **The person can move a thread to another account at any time,** and chooses the account when work starts.
+- **The session moves with the thread.** A session is the conversation of the agent, and it goes on under the other account. Each move is a line in the thread. When the other account cannot take the session, a fresh agent begins there, from the handoff and the record. Loom never tries to get past a refusal.
+- **When no account can go on,** the thread waits until a limit starts again. An API key is the other way. It costs money and needs a yes.
+
+## Feedback on each form of artifact
+
+The person can give feedback on everything that an agent makes. How it is given depends on the form, which is what the thing is made of, such as text, a table or a video.
+
+- **Text**, such as a Markdown file or code: a comment on the chosen words or lines.
+- **A text document**, such as a Word file: a comment on the chosen words or on a paragraph.
+- **A code change:** a comment on a line, as it was before the change or as it is after it.
+- **A table:** a comment on a cell, a row or a column.
+- **A spreadsheet**, which can have several sheets and formulas: a comment on a cell or on a range of cells of one sheet.
+- **A paged document**, such as a PDF or slides: a comment on a page or on an area of it.
+- **A picture:** the person marks or draws on it, and comments.
+- **A video**, such as a recording of a screen: the person comments on a moment or on a stretch of time. On a paused video the person can also mark an area, as on a picture.
+- **Music and other sound**, such as speech: the person comments on a moment or on a stretch of time.
+- **A recording of a terminal:** a comment on a moment or on lines of the output.
+- **A 3D model:** a comment on a point of it.
+- **A page**, which is a mocked site or a running site: a comment on the whole, or on one part that the person picks, such as one element or one area.
+- **A diagram:** a diagram that is a picture takes feedback as a picture does. A diagram that is written as text, in Mermaid or something like it, lets the person pick one block or one area of it.
+- **A set of files** that belong together, such as a site with its pictures: a comment on one file or on the whole.
+
+A running site is a form of its own. Something must start the site, in a container or a pod. How that works is open.
 
 ## Notes on the way
 
-The Software Factory takes the idea of the note from Idea to Code. A note is a candidate for an improvement that turns up while the work goes on. One example is a comment of a person on a message or on a document.
+A note is a candidate for an improvement that turns up while the work goes on. One example is a comment of the person on a message or on a document. The idea comes from Idea to Code.
 
-- **A model writes the notes.** It is the model of the thread, which is prompted to do so, or a second model that runs beside it and only looks for such candidates.
-- **The notes wait for the end of the phase.** At the end of each phase, the person gets them as questions and decisions. These questions block nothing: the work goes on.
-- **The person chooses one of three things for each note:** fix it now, keep it for later in the same flow, or keep it as debt. Debt is picked up apart from the flow.
+- **An agent writes the notes.** It is the agent of the thread, or a second one that runs beside it and only looks for such candidates.
+- **The notes wait for the end of the phase.** Then the person gets them as questions. These questions block nothing: the work goes on.
+- **The person chooses one of three things for each note:** fix it now, keep it for later in the same thread, or keep it as debt.
+
+## Debt
+
+Debt is what the work found and did not fix. It is of every kind: technical, security, tests, documents and others. The debt system of Idea to Code is the model.
+
+- **Where it comes from.** A check finds a smell or makes a suggestion that breaks no written rule. The work meets a problem that lies outside the change. The person keeps a finding or a note for later.
+- **Debt never blocks.** It stops no thread and no phase.
+- **One entry for each problem.** An entry holds its kind, one line of text, the place, one sentence on why, and where it was found: the time, the commit, the change, the check and the thread.
+- **It belongs to the Project** and never stands in a repo. On the board an entry is an item of the type Debt.
+- **An entry is open, picked, fixed or dropped.** A closed entry keeps its reason.
+- **Only a person starts work on debt.** No thread picks up debt by itself.
+
+The picture shows the life of one entry.
+
+```mermaid
+stateDiagram-v2
+    [*] --> open: found and not fixed
+    open --> picked: picked up
+    picked --> open: work stopped
+    picked --> fixed: the work is merged
+    open --> dropped: the problem no longer stands
+    fixed --> [*]
+    dropped --> [*]
+```
+
+The work on debt has three steps.
+
+- **Tidy** proposes which entries to close: an entry that repeats an older one, an entry whose place is gone or whose problem no longer stands, and a picked entry whose work is merged or stopped. The person confirms each close.
+- **Sort** shows the open entries in groups: security first, then one group for each file. It stores no order and no priority.
+- **Pick up** marks the chosen entries as picked for one piece of work, so that no other work takes them. A small pick becomes a fix by itself. A larger pick becomes the idea of a new thread.
 
 ## Improvement in the loop and out of the loop
 
@@ -58,207 +343,48 @@ flowchart LR
 
 **In the loop** means inside a thread, while the work goes on.
 
-- **Each decision becomes a piece of information that is stored and can be read later**, for example by the next thread. In this way the product design, the architecture design and the program design of a project get better all the time.
-- **It runs in every phase.** A question of the agent is kept with its answer. What a person says without being asked, such as a like or a correction, is caught too. The notes of the section above are a part of this.
+- **Each decision is kept and can be read later**, for example by the next thread. In this way the product design, the architecture design and the program design of a Project get better all the time.
+- **It runs in every phase.** A question of the agent is kept with its answer. What a person says without being asked, such as a like or a correction, is caught too. The notes above are a part of this.
 - **Some of it is kept in the repo**, in files that are committed with the code: the glossary, the decision records and other documents in Markdown.
-- **Some of it belongs to the project**, and is never written into a repo, or should not be.
+- **Some of it belongs to the Project**, and is never written into a repo, or should not be.
 
 **Out of the loop** means outside a thread, after a review of the work.
 
-- **It reads every kind of review:** the comments on a pull request, a guided review, a gate, and what Verify found.
+- **It reads every kind of review:** the comments on a pull request, a guided review, and what Verify found.
 - **It sorts each comment.** A comment that holds for one line only is fixed and not kept. A comment that would hold for the next change too is kept.
 - **A person decides what a kept thing becomes.** Things that say the same are put together first.
 
 Idea to Code names five things that a kept thing can become, each with what checks it: a requirement in a spec, which tests check; a decision record; a rule, which a model checks when it reads the work; a check, which is a program; and a term of the glossary.
 
-A kept thing helps only when an agent reads it at the moment it applies: at the right stage, in the right role, or before it edits the file that the thing is about. This is the same work as bringing the levels of design to each stage, in the section on the four levels below.
-
-Open: how these two ways meet the lessons and the recall of Loom, and the Lab, which improves workflows from recorded runs.
-
-## Debt
-
-Debt is what the work found and did not fix. It is of every kind: technical, security, tests, documents and others. The Software Factory takes the debt system of Idea to Code as its model.
-
-- **Where it comes from.** A check of Verify finds a smell or makes a suggestion that breaks no written rule. The work meets a problem that lies outside the change. A person keeps a finding for later. Or a person saves a note as debt at the end of a phase.
-- **Debt never blocks.** It does not keep Verify from passing, and it does not stop a thread.
-- **One entry for each problem.** An entry holds its kind, one line of text, the place, one sentence on why, and where it was found: the time, the commit, the change, the check and the thread.
-- **The debt log is kept outside every repo**, one for each project. This fits the project of the Software Factory, which holds the record of the work.
-- **An entry is open, picked, fixed or dropped.** A closed entry moves to an archive, with a reason.
-- **Only a person starts work on debt.** No thread picks up debt by itself.
-
-The picture shows the life of one entry.
-
-```mermaid
-stateDiagram-v2
-    [*] --> open: found and not fixed
-    open --> picked: a person picks it up
-    picked --> open: the work stopped
-    picked --> fixed: the work is merged
-    open --> dropped: the problem no longer stands
-    fixed --> [*]
-    dropped --> [*]
-```
-
-The work on debt has three steps.
-
-- **Tidy** proposes which entries to close: an entry that repeats an older one, an entry whose place is gone or whose problem no longer stands, and a picked entry whose work is merged or stopped. A person confirms each close.
-- **Sort** shows the open entries in groups: security first, then one group for each file. It stores no order and no priority.
-- **Pick up** marks the chosen entries as picked for one piece of work, so that no other work takes them. A small pick becomes a fix by itself. A larger pick becomes the idea of a new thread.
-
-## A project
-
-A project is a tenant. It holds all data about the work in it, and it keeps the information and the design documents of one project apart from every other project.
-
-A project can hold several repos. One example is a large system of small services.
-
-The picture shows what a project holds.
-
-```mermaid
-flowchart TD
-    PR["Project: a tenant"] --> RP["Repos"]
-    PR --> TH["Threads"]
-    PR --> RC["The record of the work, the design that spans repos, and the debt"]
-    TH --> BR["Branch: returns to its thread"]
-    TH --> CT["Child thread: lives on by itself"]
-```
-
-## A thread
-
-The work happens in a thread.
-
-- **Everything takes feedback.** A person can give feedback on every message and on every artifact of the agent. How it is given depends on the form of the artifact, as the next section says.
-- **A message is an artifact.** A message of an agent is an artifact with one revision. The message system must not become slow because it stands on the artifact system. An experiment will later compare the two ways: a message as an artifact, and a message system of its own. It measures the cost in speed and how complex each one is.
-
-## Feedback on each form of artifact
-
-The form of an artifact is what it is made of, such as text, a table or a video.
-
-- **Text**, such as a message, a Markdown file or code: a comment on the chosen words or lines.
-- **A text document**, such as a Word file: a comment on the chosen words or on a paragraph.
-- **A code change:** a comment on a line, as it was before the change or as it is after it.
-- **A table:** a comment on a cell, a row or a column.
-- **A spreadsheet**, which can have several sheets and formulas: a comment on a cell or on a range of cells of one sheet.
-- **A paged document**, such as a PDF or slides: a comment on a page or on an area of it.
-- **A picture:** the person marks or draws on it, and comments.
-- **A video**, such as a recording of a screen: the person comments on a moment or on a stretch of time. On a paused video the person can also mark an area, as on a picture.
-- **Music and other sound**, such as speech: the person comments on a moment or on a stretch of time.
-- **A recording of a terminal:** a comment on a moment or on lines of the output.
-- **A 3D model:** a comment on a point of it.
-- **A page**, which is a mocked site or a running site: a comment on the whole, or on one part that the person picks, such as one element or one area.
-- **A diagram:** a diagram that is a picture takes feedback as a picture does. A diagram that is written as text, in Mermaid or something like it, lets the person pick one block or one area of it.
-- **A set of files** that belong together, such as a site with its pictures: a comment on one file or on the whole.
-
-A running site is a form of its own. Something must start the site, in a container or a pod. How that works is open.
-
-## A branch and a child thread
-
-These are two things.
-
-- **A branch** leaves its thread to build or fix one thing at the side, and then returns to its thread. Its thread gives it only the context that the task needs, and chooses that context with care.
-- **A child thread** lives on by itself.
-
-The branch comes first. The child thread waits, and it may be dropped.
-
-## A thread with several changes
-
-This section is a first picture, written to have something to discuss. Nothing in it is decided.
-
-Idea to Code keeps each piece of work as an OpenSpec change. A change lives in one repo, and one repo can have several changes of the same feature, because one change would be too large and is better split. A large feature in a project of about ten repos needs work in many of them. Then one workflow splits into several changes, and one thread follows all of them.
-
-The picture shows one thread with four changes in three repos.
-
-```mermaid
-flowchart LR
-    D["The design of the whole: contracts, and the repos in order"] --> G{"A person approves the split"}
-    G --> C1["Change 1 in repo A"]
-    G --> C2["Change 2 in repo B"]
-    G --> C4["Change 4 in repo A"]
-    C1 --> C3["Change 3 in repo C"]
-    C2 --> C3
-    C3 --> W["The check of the whole"]
-    C4 --> W
-```
-
-In the mock, one thread follows four changes, and one of them stands still:
-
-![One thread follows four changes in four repos](../mocks/factory-inbox/pictures/changes.png)
-
-- **The thread designs the whole first.** It runs the first stages of Idea once, for the whole feature: the facts, what the feature does for its user, and the architecture. The result is one artifact, the design of the whole. It holds the contracts between the repos, the repos that change in the order of their merges, and the repos that are left alone, each with a reason.
-- **Then it splits.** The agent writes one row for each change into the checklist, from the design of the whole, as it writes the slices from a plan. A repo can get more than one row. One gate lets a person approve the design and the split before any change starts.
-- **Each change runs apart from the thread.** It gets only what it needs: the part of the design for its repo, the contracts that it must keep, and pointers. It runs the rest of the flow by itself, from its own plan to its own pull request, and reports back with the pull request, its report and a short summary. So the thread never holds the code of ten repos in its context.
-- **The order follows the contracts.** A change that others build on goes first. Changes that do not depend on each other run at the same time. A change may be built against a written contract before the other side is merged, but it does not ship before it.
-- **The checklist gets one more level:** the thread, then the changes, then the phases, stages and steps of each change.
-- **The inbox still shows one row for the thread.** A question of one change names its change and its repo. When one change stands still and the others go on, the thread is blocked in part.
-- **A contract that turns out wrong goes back to the thread.** The change leaves its path and reports it. The thread writes a new revision of the design of the whole. Because the design is an artifact with revisions, the harness can tell which changes were built on the old revision.
-- **The thread ends with a check of the whole:** the changes together, in a system that runs them all.
-
-Open in this picture:
-
-- Whether a change is a branch, a child thread, or a thing of its own. It is much larger than a small fix at the side. This needs a discussion of its own.
-- How large a change should be, and how a feature is split into changes. It is in the [research list](../research/topics.md).
-- How one thread handles a very large feature. One way is that the thread starts branches, and each branch has changes of its own. There may be other ways.
-- Whether a thread that is blocked in part counts as blocked in the inbox.
-- How many changes run at the same time, for the cost and for the attention of the people.
-- Who reviews what: one review of the whole, one for each change, or both, and for which profile.
-- What happens when some changes are merged and a later one fails.
-
-## Workflows
-
-A person can make a workflow of their own. Such a workflow is scoped a little more openly than a workflow of the engine today.
-
-The model for this is [Idea to Code](https://github.com/emil-jacero/idea-to-code), and the first mock uses it as its workflow. It has three levels.
-
-- **A phase** is one of four large parts: Idea, Build, Verify and Ship.
-- **A stage** is a part of a phase with one focus. Idea has eight stages, Build has six, Verify has five and Ship has four.
-- **A step** is one action of a stage.
-
-Idea to Code also has gates, where a person reviews the work: the plan after the Idea phase, and the result before anything is pushed. And it has room to leave the path for a while: to research a question, to explore, or to try something in a small experiment. In the Software Factory, such a side step can happen in any of the four phases, not only in Idea. The work then returns to the place that it left.
-
-The picture shows the four phases, the two gates, the loops, and the side step that each phase can take.
-
-```mermaid
-flowchart LR
-    I["Idea: 8 stages"] -->|"gate: the plan"| B["Build: 6 stages"]
-    B --> V["Verify: 5 stages"]
-    V --> S["Ship: 4 stages"]
-    S -->|"gate: the result"| M(["Merged"])
-    B -->|"the next slice"| B
-    V -->|"a fix round"| V
-    S -.->|"something to fix"| V
-    SS["A side step: research, explore or experiment"]
-    I <-.-> SS
-    B <-.-> SS
-    V <-.-> SS
-    S <-.-> SS
-```
+A kept thing helps only when an agent reads it at the moment it applies: in the right phase, in the right role, or before it edits the file that the thing is about.
 
 ## Four levels of design
 
-The Idea phase of Idea to Code designs at four levels, from the outside in: Product design, Architecture design, Program design, and Slices and tests. A level starts only when the level above has no open decision.
+A feature is designed at four levels, from the outside in: Product design, Architecture design, Program design, and the order of the work. A level starts only when the level above has no open decision.
 
 The picture shows the levels in their order.
 
 ```mermaid
 flowchart TD
-    P["Product design: what the change does for its user"] --> A["Architecture design: the parts, and where each is tested"]
+    P["Product design: what the change does for the one who uses it"] --> A["Architecture design: the parts, and where each is tested"]
     A --> G["Program design: a part, as its callers see it"]
-    G --> S["Slices and tests: the order of the work"]
+    G --> S["The order of the work: slices and tests"]
     S --> B["Build, slice by slice"]
     G -.->|"a wrong decision is replaced at its own level"| A
     A -.-> P
 ```
 
-The first three parts of this section say what Idea to Code does today. The last part is a first picture for the Software Factory.
-
 ### What each level holds
 
-**Product design: what the change does for its user.** The owner decides, and every question of this level goes to the owner.
+This is what Idea to Code does today.
 
-- What the change does for its user, and what it leaves out.
+**Product design: what the change does for the one who uses it.** The person decides, and every question of this level goes to them.
+
+- What the change does, and what it leaves out.
 - The requirements, each with scenarios that say when something happens and what follows.
 - The critical behaviours: the few behaviours that must not fail, each with one criterion and one sentence of reason.
-- User stories, where a user sees the behaviour.
-- The new terms of the project.
+- Stories, where somebody sees the behaviour.
+- The new terms of the Project.
 
 **Architecture design: the parts of the change.** The agent asks where a real alternative exists, and decides the rest.
 
@@ -275,7 +401,7 @@ The first three parts of this section say what Idea to Code does today. The last
 - The layout of the files, and the names.
 - The doubts: one sentence on each of the choices that the agent is least sure of, at most five.
 
-**Slices and tests: the order of the work.** The agent decides, and asks nothing.
+**The order of the work: slices and tests.** The agent decides, and asks nothing.
 
 - The cut: the change is divided into vertical slices. A slice is a thin piece that goes through every layer it needs. It makes at least one scenario true, and it leaves the tests green.
 - Slice 1 is the tracer bullet: one scenario with the least behaviour that still crosses every layer that the change touches, on real code.
@@ -303,28 +429,24 @@ The change folder also holds `decisions.md`. It is a print of the log, with one 
 
 ### How Idea to Code brings it to the right place
 
-- **A level reads the level above.** Each stage names what goes into it. Architecture design gets the settled decisions of Product design, and Program design gets those of Architecture design.
-- **The build follows the slices.** It builds them in order, one at a time, each with its tests first. The checklist of the thread gets one row for each slice.
+- **A level reads the level above.** Architecture design gets the settled decisions of Product design, and Program design gets those of Architecture design.
+- **The build follows the slices.** It builds them in order, one at a time, each with its tests first.
 - **A level reads the lasting files that concern it.** Architecture design reads the test strategy document. Program design reads the written rules first, and asks only what no rule settles.
 - **A writer of the build gets a brief and nothing else.** A writer is a fresh agent. The test writer gets its slice, the full text of the scenarios that the slice makes true, the blocks of the interface sheet for its seams, and the decisions. The code writer gets the tests, the names of the interface sheet, the glossary and the decisions.
-- **An answer of the owner binds a writer.** A choice of the agent is a default: a writer may leave it, and says why.
-- **Verify holds the code against it.** One reader holds the code against each answer of the owner, and another holds it against the written standards.
-- **The gate of the owner opens with the weak points:** the choices that the agent is least sure of, then the critical behaviours.
+- **An answer of the person binds a writer.** A choice of the agent is a default: a writer may leave it, and says why.
+- **Verify holds the code against it.** One reader holds the code against each answer of the person, and another holds it against the written standards.
+- **The review opens with the weak points:** the choices that the agent is least sure of, then the critical behaviours.
 
-### In the Software Factory
-
-Where it is kept is decided: it is split between the project and the repos. How the harness brings it to the right place is a first picture, and it is not decided.
+### Where the Software Factory keeps it
 
 Where a thing is kept follows how far it reaches and how long it lives.
 
-The picture shows the two places.
-
 ```mermaid
 flowchart LR
-    subgraph PJ["The project"]
+    subgraph PJ["The Project"]
         PD["The product design of a feature"]
         CT["The contracts between the repos"]
-        JR["The journal: questions, answers, decisions"]
+        JR["The record: questions, answers, decisions"]
     end
     subgraph RP["A repo"]
         SP["Specs"]
@@ -337,118 +459,69 @@ flowchart LR
     PD -->|"requirements"| SP
 ```
 
-- **The project holds what spans repos, and the record of the work:** the product design of a feature, the contracts between the repos, and the journal with every question, answer and decision. Each one is an artifact with revisions.
+- **The Project holds what spans repos, and the record of the work:** the product design of a feature, the contracts between the repos, and every question, answer and decision.
 - **A repo holds what its code must stay true to:** the specs, the glossary, the decision records, the standards and the test strategy. They travel with the code, they are reviewed in the pull request, and a tool that knows nothing of the Software Factory can read them.
 - **One place is the source, and the other holds a print**, as `decisions.md` is a print of the log. Then the two places cannot drift apart.
-- **So the levels lean two ways.** Product design leans to the project. Program design leans to the repo. Architecture design is in both: between the repos it belongs to the project, and inside a repo it belongs to the repo. The slices belong to their change, in its repo.
+- **So the levels lean two ways.** Product design leans to the Project. Program design leans to the repo. Architecture design is in both: between the repos it belongs to the Project, and inside a repo it belongs to the repo. The slices belong to their change, in its repo.
 
-This fits a thread with several changes. The thread settles the product design and the architecture between the repos once. Each change settles the architecture inside its repo, the program design and the slices.
+## The first version
 
-The harness brings it to the right place, because the context stays outside the model.
+The first step is one thread that goes from its card to a merge. The first version is good enough when one real Project ran only in Loom for two weeks.
 
-- **Each stage of a workflow names what it reads.** The harness gives the model those parts and no more.
-- **Each record carries its level and the record that led to it.** So the harness can choose by level, and it knows what to look at again when a decision is replaced.
-- **The harness gives pointers, and the model pulls.** A brief names revisions of artifacts, and parts of them. The model reads a part when it needs it.
-- **One way serves every reader:** a stage, a writer, a branch and a review. Each has a named need, such as a slice for a writer or a profile for a review.
+These things come later:
 
-Open in this picture:
+- **Several people,** and what comes with them: who takes part in what, and a review for each profile.
+- **Other agents than Claude Code,** and much later an agent of Loom's own on the Loom engine.
+- **Operations:** what happens to the software after the merge.
+- **A screen for all artifacts of a Project.** It hangs on the design of the store. Documents show in their thread.
+- **Rules of the person's own on the board,** such as "when this happens, move the card".
+- **The board on a phone.** "Waits for you" and the Inbox work there from the start.
+- **One thread that leads others.** At first, large work is several threads with lines between them, which say who waits for whom. The section below is the first picture of more.
 
-- Which place is the source for the product design of a change in one repo: the project or the repo.
-- What a repo holds when people also work on it without the Software Factory.
-- How much a stage reads. This meets the question of what a chosen context costs.
+### Later: a thread that follows several changes
 
-## The checklist
+This is a first picture. Nothing in it is decided.
 
-A thread has a checklist. It is a list of tasks, and it shows how far the thread is.
-
-- **With Idea to Code** it shows the phases and their stages, with the steps as details.
-- **The harness keeps it.** The harness ticks the tasks, so the model does not have to remember to do it.
-- **The model writes it from the plan.** The number of slices and what each one holds comes from the plan, so the model adds them in the Idea phase.
-- **The model can change it later.** In the Verify phase, for example, there can be several rounds of verify and fix.
-
-
-In the mock, the strip of a thread shows the phase, and the checklist opens below it:
-
-![The checklist of a thread, with its phases, stages and steps](../mocks/factory-inbox/pictures/checklist.png)
-
-## Gates and the inbox
-
-A thread has gates, as a run of the engine has. The kinds of gates are not decided. The first thought is three kinds: one that blocks the whole thread, one that blocks only a part while the thread goes on, and a message that blocks nothing because it only informs. A guided review, or a plain review of a document or a diff, is one form of a gate.
-
-The inbox of a person shows threads.
-
-- **One row is one thread.** A row opens what that thread needs from this person, and only that: the questions and the reviews that it waits for.
-- **A thread leaves the list** when the person has acted and it needs nothing more. It comes back when it needs the person again.
-- **Two groups.** The first holds the threads that are blocked because of this person. The second holds the threads that are not blocked now, but need attention and may be blocked later.
-- **What is done stays in reach.** A question, a decision or a review that the person has finished moves to a group of its own, which is closed until the person opens it. With nothing left to do, the inbox looks empty and calm.
-- **Notices are unread or read.** A notice or a report blocks nothing. The person can mark one as unread again.
-
-
-The [mock of the Inbox](../mocks/factory-inbox/) shows the two groups:
-
-![The Inbox, with the threads that are blocked and the threads that are not blocked yet](../mocks/factory-inbox/pictures/inbox.png)
-
-## Questions
-
-A thread asks a person in one of three types: one choice, several choices, or free words.
-
-- **A question brings what a person needs to decide.** It appears in the inbox of a person who may not have followed the thread. A question that is unclear, or that rests on something the person has not seen, cannot get an informed answer.
-- **The harness and the model make that context together:** diagrams, other pictures and extra words. It stands above the question, so that the person reads it first.
-- **A person who still does not understand can ask the thread.** The main agent of the thread explains.
-- **A choice can carry pros and cons.** The model may write them, and the card keeps them folded until the person opens them.
-- **A card always has one button that takes what the agent recommends.**
-- **Answers are sent together.** A person picks an answer first and then sends it. The answers of one thread go to the agent in one batch, so that the agent is not interrupted for each one.
-
-Idea to Code has a rule for the first point. The person has not seen the plan, the reports or the records of the agent. So the background of a question is in plain English, it names a thing in words and never by an id, and it makes clear what exists today and why the choice matters.
-
-How the context of a question is made needs a deep dive.
-
-The picture shows the way of one question.
+A large feature in a Project of about ten repos needs work in many of them. Then one thread could follow several changes. A change lives in one repo, and one repo can have several.
 
 ```mermaid
-sequenceDiagram
-    participant M as Model
-    participant H as Harness
-    participant P as Person
-    M->>H: ask, with a few fields and pointers
-    H->>P: a card, with the context above the question
-    P->>H: I do not understand
-    H->>M: clarify
-    M->>H: explain
-    H->>P: the answer, added above the question
-    P->>H: picks, then sends all answers of the thread
-    H->>M: one short message with the answers
+flowchart LR
+    D["The design of the whole: contracts, and the repos in order"] --> G{"The person approves the split"}
+    G --> C1["Change 1 in repo A"]
+    G --> C2["Change 2 in repo B"]
+    G --> C4["Change 4 in repo A"]
+    C1 --> C3["Change 3 in repo C"]
+    C2 --> C3
+    C3 --> W["The check of the whole"]
+    C4 --> W
 ```
 
-The [mock of the questions](../mocks/factory-questions/) shows a card beside the call of the model:
+- **The thread designs the whole first:** the contracts between the repos, the repos that change in the order of their merges, and the repos that are left alone, each with a reason.
+- **Then it splits.** The person approves the design and the split before any change starts.
+- **Each change runs apart from the thread.** It gets the part of the design for its repo, the contracts that it must keep, and pointers. It reports back with its pull request and a short summary. So the thread never holds the code of ten repos.
+- **The order follows the contracts.** A change that others build on goes first. Changes that do not depend on each other run at the same time. A change may be built against a written contract before the other side is merged, but it does not ship before it.
+- **A contract that turns out wrong goes back to the thread.** The thread writes a new version of the design, and Loom can tell which changes were built on the old one.
+- **The thread ends with a check of the whole:** the changes together, in a system that runs them all.
 
-![A single choice question with its context, beside the call of the model](../mocks/factory-questions/pictures/single.png)
+Still open in this picture: whether a change is a thread of its own, how many changes run at the same time, who reviews what, and what happens when some are merged and a later one fails.
 
-## Reviews
+## Open questions
 
-A guided review is a page that an agent builds. It shows only what matters most, and only as much as its reader needs, so that the review goes faster.
+The [research list](../research/topics.md) holds these and more. The rest hangs on the first four.
 
-- **A review is built for a profile**, such as the owner of an API, or security. Each person gets their own view in their own inbox.
-- **A person can change how their reviews look and work**, by asking for it.
-- **It has its own review framework.** The guided review is not built with the Pane framework. What the Pane framework teaches will help its design.
-- **The buttons follow the feedback.** With no feedback, a review shows only "Approve". When the person has given feedback, it shows "Send feedback" and "Approve with feedback".
-
-
-In the mock, a guided review for one profile looks like this:
-
-![A guided review for the profile of an API owner, after one comment](../mocks/factory-inbox/pictures/review.png)
-
-## What is still open
-
-- **The kinds of gates**, and who sets the kind. It is in the [research list](../research/topics.md).
-- **What a thread is.** It can be an agent of the usual kind that has the workflows as tools, or a narrower build on the engine and its workflows. It is in the research list.
-- **What a chosen context costs.** Fewer tokens is not always a lower cost. It is in the research list.
-- **How much each person takes part.** Each person of a project should choose how much they are involved, and in which areas. It is in the research list.
-- **The design of questions:** how the harness and the model make the context of a question, how much is enough, and how a person asks the thread for a clarification. It needs a deep dive, and it is in the research list.
-- **How improvement in the loop and out of the loop meets the lessons, the recall and the Lab.**
-- **A message as an artifact, or a message system of its own.** An experiment will compare them. It is in the research list.
-- **A running site as an artifact.** It is in the research list.
-- **A thread with several changes.** The section above is a first picture, with its own open points. Whether a change is a branch needs a discussion of its own.
-- **The size of a change, and how a feature is split into changes**, with the case of a very large feature in one thread. It is in the research list.
-- **How the harness brings the four levels of design to each stage.** The section above is a first picture. Where the levels are kept is decided.
-- **The child thread**, which waits.
+- **The store: the artifact system and a journal.** What the artifact system takes on, what holds messages, questions and decisions, and how the two fit together.
+- **The definition of a workflow:** its exact form, the fields of the handoff, and whether a thread also shows the parts of a phase, as a checklist.
+- **The sandbox of Claude Code:** what it may reach, which tools the agent gets, and how tests run in it that start containers of their own.
+- **Secrets:** how they are stored, how an agent uses one that it never sees, and in whose name Loom writes on GitHub.
+- **What a fresh agent at every phase costs,** how much it reads when it begins, and whether the handoff carries enough. If it does not, a fresh agent takes over only when it must, and the handoff stays.
+- **A question that is open in two places,** such as the computer and the phone: what the second one shows when the first one has answered.
+- **What a person sets for themselves,** outside the Projects. When a review goes out is the first such setting.
+- **How much works on a phone.** The Inbox and "Waits for you" do. Reading a plan there and approving it is not designed.
+- **What the wait costs** when an agent begins its next step only after the last one is saved.
+- **The tests of the Software Factory itself,** with agents that try each part of a screen against its written description.
+- **How the context of a question is made,** and how much of it is enough.
+- **A message that asks for nothing,** such as a report: how the person sees that it is new.
+- **A side step that comes back:** work that leaves a thread to build or fix one thing, gets only the context that it needs, and returns.
+- **How improvement in the loop and out of the loop meets** the lessons, the recall and the Lab of Loom.
+- **A running site as something to give feedback on.**
+- **How a change in one repo is kept:** which place is the source for its product design, and what the repo holds when people also work on it without the Software Factory.

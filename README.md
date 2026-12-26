@@ -1,6 +1,6 @@
 # Loom design
 
-This repo holds the high-level design of the platform as a whole: what is built on the Loom engine, and how the parts fit together. It is for people who want to understand the vision.
+This repo holds the high-level design of Loom as a whole: the products beside the Loom engine, and how the parts fit together. It is for people who want to understand the vision.
 
 The design of the engine itself stays in [loom-engine](https://github.com/emil-jacero/loom-engine), in its `docs/` folder. This repo never repeats it. It names the engine doc and builds on it.
 
