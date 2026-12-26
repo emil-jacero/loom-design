@@ -50,7 +50,7 @@ a{color:inherit;text-decoration:none}time{font-variant-numeric:tabular-nums}
 .strip{display:flex;justify-content:space-between;align-items:center;gap:8px;height:32px;padding:0 9px;border:1.5px solid transparent;border-radius:6px;font-size:12px;line-height:16px;white-space:nowrap}
 .strip{--s:var(--grey)}.strip[data-by=you]{--s:var(--need)}.strip[data-by=error]{--s:var(--bad)}
 .strip[data-level=working]{background:var(--teal-tint);color:var(--teal-ink)}
-.strip[data-level=soft-blocked]{background:#fff;color:var(--s);border-color:var(--s)}
+.strip[data-level=need]{background:#fff;color:var(--s);border-color:var(--s)}
 .strip[data-level=blocked]{background:var(--s);color:#fff}
 .strip[data-level=paused]{background:#dedacb;color:var(--ink)}
 .strip[data-level=done]{background:var(--ok-tint);color:var(--ok)}
@@ -101,7 +101,7 @@ time{color:var(--dim);font-size:12.5px;line-height:20px;white-space:nowrap}
 .gut{position:absolute;left:-20px;top:4px;color:var(--dim)}
 .me{justify-self:end;max-width:82%;background:#e6e2d6;border-radius:14px 14px 4px 14px;padding:10px 16px;margin-right:-16px;display:grid;gap:8px;overflow-wrap:anywhere}.me .file{justify-self:start}
 .say p+p{margin-top:8px}.say .file{margin-top:8px}
-.ln{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:16px}.ln.work{color:var(--dim);font-size:12.5px}.ln.ans{color:var(--muted);font-size:13px}.ln.ans b{color:var(--ink)}
+.ln{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:16px}.ln.work{padding-left:17px;color:var(--dim);font-size:12.5px}.ln.work .gut{left:-3px}.ln.ans{color:var(--muted);font-size:13px}.ln.ans b{color:var(--ink)}
 .ln.ask small{grid-column:1/-1;color:var(--need);font-size:12.5px;line-height:20px;justify-self:start}.ln.live{color:var(--teal-ink);font-size:13px}.ln.still{color:var(--muted);font-size:13px}.ln.still[data-by=you]{color:var(--need)}.ln.still[data-by=error]{color:var(--bad)}
 .dot{position:absolute;left:-19px;top:5px;width:10px;height:10px;border-radius:5px;background:var(--need)}.live .dot{background:var(--teal)}
 .hand{margin:0 -16px;display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 15px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:13px;color:var(--muted)}.hand .lnk{margin-left:auto;white-space:nowrap}
@@ -200,7 +200,7 @@ code{font:12.5px/20px var(--mono)}
 .acts{display:flex;gap:8px}.th .btn.lt{height:32px;padding:0 11px;font-weight:500;font-size:13px}.sq.r8{width:32px;height:32px;border-radius:8px}.ln.note{color:var(--muted);font-size:13px;line-height:20px}.ln.note small{grid-column:1/-1;font-size:13px}.em{display:block;color:var(--bad);font-size:12.5px;line-height:20px}
 .ed2{margin-top:4px;padding-top:16px;border-top:1px solid var(--hair);align-items:center}.ed2 .pick{height:32px;width:100%;justify-content:space-between;background:#fff;color:var(--ink)}.ed2 input{height:32px;width:100%}
 
-button.ln{width:100%}.ln.work:hover{color:var(--ink)}.did{margin-top:-12px;padding-left:12px;border-left:2px solid var(--hair);color:var(--muted);font-size:13px;line-height:24px}
+button.ln{width:100%}.ln.work:hover{color:var(--ink)}.did{margin:-12px 0 0 2px;padding-left:13px;border-left:2px solid var(--hair);color:var(--muted);font-size:13px;line-height:24px}
 
 /* A quick question */
 .qa{display:grid;gap:12px}.me2{background:#e5e1d3;border-radius:12px 12px 2px 12px;padding:8px 16px;justify-self:end;max-width:85%}.src{margin-top:8px}
@@ -299,7 +299,7 @@ function bug(t) {
   }
   const now = C[C.length - 1]; if (t.log) now.lines.splice(now.lines.length - (now.done ? 0 : 1), 0, ...t.log);
   const stops = open.some(q => q.stops), phase = { reproduce: 'Reproduce', fix: 'Fix', feedback: 'Fix', ship: 'Ship', done: 'Ship' }[b];
-  const status = t.merged ? { phase, level: 'done', text: 'Merged' } : open.length ? { phase, level: stops ? 'blocked' : 'soft-blocked', by: 'you' } : { phase, level: 'working' };
+  const status = t.merged ? { phase, level: 'done', text: 'Merged' } : open.length ? { phase, level: stops ? 'blocked' : 'need', by: 'you' } : { phase, level: 'working' };
   return { id: W, status, wf: t.workflow, text: t.text, files: t.files, acc: t.acc, goal: 'One hour has one booking', chapters: C, questions: open, itself: b === 'reproduce' ? [] : ['The rule stands in the database, and not only in the app', 'The test presses Book 20 times', ...(fixDone ? ['The test with 200 people stays, and runs with the others'] : [])],
     step: { reproduce: 'Trying two bookings in the same moment', fix: see ? 'Writing the message for the second tenant' : 'Waits for your answer', feedback: 'Changing it as you wrote', ship: t.approved ? 'Waits for your press' : 'Waits for your review' }[b] || 'Merged',
     est: { agent: [2, { reproduce: .1, fix: .6, feedback: 1, ship: t.feedback ? 1.3 : 1 }[b] || (t.feedback ? 1.3 : 1)], you: [10, { reproduce: 1, fix: 1 + (see ? 1 : 0) + (old ? 1 : 0), feedback: 6, ship: t.approved ? 6 : 3 }[b] || 7] },
@@ -394,11 +394,11 @@ const threads = () => ({
   'web-47': { wf: 'towpath', acc: 'b', branch: 'swap-a-booking', itself: ['A swap that nobody answers ends after two days'], est: [6, 2.5, 30, 12], docs: ['plan.md'], goal: 'Two neighbours swap their hours in the app', text: 'Neighbours swap their hours on paper today. Let them do it in the app.',
     past: [{ name: 'Idea', time: 'Fri 09:10 to 13:40', sum: ['You decided: a swap needs a yes from both', 'You approved the plan'], stands: 'The plan is approved. It has three pieces.', next: 'Build the first piece: ask for a swap', own: [['Least sure of', 'Whether both need a reminder after a swap']] }],
     now: { name: 'Build', time: '08:20', lines: [{ k: 'work', text: 'Worked 1 h 50 min: 4 commits', at: '10:20' }, { k: 'say', b: 'A swap can be asked for and accepted.', text: 'Piece 1 of 3 is done.' }], live: 'Building piece 2: the list of open swaps' },
-    st: { phase: 'Build', level: 'soft-blocked', by: 'you' }, step: 'Building piece 2 of 3',
+    st: { phase: 'Build', level: 'need', by: 'you' }, step: 'Building piece 2 of 3',
     q: [{ id: 'no', title: 'Must a neighbour say why they refuse a swap?', ctx: 'The one who asked reads the answer. Pieces 1 and 2 do not need this.', stops: false, pill: 'Needed before piece 3', since: '10:21', choices: [['No reason needed', 'The other one reads "not possible"'], ['A short reason', 'One line, seen by both']] }] },
   'web-53': { wf: 'towpath', acc: 'a', branch: 'undo-a-swap', est: [2, .3, 10, 2], docs: [], goal: 'A swap can be taken back', text: 'Somebody will press the wrong button. Let them take a swap back for a day.', waits: 'web-47',
     past: [], now: { name: 'Idea', time: '09:40', lines: [{ k: 'work', text: 'Worked 18 min: read 9 files', at: '09:58' }, { k: 'say', b: 'I write the plan now.', text: 'Before I build I need the swap itself, which web #47 makes.' }], live: 'Writing the plan. Build waits for web #47' },
-    st: { phase: 'Idea', level: 'soft-blocked', by: 'agent' }, step: 'Writing the plan, before web #47 is done', q: [] },
+    st: { phase: 'Idea', level: 'need', by: 'agent' }, step: 'Writing the plan, before web #47 is done', q: [] },
   'web-39': { wf: 'bugfix', acc: 'a', branch: 'week-begins-monday', pr: 'web, pull request 112', est: [1, 1.2, 10, 8], docs: ['test-report.md'], goal: 'The week begins on Monday', text: 'The calendar begins on Sunday. Here a week begins on Monday.',
     past: [{ name: 'Reproduce', time: 'Fri 21:10 to 21:18', sum: ['Found: the calendar takes the first day from the browser.'], stands: 'The cause is known. Nothing is changed yet.', next: 'Set the first day in one place', own: [['Cause', 'The first day comes from the browser']] }, { name: 'Fix', time: 'Fri 21:18 to 21:50', sum: ['The first day stands in one place now.'], stands: 'The change is written, in 2 files', next: 'Test it in three languages', own: [['How to try it', 'Open the calendar in English']] }, { name: 'Test', time: 'Fri 21:50 to 22:15', sum: ['All 61 tests pass.'], stands: 'All 61 tests pass', next: 'Ask for the review', own: [['Not checked', 'Nothing']] }, { name: 'Ship', time: 'Fri 22:15 to today 07:32', sum: ['You approved the change and merged pull request 112.'], stands: 'Pull request 112 is merged into main', own: [['To remember', 'The first day of the week stands in one place'], ['The way back', 'One more commit that undoes pull request 112']] }],
     st: { phase: 'Ship', level: 'done', text: 'Merged' }, step: 'Merged', q: [] },
@@ -420,7 +420,7 @@ const threads = () => ({
   'stock-11': { wf: 'bugfix', acc: 'b', branch: 'prices-with-a-comma', itself: ['A price with two commas is refused'], est: [1, .6, 10, 2], docs: ['comma.test.go'], goal: '12,50 is read as twelve and a half', text: '12,50 was read as 1250. We nearly sent that.',
     past: [{ name: 'Reproduce', time: '09:30 to 09:41', sum: ['Found: the price is read as an English number.'], stands: 'A test shows the fault', next: 'Read the price as the supplier writes it', own: [['Cause', 'The price is read as an English number']] }],
     now: { name: 'Fix', time: '09:41', lines: [{ k: 'work', text: 'Worked 16 min: 1 commit', at: '09:57' }], live: 'Fixing the other two places. The test server of the supplier does not answer' },
-    st: { phase: 'Fix', level: 'soft-blocked', by: 'outside' }, step: 'Fixing the other two places. Waits for the test server of the supplier', q: [] },
+    st: { phase: 'Fix', level: 'need', by: 'outside' }, step: 'Fixing the other two places. Waits for the test server of the supplier', q: [] },
   'stock-3': { wf: 'bugfix', acc: 'a', branch: 'stock-below-zero', itself: ['The two wrong numbers of today are left as they are'], est: [2, 1.1, 15, 4], docs: ['below-zero.test.go'], goal: 'The stock never goes below zero', text: 'We have minus two chains.',
     past: [{ name: 'Reproduce', time: 'Fri 10:00 to 10:22', sum: ['Found: a part that is given back is taken off twice.'], stands: 'A test shows the fault', next: 'Take it off once', own: [['Cause', 'A part that is given back is taken off twice']] }, { name: 'Fix', time: 'Fri 10:22 to 11:06', sum: ['A part is taken off once now.'], stands: 'The change is written, in 1 file', next: 'Test it with an order at the supplier', own: [['How to try it', 'Give a part back, then look at the stock']] }],
     now: { name: 'Test', time: 'Fri 11:06', lines: [{ k: 'say', b: '', text: 'The last test needs the test server of the supplier. It has not answered since 09:10. I try it again every ten minutes.' }], still: 'Stands still until the test server answers' },
@@ -517,7 +517,7 @@ const onAccount = (k, paused) => S.items.map(i => [i.id, tale(i.id)]).filter(([i
 const other = k => k === 'a' ? 'b' : 'a', canMove = (id, k) => P(item(id).p).accounts.includes(k);
 /* A limit belongs to an account, and is asked about once, in one thread. When that one is paused, dropped or moved, the next one that stands still asks. */
 /* S.lim: the account, hit when the limit is reached, wait when the person answered "Wait". */
-const busy = k => onAccount(k).filter(id => ['working', 'soft-blocked'].includes(tale(id).status.level));
+const busy = k => onAccount(k).filter(id => ['working', 'need'].includes(tale(id).status.level));
 const asker = () => S.lim && !S.lim.wait && busy(S.lim.acc).find(id => canMove(id, other(S.lim.acc))) || '';
 /* An answer that is picked and not sent belongs to its question, so that of a limit goes along to the next thread. */
 const keyOf = (id, q) => q.id === 'account' ? 'account' : id + '/' + q.id;
@@ -588,14 +588,14 @@ function thread(id) {
   const t = tale(id), o = S.over[id]; if (!t) return null;
   t.away = 0;
   /* At the limit of an account every thread on it stands still, and not only the one that asked. */
-  if (!o && S.acc[t.acc].used >= 100 && ['working', 'soft-blocked'].includes(t.status.level)) {
+  if (!o && S.acc[t.acc].used >= 100 && ['working', 'need'].includes(t.status.level)) {
     const alone = !canMove(id, other(t.acc)), wait = asker() && S.lim.acc === t.acc && !alone, c = t.chapters.find(x => !x.done);
     t.status = { phase: t.status.phase, level: 'blocked', by: 'outside' }; t.step = wait ? `The limit of ${ACCOUNTS[t.acc]} is reached. Loom asked you what to do` : `The limit of ${ACCOUNTS[t.acc]} is reached${alone ? ', and this Project has no other account' : ''}. It goes on at ${hm(S.acc[t.acc].reset)}`;
     if (c) c.lines = [...c.lines.filter(l => !['live', 'still'].includes(l.k)), { k: 'still', by: 'outside', text: t.step }];
   }
   if (!o && asker() === id) {
     const q = aboutLimit(id), c = t.chapters.find(x => !x.done), ask = { k: 'ask', id: 'account', title: q.title, at: q.since };
-    t.questions = [q, ...t.questions]; t.status = { phase: t.status.phase, level: q.stops ? 'blocked' : 'soft-blocked', by: 'you' };
+    t.questions = [q, ...t.questions]; t.status = { phase: t.status.phase, level: q.stops ? 'blocked' : 'need', by: 'you' };
     if (q.stops) t.step = `Stands still: the limit of ${ACCOUNTS[t.acc]} is reached`;
     if (c) c.lines = q.stops ? [...c.lines.filter(l => !['live', 'still'].includes(l.k)), ask, { k: 'still', by: 'you', text: t.step }] : [...c.lines.slice(0, -1), ask, ...c.lines.slice(-1)];
   }
@@ -625,8 +625,8 @@ const CRASH = { crash: true, from: 'the agent that stopped', to: 'a fresh one', 
   every: [['Where it stands', 'The mail goes out one hour before. What happens to a moved booking is not tested yet.'], ['Next', 'Test a booking that is moved'], ['Did not work', '', 'Found in the record: a timer for each booking. It forgot all of them when the app was started again.'], ['Runs now', '', 'Found in the sandbox: nothing. The test mail server was gone, and was started again.'], ['Never', 'Send a mail to a real tenant from a test'], ['Mention later', null]],
   workflow: [['Pieces done', '1 of 2']], talk: [['Loom said', 'The agent before you stopped, so nobody can be asked. Two fields are empty: "Did not work" and "Runs now".'], ['The fresh agent said', 'I looked both up. I do the last step again, because it was not saved.']] };
 /* ---------- parts that several screens use ---------- */
-const LEVEL = { working: 'Working', paused: 'Paused', dropped: 'Dropped', 'soft-blocked': 'Soft-blocked ', blocked: 'Blocked ' };
-const strip = (st, big) => `<span class="strip${big ? ' big' : ''}" data-ui="strip" data-level="${st.level}"${st.by ? ` data-by="${st.by}"` : ''}><span>${st.phase}</span><span>${st.text || LEVEL[st.level] + (st.by ? by[st.by] : '')}</span></span>`;
+const LEVEL = { working: 'Working', paused: 'Paused', dropped: 'Dropped', need: 'Need ', blocked: 'Blocked ' }, needs = { you: 'you', agent: 'an agent', outside: 'something outside' };
+const strip = (st, big) => `<span class="strip${big ? ' big' : ''}" data-ui="strip" data-level="${st.level}"${st.by ? ` data-by="${st.by}"` : ''}><span>${st.phase}</span><span>${st.text || LEVEL[st.level] + (st.by ? (st.level === 'need' ? needs : by)[st.by] : '')}</span></span>`;
 const typeIcon = i => `<span class="ic" style="${color(i)}">${ic(i.type, 12, 2, '#fff')}</span>`;
 const typeLine = i => `<span class="ty">${typeIcon(i)}<span><b data-ui="card-type">${TYPES[i.type][0]}</b>&ensp;${source(i.id)}</span></span>`;
 const shown = () => P().fields.filter(f => P().show.includes(f.id));
@@ -654,7 +654,7 @@ const missing = (id, title, text, crumb = 'Not there', to = ['board', 'Go to the
 /* ---------- Home ---------- */
 function home() {
   const p = P(), W = waitingIn(p.id), T = mine().map(i => [i, thread(i.id)]);
-  const run = T.filter(([, t]) => t && ['working', 'soft-blocked'].includes(t.status.level)), next = mine().filter(i => i.col === 'ready');
+  const run = T.filter(([, t]) => t && ['working', 'need'].includes(t.status.level)), next = mine().filter(i => i.col === 'ready');
   const e = (to, dot, text, end) => `<li><a data-ui="home-entry" ${to}><i style="background:var(--${dot})"></i><span>${text}</span><small>${end}</small></a></li>`;
   const link = i => thread(i.id) ? `href="#thread/${i.id}"` : `href="#board" data-do="show:${i.id}"`;
   const still = [...stillIn(p.id), ...T.filter(([, t]) => t && t.status.level === 'paused')];
@@ -882,7 +882,7 @@ ${Q.asked ? `<div class="qa"><p class="me2">${esc(Q.asked)}</p>${Q.known ? `<div
 function editor(p) {
   const t = p.id ? thread(p.id) : null; if (p.id && !t) return missing('editor', 'This thread is not there yet', 'The mock begins again with each reload.');
   const main = S.bug?.merged ? { ...CODE, ...WORK['web-42']()[0] } : CODE, [changed, file, line] = t && WORK[p.id] && t.branch !== 'none yet' ? WORK[p.id](t.status.phase) : [{}];
-  const all = { ...(t ? CODE : main), ...changed }, key = p.id || S.project, base = P().repos.flatMap(r => Object.keys(all).filter(f => f.startsWith(r + '/')).sort((a, b) => a.endsWith('.md') - b.endsWith('.md') || a.localeCompare(b))), live = file && ['working', 'soft-blocked'].includes(t.status.level) ? file : null;
+  const all = { ...(t ? CODE : main), ...changed }, key = p.id || S.project, base = P().repos.flatMap(r => Object.keys(all).filter(f => f.startsWith(r + '/')).sort((a, b) => a.endsWith('.md') - b.endsWith('.md') || a.localeCompare(b))), live = file && ['working', 'need'].includes(t.status.level) ? file : null;
   const name = S.file && base.includes(S.file) ? S.file : file || base[0], own = S.texts[key + '|' + name], was = all[name] || '', text = own === undefined ? was : own;
   const mark = f => S.yours[key + '|' + f], n = base.filter(mark).length, rows = text.split('\n').length;
   const tree = P().repos.map(r => `<li><b>${r}</b><small>${t ? (t.branch === 'none yet' || t.branch === 'none' ? 'main' : esc(t.branch)) : 'main'}</small></li>${base.filter(f => f.startsWith(r + '/')).map(f => `<li><button data-ui="editor-file" data-id="${f}" data-do="file:${f}" class="${f === name ? 'on' : ''}">${ic('file', 13, 1.3)}<span class="grow cut">${f.slice(r.length + 1)}</span>${mark(f) ? '<i class="dt" title="Changed by you"></i>' : live === f ? '<i class="dt lv" title="The agent writes here"></i>' : ''}</button></li>`).join('')}`).join('');

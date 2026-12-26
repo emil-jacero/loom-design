@@ -13,7 +13,7 @@ The two Projects, their repos and all numbers are invented. The page keeps every
 | Press "Open the thread", then "Let time pass" | The thread stands in chapters, one for each phase of the workflow. A finished chapter closes itself. |
 | Press "Open the handoff" | A fresh agent takes over at each phase. The page shows what it was given, and what it asked the agent before it. |
 | Open "Waits for you" | All open questions in one place. The one that stops the work comes first. |
-| Pick an answer and send it | The status changes from blocked to soft-blocked, and then to working. |
+| Pick an answer and send it | The status changes from "Blocked by you" to "Need you", and then to "Working". |
 | Press "Let time pass" and open the review | With no comment there is "Approve". With a comment there are "Give feedback", which sends the thread back to its phase Fix, and "Approve with feedback", which keeps the comment for later. |
 | Press one of them, then "Send 1 answer" | A review is an answer like the others, and goes out with them. Until then it can be changed. |
 | Press "Merge" | The person presses it, and the card moves to Done. The last handoff goes to the Project: what to remember, and the way back. |
@@ -61,6 +61,7 @@ Every part of a screen that a description needs has a name in the attribute `dat
 
 ## What the mock does not show
 
+- How it will look in the end. Colours, icons and more get a design of their own, and with it the Inbox gets two panes and Home a new form. What is decided about them stands in the [design](../../docs/software-factory.md#what-waits-for-the-person).
 - Several people. The design is for one person.
 - Large work in several parts. At first it is several threads with lines between them.
 - A screen for artifacts. Documents show in their thread.
