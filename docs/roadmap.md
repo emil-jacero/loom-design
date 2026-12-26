@@ -91,12 +91,12 @@ Takes an idea to merged code, with agents that work and people who decide.
 - **Part three:** The first version, for one person. So far the plan is that it comes after the Integration Platform, and learns from it.
 - **After that:** Several people, other agents than Claude Code, and what happens to the software after the merge.
 
-A person brings repos into a Project, starts work from a board, and follows it in threads. Each agent is Claude Code in a closed box of its own, and a fresh one takes over at every phase. Loom keeps the record outside the agent, so nothing is lost when an agent stops. The Software Factory runs on Kubernetes. It has a store of its own, which inherits the artifact system of the engine and refines it.
+A person brings repos into a Project, starts work from a board, and follows it in threads. Each agent is Claude Code in a sandbox of its own, and a fresh one takes over at every phase. Loom keeps the record outside the agent, so nothing is lost when an agent stops. The Software Factory runs on Kubernetes. It has a store of its own, which inherits the artifact system of the engine and refines it.
 
 What exists today:
 
 - [The design](software-factory.md), in one document with diagrams.
 - [The complete mock](../mocks/factory-complete/), with invented data. Two older mocks show the first ideas: [the Inbox, a thread and a review](../mocks/factory-inbox/) and [the three types of question](../mocks/factory-questions/).
-- [Research subjects](../research/topics.md). Most of the rest hangs on four of them: the store, the definition of a workflow, the box of Claude Code, and secrets.
+- [Research subjects](../research/topics.md). Most of the rest hangs on four of them: the store, the definition of a workflow, the sandbox of Claude Code, and secrets.
 
 The first version is good enough when one real Project ran only in Loom for two weeks.

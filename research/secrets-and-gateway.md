@@ -34,7 +34,7 @@ Substrate is a runtime that runs sandboxed agents on Kubernetes. Its rule is tha
 
 Substrate as a whole does not fit the Loom engine: it needs Kubernetes, and it runs long-lived agents in gVisor or microVMs, which is the job Dagger does for the engine. The pattern of its gateway is what matters here.
 
-For the Software Factory it does fit. The Software Factory runs on Kubernetes, and its boxes and its gateway come from Substrate ([the design](../docs/software-factory.md), 2026-12-26).
+For the Software Factory it does fit. The Software Factory runs on Kubernetes, and its sandboxes and its gateway come from Substrate ([the design](../docs/software-factory.md), 2026-12-26).
 
 ### agentgateway
 

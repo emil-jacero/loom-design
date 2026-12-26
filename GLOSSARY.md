@@ -111,7 +111,7 @@ The line from one call up to the one who started the work. It answers the questi
 _Avoid_: Delegation, impersonation
 
 **Gateway**:
-The one door for every call that leaves the engine and the Integration Platform. It checks the grant, adds the credential and records the call. The Software Factory has a gateway of its own, for every call that leaves a box.
+The one door for every call that leaves the engine and the Integration Platform. It checks the grant, adds the credential and records the call. The Software Factory has a gateway of its own, for every call that leaves a sandbox.
 _Avoid_: Proxy, egress gateway, outside door
 
 **Connector**:
@@ -155,20 +155,24 @@ All that a thread leaves for a person to read: its messages, questions, decision
 _Avoid_: History, log
 
 **State**:
-The structured facts of a thread, kept beside its record: its phase, its status, its branch, its box and its handoffs.
+The structured facts of a thread, kept beside its record: its phase, its status, its branch, its sandbox and its handoffs.
 _Avoid_: Metadata, status
 
 **Store**:
 Where the Software Factory keeps the record and the state of every thread, and the documents. It belongs to the Software Factory, and not to the engine.
 _Avoid_: Database, backend
 
+**Backup**:
+A copy of the store in a folder outside the cluster, made each hour. Loom needs it only when the cluster or its disk is gone.
+_Avoid_: Hourly copy, snapshot
+
 **Handoff**:
 What a phase gives to the fresh agent of the next one. It is a set of fields, and none of them may be empty. The last phase hands over to the Project.
 _Avoid_: Summary, briefing
 
-**Box**:
-The closed place where one agent works, with its own copy of the repos and with no login.
-_Avoid_: Sandbox, container, pod
+**Sandbox**:
+The closed place where one agent works, with its own copy of the repos and with no login. The engine uses the word for the same idea: there it is the closed place of one step.
+_Avoid_: Box, container, pod
 
 **Step of an agent**:
 One thing that an agent does, such as a change of a file or a run of the tests. Loom saves it before the next one begins. A step of the engine is something else: a part of a workflow.

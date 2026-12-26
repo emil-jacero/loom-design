@@ -302,7 +302,7 @@ flowchart TD
     R --> D
 ```
 
-- **The thread holds the record,** and it outlives every run and every model call. Its parts are artifacts with revisions.
+- **The thread holds the record,** and it outlives every run and every model call. Its parts are artifacts with revisions. (The design of 2026-12-26 leaves this open again: what is an artifact and what stands in a journal is not decided.)
 - **The work on the path is done by runs.** A phase, a change in one repo and a side step are each a run of a workflow, or a run inside a run. The kernel holds the path, as it does today.
 - **An answer goes to the gate that asked.** Nothing new is needed for it.
 - **An unasked message is the new part.** Something must decide what it leads to.

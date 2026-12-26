@@ -51,7 +51,7 @@ flowchart LR
 | --- | --- | --- |
 | The model door | Every model call of a step | Knows the launch, filters the tools, adds the model key. |
 | The gateway | Every other call of a step to the outside | Names the act, checks the grant, adds the credential, records the call. |
-| The record door | What a step writes: its output, an artifact, a message in a thread, the start of a run inside a run | Writes the entry, with its author. |
+| The record door | What a step writes: its output, an artifact, the start of a run inside a run | Writes the entry, with its author. |
 | The way in | A person or a program that starts a run, answers a gate or reads an artifact | Knows the caller by a name that the install gave it. |
 
 The model door and the gateway are one part of the kernel. The gateway grows from the proxy that the kernel runs today, and a model API is one more outside system.
@@ -243,7 +243,7 @@ Inside one install of the engine, agents do not call each other. A step starts f
 
 **Every entry in the record names its author in one form:** an actor, and the chain it hangs on. For a person, the form also holds the method through which the entry came, such as the command line or a page.
 
-A reader of an artifact, a gate answer or a message in a thread can then tell what a person wrote, what a program wrote and what a model wrote.
+A reader of an artifact or of the answer of a gate can then tell what a person wrote, what a program wrote and what a model wrote.
 
 ## The way in
 
@@ -351,7 +351,7 @@ These needs add to [what the Integration Platform asks of the engine](engine-nee
 - **A new version of a workflow.** Is the owner of a connection asked again when the workflow that uses it changes?
 - **How long leave from a gate lives:** one act, one run or one thread?
 - **Which acts need a gate,** and who sets that: the author of the workflow, the owner of the connection, or both?
-- **A team.** For whom does a run work when a second person answers its gate or writes into its thread?
+- **A team.** For whom does a run work when a second person answers its gate?
 - **Text from outside.** The gateway knows which launches have read text that nobody in Loom wrote. Should such a launch make no outward act without a gate?
 - **The address is a secret.** Git writes the address of its remote, with the token of the launch, into the folder of a clone. How is it kept out of what a step writes?
 - **The other servers of the computer.** How is a container kept from them: a rule on the computer, or a gateway that is a container with two networks?

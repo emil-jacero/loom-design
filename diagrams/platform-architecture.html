@@ -1536,8 +1536,8 @@ h2 .ic svg { width: 26px; height: 26px; }
             <p>Decides. Sees what a thread needs from them, and as much of the rest as they want.</p>
           </section>
           <section class="b zone ext" style="--x:60;--y:820;--w:230;--h:140">
-            <h2>Hourly copy</h2>
-            <p>The store, copied into a folder that the person chooses.</p>
+            <h2>Backup</h2>
+            <p>A copy of the store, in a folder that the person chooses.</p>
           </section>
           <section class="b zone ext" style="--x:1580;--y:790;--w:220;--h:200">
             <h2>Outside world</h2>
@@ -1556,8 +1556,8 @@ h2 .ic svg { width: 26px; height: 26px; }
             <p>Holds the rules. Only it writes into the store.</p>
           </section>
           <div class="b box" style="--x:430;--y:470;--w:400;--h:115">
-            <h3>Watcher</h3>
-            <p>Sees a box that died, a limit that is near, and a thread that stands still.</p>
+            <h3>Supervisor</h3>
+            <p>Starts the sandboxes. Sees one that died, a limit that is near, and a thread that stands still.</p>
           </div>
           <div class="b box" style="--x:430;--y:605;--w:400;--h:115">
             <h3>Workflows</h3>
@@ -1574,25 +1574,25 @@ h2 .ic svg { width: 26px; height: 26px; }
             <p>A tenant. Nothing of it can be seen from another Project.</p>
           </section>
           <div class="b box sf" style="--x:1020;--y:220;--w:410;--h:135">
-            <h3>Box of a thread</h3>
+            <h3>Sandbox of a thread</h3>
             <p>Claude Code, with its own copy of the repos on its own branch. It never holds a login, and it cannot change its own limits.</p>
           </div>
           <div class="b box" style="--x:1020;--y:375;--w:410;--h:95">
-            <h3>Box of another thread</h3>
+            <h3>Sandbox of another thread</h3>
             <p>Two threads never write into the same files.</p>
           </div>
           <div class="b box" style="--x:1020;--y:490;--w:410;--h:95">
-            <h3>Box of the editor</h3>
+            <h3>Sandbox of the editor</h3>
             <p>The default branch of each repo.</p>
           </div>
           <div class="b box" style="--x:1020;--y:605;--w:410;--h:115">
-            <h3>Box of the GitHub link</h3>
+            <h3>Sandbox of the GitHub sync</h3>
             <p>Reads issues and pull requests, and writes what Loom says.</p>
           </div>
 
           <div class="b box" style="--x:1000;--y:820;--w:450;--h:140">
             <h3>Gateway</h3>
-            <p>The one door to the outside. Only it holds logins, and it adds one to a call that leaves a box. It lets nothing out that is not named.</p>
+            <p>The one door to the outside. Only it holds logins, and it adds one to a call that leaves a sandbox. It lets nothing out that is not named.</p>
           </div>
 
           <div class="b box" style="--x:410;--y:1030;--w:1040;--h:150">
@@ -1601,7 +1601,7 @@ h2 .ic svg { width: 26px; height: 26px; }
             <ul class="chips row"><li>Idea</li><li class="gate">handoff</li><li>Build</li><li class="gate">handoff</li><li>Verify</li><li class="gate">handoff</li><li>Ship</li></ul>
           </div>
 
-          <svg class="wires" viewBox="0 0 1860 1230" role="img" aria-label="Arrows: Page to Person (what waits); Person to Page (answers); Page to Loom server (asks); Loom server to the boxes of a Project (starts, puts to sleep, wakes); Boxes to Loom server (each message, each change); Loom server to Store (saves each step); Store to Hourly copy (each hour); Boxes to Gateway (calls with no login); Gateway to Outside world (login added).">
+          <svg class="wires" viewBox="0 0 1860 1230" role="img" aria-label="Arrows: Page to Person (what waits); Person to Page (answers); Page to Loom server (asks); Loom server to the sandboxes of a Project (starts, puts to sleep, wakes); Sandboxes to Loom server (each message, each change); Loom server to Store (saves each step); Store to Backup (each hour); Sandboxes to Gateway (calls with no login); Gateway to Outside world (login added).">
             <path d="M410 185 L290 185" marker-end="url(#ah)"/>
             <text x="336" y="175" text-anchor="middle">what waits</text>
             <path class="lp" d="M290 240 L410 240" marker-end="url(#ah-lp)"/>
@@ -1626,7 +1626,7 @@ h2 .ic svg { width: 26px; height: 26px; }
           </div>
         </div>
       </div>
-      <figcaption>Each agent works in a closed box and holds no login. The Loom server saves each step before the agent begins the next one, so a box can stop at any moment and a fresh agent goes on. The boxes and the gateway come from Agent Substrate, which runs agents in closed boxes on Kubernetes. The store inherits the artifact system of the Loom engine and refines it. The Software Factory is not built on the engine.</figcaption>
+      <figcaption>Each agent works in a sandbox and holds no login. The Loom server saves each step before the agent begins the next one, so a sandbox can stop at any moment and a fresh agent goes on. The sandboxes and the gateway come from Agent Substrate, which runs agents in sandboxes on Kubernetes. The store inherits the artifact system of the Loom engine and refines it. The Software Factory is not built on the engine.</figcaption>
     </figure>
   </section>
 </main>
@@ -1747,9 +1747,9 @@ h2 .ic svg { width: 26px; height: 26px; }
     'Not an artifact': 'ban', 'A reference that can change': 'swap', 'Forms of an artifact': 'shapes', 'Also artifacts': 'layers',
     'Platform service': 'server', 'Fetches live data': 'pulse', 'Keeps time and listens': 'clock', 'Tells people': 'bell', 'Serves the Pane': 'pane', 'Artifacts, gates and feedback': 'box',
     'Triggers': 'bell', 'Schedule trigger': 'clock', 'Event trigger': 'signal', 'What an automation binds': 'clip',
-    'Project': 'shapes', 'Thread': 'route', 'Page': 'pane', 'Loom server': 'server', 'Watcher': 'eye', 'Workflows': 'flow',
-    'Store': 'book', 'Hourly copy': 'archive', 'Box of a thread': 'bot', 'Box of another thread': 'bot',
-    'Box of the editor': 'code', 'Box of the GitHub link': 'link',
+    'Project': 'shapes', 'Thread': 'route', 'Page': 'pane', 'Loom server': 'server', 'Supervisor': 'eye', 'Workflows': 'flow',
+    'Store': 'book', 'Backup': 'archive', 'Sandbox of a thread': 'bot', 'Sandbox of another thread': 'bot',
+    'Sandbox of the editor': 'code', 'Sandbox of the GitHub sync': 'link',
     'Templates and layouts': 'template', 'A new template': 'template', 'The layout of this view': 'grid'
   };
   function geo(el) {

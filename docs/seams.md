@@ -211,7 +211,7 @@ What a person writes about a repo, such as its image and its test command, is on
 
 **Owned by** the Software Factory. **Used by** nothing yet.
 
-**Today:** a [design](software-factory.md) of 2026-12-26. The agents of the Software Factory are Claude Code in boxes of its own, and not runs of the engine. So this seam is smaller than it was first drawn.
+**Today:** a [design](software-factory.md) of 2026-12-26. The agents of the Software Factory are Claude Code in sandboxes of its own, and not runs of the engine. So this seam is smaller than it was first drawn.
 
 **The seam:**
 
