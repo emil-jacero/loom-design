@@ -72,7 +72,7 @@ The rank is one of: strong, clear, quiet, stop, or stop strong. With only an ico
     &lt;span class="about"&gt;&lt;span class="type" data-type="bug"&gt;(icon)&lt;/span&gt;&lt;span class="words"&gt;&lt;b&gt;Bug&lt;/b&gt;&lt;span&gt;web #42&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
     &lt;h3&gt;Two tenants can book the same hour&lt;/h3&gt;
     &lt;span class="tags"&gt;&lt;span class="tag"&gt;High&lt;/span&gt;&lt;span class="tag"&gt;v1.1&lt;/span&gt;&lt;/span&gt;
-    &lt;span class="status" data-level="blocked" data-by="you"&gt;(icon)&lt;span class="phase"&gt;Fix&lt;/span&gt;&lt;span class="cut"&gt;Blocked by you&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="status" data-level="blocked" data-by="you"&gt;(icon)&lt;span class="phase"&gt;Fix&lt;/span&gt; &lt;span class="cut"&gt;Blocked by you&lt;/span&gt;&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</pre></details>
 </section>
@@ -90,7 +90,7 @@ The rank is one of: strong, clear, quiet, stop, or stop strong. With only an ico
     <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>On a card it is the strip along the lower edge. Everywhere else it is a badge.</li><li>It says the same words with the same icon in both forms, and in every theme it has the same colours.</li><li>It changes only when the thread does. An answer that is picked and not sent yet does not change it.</li></ul></div>
     <div data-ui="part-looks"><h3>How it looks</h3><ul><li>The badge has round ends, and is 26 px high.</li><li>A strong fill means that the work stands still. An outline without a fill means that it goes on, and needs something. A pale fill means that nothing is needed.</li><li>Orange is only for what needs the person. Red is only for an error.</li><li>An icon and words always say what the colour says.</li></ul></div>
   </div>
-  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;span class="status" data-level="need" data-by="you"&gt;(icon)&lt;span class="phase"&gt;Build&lt;/span&gt;&lt;span class="cut"&gt;Need you&lt;/span&gt;&lt;/span&gt;
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;span class="status" data-level="need" data-by="you"&gt;(icon)&lt;span class="phase"&gt;Build&lt;/span&gt; &lt;span class="cut"&gt;Need you&lt;/span&gt;&lt;/span&gt;
 
 data-level: working, need, blocked, paused, done, dropped. data-by, with need and blocked: you, agent, outside, and error with blocked.</pre></details>
 </section>
@@ -139,7 +139,7 @@ const STATUS = [['blocked', 'you', 'hand', 'Fix', 'Blocked by you'], ['blocked',
   ['need', 'you', 'message-circle-question', 'Build', 'Need you'], ['need', 'agent', 'hourglass', 'Idea', 'Need an agent'], ['need', 'outside', 'cable', 'Verify', 'Need something outside'],
   ['working', '', 'loader', 'Build', 'Working'], ['paused', '', 'circle-pause', 'Build', 'Paused'], ['done', '', 'git-merge', 'Ship', 'Merged'], ['dropped', '', 'circle-slash', 'Idea', 'Dropped']];
 const type = t => `<span class="type" data-type="${t}">${ic(TYPES[t][1])}</span>`;
-const status = ([level, by, icon, phase, text]) => `<span class="status" data-level="${level}"${by ? ` data-by="${by}"` : ''}>${ic(icon, 16)}<span class="phase">${phase}</span><span class="cut">${text}</span></span>`;
+const status = ([level, by, icon, phase, text]) => `<span class="status" data-level="${level}"${by ? ` data-by="${by}"` : ''}>${ic(icon, 16)}<span class="phase">${phase}</span> <span class="cut">${text}</span></span>`;
 const card = (t, from, title, tags, s) => `<div class="card" role="button" tabindex="0" aria-expanded="false"><span class="about">${type(t)}<span class="words"><b>${TYPES[t][0]}</b><span>${from}</span></span></span><h3>${title}</h3>${tags.length ? `<span class="tags">${tags.map(x => `<span class="tag">${x}</span>`).join('')}</span>` : ''}${s ? status(s) : ''}</div>`;
 
 $('#some-cards').innerHTML = card('bug', 'web #42', 'Two tenants can book the same hour', ['High', 'v1.1'], STATUS[0]) + card('enhancement', 'web #47', 'Swap a booking with a neighbour', ['High', 'v1.1'], STATUS[4]) + card('docs', 'docs #6', 'A page for new tenants', ['Low'], STATUS[7]) + card('debt', 'web #60', 'The calendar is written twice', ['Low'], null);
