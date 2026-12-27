@@ -1,6 +1,41 @@
 {
-  "title": "The Software Factory: the complete mock",
-  "text": "Two Projects of one person: Home, board, table, timeline, threads, reviews, the Inbox and the settings. One bug goes from the board to Done.",
-  "picture": "pictures/board.png",
-  "alt": "The board of a Project, with a bug that waits for the person"
+  "product": "The Software Factory",
+  "text": "One mock. Each card opens it at its place.",
+  "areas": [
+    {
+      "title": "Home",
+      "text": "What needs you first, and what happened since your last visit.",
+      "at": "#home",
+      "picture": "pictures/home.png",
+      "alt": "Home, with the questions that need the person first"
+    },
+    {
+      "title": "Board, table and timeline",
+      "text": "Three shapes of the same items, with saved views. Here begins the way of one bug to Done.",
+      "at": "#board",
+      "picture": "pictures/board.png",
+      "alt": "The board of a Project, with a bug that waits for the person"
+    },
+    {
+      "title": "The Inbox",
+      "text": "What waits in all Projects, and one button that sends all answers.",
+      "at": "#inbox",
+      "picture": "pictures/inbox.png",
+      "alt": "The Inbox, with the threads on the left and the opened one on the right"
+    },
+    {
+      "title": "A thread",
+      "text": "Its way, its chapters, its handoffs and its questions.",
+      "at": "#thread/web-42",
+      "picture": "pictures/thread.png",
+      "alt": "A thread with its way and its chapters"
+    },
+    {
+      "title": "A guided review",
+      "text": "The change beside its explanation, and your verdict.",
+      "at": "#thread/web-42/review",
+      "picture": "pictures/review.png",
+      "alt": "A guided review, with the change beside its explanation"
+    }
+  ]
 }

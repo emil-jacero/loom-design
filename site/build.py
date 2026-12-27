@@ -8,10 +8,9 @@ What the site holds, and where each page comes from:
 
 - index.html: the front page. Its body is site/front.html.
 - diagrams/: the diagram page, diagrams/platform-architecture.html, with the header of the site on top.
-- mocks/: one page with a card for each mock, and every mock in mocks/ as it is.
-  A mock is a folder with an index.html. A file card.json beside it gives the card its title,
-  its text and its pictures.
-- design-system/: the Design System as it is, with the header of the site as a line at its top.
+- mocks/: one page with a group of cards for each product, and every mock in mocks/ as it is.
+  A mock is a folder with an index.html. A file card.json beside it gives it a card, or a card for each of its areas.
+- design-system/: the Design System as it is, with the header of the site above it.
 - documents/: one page for each markdown file in docs/ and research/, and one for GLOSSARY.md and for deep-dives.md,
   made from the markdown. A link between two documents leads to the page on the site.
 
@@ -32,7 +31,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
 DIAGRAM = ROOT / 'diagrams' / 'platform-architecture.html'
 REPO = 'https://github.com/emil-jacero/loom-design'
-ENGINE = 'https://github.com/emil-jacero/loom-engine'
+ENGINE = 'https://github.com/emil-jacero/loom-engine'  # Links into it name HEAD, the branch that the build reads as well.
 # The clone of loom-engine that holds the roadmap of the engine. In the workspace it is the folder beside this repo.
 ENGINE_DIR = pathlib.Path(os.environ.get('LOOM_ENGINE') or ROOT.parent / 'loom-engine').resolve()
 LOOM_ROADMAP = 'docs/roadmap.md'
@@ -176,15 +175,20 @@ def build_front(out, parts, documents, today):
 # ---- the mocks ----
 
 def build_mocks(out):
-    """Every mock as it is, with a line at its top that leads back, and one page with a card for each."""
+    """Every mock as it is, with a line at its top that leads back, and one page with their cards.
+
+    The file card.json of a mock says what stands on that page: the product that it belongs to, and one card, or
+    one card for each area of the mock, which opens it at the address "at". With "card": false a mock keeps its
+    page and has no card.
+    """
     shutil.copytree(ROOT / 'mocks', out / 'mocks')
-    bar = ('<div style="display:flex;gap:10px;align-items:center;padding:6px 20px;font:500 13px system-ui,sans-serif;background:#2f5b45;color:#f4eee3">'
+    bar = ('<div class="site-line" style="display:flex;gap:10px;align-items:center;box-sizing:border-box;padding:6px 20px;font:500 13px/18px system-ui,sans-serif;background:#2f5b45;color:#f4eee3">'
            '<a href="../../" style="display:inline-flex;align-items:center;gap:8px;color:#f4eee3;font-weight:600;text-decoration:none">'
            '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">'
            '<path d="M5 4v16M12 4v16M19 4v16M3 9h18M3 15h18"/></svg>Loom design</a>'
            '<span>A mock, with invented data.</span>'
            '<a href="../" style="margin-left:auto;color:#f4eee3">Back to the mocks</a></div>')
-    cards = []
+    groups = {}
     for folder in sorted(p for p in (ROOT / 'mocks').iterdir() if (p / 'index.html').is_file()):
         index = out / 'mocks' / folder.name / 'index.html'
         text = index.read_text()
@@ -193,43 +197,67 @@ def build_mocks(out):
             stop('mocks/%s/index.html has no body' % folder.name)
         index.write_text(text)
 
-        card = json.loads((folder / 'card.json').read_text()) if (folder / 'card.json').is_file() else {}
-        title = card.get('title')
-        if not title:
-            m = re.search(r'<title>(.*?)</title>', text, re.S)
-            title = html.unescape(m.group(1).strip()) if m else folder.name
-        pics = ''
-        if card.get('picture'):
-            alt = html.escape(card.get('alt', title), quote=True)
-            pics = ('<span class="shot2"><img class="light-only" src="%s/%s" alt="%s" loading="lazy">'
-                    '<img class="dark-only" src="%s/%s" alt="%s" loading="lazy"></span>'
-                    % (folder.name, card['picture'], alt, folder.name, card.get('picture_dark', card['picture']), alt))
-        cards.append('<a class="tile" href="%s/">%s<div><h2>%s</h2><p>%s</p><span class="go">Open the mock</span></div></a>'
-                     % (folder.name, pics, html.escape(title), html.escape(card.get('text', ''))))
-    body = ('<h1>Mocks</h1>\n<p class="intro">Screens you can click through. They test the design on a real screen, with invented data.</p>\n'
-            '<div class="cards">\n%s\n</div>' % '\n'.join(cards))
+        about = json.loads((folder / 'card.json').read_text()) if (folder / 'card.json').is_file() else {}
+        if about.get('card') is False:
+            continue
+        said, cards = groups.setdefault(about.get('product', 'Other mocks'), ([], []))
+        if about.get('areas'):
+            said.append(about['text'])
+        for card in about.get('areas') or [about]:
+            title = card.get('title')
+            if not title:
+                m = re.search(r'<title>(.*?)</title>', text, re.S)
+                title = html.unescape(m.group(1).strip()) if m else folder.name
+            pics = ''
+            if card.get('picture'):
+                for name in (card['picture'], card.get('picture_dark', card['picture'])):
+                    if not (folder / name).is_file():
+                        stop('mocks/%s/card.json names the picture %s, which is not there' % (folder.name, name))
+                alt = html.escape(card.get('alt', title), quote=True)
+                pics = ('<span class="shot2"><img class="light-only" src="%s/%s" alt="%s" loading="lazy">'
+                        '<img class="dark-only" src="%s/%s" alt="%s" loading="lazy"></span>'
+                        % (folder.name, card['picture'], alt, folder.name, card.get('picture_dark', card['picture']), alt))
+            cards.append('<a class="tile" href="%s/%s">%s<div><h3>%s</h3><p>%s</p><span class="go">%s</span></div></a>'
+                         % (folder.name, html.escape(card.get('at', ''), quote=True), pics, html.escape(title), html.escape(card.get('text', '')),
+                            'Open it here' if about.get('areas') else 'Open the mock'))
+    body = '<h1>Mocks</h1>\n<p class="intro">Screens you can click through. They test the design on a real screen, with invented data.</p>\n'
+    for product, (said, cards) in groups.items():
+        body += '<section class="product">\n<h2>%s</h2>\n%s<div class="cards">\n%s\n</div>\n</section>\n' % (
+            html.escape(product), ''.join('<p>%s</p>\n' % html.escape(s) for s in said), '\n'.join(cards))
     (out / 'mocks' / 'index.html').write_text(page('Mocks of Loom', 'Mocks', '../', body))
-    return len(cards)
+    return sum(len(cards) for _, cards in groups.values())
 
 
 # ---- the Design System ----
 
-def build_design_system(out):
-    """The Design System as it is, with a line at its top that leads to the other parts of the site.
+def bar_styles(css):
+    """The styles of the header of the site, for a page with a look of its own.
 
-    The page has styles and themes of its own, so the line brings its look along, as the one of a mock does.
+    Both looks name their colours alike, such as --ground. So here the colours of the site stand on the header alone,
+    and follow the light or dark of the page, which the Design System keeps in data-mode.
     """
+    light = re.search(r'^:root \{\n(.*?)^\}', css, re.S | re.M)
+    dark = re.search(r'^:root\[data-theme="dark"\] \{\n(.*?)^\}', css, re.S | re.M)
+    switch = re.findall(r'^\.theme-switch[^{]*\{.*?\}$', css, re.S | re.M)
+    own = re.search(r'/\* The header \*/\n(.*?)^\.wrap ', (SITE / 'site.css').read_text(), re.S | re.M)
+    if not (light and dark and switch and own):
+        stop('cannot find the colours or the styles of the header for the page of the Design System')
+    return ('.site {\n%s  color: var(--ink); font: 16px/1.45 var(--font-body);\n}\n'
+            '@media (prefers-color-scheme: dark) {\n:root:not([data-mode="light"]) .site {\n%s}\n}\n'
+            ':root[data-mode="dark"] .site {\n%s}\n%s%s\n'
+            '/* In a wide window the header stays at the top, so a link into the page stops below it. */\n@media (min-width: 1001px) { .topic { scroll-margin-top: 80px; } }\n'
+            % (light.group(1), dark.group(1), dark.group(1), own.group(1), '\n'.join(switch)))
+
+
+def build_design_system(out, css):
+    """The Design System as it is, with the header of the site above it. The light and dark switch of the header
+    and the choice on the page hold the same value, data-mode."""
     shutil.copytree(ROOT / 'design-system', out / 'design-system')
-    link = 'style="color:#f4eee3;text-decoration:%s"'
-    tabs = ''.join('<a href="%s" %s>%s</a>' % ('./' if name == 'Design System' else '../' + href,
-                                               'aria-current="page" ' + link % 'underline;text-underline-offset:5px' if name == 'Design System' else link % 'none', name)
-                   for name, href in TABS)
-    bar = ('<nav aria-label="Site" style="display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:9px 24px;font:500 14px/20px system-ui,sans-serif;background:#2f5b45;color:#f4eee3">'
-           '<a href="../" style="color:#f4eee3;font-weight:600;text-decoration:none">Loom design</a>' + tabs + '</nav>')
     index = out / 'design-system' / 'index.html'
-    text, n = re.subn(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + bar, index.read_text(), count=1)
+    text, n = re.subn(r'</head>\s*<body>', lambda m: '<style>\n%s</style>\n</head>\n<body>\n%s\n<script src="../site.js" data-holds="mode"></script>'
+                      % (bar_styles(css), header('Design System', '../')), index.read_text(), count=1)
     if not n:
-        stop('design-system/index.html has no body')
+        stop('design-system/index.html has no head and body')
     index.write_text(text)
 
 
@@ -495,9 +523,9 @@ def build_roadmap(out, documents):
         body = '<h4>What it brings</h4><ul>%s</ul><h4>Done when</h4><p>%s</p>' % (''.join('<li>%s</li>' % inline(b) for b in s['brings']), inline(s['done']))
         if s['happened']:
             body += '<h4>What happened</h4><p>%s</p>' % inline(s['happened'])
-        links = '<a href="%s/blob/main/docs/roadmap.md#%s" target="_blank" rel="noopener">The full text, for the people who build it</a>' % (ENGINE, s['anchor'])
+        links = '<a href="%s/blob/HEAD/docs/roadmap.md#%s" target="_blank" rel="noopener">The full text, for the people who build it</a>' % (ENGINE, s['anchor'])
         if s['records']:
-            links += '<a href="%s/tree/main/%s" target="_blank" rel="noopener">Its records</a>' % (ENGINE, s['records'])
+            links += '<a href="%s/tree/HEAD/%s" target="_blank" rel="noopener">Its records</a>' % (ENGINE, s['records'])
         return ('<li class="rm-ms %s"><span class="rm-dot" aria-hidden="true">%s</span><details class="rm-card" id="m%d">'
                 '<summary><h3>%d. %s</h3><span class="rm-chip %s">%s</span><p>%s</p></summary>'
                 '<div class="rm-body">%s<p class="rm-rec">%s</p></div></details></li>'
@@ -578,7 +606,7 @@ def build_roadmap(out, documents):
             '<nav class="rm-tabs" aria-label="The roadmaps">\n%s\n</nav>\n'
             '<section class="rm-panel" id="all">\n<div class="rm-grid" role="table" aria-label="What each stage brings to each part of Loom">\n%s\n</div>\n</section>\n%s\n'
             '<p class="made">This page is made from <a href="%s/blob/main/%s" target="_blank" rel="noopener"><code>%s</code></a> in this repo, '
-            'and from <a href="%s/blob/main/docs/roadmap.md" target="_blank" rel="noopener"><code>docs/roadmap.md</code></a> in loom-engine.</p>'
+            'and from <a href="%s/blob/HEAD/docs/roadmap.md" target="_blank" rel="noopener"><code>docs/roadmap.md</code></a> in loom-engine.</p>'
             % (now, '\n'.join(tabs), '\n'.join(rows), '\n'.join(panels), REPO, LOOM_ROADMAP, LOOM_ROADMAP, ENGINE))
     (out / 'roadmap').mkdir()
     head = '<meta name="description" content="The roadmap of Loom: in what order it is built, and where it is today.">'
@@ -602,11 +630,11 @@ def build(out):
     build_diagrams(out, d)
     build_documents(out, documents)
     mocks = build_mocks(out)
-    build_design_system(out)
+    build_design_system(out, parts['css'])
     today = build_roadmap(out, documents)
     build_front(out, parts, documents, today)
     (out / '.nojekyll').touch()
-    print('built %s: the front page, the roadmap, %d diagrams, %d mocks, the Design System, %d documents' % (out, len(parts['keys']), mocks, len(documents)))
+    print('built %s: the front page, the roadmap, %d diagrams, %d cards for the mocks, the Design System, %d documents' % (out, len(parts['keys']), mocks, len(documents)))
 
 
 if __name__ == '__main__':

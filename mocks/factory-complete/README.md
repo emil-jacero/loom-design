@@ -2,7 +2,7 @@
 
 This mock shows the whole Software Factory for one person. Open `index.html` in a browser. The page is one file, needs nothing else and loads nothing from the network. Its look comes from the [Design System](../../design-system/), of which it holds a copy.
 
-The two Projects, their repos and all numbers are invented. The page keeps everything in memory, so a reload begins again. The dark bar at the top is no part of Loom: it says what to try next, "Let time pass" lets the agents work on until something changes, and "Bad moments" shows what happens when something goes wrong.
+The two Projects, their repos and all numbers are invented. The page keeps everything in memory, so a reload begins again, at the page that the address names. The dark bar at the top is no part of Loom: it says what to try next, "Let time pass" lets the agents work on until something changes, and "Bad moments" shows what happens when something goes wrong.
 
 ## The way of one bug
 
@@ -56,6 +56,8 @@ A strong fill means that the work stands still. An outline means that it goes on
 ## Addresses
 
 The part after `#` names the screen, so the back button works: `#home`, `#board`, `#table`, `#timeline`, `#charts`, `#editor`, `#settings`, `#inbox`, `#new/1`, and for a thread `#thread/web-42` with `/waits`, `/handoff/1` or `/review` after it.
+
+The thread `web-42` is that of the bug, and at first it has not begun. When the mock is opened or loaded again at an address inside it, it begins at the moment when that page is there: with the two questions open, or with the change ready for the review. So the page of the mocks can lead to each area.
 
 Every part of a screen that a description needs has a name in the attribute `data-ui`, such as `card`, `strip` or `waits-bar`. Entries of a list have a `data-id` as well.
 

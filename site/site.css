@@ -15,6 +15,9 @@
 .site nav a[aria-current] { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--accent); }
 .site nav svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .site a:focus-visible, .wrap a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* In a narrower window the header has several rows. There it scrolls away, or it would hide the title that a link leads to. */
+@media (max-width: 1000px) { .site { position: static; } }
+@media (max-width: 900px) { .site { padding-left: 16px; padding-right: 16px; } }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 32px 56px; }
 .wrap > h1 { margin: 0 0 6px; font-size: 32px; font-weight: 600; letter-spacing: -0.015em; }
 .wrap > .intro { margin: 0 0 26px; max-width: 70ch; font-size: 17px; color: var(--ink-2); }
@@ -43,13 +46,17 @@
 .doors span { display: inline-block; margin-top: 12px; color: var(--accent); font-weight: 600; font-size: 15px; }
 
 /* The cards of the mocks */
+.product { margin: 0 0 34px; }
+.product > h2 { margin: 0 0 4px; font-size: 24px; font-weight: 600; }
+.product > p { margin: 0; color: var(--ink-2); }
+.product > .cards { margin-top: 14px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
 .tile { display: flex; flex-direction: column; border: 1px solid var(--box-line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; overflow: hidden; }
 .tile:hover { border-color: var(--accent); }
 .tile .shot2 { display: block; aspect-ratio: 16 / 10; background: var(--ground); border-bottom: 1px solid var(--box-line); overflow: hidden; }
 .tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .tile div { padding: 14px 18px 16px; }
-.tile h2 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
+.tile h3 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
 .tile p { margin: 0; color: var(--ink-2); font-size: 15px; }
 .tile .go { display: inline-block; margin-top: 10px; color: var(--accent); font-weight: 600; font-size: 15px; }
 
@@ -91,9 +98,9 @@
 .rm-now { padding: 22px 26px 18px; border: 1px solid var(--box-line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
 .rm-now h2 { margin: 6px 0 4px; font-size: 27px; font-weight: 600; letter-spacing: -0.01em; }
 .rm-now > p { margin: 0; max-width: 78ch; font-size: 17px; color: var(--ink-2); }
-.rm-track { display: flex; gap: 34px; margin-top: 44px; }
+.rm-track { display: flex; gap: 34px; margin-top: 28px; }
 .rm-stage { min-width: 0; }
-.rm-segs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin-top: 10px; }
+.rm-segs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin-top: 34px; }
 .rm-seg { position: relative; display: block; padding-bottom: 6px; border-radius: 6px; color: var(--ink-2); text-decoration: none; font-size: 14px; line-height: 1.3; }
 .rm-seg i { display: block; height: 12px; margin-bottom: 8px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 11%, transparent); }
 .rm-seg b { display: block; font-size: 15px; color: var(--ink); }
@@ -183,7 +190,6 @@ a.rm-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
 @media (max-width: 900px) {
   .rm-track { flex-direction: column; gap: 40px; }
   .rm-seg span { display: none; }
-  .rm-segs { margin-top: 30px; }
   .rm-row .rm-chips::before { flex-basis: 100%; margin-bottom: 0 !important; }
   .rm-row { grid-template-columns: 1fr; grid-auto-flow: row; }
   .rm-row > * + * { border-left: 0; padding-top: 0; }
@@ -210,7 +216,7 @@ a.rm-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
 }
 @media (max-width: 900px) {
   .door { grid-template-columns: 1fr; }
-  .site, .wrap { padding-left: 16px; padding-right: 16px; }
+  .wrap { padding-left: 16px; padding-right: 16px; }
   .lead h1 { font-size: 30px; }
   .doc { font-size: 16px; }
 }

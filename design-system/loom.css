@@ -168,7 +168,8 @@ small{font-size:var(--small)}
 .choice small{font-size:var(--second);line-height:19px;color:var(--muted)}
 .choice em{margin-top:4px;font-size:var(--small);line-height:18px;font-style:normal;font-weight:500;color:var(--act-text)}
 .choice:hover{border-color:var(--muted)}
-.choice[aria-pressed=true]{padding:10px 43px 10px 12px;border:2px solid var(--act)}
+/* The strong frame is drawn inside, so that picking changes no size: a scaled screen rounds the width of a border. */
+.choice[aria-pressed=true]{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
 .tick{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:10px;background:var(--act);color:var(--act-ink)}
 .choice .tick{position:absolute;right:11px;top:10px}
 
@@ -511,7 +512,7 @@ header>.heading{margin-bottom:0}
 .tabs{display:flex;flex-wrap:wrap;gap:0 24px;border-bottom:1px solid var(--line)}
 .tabs>*{display:inline-flex;align-items:center;gap:8px;height:36px;margin-bottom:-1px;border-bottom:2px solid transparent;font-weight:500;color:var(--muted);white-space:nowrap}
 .tabs>:hover{color:var(--ink)}
-.tabs>:is([aria-current],[aria-selected=true]){border-color:var(--ink);font-weight:600;color:var(--ink)}
+.tabs>:is([aria-current],[aria-selected=true]){border-color:var(--ink);color:var(--ink)}
 @media (max-width:480px){.tabs{gap:0 20px}}
 
 /* ---------- menu ---------- */
@@ -552,8 +553,15 @@ header>.heading{margin-bottom:0}
 .theme small{font-size:var(--small);line-height:18px;font-weight:400;color:var(--muted)}
 .modes{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px}
 .menu .mode,.mode{display:flex;align-items:center;justify-content:center;gap:8px;height:36px;min-height:0;padding:0 12px;border-radius:var(--round-2);color:var(--muted);font-weight:500;white-space:nowrap}
-.menu .mode[aria-checked=true],.mode[aria-checked=true]{color:var(--act-text);font-weight:600;box-shadow:inset 0 0 0 2px var(--act)}
+.menu .mode[aria-checked=true],.mode[aria-checked=true]{color:var(--act-text);box-shadow:inset 0 0 0 2px var(--act)}
 @media (max-width:480px){.menu .mode,.mode{gap:5px;padding:0 4px}}
+
+/* The high contrast setting of a computer takes the shadows away and gives every tab the same line. There a line around it says what is picked. */
+@media (forced-colors:active){
+  .tabs>*{border-color:Canvas}
+  .tabs>:is([aria-current],[aria-selected=true]){border-color:Highlight}
+  :is(.button,.mode)[aria-checked=true]:not(:focus-visible){outline:2px solid Highlight;outline-offset:-2px}
+}
 
 @media (prefers-reduced-motion:reduce){
   *,::before,::after{transition:none!important;animation:none!important}

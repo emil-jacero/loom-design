@@ -6,7 +6,7 @@ The owner took this design as the working direction on 2026-12-21. Later work bu
 
 The reasons, the sources and the three experiments are in three research notes: [Identity](../research/identity.md), [Secrets and the gateway](../research/secrets-and-gateway.md) and [Closing the network of a Dagger container](../research/network-of-a-dagger-container.md). This document gives the design and does not repeat them.
 
-The engine already has one piece of this. Its proxy for model calls knows which step is calling (ADR 0007 in [loom-engine](https://github.com/emil-jacero/loom-engine)). Milestone 5 of the [engine's roadmap](https://github.com/emil-jacero/loom-engine/blob/main/docs/roadmap.md), "Gateway and secrets", builds the first part of what is described here.
+The engine already has one piece of this. Its proxy for model calls knows which step is calling (ADR 0007 in [loom-engine](https://github.com/emil-jacero/loom-engine)). Milestone 5 of the [engine's roadmap](https://github.com/emil-jacero/loom-engine/blob/HEAD/docs/roadmap.md), "Gateway and secrets", builds the first part of what is described here.
 
 ## The words
 

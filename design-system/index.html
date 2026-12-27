@@ -12,7 +12,8 @@
 h1{font-size:var(--big);line-height:34px;font-weight:700;letter-spacing:-.01em}
 .pickers{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:8px}.pickers div{display:flex;flex-wrap:wrap;gap:4px}
 .topic{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;scroll-margin-top:24px}.topic>h2{font-size:var(--title);line-height:26px;font-weight:700}
-.shown{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:24px;border-radius:var(--round);background:var(--surface);border:1px solid var(--line)}
+/* What an example puts above the rest of its screen, such as a menu or a window, stays inside the example and never lies over the bar of the site. */
+.shown{isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:24px;border-radius:var(--round);background:var(--surface);border:1px solid var(--line)}
 .shown h3.of{font-size:var(--second);line-height:20px;font-weight:600;color:var(--muted)}.shown>div:not([class]){display:grid;gap:10px;min-width:0}
 .says{color:var(--muted);font-size:var(--second);line-height:20px}
 .ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}.ranks>div{display:grid;gap:10px;justify-items:start;align-content:start}
@@ -274,7 +275,7 @@ The icon: bug, puzzle (enhancement), file-text (docs), wrench (debt).</pre></det
   </div>
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>It is one of the answers to a question.</li><li>It says the answer in a few words, then what follows from it.</li></ul></div>
-    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A press picks it, and a press on another one picks that one. A second press takes it back.</li><li>Nothing is sent by it. The strong button of the place sends.</li><li>The one that the agent recommends says so. It keeps its place among the others.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A press picks it, and a press on another one picks that one. A second press takes it back.</li><li>It keeps its size when it is picked, so nothing on the page moves.</li><li>Nothing is sent by it. The strong button of the place sends.</li><li>The one that the agent recommends says so. It keeps its place among the others.</li></ul></div>
     <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It has a thin frame, no fill, and corners of 10 px.</li><li>The picked one has a strong frame of 2 px and a round tick. It gets no fill, so that it never looks like a button.</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;div class="choices"&gt;
@@ -457,7 +458,7 @@ In a page the bar is the last thing in "shell", after "main". It shows only up t
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>They are several views of the same thing, such as a thread in order and what waits in it.</li><li>They are not for the pages of a product. Those stand in the side.</li></ul></div>
     <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A press shows the other view below them, and nothing else changes.</li><li>A number beside a name says how many things are in it. Without any there is no number.</li></ul></div>
-    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>The names stand in a line, muted. The open one is strong, and has a line of 2 px below it.</li><li>The first name begins where the text of the page begins. On a narrow screen the names that find no room stand on a second line.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>The names stand in a line, muted. The open one has the full colour of the text, and a line of 2 px below it. Its letters get no bolder, because that would push the names beside it.</li><li>The first name begins where the text of the page begins. On a narrow screen the names that find no room stand on a second line.</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;nav class="tabs" aria-label="Views of the thread"&gt;&lt;a href="#tabs" aria-current="page"&gt;In order&lt;/a&gt;&lt;a href="#tabs"&gt;Waits for you&lt;span class="count"&gt;2&lt;/span&gt;&lt;/a&gt;&lt;/nav&gt;</pre></details>
 </section>
@@ -977,7 +978,9 @@ for (const e of all('[data-icon]')) { const s = document.createElement('template
 const root = document.documentElement;
 const pick = (at, name, set, L, now) => { $(at).innerHTML = L.map(([id, n]) => `<button class="button quiet" role="radio" data-ui="${name}" data-id="${id}" aria-checked="${id === now}">${n}</button>`).join(''); $(at).onclick = e => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.id); for (const x of $(at).children) x.setAttribute('aria-checked', x === b); }; };
 pick('#themes', 'theme-pick', id => { root.dataset.theme = id; }, [['great-grey-owl', 'Great grey owl'], ['tawny-owl', 'Tawny owl'], ['blue-green', 'Blue-green'], ['forest', 'Forest']], 'great-grey-owl');
-pick('#modes', 'mode-pick', id => { if (id === 'computer') delete root.dataset.mode; else root.dataset.mode = id; }, [['computer', 'As the computer'], ['light', 'Light'], ['dark', 'Dark']], 'computer');
+pick('#modes', 'mode-pick', id => { if (id === 'computer') delete root.dataset.mode; else root.dataset.mode = id; }, [['computer', 'As the computer'], ['light', 'Light'], ['dark', 'Dark']], root.dataset.mode || 'computer');
+/* The site has a switch for light and dark in its bar. It holds the same value, so the pick follows it. */
+new MutationObserver(() => { for (const x of $('#modes').children) x.setAttribute('aria-checked', x.dataset.id === (root.dataset.mode || 'computer')); }).observe(root, { attributes: true, attributeFilter: ['data-mode'] });
 
 /* Choices, pickers and switches answer here too. */
 document.addEventListener('click', e => {

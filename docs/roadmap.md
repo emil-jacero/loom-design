@@ -1,16 +1,16 @@
 # Loom roadmap
 
-This document says in what order Loom is built, as a whole: its stages, and what each stage brings to each part of Loom. The roadmap of one part says more. Today only the engine has one, in [`loom-engine`](https://github.com/emil-jacero/loom-engine/blob/main/docs/roadmap.md).
+This document says in what order Loom is built, as a whole: its stages, and what each stage brings to each part of Loom. The roadmap of one part says more. Today only the engine has one, in [`loom-engine`](https://github.com/emil-jacero/loom-engine/blob/HEAD/docs/roadmap.md).
 
 The site makes its Roadmap page from this document and from the roadmap of the engine. The build reads the headings, and the points that start with a word in bold and a colon. Keep their form. A number in such a point is the number of a milestone in the roadmap of the engine.
 
 ## Today
 
-The engine is being built, for one person.
+The engine and the Integration Platform are being built, for one person.
 
-Part two, the platform, starts when part one works.
+Part two, the platform, has begun beside part one: another program can call the engine, and a first version of the Integration Platform runs.
 
-Beside the building, the design goes on. The Integration Platform and the Software Factory are designed at a high level, and the Software Factory has a complete mock.
+Beside the building, the design goes on. The Software Factory is designed at a high level and has a complete mock. A Design System gives every product of Loom one look, and this mock is the first to wear it.
 
 ## The stages
 
@@ -26,7 +26,7 @@ The engine runs on one machine, for one person and one project. No milestone of 
 
 - **Milestones:** 10, 11, 12
 
-First a program can drive the engine. Then Loom does routine work on its own and shows the results, for one person. Then several people work in one project. This part starts only when the owner says that part one is complete enough and works.
+First a program can drive the engine. Then Loom does routine work on its own and shows the results, for one person. Then several people work in one project. This part was to wait until part one is complete enough and works. On 2026-12-23 the owner decided to build both parts side by side, all but milestone 12.
 
 ### Part three: The Software Factory
 
@@ -45,8 +45,8 @@ Runs a workflow and keeps its record.
 - **State:** being built
 - **Detailed roadmap:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 - **Milestones:** 1, 2, 3, 4, 5, 6, 7, 8, 10
-- **Today:** Runs workflows on one machine.
-- **Part two:** Another program can call the engine, in milestone 10. Later, each run is shut in a sandbox of its own, so several people can share a project.
+- **Today:** Runs workflows on one machine, and another program can call it.
+- **Part two:** The way in for other programs, in milestone 10. Later, each run is shut in a sandbox of its own, so several people can share a project.
 - **After that:** Other tools that can run a step.
 
 The engine runs a workflow, keeps a record of the run, and waits when a person has to answer.
@@ -57,30 +57,30 @@ Tests a change to a workflow before it is released.
 
 - **State:** by hand
 - **Milestones:** 9
-- **Today:** One experiment so far, run by hand.
+- **Today:** Experiments that were run by hand.
 - **After that:** A Lab that works across projects.
 
-So far, one experiment has been run by hand, in milestone 2: a test of whether feedback makes the next run better. The Lab itself is built in milestone 9.
+So far, experiments have been run by hand, in the milestones 2 and 8. They test whether feedback makes the next run better. The Lab itself is built in milestone 9. The owner paused it on 2026-12-24, until the Integration Platform is done.
 
 ### Integration Platform
 
 Starts workflows by itself and shows their results.
 
-- **State:** being designed
+- **State:** being built
 - **Milestones:** 11, 12
-- **Today:** Design documents and one mock. No code.
-- **Part one:** Nothing is built. Part one is for one person.
+- **Today:** A first version runs, for one person.
 - **After that:** A model router, chat, and view layouts that people design.
 
 It has three parts. Automation starts a workflow on a timer or when something happens. The Pane is the screen that shows the results. The Platform service is the one program that is always on. The design is at a high level, and some questions are open.
 
 What exists today:
 
+- A first version, in the repo `loom-platform`, which is not public. Automations start runs at a set time, or for each new item of a feed, within a budget for the day. The Pane shows the results beside live data.
 - The design documents: [artifacts](artifacts.md), [automation](automation.md), [the Pane](pane.md), [the Platform service](platform-service.md) and [a walk-through](walkthrough-advisories.md).
 - [One mock](../mocks/pane-advisories/) of a Pane, with invented data.
 - [Deep dives](../deep-dives.md): the open subjects, and the research notes that some of them have.
 
-Milestone 11 follows this design: automations and the Pane, for one person. Milestone 12, teams, was written before this design, so it will change.
+Milestone 11 follows this design: automations and the Pane, for one person. It is not closed yet. Milestone 12, teams, was written before this design, so it will change.
 
 ### Software Factory
 
@@ -96,7 +96,7 @@ A person brings repos into a Project, starts work from a board, and follows it i
 What exists today:
 
 - [The design](software-factory.md), in one document with diagrams.
-- [The complete mock](../mocks/factory-complete/), with invented data. Two older mocks show the first ideas: [the Inbox, a thread and a review](../mocks/factory-inbox/) and [the three types of question](../mocks/factory-questions/).
+- [The complete mock](../mocks/factory-complete/), with invented data and in the look of the [Design System](../design-system/). Two older mocks are kept until the guided review and the questions are designed anew: [the Inbox, a thread and a review](../mocks/factory-inbox/) and [the three types of question](../mocks/factory-questions/).
 - [Deep dives](../deep-dives.md). Most of the rest hangs on four of them: the store, the definition of a workflow, the sandbox of Claude Code, and secrets.
 
 The first version is good enough when one real Project ran only in Loom for two weeks.
