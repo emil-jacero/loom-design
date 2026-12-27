@@ -274,7 +274,7 @@ The icon: bug, puzzle (enhancement), file-text (docs), wrench (debt).</pre></det
   </div>
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>It is one of the answers to a question.</li><li>It says the answer in a few words, then what follows from it.</li></ul></div>
-    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A press picks it, and a press on another one picks that one. A second press takes it back.</li><li>Nothing is sent by it. The strong button of the place sends.</li><li>The one that the agent recommends says so. It keeps its place among the others.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A press picks it, and a press on another one picks that one. A second press takes it back.</li><li>It keeps its size when it is picked, so nothing on the page moves.</li><li>Nothing is sent by it. The strong button of the place sends.</li><li>The one that the agent recommends says so. It keeps its place among the others.</li></ul></div>
     <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It has a thin frame, no fill, and corners of 10 px.</li><li>The picked one has a strong frame of 2 px and a round tick. It gets no fill, so that it never looks like a button.</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;div class="choices"&gt;
@@ -457,7 +457,7 @@ In a page the bar is the last thing in "shell", after "main". It shows only up t
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>They are several views of the same thing, such as a thread in order and what waits in it.</li><li>They are not for the pages of a product. Those stand in the side.</li></ul></div>
     <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A press shows the other view below them, and nothing else changes.</li><li>A number beside a name says how many things are in it. Without any there is no number.</li></ul></div>
-    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>The names stand in a line, muted. The open one is strong, and has a line of 2 px below it.</li><li>The first name begins where the text of the page begins. On a narrow screen the names that find no room stand on a second line.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>The names stand in a line, muted. The open one has the full colour of the text, and a line of 2 px below it. Its letters get no bolder, because that would push the names beside it.</li><li>The first name begins where the text of the page begins. On a narrow screen the names that find no room stand on a second line.</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;nav class="tabs" aria-label="Views of the thread"&gt;&lt;a href="#tabs" aria-current="page"&gt;In order&lt;/a&gt;&lt;a href="#tabs"&gt;Waits for you&lt;span class="count"&gt;2&lt;/span&gt;&lt;/a&gt;&lt;/nav&gt;</pre></details>
 </section>
