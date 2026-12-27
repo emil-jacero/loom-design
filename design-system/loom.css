@@ -556,6 +556,13 @@ header>.heading{margin-bottom:0}
 .menu .mode[aria-checked=true],.mode[aria-checked=true]{color:var(--act-text);box-shadow:inset 0 0 0 2px var(--act)}
 @media (max-width:480px){.menu .mode,.mode{gap:5px;padding:0 4px}}
 
+/* The high contrast setting of a computer takes the shadows away and gives every tab the same line. There a line around it says what is picked. */
+@media (forced-colors:active){
+  .tabs>*{border-color:Canvas}
+  .tabs>:is([aria-current],[aria-selected=true]){border-color:Highlight}
+  :is(.button,.mode)[aria-checked=true]:not(:focus-visible){outline:2px solid Highlight;outline-offset:-2px}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,::before,::after{transition:none!important;animation:none!important}
   .card:hover,.card:active,.card.press,.button:active,.button.press{transform:none}
