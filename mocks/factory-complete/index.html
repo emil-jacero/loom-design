@@ -1618,7 +1618,11 @@ function gives(e) {
 }
 /* The look stands on the root of the page. Without a mode the computer decides. */
 function look() { const d = document.documentElement.dataset; d.theme = S.theme; if (S.mode === 'computer') delete d.mode; else d.mode = S.mode; }
+/* Where the page itself moved the cursor of the keyboard to after Enter or Space, and when. Two quick presses count as one, so the second one does nothing there. */
+let moved = null, struck = false;
+const aim = e => e && e.dataset ? e.dataset.do || e.getAttribute('href') : '';
 function render(focus) {
+  const was = aim(document.activeElement); moved = null;
   const p = place(), keep = ['.cols', '.table', '.tml', '.threads', '.ibb'].map(c => [c, document.querySelector(c)]).filter(x => x[1]).map(([c, e]) => [c, e.scrollLeft, e.scrollTop, e.dataset.id]);
   if (['thread', 'editor'].includes(p.page) && item(p.id)) S.project = item(p.id).p;
   if (p.page === 'new' && !S.np) S.np = blank();
@@ -1626,7 +1630,7 @@ function render(focus) {
   document.getElementById('app').innerHTML = bar() + (PAGE[p.page] || home)(p);
   if (S.pressed) { const e = document.querySelector(`[data-ui=card][data-id="${S.pressed}"]`); S.pressed = null; if (e) gives(e); S.byKey = false; }
   for (const [c, x, y, id] of keep) { const e = document.querySelector(c); if (e && e.dataset.id === id) { e.scrollLeft = x; e.scrollTop = y; } }
-  if (focus) { const e = document.querySelector(focus); if (e) e.focus({ preventScroll: !!e.closest('.bar') }); }
+  if (focus) { const e = document.querySelector(focus); if (e) { e.focus({ preventScroll: !!e.closest('.bar') }); if (struck && aim(e) !== was) moved = { to: e, at: performance.now() }; } }
 }
 const sync = () => { const i = item('web-42'); if (S.bug) i.col = S.over['web-42'] === 'dropped' ? 'backlog' : S.bug.merged ? 'done' : S.bug.beat === 'ship' ? 'in-review' : 'in-progress'; };
 const words = (q, key) => S.picks[key] === 'own' ? `"${q.title}" ${S.own[key].trim()}` : q.choices[S.picks[key]][2];
@@ -1737,7 +1741,7 @@ const DO = {
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-do]');
   /* Two quick presses count as one. The second one can meet something that has only just come under the pointer. */
-  if (e.detail > 1 && !(el && el.dataset.do === 'moment')) return;
+  if (e.detail > 1 && !(el && el.dataset.do === 'moment')) { if (e.target.closest('a')) e.preventDefault(); return; }
   /* A press beside a list closes it. The cursor of the keyboard goes back to what opened it, or into the field that was pressed. */
   if (S.pop && !e.target.closest('.pop')) { const was = S.pop, f = e.target.closest('input,textarea,select'); S.pop = null; if (!el) return render(f && f.dataset.ui ? `[data-ui="${f.dataset.ui}"]` : `[data-do="pop:${was}"]`); }
   if (S.pop && !el && e.target.closest('.menu a[aria-current]')) return DO.pop(S.pop);
@@ -1745,13 +1749,14 @@ document.addEventListener('click', e => {
   const [a, ...r] = el.dataset.do.split(':'); DO[a](...r);
 });
 document.addEventListener('keydown', e => {
+  struck = e.key === 'Enter' || e.key === ' ';
   if (e.key === 'Escape') {
     if (S.doc) return DO['doc-close'](); if (S.fresh) { S.fresh = null; return render('[data-ui=item-new]'); } if (S.secret || S.adding) { S.secret = S.adding = null; return render(); }
     if (S.pop) return DO.pop(S.pop); if (S.quick) return DO['quick-close'](); if (S.menu) return DO.menu(); if (S.start) return DO['start-cancel'](); if (S.saving !== null) { S.saving = null; return render('[data-ui=view-save]'); } if (S.panel) return DO['panel-close']();
   }
   const ui = e.target.dataset && e.target.dataset.ui;
   /* A key that is held down presses once. */
-  if (e.repeat && (e.key === 'Enter' || e.key === ' ') && e.target.closest('button,[role=button],tr')) return e.preventDefault();
+  if (struck && (e.repeat || moved && moved.to === e.target && e.timeStamp - moved.at < 400) && e.target.closest('button,a,[role=button],tr')) return e.preventDefault();
   if ((ui === 'card' || ui === 'table-row') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); S.byKey = true; return e.target.click(); }
   /* The arrows go through what one can pick. */
   if (/^Arrow/.test(e.key) && e.target.matches('[role=radio]')) { const L = [...e.target.parentNode.children], n = L.indexOf(e.target) + (/Down|Right/.test(e.key) ? 1 : -1); e.preventDefault(); return L[(n + L.length) % L.length].click(); }

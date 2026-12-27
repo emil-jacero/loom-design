@@ -78,7 +78,7 @@ What exists today:
 
 - The design documents: [artifacts](artifacts.md), [automation](automation.md), [the Pane](pane.md), [the Platform service](platform-service.md) and [a walk-through](walkthrough-advisories.md).
 - [One mock](../mocks/pane-advisories/) of a Pane, with invented data.
-- [Deep dives](../deep-dives.md): the open subjects, each with its research note.
+- [Deep dives](../deep-dives.md): the open subjects, and the research notes that some of them have.
 
 Milestone 11 follows this design: automations and the Pane, for one person. Milestone 12, teams, was written before this design, so it will change.
 

@@ -40,7 +40,7 @@ def forms(css):
     every, themes = {}, {}
     for chosen, body in re.findall(r'([^{}]+)\{([^{}]*)\}', css):
         values = dict(re.findall(r'--([\w-]+):\s*([^;]+)', body))
-        name = re.search(r'\[data-theme=([\w-]+)\]', chosen)
+        name = re.search(r'''\[data-theme=["']?([\w-]+)["']?\]''', chosen)
         if name:
             themes.setdefault(name[1], {}).update(values)
         elif chosen.strip() == ':root':
@@ -67,8 +67,12 @@ def contrast(a, b):
 
 
 def pale(css):
-    """A line for each pair that is too close."""
-    out = []
+    """A line for each pair that is too close, and for each theme whose colours were not found."""
+    known = {theme for theme, mode in forms(css)}
+    named = set(re.findall(r'''data-theme[^\]\w]*=\s*["\']?([\w-]+)''', re.sub(r'/\*.*?\*/', '', css, flags=re.S)))
+    out = ['loom.css: the colours of the theme "%s" cannot be read' % name for name in sorted(named - known)]
+    if not known:
+        out.append('loom.css: there is no theme')
     for (theme, mode), value in forms(css).items():
         for pairs, needs, what in ((READ, 4.5, 'is too pale on'), (SEE, 2.5, 'is hard to see on'), (FILL, 1.07, 'cannot be told from')):
             for name, grounds in pairs.items():
