@@ -2,7 +2,7 @@
 
 This is a research note, not a design. It ends with a proposal, and nothing in it is decided.
 
-The question came from the owner on 2026-12-21: how should Loom handle identity? Not only at the gateway for outside calls, but also when agents talk to each other. It is close to two subjects that are already in the [research list](topics.md): the egress gateway and the connectors. The first reading on those is in [Secrets and the gateway](secrets-and-gateway.md).
+The question came from the owner on 2026-12-21: how should Loom handle identity? Not only at the gateway for outside calls, but also when agents talk to each other. It is close to two subjects that are already in the [list of deep dives](../deep-dives.md): the egress gateway and the connectors. The first reading on those is in [Secrets and the gateway](secrets-and-gateway.md).
 
 The owner read the first version on 2026-12-21. The owner liked most of what it proposes, and named the placeholder and the gateway as a model to follow. The proposal as a whole is not yet taken as the working direction. One point is decided: on a git forge, the agent is the author under its own account. It is in the part on acting in the world.
 

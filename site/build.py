@@ -11,7 +11,7 @@ What the site holds, and where each page comes from:
 - mocks/: one page with a card for each mock, and every mock in mocks/ as it is.
   A mock is a folder with an index.html. A file card.json beside it gives the card its title,
   its text and its pictures.
-- documents/: one page for each markdown file in docs/ and research/, and one for GLOSSARY.md,
+- documents/: one page for each markdown file in docs/ and research/, and one for GLOSSARY.md and for deep-dives.md,
   made from the markdown. A link between two documents leads to the page on the site.
 
 Before anything is written, site/design_system.py checks the Design System: that every text in it can be
@@ -217,6 +217,7 @@ def document_list():
     # The heading of the glossary is the name of the repo, so its name in the list is set here.
     docs.append({'source': 'GLOSSARY.md', 'target': 'documents/glossary.html', 'group': 'Words',
                  'name': 'Glossary', 'about': 'The words of the design, each with one meaning.'})
+    docs.append({'source': 'deep-dives.md', 'target': 'documents/deep-dives.html', 'group': 'Research'})
     for path in sorted((ROOT / 'research').glob('*.md')):
         docs.append({'source': 'research/' + path.name, 'target': 'documents/research/%s.html' % path.stem, 'group': 'Research'})
     return docs

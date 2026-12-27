@@ -78,7 +78,7 @@ What exists today:
 
 - The design documents: [artifacts](artifacts.md), [automation](automation.md), [the Pane](pane.md), [the Platform service](platform-service.md) and [a walk-through](walkthrough-advisories.md).
 - [One mock](../mocks/pane-advisories/) of a Pane, with invented data.
-- [Research notes](../research/topics.md) on the open questions.
+- [Deep dives](../deep-dives.md): the open subjects, each with its research note.
 
 Milestone 11 follows this design: automations and the Pane, for one person. Milestone 12, teams, was written before this design, so it will change.
 
@@ -97,6 +97,6 @@ What exists today:
 
 - [The design](software-factory.md), in one document with diagrams.
 - [The complete mock](../mocks/factory-complete/), with invented data. Two older mocks show the first ideas: [the Inbox, a thread and a review](../mocks/factory-inbox/) and [the three types of question](../mocks/factory-questions/).
-- [Research subjects](../research/topics.md). Most of the rest hangs on four of them: the store, the definition of a workflow, the sandbox of Claude Code, and secrets.
+- [Deep dives](../deep-dives.md). Most of the rest hangs on four of them: the store, the definition of a workflow, the sandbox of Claude Code, and secrets.
 
 The first version is good enough when one real Project ran only in Loom for two weeks.

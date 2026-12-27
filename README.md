@@ -9,7 +9,8 @@ The design of the engine itself stays in [loom-engine](https://github.com/emil-j
 | Folder | What it holds |
 | --- | --- |
 | `docs/` | Design documents, one file for each subject. |
-| `research/` | Research notes: what was found about a subject, and what to find out and try before it is designed. `topics.md` is the running list of subjects to look into. |
+| `research/` | Research notes: what was found about a subject, and what to find out and try before it is designed. |
+| `deep-dives.md` | The one list of every subject that somebody has to look into before it is designed or built. Each has a number. |
 | `diagrams/` | Diagrams. `platform-architecture.html` holds all of them in one page: the overview, and one diagram for each part behind the tabs at the top. A click on a part in the overview opens its diagram. The exported pictures are `platform-architecture.png` and the files in `components/`. |
 | `mocks/` | Mock sites and screens. Each mock has a folder of its own, with an `index.html`. A file `card.json` beside it gives the mock its card on the front page of the site. |
 | `site/` | The front page and the styles of the site, and the script that builds the site. |

@@ -76,7 +76,7 @@ Every need below assumes this one.
 
 ## What waits for research
 
-These needs are not settled, because the question behind each one is on [the research list](../research/topics.md).
+These needs are not settled, because the question behind each one is on [the list of deep dives](../deep-dives.md).
 
 | Need | The question behind it |
 | --- | --- |

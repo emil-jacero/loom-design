@@ -216,7 +216,7 @@ What a person writes about a repo, such as its image and its test command, is on
 **The seam:**
 
 - The Software Factory keeps the thread, with its record and its state, in a store of its own. The engine knows nothing of it.
-- That store inherits the artifact system of the engine and refines it. What it takes over is not designed yet. It is a subject in the [research list](../research/topics.md).
+- That store inherits the artifact system of the engine and refines it. What it takes over is not designed yet. It is a subject in the [list of deep dives](../deep-dives.md#16-the-artifact-system-and-a-journal).
 - An agent that is built on the engine can join later. Then a run that belongs to a thread carries the fact `thread` with its id, set at the start. A gate of such a run reaches the person as a question or a review in the Inbox, and the answer goes back through seam 1.
 
 ## Rules for all threads

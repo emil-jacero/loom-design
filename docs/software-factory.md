@@ -2,7 +2,7 @@
 
 The Software Factory takes an idea to merged code. Agents do the work, and a person decides.
 
-This document is its design at a high level, for one person. Nothing of it is built yet. The design for several people comes after this one. What is not designed yet stands at the end and in the [research list](../research/topics.md).
+This document is its design at a high level, for one person. Nothing of it is built yet. The design for several people comes after this one. What is not designed yet stands at the end and in the [list of deep dives](../deep-dives.md).
 
 **Loom** in this document means the Software Factory. The Loom engine and the other parts of Loom are named when they are meant.
 
@@ -507,7 +507,7 @@ Still open in this picture: whether a change is a thread of its own, how many ch
 
 ## Open questions
 
-The [research list](../research/topics.md) holds these and more. The rest hangs on the first four.
+The [list of deep dives](../deep-dives.md) holds these and more. The rest hangs on the first four.
 
 - **The store: the artifact system and a journal.** What the artifact system takes on, what holds messages, questions and decisions, and how the two fit together.
 - **The definition of a workflow:** its exact form, the fields of the handoff, and whether a thread also shows the parts of a phase, as a checklist.
