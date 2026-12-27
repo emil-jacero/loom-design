@@ -104,6 +104,7 @@ button:disabled{cursor:default}
 code,pre{font-family:var(--code)}
 time{font-variant-numeric:tabular-nums}
 small{font-size:var(--small)}
+[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--act);outline-offset:2px}
 
 /* ---------- button ---------- */
@@ -286,6 +287,10 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 /* In a card: only the bar. */
 .way.small{--least:6px}
 .way.small .part{height:6px}
+/* The words below it: how long it still takes, and when the person is needed. */
+.way-words{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-top:16px;font-size:var(--second);line-height:20px;color:var(--muted)}
+.way-words p{text-wrap:pretty}
+.way-words b{color:var(--ink)}
 /* On a phone the names stand below the bar as lines. */
 @media (max-width:600px){
   .way:not(.small){--least:12px;position:relative;padding-bottom:calc(8px + 26px*var(--parts))}
@@ -313,6 +318,14 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 .list :is(b,small){display:block}
 .list b{font-weight:600}
 .list small{color:var(--muted)}
+/* What happened. The whole line is one press. */
+.events{padding:4px 16px}
+.events>li+li{border-top:1px solid var(--hair)}
+.event{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left}
+.event b{font-size:var(--second);line-height:20px;font-weight:600}
+.event small{font-size:var(--second);color:var(--muted)}
+.event:hover b{text-decoration:underline}
+@media (max-width:820px){.event{grid-template-columns:28px minmax(0,1fr);gap:0 12px;padding:10px 0}.event small{grid-column:2}}
 /* Names and their values, such as the account and the branch of a thread. */
 .facts{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 12px;align-items:baseline;margin:0;font-size:var(--second)}
 .facts dt{color:var(--muted)}
@@ -408,6 +421,13 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-bottom:16px}
 .head h1{font-size:var(--title);line-height:28px;font-weight:700;letter-spacing:-.01em}
 .head span{color:var(--muted)}
+/* The heading of a group of things on a page. */
+.heading{margin-bottom:10px;font-size:var(--lead);line-height:26px;font-weight:700}
+header>.heading{margin-bottom:0}
+.heading span{margin-left:4px;font-size:var(--second);font-weight:400;color:var(--muted)}
+/* A Project, by its first letter. */
+.sqr{flex:none;width:22px;height:22px;border-radius:7px;background:var(--quiet);color:var(--ink);display:grid;place-items:center;font-size:var(--small);font-weight:700;line-height:20px}
+.sqr.e{background:none;border:1px solid var(--line)}
 .pages{display:flex;flex-direction:column;gap:4px}
 .pages hr{width:100%;height:1px;margin:6px 0;border:0;background:var(--nav-ground)}
 .side .you{margin-top:auto}
@@ -422,6 +442,7 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
   .shell>.side .entry{width:auto}
   .shell>.side>.pop:not(.you){flex:0 1 auto;min-width:0}
   .shell>.side .you{margin:0 0 0 auto}
+  .shell>.side>.pop:not(.you)>.menu{top:calc(100% + 12px)}
   .shell>.bar{display:grid;position:sticky;bottom:0;z-index:20}
   /* What the keyboard reaches comes to stand above the bar, not behind it. */
   :root:has(.shell>.bar){scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -466,10 +487,17 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .menu :focus-visible{outline-color:var(--act)}
 .menu [aria-current]{font-weight:600}
 /* Words above some of its lines, and a line that ends something. */
-.menu .title{padding:8px 12px 4px;font-size:var(--small);line-height:16px;font-weight:600;color:var(--muted)}
+.menu .title{padding:8px 10px 4px;font-size:var(--small);line-height:16px;font-weight:600;color:var(--muted)}
 .menu .stop{font-weight:600;color:var(--error)}
 .menu small{color:var(--muted)}
 .menu .count{background:var(--quiet);color:var(--quiet-ink)}
+/* What belongs to the person opens beside the foot of the side, and on a phone over the lower edge. */
+.menu.own{top:auto;bottom:0;left:calc(100% + 20px);width:484px;gap:12px;padding:20px}
+.menu.own h2{font-size:var(--lead);line-height:22px;font-weight:600}
+.menu.own h3{margin-bottom:-2px;font-size:var(--second);line-height:20px;font-weight:600;color:var(--muted)}
+.menu.own p{margin:-8px 0 0 38px;font-size:var(--small);line-height:18px;color:var(--muted)}
+.menu.own hr{margin:2px 0}
+@media (max-width:820px){.menu.own{position:fixed;left:12px;right:12px;bottom:12px;width:auto;max-height:calc(100vh - 24px);overflow:auto}}
 
 /* ---------- picker ---------- */
 /* One of a few. The picked one has a strong frame and a tick, and no fill. */
@@ -484,7 +512,7 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .modes{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px}
 .menu .mode,.mode{display:flex;align-items:center;justify-content:center;gap:8px;height:36px;min-height:0;padding:0 12px;border-radius:var(--round-2);color:var(--muted);font-weight:500;white-space:nowrap}
 .menu .mode[aria-checked=true],.mode[aria-checked=true]{color:var(--act-text);font-weight:600;box-shadow:inset 0 0 0 2px var(--act)}
-@media (max-width:480px){.menu .mode,.mode{padding:0 8px}}
+@media (max-width:480px){.menu .mode,.mode{gap:5px;padding:0 4px}}
 
 @media (prefers-reduced-motion:reduce){
   *,::before,::after{transition:none!important;animation:none!important}
@@ -521,7 +549,7 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 /* Panel of a card */
 
 .est{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);font-size:var(--second)}.est div{display:flex;justify-content:space-between}.est span{color:var(--muted)}
-.th .way{margin-top:24px}.way-words{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-top:16px;font-size:var(--second);line-height:20px;color:var(--muted)}.way-words p{text-wrap:pretty}.way-words b{color:var(--ink)}.ways{padding-top:6px}.ways .way{--least:20px}.ways .visit{--on:var(--surface)}.ways .way-words{display:grid;margin-top:14px}
+.th .way{margin-top:24px}.ways{padding-top:6px}.ways .way{--least:20px}.ways .visit{--on:var(--surface)}.ways .way-words{display:grid;margin-top:14px}
 
 /* A thread. All text of the stream begins on one line. */
 .thr{display:grid;grid-template-columns:minmax(0,680px) 264px;gap:48px;justify-content:start;padding-left:16px}
@@ -564,10 +592,8 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 @media (max-width:820px){.thr{padding:0 16px}.rb{grid-template-columns:minmax(0,1fr)}.rs{border-left:0;border-top:1px solid var(--line)}.rd{padding:24px 16px}.rv .rt{flex-wrap:wrap;gap:8px 12px;padding:12px 16px}
 .mockbar{flex-wrap:wrap;padding:8px 16px}.mockbar .hint{flex-basis:100%}.g>div,.talk div{grid-template-columns:1fr;gap:0}.message.yours{margin-right:0}}
 /* Menus, switches and small numbers */
-.menu[data-ui=you-menu]{top:auto;bottom:0;left:calc(100% + 20px);width:484px;gap:12px;padding:20px}.menu[data-ui=you-menu] h2{font-size:var(--lead);line-height:22px;font-weight:600}.menu[data-ui=you-menu] h3{margin-bottom:-2px;font-size:var(--second);line-height:20px;font-weight:600;color:var(--muted)}.menu[data-ui=you-menu] p{margin:-8px 0 0 38px;font-size:var(--small);line-height:18px;color:var(--muted)}.menu[data-ui=you-menu] hr{margin:2px 0}
 .menu.pop[data-ui=fields-menu]{width:288px}
 
-.sqr{flex:none;width:22px;height:22px;border-radius:7px;background:var(--quiet);color:var(--ink);display:grid;place-items:center;font-size:var(--small);font-weight:700;line-height:20px}.sqr.e{background:none;border:1px solid var(--line)}
 .nf{display:flex;gap:8px;padding:8px 12px}.nf .field{flex:1;min-width:0}
 .mut{color:var(--muted)}.no{color:var(--muted)}
 
@@ -629,7 +655,7 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 @media (max-width:1000px){.chs{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.cr,.cx{grid-template-columns:minmax(0,1fr);gap:0}.cr{height:auto;padding-top:6px}.cx>span:first-child{display:none}}
 @media (max-width:820px){.mockbar{position:static}
-.menu[data-ui=you-menu]{position:fixed;left:12px;right:12px;bottom:12px;width:auto;max-height:calc(100vh - 24px);overflow:auto}.panel{top:0;z-index:35}}
+.panel{top:0;z-index:35}}
 @media (max-width:820px){#app{display:flex;flex-direction:column;min-height:100dvh}#app>.shell{flex:1;min-height:0}}
 @media (max-width:820px){.st{grid-template-columns:minmax(0,1fr);gap:12px}.eb{grid-template-columns:minmax(0,1fr)}.sts li{font-size:0;padding:0}.sts li.on{font-size:var(--second);padding-top:8px;white-space:nowrap}.mt{grid-template-columns:72px 40px}.fl>.field{flex-basis:100%}.mockbar .menu.rt{left:0;right:auto}.fl{position:relative}.fl>.pop{position:static}.fl .menu.rt{left:0;right:auto;top:calc(100% + 4px)}.eh{flex-wrap:wrap}}
 
@@ -650,8 +676,8 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .panel .h{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .button.new{width:100%;justify-content:flex-start;padding:0 8px}
 /* Home */
-.home{display:grid;gap:20px;max-width:1200px}.home h2{font-size:var(--lead);line-height:26px;font-weight:700}
-.needs{background:var(--surface);border:1px solid var(--line);border-radius:var(--round);box-shadow:0 1px 2px var(--shade),0 8px 28px var(--shade)}.needs>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding:22px 28px 14px}.needs>header h2{font-size:var(--big);line-height:34px;letter-spacing:-.01em}.needs>header span{color:var(--muted)}
+.home{display:grid;gap:20px;max-width:1200px}
+.needs{background:var(--surface);border:1px solid var(--line);border-radius:var(--round);box-shadow:0 1px 2px var(--shade),0 8px 28px var(--shade)}.needs>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding:22px 28px 14px}.needs>header h2{font-weight:700;font-size:var(--big);line-height:34px;letter-spacing:-.01em}.needs>header span{color:var(--muted)}
 .needs>p{padding:14px 20px;color:var(--ink-2)}.needs [tabindex]:focus{outline:none}
 .needs .question{padding:0 28px 22px;border:0;border-radius:0;background:none}.needs .question>header{font-weight:500;color:var(--ink-2)}.needs .question>header a:hover{text-decoration:underline}.needs .question h3{font-size:var(--lead)}.needs .question .context{color:var(--ink-2)}
 .need{display:grid;grid-template-columns:minmax(0,1fr) 236px 112px;align-items:center;gap:20px;padding:14px 28px;border-top:1px solid var(--line)}.needs .need~.question{padding-top:18px;border-top:1px solid var(--line)}.need h3{font-size:var(--body);line-height:20px;font-weight:600}.need small{display:block;margin-top:2px;font-size:var(--second);line-height:18px;color:var(--muted)}.need>.status{justify-self:start}
@@ -659,9 +685,8 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .needs .snd{margin:0;padding:14px 28px}
 .home .cards>header{height:auto;padding:4px 8px;align-items:baseline;gap:10px}.home .cards>p{padding:0 8px 8px;color:var(--muted)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media (max-width:1040px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.since h2{margin-bottom:10px}.since>p{color:var(--muted)}.since ul{padding:4px 16px}.since li+li{border-top:1px solid var(--hair)}
-.ev{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left}.ev b{font-size:var(--second);line-height:20px;font-weight:600}.ev small{font-size:var(--second);color:var(--muted)}.ev:hover b{text-decoration:underline}
-@media (max-width:820px){.three{grid-template-columns:minmax(0,1fr)}.needs>header{padding:18px 16px 12px}.needs .question{padding:0 16px 18px}.needs .need~.question{padding-top:16px}.needs .question .row{row-gap:0}.need{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:14px 16px}.need>div{grid-column:1/-1}.needs .snd{padding:14px 16px;flex-wrap:wrap;gap:10px 16px}.ev{padding:10px 0}.ev small{grid-column:2}.ev{grid-template-columns:28px minmax(0,1fr);gap:0 12px}}
+.since>p{color:var(--muted)}
+@media (max-width:820px){.three{grid-template-columns:minmax(0,1fr)}.needs>header{padding:18px 16px 12px}.needs .question{padding:0 16px 18px}.needs .need~.question{padding-top:16px}.needs .question .row{row-gap:0}.need{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:14px 16px}.need>div{grid-column:1/-1}.needs .snd{padding:14px 16px;flex-wrap:wrap;gap:10px 16px}}
 </style>
 </head>
 <body>
@@ -1153,7 +1178,7 @@ const projectMenu = () => `<span class="menu" data-ui="project-menu">${S.project
 /* What belongs to the person, and holds in every Project. */
 const THEMES = [['great-grey-owl', 'Great grey owl', 'Default of the Software Factory'], ['tawny-owl', 'Tawny owl'], ['blue-green', 'Blue-green', 'Default of the Integration Platform'], ['forest', 'Forest']];
 const MODES = [['computer', 'As the computer', 'monitor'], ['light', 'Light', 'sun'], ['dark', 'Dark', 'moon']];
-const youMenu = () => `<div class="menu" data-ui="you-menu"><h2>For you, in every Project</h2>
+const youMenu = () => `<div class="menu own" data-ui="you-menu"><h2>For you, in every Project</h2>
 <h3 id="themes">Theme</h3><div class="themes" role="radiogroup" aria-labelledby="themes">${THEMES.map(([id, name, text]) => `<button class="theme" role="radio" aria-checked="${id === S.theme}" data-ui="theme-pick" data-id="${id}" data-do="theme:${id}"><span class="theme-look"><i data-theme="${id}" data-mode="light"></i><i data-theme="${id}" data-mode="dark"></i></span><span>${name}${id === S.theme ? ic('check', 16) : ''}</span>${text ? `<small>${text}</small>` : ''}</button>`).join('')}</div>
 <h3 id="modes">Light or dark</h3><div class="modes" role="radiogroup" aria-labelledby="modes">${MODES.map(([id, name, icon]) => `<button class="mode" role="radio" aria-checked="${id === S.mode}" data-ui="mode-pick" data-id="${id}" data-do="mode:${id}">${ic(icon, 16)}${name}</button>`).join('')}</div>
 <hr><button role="menuitemcheckbox" aria-checked="${S.atOnce}" data-ui="review-at-once" data-do="at-once"><span class="check">${S.atOnce ? ic('check', 16) : ''}</span><span class="grow">A review goes out at once</span></button><p>${S.atOnce ? 'It reaches the agent when you press Approve or Send feedback.' : 'Now it goes out with your other answers.'}</p></div>`;
@@ -1196,8 +1221,8 @@ function home() {
   const p = P(), T = mine().map(i => [i, thread(i.id)]).filter(x => x[1]), asks = new Set(waitingIn(p.id).map(x => x.id)), rank = t => ({ blocked: 0, paused: 1 }[t.status.level] ?? 2);
   const work = T.filter(([i, t]) => !asks.has(i.id) && !['done', 'dropped'].includes(t.status.level)).sort((a, b) => rank(a[1]) - rank(b[1])), still = work.filter(([, t]) => rank(t) < 2).length;
   const next = mine().filter(i => i.col === 'ready' && (i.type !== 'debt' || p.debt));
-  const field = (id, title, more, L, none) => `<section class="cards" data-ui="home-block" data-id="${id}"><header><h2>${title}</h2>${more ? `<span>${more}</span>` : ''}</header>${L.length ? `<div class="three">${L.map(i => card(i, true)).join('')}</div>` : `<p>${none}</p>`}</section>`;
-  const entry = (i, sign, words, act) => `<li><${act ? 'button' : 'a'} class="ev" data-ui="home-entry" data-id="${i.id}" ${act ? `data-do="details:${i.id}"` : `href="#thread/${i.id}"`}>${sign}<b>${esc(i.title)}</b><small>${words}</small></${act ? 'button' : 'a'}></li>`;
+  const field = (id, title, more, L, none) => `<section class="cards" data-ui="home-block" data-id="${id}"><header><h2 class="heading">${title}</h2>${more ? `<span>${more}</span>` : ''}</header>${L.length ? `<div class="three">${L.map(i => card(i, true)).join('')}</div>` : `<p>${none}</p>`}</section>`;
+  const entry = (i, sign, words, act) => `<li><${act ? 'button' : 'a'} class="event" data-ui="home-entry" data-id="${i.id}" ${act ? `data-do="details:${i.id}"` : `href="#thread/${i.id}"`}>${sign}<b>${esc(i.title)}</b><small>${words}</small></${act ? 'button' : 'a'}></li>`;
   const [newId, newAt] = NEWS[p.id] || [], fresh = newId && item(newId), over = T.filter(([, t]) => ['done', 'dropped'].includes(t.status.level));
   const since = [...over.map(([i, t]) => entry(i, `<span class="type">${ic(sign(t.status))}</span>`, (t.status.level === 'done' ? 'Merged' : 'Dropped') + ' today' + ended(t))),
     ...(fresh && !over.some(([i]) => i === fresh) ? [entry(fresh, typeIcon(fresh), 'New from GitHub today, ' + newAt, !thread(fresh.id))] : [])];
@@ -1205,7 +1230,7 @@ function home() {
 ${needsYou()}
 ${field('work', 'At work now', work.length ? plural(work.length, 'thread', 'threads') + (still ? `, ${still} ${still === 1 ? 'stands' : 'stand'} still` : '') : '', work.map(x => x[0]), 'No agent works at the moment.')}
 ${field('next', 'Next on the board', '', next, 'Nothing stands in Ready.')}
-<section class="since" data-ui="home-block" data-id="since"><h2>${p.fresh ? 'What happened' : 'Since Friday evening'}</h2>${since.length ? `<ul>${since.join('')}</ul>` : `<p>${mine().length ? 'Nothing happened yet. The issues of your repos stand on the <a class="link" href="#board">board</a>.' : 'Nothing happened yet. Write the first item on the <a class="link" href="#board">board</a>, or add a repo in the <a class="link" href="#settings">settings</a>.'}</p>`}</section></div>`) + overlays();
+<section class="since" data-ui="home-block" data-id="since"><h2 class="heading">${p.fresh ? 'What happened' : 'Since Friday evening'}</h2>${since.length ? `<ul class="events">${since.join('')}</ul>` : `<p>${mine().length ? 'Nothing happened yet. The issues of your repos stand on the <a class="link" href="#board">board</a>.' : 'Nothing happened yet. Write the first item on the <a class="link" href="#board">board</a>, or add a repo in the <a class="link" href="#settings">settings</a>.'}</p>`}</section></div>`) + overlays();
 }
 
 /* ---------- views, fields and debt: the same on board, table and timeline ---------- */
