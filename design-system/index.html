@@ -977,7 +977,9 @@ for (const e of all('[data-icon]')) { const s = document.createElement('template
 const root = document.documentElement;
 const pick = (at, name, set, L, now) => { $(at).innerHTML = L.map(([id, n]) => `<button class="button quiet" role="radio" data-ui="${name}" data-id="${id}" aria-checked="${id === now}">${n}</button>`).join(''); $(at).onclick = e => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.id); for (const x of $(at).children) x.setAttribute('aria-checked', x === b); }; };
 pick('#themes', 'theme-pick', id => { root.dataset.theme = id; }, [['great-grey-owl', 'Great grey owl'], ['tawny-owl', 'Tawny owl'], ['blue-green', 'Blue-green'], ['forest', 'Forest']], 'great-grey-owl');
-pick('#modes', 'mode-pick', id => { if (id === 'computer') delete root.dataset.mode; else root.dataset.mode = id; }, [['computer', 'As the computer'], ['light', 'Light'], ['dark', 'Dark']], 'computer');
+pick('#modes', 'mode-pick', id => { if (id === 'computer') delete root.dataset.mode; else root.dataset.mode = id; }, [['computer', 'As the computer'], ['light', 'Light'], ['dark', 'Dark']], root.dataset.mode || 'computer');
+/* The site has a switch for light and dark in its bar. It holds the same value, so the pick follows it. */
+new MutationObserver(() => { for (const x of $('#modes').children) x.setAttribute('aria-checked', x.dataset.id === (root.dataset.mode || 'computer')); }).observe(root, { attributes: true, attributeFilter: ['data-mode'] });
 
 /* Choices, pickers and switches answer here too. */
 document.addEventListener('click', e => {

@@ -214,22 +214,34 @@ def build_mocks(out):
 
 # ---- the Design System ----
 
-def build_design_system(out):
-    """The Design System as it is, with a line at its top that leads to the other parts of the site.
+def bar_styles(css):
+    """The styles of the header of the site, for a page with a look of its own.
 
-    The page has styles and themes of its own, so the line brings its look along, as the one of a mock does.
+    Both looks name their colours alike, such as --ground. So here the colours of the site stand on the header alone,
+    and follow the light or dark of the page, which the Design System keeps in data-mode.
     """
+    light = re.search(r'^:root \{\n(.*?)^\}', css, re.S | re.M)
+    dark = re.search(r'^:root\[data-theme="dark"\] \{\n(.*?)^\}', css, re.S | re.M)
+    switch = re.findall(r'^\.theme-switch[^{]*\{.*?\}$', css, re.S | re.M)
+    own = re.search(r'/\* The header \*/\n(.*?)^\.wrap ', (SITE / 'site.css').read_text(), re.S | re.M)
+    if not (light and dark and switch and own):
+        stop('cannot find the colours or the styles of the header for the page of the Design System')
+    return ('.site {\n%s  color: var(--ink); font: 16px/1.45 var(--font-body);\n}\n'
+            '@media (prefers-color-scheme: dark) {\n:root:not([data-mode="light"]) .site {\n%s}\n}\n'
+            ':root[data-mode="dark"] .site {\n%s}\n%s%s\n'
+            '/* In a wide window the header stays at the top, so a link into the page stops below it. */\n@media (min-width: 901px) { .topic { scroll-margin-top: 80px; } }\n'
+            % (light.group(1), dark.group(1), dark.group(1), own.group(1), '\n'.join(switch)))
+
+
+def build_design_system(out, css):
+    """The Design System as it is, with the header of the site above it. The light and dark switch of the header
+    and the choice on the page hold the same value, data-mode."""
     shutil.copytree(ROOT / 'design-system', out / 'design-system')
-    link = 'style="color:#f4eee3;text-decoration:%s"'
-    tabs = ''.join('<a href="%s" %s>%s</a>' % ('./' if name == 'Design System' else '../' + href,
-                                               'aria-current="page" ' + link % 'underline;text-underline-offset:5px' if name == 'Design System' else link % 'none', name)
-                   for name, href in TABS)
-    bar = ('<nav aria-label="Site" style="display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:9px 24px;font:500 14px/20px system-ui,sans-serif;background:#2f5b45;color:#f4eee3">'
-           '<a href="../" style="color:#f4eee3;font-weight:600;text-decoration:none">Loom design</a>' + tabs + '</nav>')
     index = out / 'design-system' / 'index.html'
-    text, n = re.subn(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + bar, index.read_text(), count=1)
+    text, n = re.subn(r'</head>\s*<body>', lambda m: '<style>\n%s</style>\n</head>\n<body>\n%s\n<script src="../site.js" data-holds="mode"></script>'
+                      % (bar_styles(css), header('Design System', '../')), index.read_text(), count=1)
     if not n:
-        stop('design-system/index.html has no body')
+        stop('design-system/index.html has no head and body')
     index.write_text(text)
 
 
@@ -602,7 +614,7 @@ def build(out):
     build_diagrams(out, d)
     build_documents(out, documents)
     mocks = build_mocks(out)
-    build_design_system(out)
+    build_design_system(out, parts['css'])
     today = build_roadmap(out, documents)
     build_front(out, parts, documents, today)
     (out / '.nojekyll').touch()
