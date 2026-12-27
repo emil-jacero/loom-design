@@ -12,7 +12,8 @@
 h1{font-size:var(--big);line-height:34px;font-weight:700;letter-spacing:-.01em}
 .pickers{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:8px}.pickers div{display:flex;flex-wrap:wrap;gap:4px}
 .topic{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;scroll-margin-top:24px}.topic>h2{font-size:var(--title);line-height:26px;font-weight:700}
-.shown{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:24px;border-radius:var(--round);background:var(--surface);border:1px solid var(--line)}
+/* What an example puts above the rest of its screen, such as a menu or a window, stays inside the example and never lies over the bar of the site. */
+.shown{isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:24px;border-radius:var(--round);background:var(--surface);border:1px solid var(--line)}
 .shown h3.of{font-size:var(--second);line-height:20px;font-weight:600;color:var(--muted)}.shown>div:not([class]){display:grid;gap:10px;min-width:0}
 .says{color:var(--muted);font-size:var(--second);line-height:20px}
 .ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}.ranks>div{display:grid;gap:10px;justify-items:start;align-content:start}

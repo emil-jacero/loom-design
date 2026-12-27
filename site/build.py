@@ -245,7 +245,7 @@ def bar_styles(css):
     return ('.site {\n%s  color: var(--ink); font: 16px/1.45 var(--font-body);\n}\n'
             '@media (prefers-color-scheme: dark) {\n:root:not([data-mode="light"]) .site {\n%s}\n}\n'
             ':root[data-mode="dark"] .site {\n%s}\n%s%s\n'
-            '/* In a wide window the header stays at the top, so a link into the page stops below it. */\n@media (min-width: 901px) { .topic { scroll-margin-top: 80px; } }\n'
+            '/* In a wide window the header stays at the top, so a link into the page stops below it. */\n@media (min-width: 1001px) { .topic { scroll-margin-top: 80px; } }\n'
             % (light.group(1), dark.group(1), dark.group(1), own.group(1), '\n'.join(switch)))
 
 
