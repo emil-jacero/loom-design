@@ -1242,9 +1242,11 @@ ${part('charts', 'Charts', 'How good the estimates were. A page of its own, in t
 /* ---------- the Inbox, for all Projects ---------- */
 function inbox() {
   const L = waitingAll(), ids = [...new Set(L.map(x => x.id))], ch = L.filter(x => counts(x.q)), n = ch.filter(x => picked(x.q, x.id)).length, still = S.projects.flatMap(p => stillIn(p.id));
-  return frame({ on: 'inbox', id: 'inbox' }, `<div class="ibx"><div class="hd"><h1>Waits for you</h1><span>${L.length ? `${plural(L.length, 'thing', 'things')} in ${plural(new Set(ids.map(i => item(i).p)).size, 'Project', 'Projects')}` : ''}</span></div>
-${L.length ? `${ids.map(id => { const i = item(id), T = L.filter(x => x.id === id), t = T[0].t; return `<section class="ith" data-ui="inbox-thread" data-id="${id}"><header><span><small>${esc(P(i.p).name)}</small><a href="#thread/${id}">${esc(i.title)}</a></span>${strip(t.status)}</header><div class="qs">${T.map(x => questionCard(x.q, id)).join('')}</div>${itself(id, t)}</section>`; }).join('')}
-${ch.length ? sendRow(`${n} of ${ch.length} answered`, n, 'all') : ''}` : '<div class="none" data-ui="inbox-empty"><b>Nothing waits for you</b>In none of your Projects.</div>'}${still.length ? `<section class="hb stl" data-ui="inbox-still"><h2>Stands still, with nothing to answer</h2><ul>${still.map(([i, t]) => `<li><a data-ui="still-entry" data-id="${i.id}" href="#thread/${i.id}"><i style="background:var(--${t.status.by === 'error' ? 'error' : 'muted'})"></i><span>${esc(i.title)} <span class="mut">${esc(t.step)}</span></span><small>${esc(P(i.p).name)}</small></a></li>`).join('')}</ul></section>` : ''}</div>`);
+  const on = S.items.filter(i => { const t = thread(i.id); return t && !t.questions.length && t.status.level === 'need'; });
+  const row = i => `<li><button class="link" data-ui="inbox-row" data-id="${i.id}" data-do="inbox-row">${esc(i.title)}</button></li>`;
+  return frame({ on: 'inbox', id: 'inbox' }, `<div class="ibx"><div data-ui="inbox-list"><div class="hd"><h1>Waits for you</h1><span>${L.length ? `${plural(L.length, 'thing', 'things')} in ${plural(new Set(ids.map(i => item(i).p)).size, 'Project', 'Projects')}` : ''}</span></div><ul>${ids.map(id => row(item(id))).join('')}</ul><ul data-ui="inbox-goes-on">${on.map(row).join('')}</ul></div>
+${L.length ? `${ids.map(id => { const i = item(id), T = L.filter(x => x.id === id), t = T[0].t; return `<section class="ith" data-ui="inbox-thread" data-id="${id}"><header><span><small>${esc(P(i.p).name)}</small><a data-ui="inbox-title" href="#thread/${id}">${esc(i.title)}</a></span>${strip(t.status)}</header><button class="link" data-ui="inbox-back" data-do="inbox-row">Back to the Inbox</button> <button class="link" data-ui="inbox-whole" data-do="inbox-row">Show the whole thread</button><div class="qs">${T.map(x => questionCard(x.q, id)).join('')}</div>${itself(id, t)}</section>`; }).join('')}
+${ch.length ? sendRow(`${n} of ${ch.length} answered`, n, 'all') : ''}` : '<div class="none" data-ui="inbox-empty"><b>Nothing waits for you</b>In none of your Projects.</div>'}${still.length ? `<section class="hb stl" data-ui="inbox-still"><h2>Stands still, with nothing to answer</h2><ul>${still.map(([i, t]) => `<li><a data-ui="inbox-row" data-id="${i.id}" href="#thread/${i.id}"><i style="background:var(--${t.status.by === 'error' ? 'error' : 'muted'})"></i><span>${esc(i.title)} <span class="mut">${esc(t.step)}</span></span><small>${esc(P(i.p).name)}</small></a></li>`).join('')}</ul></section>` : ''}</div>`);
 }
 
 /* ---------- the bar of the mock ---------- */
@@ -1387,6 +1389,7 @@ const DO = {
     const text = (S.drafts[id] || '').trim(), t = id === 'web-42' && S.bug ? S.bug : id === 'api-19' && !S.rem.gone ? S.rem : S.threads[id]; if (!text) return;
     (t.said = t.said || []).push({ in: t.beat === 'feedback' ? 'fix' : t.beat, text, late: thread(id).status.by === 'error' || (t === S.rem && t.bad === 'silent') }); delete S.drafts[id]; render('[data-ui=thread-text]');
   },
+  'inbox-row'() {}, /* Nothing yet: it opens a thread beside the list, with the Inbox in two panes. */
   itself(id) { S.open['itself:' + id] = !S.open['itself:' + id]; render(`[data-ui=itself][data-id="${id}"]`); },
   change(id, n) { S.drafts[id] = `Please change this: ${thread(id).itself[+n]}. `; go('thread/' + id); const e = document.querySelector('[data-ui=thread-text]'); if (e) { e.focus(); e.setSelectionRange(e.value.length, e.value.length); } },
   doc(id, name) { S.doc = { id, name }; render('[data-ui=doc-close]'); },
