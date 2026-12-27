@@ -11,8 +11,13 @@ What the site holds, and where each page comes from:
 - mocks/: one page with a card for each mock, and every mock in mocks/ as it is.
   A mock is a folder with an index.html. A file card.json beside it gives the card its title,
   its text and its pictures.
-- documents/: one page for each markdown file in docs/ and research/, and one for GLOSSARY.md,
+- design-system/: the Design System as it is, with the header of the site as a line at its top.
+- documents/: one page for each markdown file in docs/ and research/, and one for GLOSSARY.md and for deep-dives.md,
   made from the markdown. A link between two documents leads to the page on the site.
+
+Before anything is written, site/design_system.py checks the Design System: that every text in it can be
+read, and that the copies in the mocks are the same. When something is wrong, the build stops, and the site
+keeps its last version.
 
 Every page has the same header. The styles and the colours of the diagram page are taken out of
 that page into diagram.css, so the whole site keeps one look.
@@ -20,6 +25,8 @@ that page into diagram.css, so the whole site keeps one look.
 import html, json, os, pathlib, posixpath, re, shutil, sys
 
 import markdown
+
+import design_system
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
@@ -49,6 +56,11 @@ def between(text, start, end, what):
     return text[i:j]
 
 
+# The parts of the site: the name of each tab, and where it leads.
+TABS = [('Architecture', 'diagrams/platform-architecture.html'), ('Roadmap', 'roadmap/'), ('Mocks', 'mocks/'),
+        ('Design System', 'design-system/'), ('Documents', 'documents/')]
+
+
 def header(current, up, flow=False):
     """The header of every page. `up` leads from the page to the root of the site, such as '../'."""
     def tab(name, href):
@@ -56,10 +68,9 @@ def header(current, up, flow=False):
         return '<a href="%s%s"%s>%s</a>' % (up, href, mark, name)
     return ('<header class="site%s">\n'
             '  <a class="brand" href="%s">%sLoom design</a>\n'
-            '  <nav aria-label="Site">\n    %s\n    %s\n    %s\n    %s\n'
+            '  <nav aria-label="Site">\n    %s\n'
             '    <a href="%s" target="_blank" rel="noopener">GitHub%s<span class="sr-only"> (opens in a new tab)</span></a>\n'
-            '  </nav>\n</header>') % (' flow' if flow else '', up or './', MARK, tab('Architecture', 'diagrams/platform-architecture.html'),
-                                       tab('Roadmap', 'roadmap/'), tab('Mocks', 'mocks/'), tab('Documents', 'documents/'), REPO, OUTSIDE)
+            '  </nav>\n</header>') % (' flow' if flow else '', up or './', MARK, '\n    '.join(tab(*t) for t in TABS), REPO, OUTSIDE)
 
 
 def page(title, current, up, body, head='', tail=''):
@@ -137,7 +148,7 @@ def build_front(out, parts, documents, today):
             stop('site/front.html has no %s' % mark)
         body = body.replace(mark, value)
     keys = json.dumps([k for k in parts['keys'] if k != 'overview'])
-    head = ('<meta name="description" content="The high-level design of Loom: the architecture, the roadmap, the mocks and the documents.">\n'
+    head = ('<meta name="description" content="The high-level design of Loom: the architecture, the roadmap, the mocks, the Design System and the documents.">\n'
             '<script>\n// The site once opened on the diagram page. An old link such as /#engine still leads to its diagram.\n'
             '(function () { var key = location.hash.slice(1); if (%s.indexOf(key) >= 0) location.replace("diagrams/platform-architecture.html#" + key); })();\n'
             '</script>') % keys
@@ -201,6 +212,27 @@ def build_mocks(out):
     return len(cards)
 
 
+# ---- the Design System ----
+
+def build_design_system(out):
+    """The Design System as it is, with a line at its top that leads to the other parts of the site.
+
+    The page has styles and themes of its own, so the line brings its look along, as the one of a mock does.
+    """
+    shutil.copytree(ROOT / 'design-system', out / 'design-system')
+    link = 'style="color:#f4eee3;text-decoration:%s"'
+    tabs = ''.join('<a href="%s" %s>%s</a>' % ('./' if name == 'Design System' else '../' + href,
+                                               'aria-current="page" ' + link % 'underline;text-underline-offset:5px' if name == 'Design System' else link % 'none', name)
+                   for name, href in TABS)
+    bar = ('<nav aria-label="Site" style="display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:9px 24px;font:500 14px/20px system-ui,sans-serif;background:#2f5b45;color:#f4eee3">'
+           '<a href="../" style="color:#f4eee3;font-weight:600;text-decoration:none">Loom design</a>' + tabs + '</nav>')
+    index = out / 'design-system' / 'index.html'
+    text, n = re.subn(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + bar, index.read_text(), count=1)
+    if not n:
+        stop('design-system/index.html has no body')
+    index.write_text(text)
+
+
 # ---- the documents ----
 
 def document_list():
@@ -211,6 +243,7 @@ def document_list():
     # The heading of the glossary is the name of the repo, so its name in the list is set here.
     docs.append({'source': 'GLOSSARY.md', 'target': 'documents/glossary.html', 'group': 'Words',
                  'name': 'Glossary', 'about': 'The words of the design, each with one meaning.'})
+    docs.append({'source': 'deep-dives.md', 'target': 'documents/deep-dives.html', 'group': 'Research'})
     for path in sorted((ROOT / 'research').glob('*.md')):
         docs.append({'source': 'research/' + path.name, 'target': 'documents/research/%s.html' % path.stem, 'group': 'Research'})
     return docs
@@ -227,7 +260,7 @@ def relink(text, source, target, targets):
         folder = path.endswith('/') or (ROOT / repo).is_dir()
         if repo in targets:
             site = targets[repo]
-        elif repo.split('/')[0] in ('diagrams', 'mocks') and (ROOT / repo).exists():
+        elif repo.split('/')[0] in ('diagrams', 'mocks', 'design-system') and (ROOT / repo).exists():
             site = repo + ('/' if folder else '')
         else:
             # Not on the site: the link leads to the file on GitHub.
@@ -554,6 +587,9 @@ def build_roadmap(out, documents):
 
 
 def build(out):
+    wrong = design_system.wrong()
+    if wrong:
+        stop('the Design System does not hold\n' + '\n'.join(wrong))
     d = DIAGRAM.read_text()
     parts = diagram_parts(d)
     if out.exists():
@@ -566,10 +602,11 @@ def build(out):
     build_diagrams(out, d)
     build_documents(out, documents)
     mocks = build_mocks(out)
+    build_design_system(out)
     today = build_roadmap(out, documents)
     build_front(out, parts, documents, today)
     (out / '.nojekyll').touch()
-    print('built %s: the front page, the roadmap, %d diagrams, %d mocks, %d documents' % (out, len(parts['keys']), mocks, len(documents)))
+    print('built %s: the front page, the roadmap, %d diagrams, %d mocks, the Design System, %d documents' % (out, len(parts['keys']), mocks, len(documents)))
 
 
 if __name__ == '__main__':

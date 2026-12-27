@@ -2,11 +2,12 @@
 
 The Software Factory takes an idea to merged code. Agents do the work, and a person decides.
 
-This document is its design at a high level, for one person. Nothing of it is built yet. The design for several people comes after this one. What is not designed yet stands at the end and in the [research list](../research/topics.md).
+This document is its design at a high level, for one person. Nothing of it is built yet. The design for several people comes after this one. What is not designed yet stands at the end and in the [list of deep dives](../deep-dives.md).
 
 **Loom** in this document means the Software Factory. The Loom engine and the other parts of Loom are named when they are meant.
 
 - **[The complete mock](../mocks/factory-complete/)** shows every screen, with invented data. It opens in a browser, and one bug can be taken through it from the board to Done.
+- **[The Design System](../design-system/)** says how each part of a screen looks and behaves, for every product of Loom.
 - **[The diagram](../diagrams/components/software-factory.png)** shows the parts. The [architecture diagram](../diagrams/platform-architecture.png) shows Loom as a whole.
 - **[The glossary](../GLOSSARY.md)** holds the words.
 
@@ -70,16 +71,16 @@ An **item** is a piece of work. It is an issue of one of the repos, or a draft t
 
 ![The board of a Project, with the strip of each thread on its card](../mocks/factory-complete/pictures/board.png)
 
-- **One card for each piece of work,** with a type and, when work has begun, a strip for its thread. The strip shows the phase and the status. Only Loom changes it, so it stays calm. What moves all the time, such as the step, the hours and the sandbox, stands in the panel that opens beside the board.
+- **One card for each piece of work,** with a type and, when work has begun, the status of its thread as a strip along the lower edge. The strip shows the phase and the status. Only Loom changes it, so it stays calm. Above it stand the way of the thread in small and the time that is left. The step, the account and the sandbox stand in the panel. It opens beside the board when the person presses the card.
 - **The board follows GitHub Projects:** columns, fields that the person makes, and saved views. The same items can be seen as a table, on a timeline and in charts. The person switches the charts on.
 - **A new item** is written at the foot of the columns Backlog and Ready. It is a draft until the person makes it an issue.
 - **Dragging a card to In progress asks first.** A window opens, as in a chat. The person adds words, pictures and documents, picks the workflow and the account, and presses Start.
-- **Agents estimate two things apart:** their own hours, and the part of the person. Loom measures both, so the estimates can get better.
+- **Agents estimate two things apart:** their own time, for each phase, and the part of the person. Loom measures both, so the estimates can get better.
 - **Debt is a type of item,** and no view shows it until the person turns it on. There can be hundreds of entries, and they would bury the rest.
 
 ![The window that asks before work begins](../mocks/factory-complete/pictures/start.png)
 
-The timeline groups the threads by milestone. It shows the hours of the agents and the part of the person, what is estimated, which thread waits for which, and when a milestone might be done.
+The timeline groups the threads by milestone. It shows the time of the agents and the part of the person, what is estimated, which thread waits for which, and when a milestone might be done. Its signs are those of [the way of a thread](#the-way-of-a-thread).
 
 That day is always a range. The first day holds when the person answers at once, and the last one when an answer takes longer. While a thread of the milestone is paused, no day stands there. Work that has not begun is not counted, and the timeline says how much of it there is.
 
@@ -101,22 +102,33 @@ An agent can read the other threads of its Project, and it cannot change them.
 
 A thread has two views: by time, and "Waits for you", a tab with a number.
 
+### The way of a thread
+
+At its top, a thread shows its way: one part for each phase, as wide as its time. So the person sees at a glance how far the thread is, how long the rest takes, and when it needs them.
+
+- **What is used is filled, and what is estimated has stripes.** The two are never mixed up, and the word "about" or "estimated" stands with an estimate. Only the short form on a card and on the timeline, such as "3 h 30 min left", goes without it.
+- **A round mark with a person** stands where the person is needed: filled for now, and with a dashed edge for later.
+- **Two sentences say the same in words:** the time that is left, for the agent and for the person, and the visits that are still to come.
+- **A card shows the way in small,** without words and marks.
+
 ### The status
 
 | Level | What it means | How it looks |
 | --- | --- | --- |
-| Working | The agent works. What it does, such as testing, stands only in the panel. | Light teal |
-| Need you, Need an agent, Need something outside | It goes on for now, and waits for what the status names | An outline |
+| Working | The agent works. What it does, such as testing, stands only in the panel. | A pale fill |
+| Needs you, Needs an agent, Needs something outside | It goes on for now, and waits for what the status names | An outline |
 | Blocked | It stands still: by the person, by an agent, by something outside, or by an error | Filled |
-| Paused | The person stopped it, and can let it go on | Beige |
+| Paused | The person stopped it, and can let it go on | A pale fill, with the sign of a pause |
 
-The colour of an outline or of a filled strip says who must act: brown is the person, grey is an agent or something outside, red is an error.
+Each status has a sign and words, and a colour that says who must act. Orange is the person, and nothing else is orange. Red is an error. Everything else has the quiet colours of the page.
+
+On a card the status is the strip along the lower edge, and a line in its colour goes around the whole card. Everywhere else it is a badge with round ends.
 
 A thread ends as **Done**, when its work is out, or as **Dropped**, when the person stopped it for good. The record and the branch of a dropped thread stay, and its card goes back to the backlog. The work can start again from there, with a fresh thread. A thread that waited for the dropped one asks the person whether it goes on without it.
 
 **A silent agent is asked once.** When it does not answer, the thread shows an error and comes to the person.
 
-**No thread stands still unnoticed.** Some stand still and ask nothing, because they wait for an agent or for something outside, or because Loom is starting a fresh agent after a crash. Home and the Inbox name them apart from the questions, and the number does not count them.
+**No thread stands still unnoticed.** Some stand still and ask nothing, because they wait for an agent or for something outside, or because Loom is starting a fresh agent after a crash. On Home they come first under "At work now", and in the Inbox they stand below the others, under a line of their own. The number does not count them.
 
 ### The handoff
 
@@ -149,10 +161,10 @@ A thread asks for three things: an answer, a review, or a merge. All of them sta
 ![What waits for the person in one thread](../mocks/factory-complete/pictures/waits.png)
 
 - **The number is the number of open things.** It falls with each answer that is sent.
-- **The Inbox gathers it from all Projects, and is laid out like an inbox.** The threads stand on the left. A click opens one on the right, with what happened in it and the decisions that it needs. The picture below still shows an earlier form, with everything in one list.
-- **"Waits for you" and the Inbox also work on a phone.** How the two panes look there is open.
-- **A question says what it stops:** the whole thread, a later piece of the work, or nothing yet. This decides whether the thread says "Blocked by you" or "Need you".
-- **Home gathers it for one Project.** What needs the person comes first and stands out. What runs, what changed since the last visit and what comes next stand below it. The mock still gives all four the same weight.
+- **The Inbox gathers it from all Projects.** The threads stand on the left, and the opened one on the right, with what happened in it and the decisions that it needs. One button below the list sends the answers of all threads. Until then an answered thread keeps its status, and says "Answered" beside it.
+- **"Waits for you" and the Inbox also work on a phone.** There the Inbox is the list. A press opens a thread on the whole screen, and an arrow leads back.
+- **A question says what it stops:** the whole thread, a later piece of the work, or nothing yet. This decides whether the thread says "Blocked by you" or "Needs you".
+- **Home gathers it for one Project.** What needs the person comes first, in one large block, and the first thing is open to answer. With nothing to do, the block is one line that says so. Below it stand the cards at work, the cards that come next, and what happened since the last visit.
 - **Nothing goes out without a yes.** The person presses each merge. This is the default, and the person can loosen it. So it is not one of the rules under "Never".
 - **What the agent decided by itself** is one line under the questions. It opens into a list, and the person can still change each entry.
 - **What is done stays in reach.** With nothing left to do, the Inbox looks empty and calm.
@@ -203,6 +215,16 @@ A guided review is a page that an agent builds. It shows what matters most, and 
 ### A quick question
 
 A person can ask about the code without starting work. An agent reads and answers, and it changes nothing. One press makes the answer a thread.
+
+## How it looks
+
+Every product of Loom has the same look. It stands in the [Design System](../design-system/): one style file, the icons and the letters, and a page that shows each part and says what it does, how it behaves and how it looks.
+
+- **There are four themes:** Great grey owl, Tawny owl, Blue-green and Forest. Each has a light and a dark form.
+- **Every product offers all four, and begins with one of its own.** The Software Factory begins with Great grey owl. So the person sees one Loom, and still knows which part of it they are in.
+- **The person picks a theme under "You",** at the lower left, and light, dark or "As the computer". It holds in all their Projects.
+- **On a phone a bar at the lower edge leads to the pages.** Inbox, Home, Board and Timeline are one press away, and the rest stands under "More". Inside a thread or a review the bar makes room for the field where the person writes.
+- **Only what can be pressed looks like a button.** A button has a fill and soft corners. A status outside of a card has round ends, and is only read.
 
 ## Workflows
 
@@ -507,7 +529,7 @@ Still open in this picture: whether a change is a thread of its own, how many ch
 
 ## Open questions
 
-The [research list](../research/topics.md) holds these and more. The rest hangs on the first four.
+The [list of deep dives](../deep-dives.md) holds these and more. The rest hangs on the first four.
 
 - **The store: the artifact system and a journal.** What the artifact system takes on, what holds messages, questions and decisions, and how the two fit together.
 - **The definition of a workflow:** its exact form, the fields of the handoff, and whether a thread also shows the parts of a phase, as a checklist.
@@ -515,8 +537,9 @@ The [research list](../research/topics.md) holds these and more. The rest hangs 
 - **Secrets:** how they are stored, how an agent uses one that it never sees, and in whose name Loom writes on GitHub.
 - **What a fresh agent at every phase costs,** how much it reads when it begins, and whether the handoff carries enough. If it does not, a fresh agent takes over only when it must, and the handoff stays.
 - **A question that is open in two places,** such as the computer and the phone: what the second one shows when the first one has answered.
-- **What a person sets for themselves,** outside the Projects. When a review goes out is the first such setting.
+- **What a person sets for themselves,** outside the Projects. When a review goes out and which theme Loom shows are the first such settings.
 - **How much works on a phone.** The Inbox and "Waits for you" do. Reading a plan there and approving it is not designed.
+- **How well an agent estimates each phase.** The way of a thread needs it, and nobody has tried it. When the estimates are bad, the way shows the phases without minutes.
 - **What the wait costs** when an agent begins its next step only after the last one is saved.
 - **The tests of the Software Factory itself,** with agents that try each part of a screen against its written description.
 - **How the context of a question is made,** and how much of it is enough.

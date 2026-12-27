@@ -352,7 +352,7 @@ So the model can leave the path, as the first ideas ask. It leaves by choosing a
 - Whether the list of moves stops growing. The first test added two moves. The same sort on the threads of another person, or of another kind of work, would tell.
 - Whether a model picks the right move from the record. The sort was made by readers who saw what the agent had written before each message, and the first reader also saw what came after.
 - How a thread waits for something outside itself, such as the release of another thread, and who may end the wait.
-- How leave that a person gives in words is kept: who gave it, for which act, and until when. This belongs to the question of identity, which is in the [research list](topics.md).
+- How leave that a person gives in words is kept: who gave it, for which act, and until when. This belongs to the question of identity, which is in the [list of deep dives](../deep-dives.md#42-identity-who-acts-for-whom-and-with-what-leave).
 - Whether a turn from the record answers as well as a long conversation, and at what cost. A test with model calls: answer the same real messages both ways, and compare.
 - Whether one thread is one run of a workflow of the whole flow with runs inside it, or a set of runs that the thread starts one by one.
 - Whether a change is a child run. This meets the open point of the first ideas, whether a change is a branch.

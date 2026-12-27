@@ -11,9 +11,11 @@ on:
       - "site/**"
       - "diagrams/**"
       - "mocks/**"
+      - "design-system/**"
       - "docs/**"
       - "research/**"
       - "GLOSSARY.md"
+      - "deep-dives.md"
       - ".github/workflows/pages.yml"
   schedule:
     - cron: "17 4 * * *"

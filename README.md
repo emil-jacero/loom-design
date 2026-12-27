@@ -9,16 +9,18 @@ The design of the engine itself stays in [loom-engine](https://github.com/emil-j
 | Folder | What it holds |
 | --- | --- |
 | `docs/` | Design documents, one file for each subject. |
-| `research/` | Research notes: what was found about a subject, and what to find out and try before it is designed. `topics.md` is the running list of subjects to look into. |
+| `research/` | Research notes: what was found about a subject, and what to find out and try before it is designed. |
+| `deep-dives.md` | The one list of every subject that somebody has to look into before it is designed or built. Each has a number. |
 | `diagrams/` | Diagrams. `platform-architecture.html` holds all of them in one page: the overview, and one diagram for each part behind the tabs at the top. A click on a part in the overview opens its diagram. The exported pictures are `platform-architecture.png` and the files in `components/`. |
 | `mocks/` | Mock sites and screens. Each mock has a folder of its own, with an `index.html`. A file `card.json` beside it gives the mock its card on the front page of the site. |
+| `design-system/` | How every product of Loom looks and behaves. `loom.css` holds all of it, `index.html` shows each part live and describes it, and `icons/` and `fonts/` hold the icons and the letters, each with its licence. |
 | `site/` | The front page and the styles of the site, and the script that builds the site. |
 
 The words of the design are defined in [GLOSSARY.md](GLOSSARY.md). The words of the engine stay in the glossary of loom-engine.
 
 ## The site
 
-The design is published at [emil-jacero.github.io/loom-design](https://emil-jacero.github.io/loom-design/). It has a front page and four parts, each with a page of its own: the architecture, the roadmap, the mocks and the documents. Each change on `main` to what the site shows publishes it again. The site is also built once a day, because the roadmap page reads the roadmap of the engine.
+The design is published at [emil-jacero.github.io/loom-design](https://emil-jacero.github.io/loom-design/). It has a front page and five parts, each with a page of its own: the architecture, the roadmap, the mocks, the Design System and the documents. Each change on `main` to what the site shows publishes it again. The site is also built once a day, because the roadmap page reads the roadmap of the engine.
 
 To build the site on your own computer:
 
@@ -34,6 +36,7 @@ The build reads `docs/roadmap.md` of loom-engine. It looks for a clone of loom-e
 
 - **A new document** is a new markdown file in `docs/` or `research/`. It gets its page and its line in the list by itself. A link between two documents is written for the repo, and the build turns it into a link on the site.
 - **A new mock** is a new folder in `mocks/`. It gets its card by itself.
+- **A change of the look** is made in `design-system/loom.css`. A mock is one file that loads nothing, so it holds a copy: `python3 site/design_system.py --copy` writes it. The build stops when a copy differs, or when a text gets too pale to read.
 - **A new diagram tab** needs no change to the site.
 - **The roadmap page** is made from two files. [`docs/roadmap.md`](docs/roadmap.md) here names the stages and the parts of Loom, and says what each stage brings to each part. `docs/roadmap.md` of loom-engine gives each milestone: its `Status:` line and its short form. To close a milestone, change its `Status:` line there. The page follows within a day.
 

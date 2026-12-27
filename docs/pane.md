@@ -100,7 +100,7 @@ The full list is in [what the Integration Platform asks of the engine](engine-ne
 - **Who writes the artifact.** When an agent writes a template through a view tool, does the step write the artifact, or does the platform write it for the step?
 - **Approval of a later revision.** Does every new revision of a template need the approval of a person, or only the first?
 - **Layout and view template.** Is the layout of a view the same thing as the template of a view?
-- **The building blocks.** Which building blocks does the Pane framework have? This is a subject on [the research list](../research/topics.md).
+- **The building blocks.** Which building blocks does the Pane framework have? This is a subject on [the list of deep dives](../deep-dives.md#40-the-pane-framework-and-its-templates).
 - **How an item leaves a panel.** An advisory that the team has dealt with should leave the list. Does a person write a new revision, or does a later run decide?
 - **Order inside one value.** Several advisories have the same severity. A rule needs a second thing to sort by.
 - **Which revision a message points to.** When a message names an artifact, does it point to the revision that was newest at that moment?
