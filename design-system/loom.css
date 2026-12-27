@@ -1,2 +1,175 @@
-/* The Design System of Loom: its colours, sizes, letters and movements, and the look of each part.
-   A page steers it with data-theme and data-mode. Nothing stands here yet. */
+/* loom.css: how every product of Loom looks.
+
+   The page index.html beside this file shows each part, and says what it does, how it behaves and how it looks.
+   Two attributes steer it, on the root of a page or on a part of one:
+
+     data-theme   great-grey-owl (also when it is missing), tawny-owl, blue-green, forest
+     data-mode    light, dark. When it is missing, the computer decides.
+
+   A value with a light and a dark form is written light-dark(<light>, <dark>).
+   site/build.py stops when a text is too pale for its ground, and when a copy of this file differs from it. */
+
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-latin-700-normal.woff2) format("woff2")}
+
+/* ---------- what is the same in every theme ---------- */
+:root{
+  color-scheme:light dark;
+
+  /* Letters: six sizes. */
+  --letters:"IBM Plex Sans",system-ui,sans-serif;
+  --code:ui-monospace,"Noto Sans Mono",SFMono-Regular,Menlo,monospace;
+  --small:12.5px; --second:13.5px; --body:14.5px; --lead:16px; --title:19px; --big:26px;
+
+  /* Corners: --round for what lies on a page, --round-2 for what is pressed or filled in. */
+  --round:16px; --round-2:10px;
+
+  /* Movement. */
+  --press:70ms; --open:200ms; --ease:cubic-bezier(.2,.8,.3,1);
+
+  /* Status. Orange is only for what needs the person, red only for an error. */
+  --you:#f6b638; --you-ink:#2b1c04; --you-line:light-dark(#bd7c08,#c98f2a); --you-edge:light-dark(#bd7c08,#f6b638); --you-text:light-dark(#7a4e00,#f7c45e);
+  --error:light-dark(#ab2a22,#e5887b); --error-ink:light-dark(#fff,#2a0f0a);
+
+  /* Types of work. */
+  --bug:light-dark(#e4e2f1,#38365a); --bug-ink:light-dark(#4d4590,#c9c5f0);
+  --feature:light-dark(#dfe9df,#2b4a3a); --feature-ink:light-dark(#2f5b45,#b0d6bd);
+  --docs:light-dark(#dcebef,#234552); --docs-ink:light-dark(#1d5a6d,#a9d5e3);
+  --debt:light-dark(#eeddc8,#523a22); --debt-ink:light-dark(#7a4e24,#ecc99c);
+
+  --shade:light-dark(#1c1b1917,#0000004d);
+}
+[data-mode=light]{color-scheme:light}
+[data-mode=dark]{color-scheme:dark}
+
+/* ---------- the themes ---------- */
+/* Great grey owl */
+:root,[data-theme=great-grey-owl]{
+  --ground:light-dark(#fbf5ec,#151922); --side:light-dark(#27344a,#0f131b); --list:light-dark(#f3eadd,#1a1f2a); --surface:light-dark(#fffdf9,#212836); --cards:light-dark(#f2e7d9,#2b3445); --strip:light-dark(#f6eee3,#202633); --ink:light-dark(#1d2430,#f3eadd); --ink-2:light-dark(#4a4440,#d3c8ba); --muted:light-dark(#6b5d52,#a99f94); --line:light-dark(#e2d5c3,#3a4355); --hair:light-dark(#ede3d5,#2d3545);
+  --act:light-dark(#38517c,#a9bfe0); --act-ink:light-dark(#fff,#17202e); --act-tint:light-dark(#e6ecf6,#28334a); --act-text:light-dark(#2d4470,#bccfeb);
+  --quiet:light-dark(#ecdfcd,#39445a); --quiet-ink:light-dark(#5a4434,#c9c5bf); --quiet-line:light-dark(#867a70,#918a83); --quiet-tint:light-dark(#f3eade,#30394c); --error-tint:light-dark(#f6e6e1,#37333e);
+  --nav:light-dark(#b5c3d8,#a3a9b4); --nav-on:light-dark(#fff,#f3eadd); --nav-ground:light-dark(#3d4e6b,#28303d); --nav-line:light-dark(transparent,#3a4355); --side-line:light-dark(#27344a,#2a3140); --logo:light-dark(#fbf5ec,#ece8e2); --logo-ink:light-dark(#27344a,#14171d); --count:light-dark(#fbf5ec,#ece8e2); --count-ink:light-dark(#27344a,#14171d);
+}
+/* Tawny owl */
+[data-theme=tawny-owl]{
+  --ground:light-dark(#faf4eb,#1a130e); --side:light-dark(#40291b,#130d09); --list:light-dark(#f3e8d9,#201811); --surface:light-dark(#fffdf9,#2a2018); --cards:light-dark(#f2e7d7,#382b21); --strip:light-dark(#f6eee1,#281e17); --ink:light-dark(#2a1c13,#f5eadc); --ink-2:light-dark(#523d2f,#dac9b6); --muted:light-dark(#705a4a,#b3a18f); --line:light-dark(#e3d3be,#4c3b2e); --hair:light-dark(#eee2d1,#3a2d23);
+  --act:light-dark(#8a4a24,#e8cdb2); --act-ink:light-dark(#fff,#2a1a0f); --act-tint:light-dark(#f8e8d8,#41301f); --act-text:light-dark(#743b1a,#edcfb0);
+  --quiet:light-dark(#eddfcb,#4a392c); --quiet-ink:light-dark(#523d2f,#dac9b6); --quiet-line:light-dark(#8a776a,#9a8a7a); --quiet-tint:light-dark(#f4eadc,#3e3024); --error-tint:light-dark(#f6e6e1,#3f2b23);
+  --nav:light-dark(#d8c0aa,#b8a797); --nav-on:light-dark(#fff,#f5eadc); --nav-ground:light-dark(#613f2a,#35271d); --nav-line:light-dark(transparent,#4c3b2e); --side-line:light-dark(#40291b,#3a2c21); --logo:light-dark(#faf4eb,#f5eadc); --logo-ink:light-dark(#40291b,#1a130e); --count:light-dark(#faf4eb,#f5eadc); --count-ink:light-dark(#40291b,#1a130e);
+}
+/* Blue-green */
+[data-theme=blue-green]{
+  --ground:light-dark(#f1f5f4,#0f1918); --side:light-dark(#0d3a3a,#091211); --list:light-dark(#e3ecea,#13201f); --surface:light-dark(#fff,#1a2a29); --cards:light-dark(#e0e9e7,#233633); --strip:light-dark(#e9efee,#192725); --ink:light-dark(#132424,#e6f1ef); --ink-2:light-dark(#2f4545,#c0d3d0); --muted:light-dark(#546a69,#95aca9); --line:light-dark(#c3d4d0,#304947); --hair:light-dark(#cddbd8,#243836);
+  --act:light-dark(#0f6e6e,#83d0c7); --act-ink:light-dark(#fff,#06201e); --act-tint:light-dark(#ddefed,#1c403d); --act-text:light-dark(#0b5757,#a0e0d8);
+  --quiet:light-dark(#d5e2df,#2f4744); --quiet-ink:light-dark(#2f4545,#c8dad7); --quiet-line:light-dark(#738584,#7f9592); --quiet-tint:light-dark(#e5edeb,#273c3a); --error-tint:light-dark(#f6e8e7,#303432);
+  --nav:light-dark(#a9c9c5,#9db4b1); --nav-on:light-dark(#fff,#e6f1ef); --nav-ground:light-dark(#1a5352,#1e3331); --nav-line:light-dark(transparent,#304947); --side-line:light-dark(#0d3a3a,#223634); --logo:light-dark(#f1f5f4,#e6f1ef); --logo-ink:light-dark(#0d3a3a,#0f1918); --count:light-dark(#f1f5f4,#e6f1ef); --count-ink:light-dark(#0d3a3a,#0f1918);
+}
+/* Forest */
+[data-theme=forest]{
+  --ground:light-dark(#f4eee3,#16120e); --side:light-dark(#f8f3e9,#1b1611); --list:light-dark(#faf6ee,#1b1611); --surface:light-dark(#fffcf5,#221c16); --cards:light-dark(#efe8dc,#312820); --strip:light-dark(#f2ebe0,#231d17); --ink:light-dark(#2a231b,#f0e7d9); --ink-2:light-dark(#51463a,#cfc1ad); --muted:light-dark(#6f6355,#a89a87); --line:light-dark(#ddd0bc,#4a3d30); --hair:light-dark(#e9dfce,#332a21);
+  --act:light-dark(#7b4b6d,#cf9cc2); --act-ink:light-dark(#fff,#271b24); --act-tint:light-dark(#f2e7ee,#33232f); --act-text:light-dark(#6a3d5d,#dcb3d1);
+  --quiet:light-dark(#ece5d8,#41362b); --quiet-ink:light-dark(#51463a,#cfc1ad); --quiet-line:light-dark(#897f72,#908373); --quiet-tint:light-dark(#f3eee3,#352c23); --error-tint:light-dark(#f6e5de,#372821);
+  --nav:light-dark(#6f6355,#a89a87); --nav-on:light-dark(#2a231b,#f0e7d9); --nav-ground:light-dark(#fffcf5,#2a231b); --nav-line:light-dark(#ddd0bc,#4a3d30); --side-line:light-dark(#ddd0bc,#4a3d30); --logo:light-dark(#7b4b6d,#cf9cc2); --logo-ink:light-dark(#fff,#271b24); --count:light-dark(#2a231b,#f0e7d9); --count-ink:light-dark(#f4eee3,#16120e);
+}
+
+/* ---------- the page ---------- */
+*{box-sizing:border-box}
+html,body{margin:0}
+body,[data-theme],[data-mode]{color:var(--ink)}
+body{background:var(--ground);font:400 var(--body)/21px var(--letters);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{list-style:none;padding:0}
+b,strong{font-weight:600}
+svg{display:block;flex:none}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{appearance:none;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+button:disabled{cursor:default}
+code,pre{font-family:var(--code)}
+time{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+
+/* ---------- button ---------- */
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:var(--round-2);font-size:var(--body);line-height:20px;font-weight:600;white-space:nowrap;cursor:pointer;transition:transform .16s var(--ease)}
+/* The fill fades only under the pointer, so that a change of the theme shows everywhere at once. */
+.button:hover{transition:transform .16s var(--ease),background .12s}
+.button.strong{background:var(--act);color:var(--act-ink)}
+.button.clear{background:var(--act-tint);color:var(--act-text)}
+.button.quiet{background:var(--quiet-tint);color:var(--ink-2)}
+.button.stop{background:var(--error-tint);color:var(--error)}
+.button.stop.strong{background:var(--error);color:var(--error-ink)}
+.button.only{width:36px;padding:0}
+.button.strong:hover{background:color-mix(in srgb,var(--act) 86%,var(--ink))}
+.button.clear:hover{background:color-mix(in srgb,var(--act-tint) 86%,var(--act))}
+.button.quiet:hover{background:var(--quiet)}
+.button.stop:hover{background:color-mix(in srgb,var(--error) 18%,var(--surface))}
+.button.stop.strong:hover{background:color-mix(in srgb,var(--error) 86%,var(--ink))}
+.button:active,.button.press{transform:scale(.96);transition-duration:var(--press)}
+/* One of several that is picked: a strong frame, no fill. */
+.button[aria-checked=true]{background:none;color:var(--act-text);box-shadow:inset 0 0 0 2px var(--act)}
+.button:disabled{background:none;color:var(--muted);font-weight:500;outline:1px dashed color-mix(in srgb,var(--muted) 55%,var(--surface));outline-offset:-1px;transform:none;cursor:default}
+
+/* A press inside a text. */
+.link{color:var(--act-text);font-weight:500;cursor:pointer}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- card ---------- */
+/* Cards always lie on a field. */
+.cards{display:grid;gap:10px;align-content:start;padding:10px;border-radius:20px;background:var(--cards)}
+.cards>header{display:flex;align-items:center;gap:8px;height:28px;padding:0 8px;font-weight:600}
+.cards>header span{color:var(--muted);font-weight:400}
+
+.card{--outline:transparent;position:relative;display:flex;flex-direction:column;gap:8px;width:100%;min-width:0;padding:14px;overflow:hidden;border-radius:var(--round);background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;transition:transform .16s var(--ease),box-shadow .16s;-webkit-tap-highlight-color:transparent}
+.card::after{content:"";position:absolute;inset:0;border:1.5px solid var(--outline);border-radius:inherit;pointer-events:none}
+.card h3{font-size:var(--body);line-height:20px;font-weight:600}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px var(--shade)}
+.card[aria-expanded=true]{transform:none;box-shadow:0 0 0 2px var(--act)}
+.card:active,.card.press{transform:scale(.98);transition-duration:var(--press)}
+.card.drag{opacity:.45}
+
+/* The first line of a card and of an opened one: the type of the work, where it comes from, the time that is left. */
+.about{display:flex;align-items:center;gap:8px;min-width:0;font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowrap}
+.about b{color:var(--ink-2)}
+.about .left{margin-left:auto}
+
+/* Words that somebody gave to an item. */
+.tags{font-size:var(--small);line-height:18px;color:var(--muted)}
+.tag:not(:last-child)::after{content:", "}
+
+/* Cuts a text that is too long for its line. */
+.cut{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- type ---------- */
+.type{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--quiet);color:var(--quiet-ink)}
+.type[data-type=bug]{background:var(--bug);color:var(--bug-ink)}
+.type[data-type=feature]{background:var(--feature);color:var(--feature-ink)}
+.type[data-type=docs]{background:var(--docs);color:var(--docs-ink)}
+.type[data-type=debt]{background:var(--debt);color:var(--debt-ink)}
+
+/* ---------- status ---------- */
+/* A badge: round ends, and only to read. A strong fill: the work stands still. No fill: it goes on, and waits for something. Pale: nothing is needed. */
+.status{display:inline-flex;align-items:center;gap:6px;max-width:100%;height:26px;padding:0 12px 0 8px;border:1.5px solid transparent;border-radius:13px;background:var(--quiet);color:var(--quiet-ink);font-size:var(--small);line-height:16px;font-weight:600;white-space:nowrap}
+.status .phase{font-weight:500}
+.status[data-level=need]{background:none;color:var(--muted);border-color:color-mix(in srgb,var(--muted) 45%,var(--surface))}
+.status[data-level=need][data-by=you]{color:var(--you-text);border-color:var(--you-line)}
+.status[data-level=blocked]{background:var(--muted);color:var(--surface)}
+.status[data-level=blocked][data-by=you]{background:var(--you);color:var(--you-ink)}
+.status[data-level=blocked][data-by=error]{background:var(--error);color:var(--error-ink)}
+
+/* In a card it is a strip along the lower edge. One outline in its colour goes around the whole card. A card without a status has none. */
+.card>.status{display:flex;flex:none;gap:7px;max-width:none;height:auto;min-height:36px;margin:auto -14px -14px;padding:9px 14px;border:0;border-top:1.5px solid var(--outline);border-radius:0}
+/* On a narrow card it takes a second line. Its words are never cut. */
+.card>.status .cut{white-space:normal}
+.card:has(>.status)>:nth-last-child(2){margin-bottom:6px}
+.card>.status[data-level=need]{background:var(--strip)}
+.card:has(>.status){--outline:var(--quiet-line)}
+.card:has(>.status[data-level=need][data-by=you]){--outline:var(--you-line)}
+.card:has(>.status[data-level=blocked][data-by=you]){--outline:var(--you-edge)}
+.card:has(>.status[data-level=blocked][data-by=error]){--outline:var(--error)}
+
+@media (prefers-reduced-motion:reduce){
+  *,::before,::after{transition:none!important;animation:none!important}
+  .card:hover,.card:active,.card.press,.button:active,.button.press{transform:none}
+}

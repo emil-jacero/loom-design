@@ -11,6 +11,7 @@ on:
       - "site/**"
       - "diagrams/**"
       - "mocks/**"
+      - "design-system/**"
       - "docs/**"
       - "research/**"
       - "GLOSSARY.md"

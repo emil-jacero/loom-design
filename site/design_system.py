@@ -1,8 +1,155 @@
 #!/usr/bin/env python3
-"""Keeps the Design System and the mock that wears it together.
+"""Checks the Design System, and keeps its copies the same as the original.
 
-    python3 site/design_system.py          compares the copy in the mock and checks the contrasts
-    python3 site/design_system.py --copy   writes the copy into the mock
+    python3 site/design_system.py           says what is wrong, and ends with 1 when something is
+    python3 site/design_system.py --copy    writes the styles and the icons into the mock
 
-It does neither yet.
+design-system/loom.css holds every colour, letter, corner and movement of Loom. A mock is one file that
+opens without a server, so it holds a copy, with the typeface inside. The copy stands between
+"/* loom.css: begin" and "/* loom.css: end */". The icons that the mock draws stand between
+"/* icons: begin" and "/* icons: end */", one line for each: its name, and the shapes of design-system/icons/<name>.svg.
+To use one more icon, write a line with its name and '' there, and run --copy.
+
+site/build.py does the same check first, so the site is never built from a copy that differs.
 """
+import base64, pathlib, re, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+HOME = ROOT / 'design-system'
+# Where the copies stand. The page of the Design System reads loom.css itself, and holds only the icons that it shows.
+COPIES = {'mocks/factory-complete/index.html': ('loom.css', 'icons'), 'design-system/index.html': ('icons',)}
+MARKS = {'loom.css': ('/* loom.css: begin', '/* loom.css: end */'), 'icons': ('/* icons: begin', '/* icons: end */')}
+
+# A text, and the grounds that it stands on. Each pair needs 4.5 to 1, in every theme, light and dark.
+READ = {
+    'ink': 'ground surface list cards strip', 'ink-2': 'ground surface list cards strip quiet-tint', 'muted': 'ground surface list cards strip',
+    'act-text': 'ground surface list cards act-tint', 'act-ink': 'act', 'quiet-ink': 'quiet',
+    'you-text': 'ground surface list cards strip', 'you-ink': 'you', 'error': 'ground surface list cards strip error-tint', 'error-ink': 'error',
+    'surface': 'muted', 'nav': 'side', 'nav-on': 'side nav-ground', 'logo-ink': 'logo', 'count-ink': 'count',
+    'bug-ink': 'bug', 'feature-ink': 'feature', 'docs-ink': 'docs', 'debt-ink': 'debt',
+}
+# An outline, or the fill of something to press, and what it lies on. Each pair needs 2.5 to 1.
+SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards', 'error': 'cards', 'act': 'ground surface list cards'}
+
+
+def forms(css):
+    """The value of every name, for each theme in light and in dark: {(theme, mode): {name: '#rrggbb'}}."""
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    every, themes = {}, {}
+    for chosen, body in re.findall(r'([^{}]+)\{([^{}]*)\}', css):
+        values = dict(re.findall(r'--([\w-]+):\s*([^;]+)', body))
+        name = re.search(r'\[data-theme=([\w-]+)\]', chosen)
+        if name:
+            themes.setdefault(name[1], {}).update(values)
+        elif chosen.strip() == ':root':
+            every.update(values)
+    out = {}
+    for theme, own in themes.items():
+        for i, mode in enumerate(('light', 'dark')):
+            out[theme, mode] = {}
+            for name, value in {**every, **own}.items():
+                two = re.fullmatch(r'light-dark\(\s*(#\w+)\s*,\s*(#\w+)\s*\)', value.strip())
+                value = two[i + 1] if two else value.strip()
+                if re.fullmatch(r'#\w{3}|#\w{6}', value):
+                    out[theme, mode][name] = value if len(value) == 7 else '#' + ''.join(c * 2 for c in value[1:])
+    return out
+
+
+def contrast(a, b):
+    def light(colour):
+        parts = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in parts]
+        return .2126 * r + .7152 * g + .0722 * b
+    high, low = sorted((light(a), light(b)), reverse=True)
+    return (high + .05) / (low + .05)
+
+
+def pale(css):
+    """A line for each pair that is too close."""
+    out = []
+    for (theme, mode), value in forms(css).items():
+        for pairs, needs, what in ((READ, 4.5, 'is too pale on'), (SEE, 2.5, 'is hard to see on')):
+            for name, grounds in pairs.items():
+                for ground in grounds.split():
+                    if name not in value or ground not in value:
+                        out.append('loom.css: --%s or --%s has no colour in %s, %s' % (name, ground, theme, mode))
+                    elif contrast(value[name], value[ground]) < needs:
+                        out.append('loom.css: --%s %s %s --%s %s in %s, %s: %.2f to 1, and it needs %s'
+                                   % (name, value[name], what, ground, value[ground], theme, mode, contrast(value[name], value[ground]), needs))
+    return out
+
+
+def alone(css):
+    """The styles with the typeface inside, so that they need no other file."""
+    def inside(found):
+        return 'url(data:font/woff2;base64,%s)' % base64.b64encode((HOME / found[1]).read_bytes()).decode()
+    return re.sub(r'url\((fonts/[\w.-]+)\)', inside, css)
+
+
+def shapes(name):
+    """What stands inside the <svg> of an icon, in one line."""
+    file = HOME / 'icons' / (name + '.svg')
+    if not file.exists():
+        return None
+    inner = re.search(r'<svg[^>]*>(.*)</svg>', file.read_text(), re.S)[1]
+    return re.sub(r'\s*/>', '/>', re.sub(r'>\s+<', '><', inner.strip()))
+
+
+def part(text, which, where):
+    """Where the copy of the styles or of the icons begins and ends in a file."""
+    start, end = MARKS[which]
+    i, j = text.find(start), text.find(end)
+    if i < 0 or j < i:
+        return None
+    return text.index('*/', i) + 2, j
+
+
+def copies(write=False):
+    """A line for each copy that differs. With write, the copies are made new instead."""
+    out, css = [], alone((HOME / 'loom.css').read_text())
+    for where, holds in COPIES.items():
+        file = ROOT / where
+        text = old = file.read_text()
+        for which in holds:
+            at = part(text, which, where)
+            if not at:
+                out.append('%s: the marks of the copy of %s are missing' % (where, which))
+                continue
+            now = text[at[0]:at[1]]
+            if which == 'loom.css':
+                then = '\n' + css
+                if now != then and not write:
+                    a, b = now.split('\n'), then.split('\n')
+                    n = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+                    line = text[:at[0]].count('\n') + n + 1
+                    out.append('%s, line %d: the copy of loom.css differs from design-system/loom.css, line %d. Change loom.css, and run python3 site/design_system.py --copy' % (where, line, n))
+            else:
+                then = '\n'
+                for name, has in re.findall(r"^\s*'?([\w-]+)'?:'(.*)',?$", now, re.M):
+                    shape = shapes(name)
+                    if shape is None:
+                        out.append('%s: there is no design-system/icons/%s.svg' % (where, name))
+                    elif shape != has and not write:
+                        out.append('%s: the icon %s differs from design-system/icons/%s.svg. Run python3 site/design_system.py --copy' % (where, name, name))
+                    then += "  '%s':'%s',\n" % (name, has if shape is None else shape)
+            if write:
+                text = text[:at[0]] + then + text[at[1]:]
+        if write and text != old:
+            file.write_text(text)
+    return out
+
+
+def wrong():
+    """Everything that is wrong with the Design System and its copies, a line each."""
+    return pale((HOME / 'loom.css').read_text()) + copies()
+
+
+if __name__ == '__main__':
+    if sys.argv[1:] == ['--copy']:
+        copies(write=True)
+    elif sys.argv[1:]:
+        sys.exit(__doc__)
+    lines = wrong()
+    if lines:
+        sys.exit('\n'.join(lines))
+    print('The Design System holds: every text can be read, and every copy is the same.')

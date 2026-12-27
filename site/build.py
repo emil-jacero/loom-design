@@ -14,12 +14,18 @@ What the site holds, and where each page comes from:
 - documents/: one page for each markdown file in docs/ and research/, and one for GLOSSARY.md,
   made from the markdown. A link between two documents leads to the page on the site.
 
+Before anything is written, site/design_system.py checks the Design System: that every text in it can be
+read, and that the copies in the mocks are the same. When something is wrong, the build stops, and the site
+keeps its last version.
+
 Every page has the same header. The styles and the colours of the diagram page are taken out of
 that page into diagram.css, so the whole site keeps one look.
 """
 import html, json, os, pathlib, posixpath, re, shutil, sys
 
 import markdown
+
+import design_system
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
@@ -554,6 +560,9 @@ def build_roadmap(out, documents):
 
 
 def build(out):
+    wrong = design_system.wrong()
+    if wrong:
+        stop('the Design System does not hold\n' + '\n'.join(wrong))
     d = DIAGRAM.read_text()
     parts = diagram_parts(d)
     if out.exists():

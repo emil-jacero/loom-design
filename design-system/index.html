@@ -5,8 +5,156 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Design System of Loom</title>
 <link rel="stylesheet" href="loom.css">
+<style>
+/* This page only places things. How they look stands in loom.css. */
+.page{max-width:1120px;margin:0 auto;padding:40px 24px 96px;display:grid;gap:56px}
+.page>header{display:grid;gap:12px}.page>header p{max-width:680px;font-size:var(--lead);line-height:25px;color:var(--ink-2)}
+h1{font-size:var(--big);line-height:34px;font-weight:700;letter-spacing:-.01em}
+.pickers{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:8px}.pickers div{display:flex;flex-wrap:wrap;gap:4px}
+.part{display:grid;gap:16px;scroll-margin-top:24px}.part>h2{font-size:var(--title);line-height:26px;font-weight:700}
+.shown{display:grid;gap:20px;padding:24px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.shown h3.of{font-size:var(--second);line-height:20px;font-weight:600;color:var(--muted)}.shown>div{display:grid;gap:10px;min-width:0}
+.row,.shown>.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.says{color:var(--muted);font-size:var(--second);line-height:20px}
+.ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}.ranks>div{display:grid;gap:10px;justify-items:start;align-content:start}
+.cards.wide{grid-template-columns:repeat(auto-fill,minmax(224px,1fr))}
+.texts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.texts h3{font-size:var(--second);line-height:20px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.texts ul{display:grid;gap:8px}.texts li{line-height:21px}
+.how{padding:14px 16px;border-radius:var(--round-2);background:var(--list);color:var(--ink-2);font-size:var(--small);line-height:20px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+@media (max-width:820px){.texts{grid-template-columns:minmax(0,1fr);gap:20px}.page{padding:24px 16px 64px;gap:44px}.shown{padding:16px}}
+</style>
 </head>
 <body>
-<h1>The Design System of Loom</h1>
+<main class="page">
+<header>
+  <h1>The Design System of Loom</h1>
+  <p>How every product of Loom looks and behaves. The file <code>loom.css</code> beside this page holds all of it, and a page of Loom uses it as it is. Each part below has a live example, and three texts: what it does, how it behaves, and how it looks.</p>
+  <div class="pickers"><div role="radiogroup" aria-label="Theme" id="themes"></div><div role="radiogroup" aria-label="Light or dark" id="modes"></div></div>
+</header>
+
+<section class="part" data-ui="part" data-id="button" id="button">
+  <h2>Button</h2>
+  <div class="shown" data-ui="part-example">
+    <div class="ranks">
+      <div><button class="button strong"><i data-icon="send-horizontal"></i>Send 2 answers</button><p class="says"><b>Strong.</b> It sends, starts or approves. Once in each place.</p></div>
+      <div><button class="button clear"><i data-icon="message-square-reply"></i>Answer</button><p class="says"><b>Clear.</b> It leads to the next act, such as Answer, Review and Merge.</p></div>
+      <div><button class="button quiet"><i data-icon="pause"></i>Pause</button><p class="says"><b>Quiet.</b> All the rest, such as Pause and Cancel.</p></div>
+      <div><button class="button stop"><i data-icon="circle-slash"></i>Drop</button><p class="says"><b>Stop.</b> It stops work. The last press before something ends for good is filled.</p></div>
+    </div>
+    <div><h3 class="of">One that is not possible yet, one with only an icon, the last press before the end, and a press inside a text</h3>
+      <div class="row"><button class="button strong" disabled><i data-icon="send-horizontal"></i>Send answers</button><button class="button quiet only" aria-label="More"><i data-icon="ellipsis"></i></button><button class="button stop strong"><i data-icon="circle-slash"></i>Stop it for good</button><button class="link">Show where it came up</button></div></div>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It does something at once: it sends, starts, opens or stops.</li><li>Its words say what happens, and begin with a verb.</li><li>Only something that can be pressed looks like this.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>Under the pointer its fill gets a little stronger.</li><li>While it is pressed it shrinks to 96 %, in 70 ms. With "less movement" on the computer it stays as it is.</li><li>The keyboard reaches it with Tab, and Enter or Space press it. A line around it then says where the keyboard is.</li><li>While it is not possible yet, it has a dashed line and no fill, and does nothing.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It has soft corners of 10 px, a fill and no frame, and is 36 px high.</li><li>An icon of 18 px stands before the words. A button that comes back on several screens has the same icon everywhere.</li><li>There is one strong button in each place, and never two beside each other.</li></ul></div>
+  </div>
+  <pre class="how">&lt;button class="button strong"&gt;(icon) Send 2 answers&lt;/button&gt;   strong, clear, quiet, stop, or stop strong. With only an icon: add "only" and an aria-label.</pre>
+</section>
+
+<section class="part" data-ui="part" data-id="card" id="card">
+  <h2>Card</h2>
+  <div class="shown" data-ui="part-example">
+    <div class="cards wide" id="some-cards"></div>
+    <p class="says">Press a card, or go there with Tab and press Enter. A second press closes it.</p>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It stands for one item of work: a bug, a feature, a document or a debt.</li><li>It is one button as a whole, and opens the details of the item at the right.</li><li>It is the same card on every screen.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>Under the pointer it lifts by 2 px and gets a soft shadow.</li><li>While it is pressed it gives way to 98 %, in 70 ms. A press with Enter or Space shows the same.</li><li>While its details are open, a strong line stands around it. A second press or Escape closes them.</li><li>With "less movement" on the computer, only that line shows.</li><li>Where cards can be moved, it can still be dragged.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It has round corners of 16 px, and always lies on a field.</li><li>From the top: the type and where the item comes from, the title, the priority and the version as plain words, the status.</li><li>The status is a strip along the lower edge. One thin line in its colour goes around the whole card and parts the strip from the rest. The corners are round outside and straight inside.</li><li>A card without a status has no line.</li><li>Nothing in a card looks like a button.</li></ul></div>
+  </div>
+  <pre class="how">&lt;div class="cards"&gt;
+  &lt;div class="card" role="button" tabindex="0" aria-expanded="false"&gt;
+    &lt;span class="about"&gt;&lt;span class="type" data-type="bug"&gt;(icon)&lt;/span&gt;&lt;span class="cut"&gt;&lt;b&gt;Bug&lt;/b&gt; web #42&lt;/span&gt;&lt;/span&gt;
+    &lt;h3&gt;Two tenants can book the same hour&lt;/h3&gt;
+    &lt;span class="tags"&gt;&lt;span class="tag"&gt;High&lt;/span&gt;&lt;span class="tag"&gt;v1.1&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="status" data-level="blocked" data-by="you"&gt;(icon)&lt;span class="phase"&gt;Fix&lt;/span&gt;&lt;span class="cut"&gt;Blocked by you&lt;/span&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+</section>
+
+<section class="part" data-ui="part" data-id="status" id="status">
+  <h2>Status</h2>
+  <div class="shown" data-ui="part-example">
+    <div><h3 class="of">It stands still</h3><div class="row" data-badges="blocked"></div></div>
+    <div><h3 class="of">It goes on, and waits for something</h3><div class="row" data-badges="need"></div></div>
+    <div><h3 class="of">Nothing is needed</h3><div class="row" data-badges="rest"></div></div>
+    <div><h3 class="of">The same, on cards</h3><div class="cards wide" id="all-cards"></div></div>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It says in which phase a thread is, whether it goes on, and who or what it waits for.</li><li>It is only read. Nothing happens when it is pressed by itself.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>On a card it is the strip along the lower edge. Everywhere else it is a badge.</li><li>It says the same words with the same icon in both forms, and in every theme it has the same colours.</li><li>It changes only when the thread does. An answer that is picked and not sent yet does not change it.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>The badge has round ends, and is 26 px high.</li><li>A strong fill means that the work stands still. An outline without a fill means that it goes on, and needs something. A pale fill means that nothing is needed.</li><li>Orange is only for what needs the person. Red is only for an error.</li><li>An icon and words always say what the colour says.</li></ul></div>
+  </div>
+  <pre class="how">&lt;span class="status" data-level="need" data-by="you"&gt;(icon)&lt;span class="phase"&gt;Build&lt;/span&gt;&lt;span class="cut"&gt;Need you&lt;/span&gt;&lt;/span&gt;
+data-level: working, need, blocked, paused, done, dropped. data-by, with need and blocked: you, agent, outside, and error with blocked.</pre>
+</section>
+
+<section class="part" data-ui="part" data-id="type" id="type">
+  <h2>Type</h2>
+  <div class="shown" data-ui="part-example"><div class="row" id="types" style="gap:32px"></div></div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It says what kind of work an item is: a bug, a feature, a document or a debt.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It stands first on a card and in a row of a table, and its word stands beside it where there is room.</li><li>It cannot be pressed.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It is a square of 28 px with corners of 8 px, in a soft colour with an icon in the strong form of the same colour.</li><li>It is always softer than a status, because what needs the person must win.</li><li>Its colour is the same in every theme.</li></ul></div>
+  </div>
+  <pre class="how">&lt;span class="type" data-type="bug"&gt;(icon)&lt;/span&gt;   bug, feature, docs, debt</pre>
+</section>
+</main>
+<script>
+'use strict';
+const ICON = {
+/* icons: begin. Copies of icons/. python3 site/design_system.py --copy writes them. */
+  'bug':'<path d="M12 20v-9"/><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"/><path d="M14.12 3.88 16 2"/><path d="M21 21a4 4 0 0 0-3.81-4"/><path d="M21 5a4 4 0 0 1-3.55 3.97"/><path d="M22 13h-4"/><path d="M3 21a4 4 0 0 1 3.81-4"/><path d="M3 5a4 4 0 0 0 3.55 3.97"/><path d="M6 13H2"/><path d="m8 2 1.88 1.88"/><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"/>',
+  'cable':'<path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z"/><path d="M17 21v-2"/><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10"/><path d="M21 21v-2"/><path d="M3 5V3"/><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z"/><path d="M7 5V3"/>',
+  'check':'<path d="M20 6 9 17l-5-5"/>',
+  'circle-pause':'<circle cx="12" cy="12" r="10"/><line x1="10" x2="10" y1="15" y2="9"/><line x1="14" x2="14" y1="15" y2="9"/>',
+  'circle-slash':'<circle cx="12" cy="12" r="10"/><line x1="9" x2="15" y1="15" y2="9"/>',
+  'ellipsis':'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+  'file-text':'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  'git-merge':'<circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/>',
+  'hand':'<path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+  'hourglass':'<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>',
+  'loader':'<path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/>',
+  'message-circle-question':'<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/>',
+  'message-square-reply':'<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.7.7 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M16 14v-1a2 2 0 0 0-2-2H8"/><path d="m11 8-3 3 3 3"/>',
+  'pause':'<rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>',
+  'puzzle':'<path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/>',
+  'send-horizontal':'<path d="M22 12H6"/><path d="M3.1 5.43a1 1 0 0 1 1.28-1.35l17 7a1 1 0 0 1 0 1.84l-17 7a1 1 0 0 1-1.28-1.35l2.5-5.28a3 3 0 0 0 0-2.58z"/>',
+  'triangle-alert':'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  'wrench':'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/>',
+/* icons: end */
+};
+const ic = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+const $ = s => document.querySelector(s), all = s => document.querySelectorAll(s);
+const TYPES = { bug: ['Bug', 'bug'], feature: ['Feature', 'puzzle'], docs: ['Docs', 'file-text'], debt: ['Debt', 'wrench'] };
+const STATUS = [['blocked', 'you', 'hand', 'Fix', 'Blocked by you'], ['blocked', 'error', 'triangle-alert', 'Build', 'Blocked by an error'], ['blocked', 'agent', 'hourglass', 'Build', 'Blocked by an agent'], ['blocked', 'outside', 'cable', 'Ship', 'Blocked from outside'],
+  ['need', 'you', 'message-circle-question', 'Build', 'Need you'], ['need', 'agent', 'hourglass', 'Idea', 'Need an agent'], ['need', 'outside', 'cable', 'Verify', 'Need something outside'],
+  ['working', '', 'loader', 'Build', 'Working'], ['paused', '', 'circle-pause', 'Build', 'Paused'], ['done', '', 'git-merge', 'Ship', 'Merged'], ['dropped', '', 'circle-slash', 'Idea', 'Dropped']];
+const type = t => `<span class="type" data-type="${t}">${ic(TYPES[t][1])}</span>`;
+const status = ([level, by, icon, phase, text]) => `<span class="status" data-level="${level}"${by ? ` data-by="${by}"` : ''}>${ic(icon, 16)}<span class="phase">${phase}</span><span class="cut">${text}</span></span>`;
+const card = (t, from, title, tags, s) => `<div class="card" role="button" tabindex="0" aria-expanded="false"><span class="about">${type(t)}<span class="cut"><b>${TYPES[t][0]}</b>&ensp;${from}</span></span><h3>${title}</h3>${tags.length ? `<span class="tags">${tags.map(x => `<span class="tag">${x}</span>`).join('')}</span>` : ''}${s ? status(s) : ''}</div>`;
+
+$('#some-cards').innerHTML = card('bug', 'web #42', 'Two tenants can book the same hour', ['High', 'v1.1'], STATUS[0]) + card('feature', 'web #47', 'Swap a booking with a neighbour', ['High', 'v1.1'], STATUS[4]) + card('docs', 'docs #6', 'A page for new tenants', ['Low'], STATUS[7]) + card('debt', 'web #60', 'The calendar is written twice', ['Low'], null);
+const W = [['bug', 'web #42', 'Two tenants can book the same hour'], ['feature', 'api #19', 'Send a reminder one hour before'], ['feature', 'shop #21', 'Show when a bike is ready'], ['docs', 'docs #4', 'Say how a booking is cancelled'], ['feature', 'web #47', 'Swap a booking with a neighbour'], ['feature', 'web #53', 'Undo a swap'], ['bug', 'api #31', 'A reminder comes twice'], ['feature', 'api #22', 'Print a label for each door'], ['debt', 'web #60', 'The calendar is written twice'], ['bug', 'web #39', 'The calendar begins on Sunday'], ['feature', 'web #58', 'Book the drying room too']];
+$('#all-cards').innerHTML = STATUS.map((s, n) => card(...W[n], [], s)).join('');
+for (const e of all('[data-badges]')) e.innerHTML = STATUS.filter(s => e.dataset.badges === 'rest' ? !s[1] : s[0] === e.dataset.badges).map(status).join('');
+$('#types').innerHTML = Object.keys(TYPES).map(t => `<span class="about">${type(t)}<b>${TYPES[t][0]}</b></span>`).join('');
+for (const e of all('[data-icon]')) e.outerHTML = ic(e.dataset.icon);
+
+/* The pickers. */
+const root = document.documentElement;
+const pick = (at, name, set, L, now) => { $(at).innerHTML = L.map(([id, n]) => `<button class="button quiet" role="radio" data-ui="${name}" data-id="${id}" aria-checked="${id === now}">${n}</button>`).join(''); $(at).onclick = e => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.id); for (const x of $(at).children) x.setAttribute('aria-checked', x === b); }; };
+pick('#themes', 'theme-pick', id => { root.dataset.theme = id; }, [['great-grey-owl', 'Great grey owl'], ['tawny-owl', 'Tawny owl'], ['blue-green', 'Blue-green'], ['forest', 'Forest']], 'great-grey-owl');
+pick('#modes', 'mode-pick', id => { if (id === 'computer') delete root.dataset.mode; else root.dataset.mode = id; }, [['computer', 'As the computer'], ['light', 'Light'], ['dark', 'Dark']], 'computer');
+
+/* A card is one button, by pointer and by keyboard. One at a time is open. */
+const press = c => { const open = c.getAttribute('aria-expanded') !== 'true'; for (const x of all('.card')) x.setAttribute('aria-expanded', open && x === c); };
+document.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) press(c); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') return all('.card').forEach(x => x.setAttribute('aria-expanded', false));
+  if (!e.target.matches('.card') || (e.key !== 'Enter' && e.key !== ' ')) return;
+  e.preventDefault(); if (e.repeat) return; press(e.target); e.target.classList.add('press'); setTimeout(() => e.target.classList.remove('press'), 90);
+});
+</script>
 </body>
 </html>
