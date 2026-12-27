@@ -411,27 +411,34 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .pages{display:flex;flex-direction:column;gap:4px}
 .pages hr{width:100%;height:1px;margin:6px 0;border:0;background:var(--nav-ground)}
 .side .you{margin-top:auto}
-/* On a narrow screen the side lies along the upper edge, and the pages stand in a row that slides sideways. */
+/* On a narrow screen the side is one thin row at the top, with the Project and You. The bar at the lower edge leads to the pages. */
+.shell>.bar{display:none}
 @media (max-width:820px){
-  .shell{grid-template-columns:minmax(0,1fr);align-content:start}
+  .shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
   .shell>.main{padding:16px 16px 32px}
-  .shell>.side{position:static;height:auto;flex-flow:row wrap;align-items:center;padding:8px 12px;border-right:0;border-bottom:1px solid var(--side-line)}
+  .shell>.side{position:static;z-index:21;height:auto;flex-direction:row;align-items:center;padding:8px 12px;border-right:0;border-bottom:1px solid var(--side-line)}
   .shell>.side>.logo{margin:0 4px 0 0}
-  .shell>.side>.logo span,.shell .pages hr{display:none}
-  .shell>.side>:is(.entry,.pop),.shell>.side .pop>.entry{width:auto}
+  .shell>.side>:is(a.entry,.pages),.shell>.side>.logo span,.shell>.side .you .entry span{display:none}
+  .shell>.side .entry{width:auto}
   .shell>.side>.pop:not(.you){flex:0 1 auto;min-width:0}
   .shell>.side .you{margin:0 0 0 auto}
-  .shell>.side .you .entry span{display:none}
-  .shell .pages{order:9;flex:1 0 100%;min-width:0;flex-direction:row;overflow-x:auto}
-  .shell .pages .entry{width:auto}
+  .shell>.bar{display:grid;position:sticky;bottom:0;z-index:20}
+  /* What the keyboard reaches comes to stand above the bar, not behind it. */
+  :root:has(.shell>.bar){scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
-@media (max-width:480px){.shell>.side>.entry>span:not(.count){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
 /* ---------- bar ---------- */
-/* On a narrow screen the pages stand in a bar at the lower edge, each in a place of its own. */
-.bar,.place{}
-.shell>.bar{display:none}
-@media (max-width:820px){.shell>.bar{display:block}}
+/* The lower edge of a page on a phone: the places that a person goes to most, and "More" with the rest. */
+.bar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--side-line);background:var(--side);color:var(--nav)}
+.place{position:relative;isolation:isolate;display:grid;justify-items:center;gap:6px;width:100%;padding:8px 0 4px;border-radius:var(--round-2);color:var(--nav);font-size:var(--small);line-height:18px;font-weight:500;cursor:pointer}
+.place:hover,.place[aria-expanded=true]{color:var(--nav-on)}
+.place[aria-current]{color:var(--nav-on);font-weight:600}
+.place[aria-current]::before{content:"";position:absolute;z-index:-1;top:4px;left:calc(50% - 29px);width:58px;height:30px;border:1px solid var(--nav-line);border-radius:var(--round-2);background:var(--nav-ground)}
+.place .count{position:absolute;top:0;left:calc(50% + 6px);background:var(--count);color:var(--count-ink)}
+.bar .pop{display:grid}
+.bar .menu{top:auto;bottom:calc(100% + 12px)}
+.bar :focus-visible{outline-color:var(--nav-on)}
+.bar .menu :focus-visible{outline-color:var(--act)}
 
 /* Things beside one another. Those in "end" stand at the right. */
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -452,8 +459,8 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .side .pop{display:flex}
 .menu.rt{left:auto;right:0}
 .menu{position:absolute;z-index:40;top:calc(100% + 6px);left:0;display:grid;width:max-content;min-width:240px;padding:8px;border:1px solid var(--line);border-radius:var(--round);background:var(--surface);color:var(--ink);box-shadow:0 12px 32px var(--shade)}
-.menu button{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:var(--round-2);color:var(--ink)}
-.menu button:hover{background:var(--quiet-tint)}
+.menu :is(a,button){display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:var(--round-2);color:var(--ink)}
+.menu :is(a,button):hover{background:var(--quiet-tint)}
 .menu button:disabled{background:none;color:var(--muted)}
 .menu hr{width:100%;height:1px;margin:6px 0;border:0;background:var(--hair)}
 .menu :focus-visible{outline-color:var(--act)}
@@ -623,7 +630,7 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 @media (max-width:600px){.cr,.cx{grid-template-columns:minmax(0,1fr);gap:0}.cr{height:auto;padding-top:6px}.cx>span:first-child{display:none}}
 @media (max-width:820px){.mockbar{position:static}
 .menu[data-ui=you-menu]{position:fixed;left:12px;right:12px;bottom:12px;width:auto;max-height:calc(100vh - 24px);overflow:auto}.panel{top:0;z-index:35}}
-@media (max-width:480px){.shell:has(>main:is([data-id=inbox],[data-id=thread])) .pages{display:none}}
+@media (max-width:820px){#app{display:flex;flex-direction:column;min-height:100dvh}#app>.shell{flex:1;min-height:0}}
 @media (max-width:820px){.st{grid-template-columns:minmax(0,1fr);gap:12px}.eb{grid-template-columns:minmax(0,1fr)}.sts li{font-size:0;padding:0}.sts li.on{font-size:var(--second);padding-top:8px;white-space:nowrap}.mt{grid-template-columns:72px 40px}.fl>.field{flex-basis:100%}.mockbar .menu.rt{left:0;right:auto}.fl{position:relative}.fl>.pop{position:static}.fl .menu.rt{left:0;right:auto;top:calc(100% + 4px)}.eh{flex-wrap:wrap}}
 
 /* The Inbox: the list and the open thread, as high as the window. Each scrolls by itself, and its foot stays in sight. */
@@ -632,7 +639,7 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .ibt .ibh{flex-wrap:wrap;justify-content:space-between;padding:12px max(32px,100% - 744px) 12px 32px}.ibt .ibh .status{flex:none}.ibl .threads{flex:1;min-height:0;overflow:auto}.ibl .snd{flex:none;min-height:72px;margin:0;padding:12px 20px;gap:12px}
 .ibb{flex:1;min-height:0;overflow:auto;display:grid;gap:20px;align-content:start;padding:18px 32px 24px}.ibb>*,.ibw .write{max-width:712px}.ibb>.link{justify-self:start;font-size:var(--second)}.ibb .qs,.ibb .empty,.ibw .write{margin:0}.ibb .message.yours{margin-right:0}.ibb .line.ans{padding-left:17px}.ibb .line.ans .margin{left:-3px}.ibb .fold{margin:0 0 0 17px}.ibb .fold .margin{left:-20px}.ibw{flex:none;padding:11px 32px 12px;border-top:1px solid var(--line)}
 .ibt>.empty{margin:auto;padding:40px;border:0;background:none}.question .why+time{padding-left:26px}
-@media (max-width:820px){#app:has(.ibx){display:flex;flex-direction:column;height:max(100dvh,600px)}#app:has(.ibx) .shell{flex:1;min-height:0;grid-template-rows:auto minmax(0,1fr)}.pg:has(.ibx){min-height:0;padding:0}.ibx{grid-template-columns:minmax(0,1fr);height:100%}.ibl{border-right:0}
+@media (max-width:820px){#app:has(.ibx){height:max(100dvh,600px)}.pg:has(.ibx){min-height:0;padding:0}.ibx{grid-template-columns:minmax(0,1fr);height:100%}.ibl{border-right:0}
 .ibl .ibh,.thread,.threads h2,.ibl .snd{padding-left:16px;padding-right:16px}.ibt .ibh{display:grid;grid-template-columns:auto minmax(0,1fr);justify-content:start;gap:8px 4px;padding:10px 16px 14px 8px}.ibt .ibh .status{grid-column:1/-1;justify-self:start;margin-left:8px}.ibb{padding:16px 16px 20px}.ibw{padding:11px 16px 12px}.ibw .link{display:block;padding:4px 0 12px}.ibl .empty{margin:16px}}
 
 /* What the first styles of this mock said about parts that loom.css draws now. Here they only get their places. */
@@ -1150,16 +1157,19 @@ const youMenu = () => `<div class="menu" data-ui="you-menu"><h2>For you, in ever
 <h3 id="themes">Theme</h3><div class="themes" role="radiogroup" aria-labelledby="themes">${THEMES.map(([id, name, text]) => `<button class="theme" role="radio" aria-checked="${id === S.theme}" data-ui="theme-pick" data-id="${id}" data-do="theme:${id}"><span class="theme-look"><i data-theme="${id}" data-mode="light"></i><i data-theme="${id}" data-mode="dark"></i></span><span>${name}${id === S.theme ? ic('check', 16) : ''}</span>${text ? `<small>${text}</small>` : ''}</button>`).join('')}</div>
 <h3 id="modes">Light or dark</h3><div class="modes" role="radiogroup" aria-labelledby="modes">${MODES.map(([id, name, icon]) => `<button class="mode" role="radio" aria-checked="${id === S.mode}" data-ui="mode-pick" data-id="${id}" data-do="mode:${id}">${ic(icon, 16)}${name}</button>`).join('')}</div>
 <hr><button role="menuitemcheckbox" aria-checked="${S.atOnce}" data-ui="review-at-once" data-do="at-once"><span class="check">${S.atOnce ? ic('check', 16) : ''}</span><span class="grow">A review goes out at once</span></button><p>${S.atOnce ? 'It reaches the agent when you press Approve or Send feedback.' : 'Now it goes out with your other answers.'}</p></div>`;
-/* o: { on: the entry of the side, id: the name of the screen, bare: no space around the page } */
+/* On a phone these stand in the bar at the lower edge, beside the Inbox. The other pages stand under "More". */
+const IN_BAR = ['home', 'board', 'timeline'];
+/* o: { on: the entry of the side, id: the name of the screen, bare: no space around the page, inside: no bar, because the person is inside a thread } */
 function frame(o, body) {
-  const p = P(), here = x => o.on === x ? ' aria-current="page"' : '';
+  const p = P(), here = x => o.on === x ? ' aria-current="page"' : '', pages = NAV.filter(n => n[0] !== 'charts' || p.charts), rest = pages.filter(n => !IN_BAR.includes(n[0])), more = rest.find(n => n[0] === o.on);
+  const ask = (look = '') => `<button${look && ` class="${look}"`} data-ui="quick-open" data-do="quick">${ic('message-square')}Ask a question</button>`;
+  const bar = phone.matches && !o.inside ? `<nav class="bar" data-ui="bar" aria-label="Pages"><a class="place" data-ui="inbox-open" href="#inbox"${here('inbox')}>${ic('inbox', 22)}Inbox${count(waitingAll().length, 'inbox-count')}</a>${pages.filter(n => IN_BAR.includes(n[0])).map(([h, n, i]) => `<a class="place" href="#${h}" data-ui="nav" data-id="${h}"${here(h)}>${ic(i, 22)}${n}</a>`).join('')}<span class="pop"><button class="place" data-ui="bar-more" data-do="pop:more" aria-label="${more ? more[1] + ', more pages' : 'More pages'}" aria-expanded="${S.pop === 'more'}"${more ? ' aria-current="page"' : ''}>${ic('ellipsis', 22)}${more ? more[1] : 'More'}</button>${S.pop === 'more' ? `<span class="menu rt" data-ui="bar-menu">${rest.map(([h, n, i]) => `<a href="#${h}" data-ui="nav" data-id="${h}"${here(h)}>${ic(i)}${n}</a>`).join('')}<hr>${ask()}</span>` : ''}</span></nav>` : '';
   return `<div class="shell"><nav class="side" data-ui="side" aria-label="Loom"><a class="logo" href="#home" aria-label="Loom Software Factory, Home"><i>L</i><span><b>Loom</b><small data-ui="product-name">Software Factory</small></span></a>
-<a class="entry" data-ui="inbox-open" href="#inbox"${here('inbox')}>${ic('inbox')}<span>Inbox</span>${count(waitingAll().length, 'inbox-count')}</a>
+${phone.matches ? '' : `<a class="entry" data-ui="inbox-open" href="#inbox"${here('inbox')}>${ic('inbox')}<span>Inbox</span>${count(waitingAll().length, 'inbox-count')}</a>`}
 <span class="pop"><button class="entry" data-ui="project-switch" data-do="pop:project" aria-expanded="${S.pop === 'project'}"><span class="cut" data-ui="project-name">${esc(p.name)}</span>${ic('chevron-down', 16)}</button>${S.pop === 'project' ? projectMenu() : ''}</span>
-<span class="pages">${NAV.filter(n => n[0] !== 'charts' || p.charts).map(([h, n, i]) => `<a class="entry" href="#${h}" data-ui="nav" data-id="${h}"${here(h)}>${ic(i)}${n}</a>`).join('')}<hr><button class="entry" data-ui="quick-open" data-do="quick">${ic('message-square')}Ask a question</button></span>
+${phone.matches ? '' : `<span class="pages">${pages.map(([h, n, i]) => `<a class="entry" href="#${h}" data-ui="nav" data-id="${h}"${here(h)}>${ic(i)}${n}</a>`).join('')}<hr>${ask('entry')}</span>`}
 <span class="pop you"><button class="entry" data-ui="you-open" data-do="pop:you" aria-label="You" aria-expanded="${S.pop === 'you'}"><i class="av">Y</i><span>You</span></button>${S.pop === 'you' ? youMenu() : ''}</span></nav>
-<main class="main pg${o.bare ? ' bare' : ''}" data-ui="screen" data-id="${o.id}">${body}</main>
-<nav class="bar" data-ui="bar" aria-label="Pages"><button class="place" data-ui="bar-more">More</button><div data-ui="bar-menu" hidden></div></nav></div>${S.quick ? quick() : ''}${S.doc ? docBox() : ''}`;
+<main class="main pg${o.bare ? ' bare' : ''}" data-ui="screen" data-id="${o.id}">${body}</main>${bar}</div>${S.quick ? quick() : ''}${S.doc ? docBox() : ''}`;
 }
 const TICK = `<span class="tick">${ic('check', 14, 3)}</span>`;
 const sendRow = (words, n, which) => `<div class="snd"><span data-ui="answered">${words}</span><button class="button strong" data-ui="send-answers" data-do="send:${which}"${n ? '' : ' disabled'}>${ic('send-horizontal')}${n ? `Send ${plural(n, 'answer', 'answers')}` : 'Send answers'}</button></div>`;
@@ -1359,11 +1369,11 @@ function threadPage(p) {
   if (!item(p.id) || !t) return missing('thread', 'This thread is not there yet', 'The mock begins again with each reload.');
   const h = p.sub === 'handoff' && (p.n === 'crash' || t.chapters.some(c => c.hand && c.hand.n == p.n)) && handoffOf(p.id, p.n); if (h) return handoff(p, h, t);
   if (p.sub === 'review' && p.id === 'web-42' && S.bug && S.bug.beat === 'ship') return review(p.id);
-  return frame({ on: 'board', id: 'thread' }, `<div class="thr"><div>${back('board', 'Board')}${head(p.id, t, p.sub === 'waits')}${p.sub === 'waits' ? waits(p.id, t) : inOrder(p.id, t)}</div>${rail(p.id, t)}</div>`);
+  return frame({ on: 'board', id: 'thread', inside: 1 }, `<div class="thr"><div>${back('board', 'Board')}${head(p.id, t, p.sub === 'waits')}${p.sub === 'waits' ? waits(p.id, t) : inOrder(p.id, t)}</div>${rail(p.id, t)}</div>`);
 }
 function handoff(p, h, t) {
   const g = (id, title, L) => `<section class="g" data-ui="handoff-group" data-id="${id}"><h2>${title}</h2>${L.map(([k, v, x]) => `<div data-ui="handoff-field" data-id="${k.toLowerCase().replace(/ /g, '-')}" data-empty="${v === '' ? 'yes' : 'no'}"><span>${k}</span><p>${v === null ? '<span class="no">Nothing</span>' : v === '' ? `<span class="em">Empty when the agent stopped</span>${esc(x)}` : esc(v)}</p></div>`).join('')}</section>`;
-  return frame({ on: 'board', id: 'handoff' }, `<div class="ho" data-ui="handoff"><div>${back('thread/' + p.id, 'Back to the thread')}<h1>The handoff from ${h.from} to ${h.to}</h1><p class="sub">${esc(item(p.id).title)}</p></div>
+  return frame({ on: 'board', id: 'handoff', inside: 1 }, `<div class="ho" data-ui="handoff"><div>${back('thread/' + p.id, 'Back to the thread')}<h1>The handoff from ${h.from} to ${h.to}</h1><p class="sub">${esc(item(p.id).title)}</p></div>
 <div class="sheet tb">${g('loom', 'Loom fills in', [...h.loom, ['How you work', 'Ask me one thing at a time. No new library without a yes.']])}${g('every', 'The agent fills in, in every workflow', h.every)}${g('workflow', `The agent fills in, because ${t.wf} asks`, h.workflow)}</div>
 <div class="sheet talk" data-ui="handoff-talk">${h.talk.map(([w, x]) => `<div><span>${w}</span><p>${esc(x)}</p></div>`).join('')}</div></div>`);
 }
@@ -1467,13 +1477,13 @@ ${part('accounts', 'Claude accounts', 'Each thread uses one of them. Loom asks y
 ${part('workflows', 'Workflows', 'Each is a folder that says how a thread runs and where it stops for you.', (p.workflows.length ? rows(p.workflows.map(w => row(w, WORKFLOWS[w].join(', ')))) : none('No workflow yet. Work can begin when there is one.')) + more(4, 'workflows', 'Add a workflow'))}
 ${part('secrets', 'Secrets', 'An agent can use them and never sees them. Nobody can read a value here again.', (p.secrets.length ? rows(p.secrets.map(secret)) : none('No secrets.')) + (S.secret && !S.secret.old ? form() : `<div><button class="button quiet" data-ui="settings-add" data-id="secrets" data-do="secret:">${ic('plus')}Add a secret</button></div>`))}
 ${part('limits', 'Limits of the agents', 'Agents cannot change these. A thread can be stricter than its Project.', `<h3>Never, and nothing turns it off</h3>${rows(NEVER.map(x => `<li data-ui="never-rule">${ic('lock', 16)}<span class="grow">${x}</span></li>`))}<h3>An agent asks before</h3>${rows(Object.entries(ASKS).map(([k, x]) => `<li data-ui="ask-kind" data-id="${k}"><span class="grow">${x}</span>${sw(p.asks[k], 'ask-kind:' + k, x)}</li>`))}`)}
-${part('charts', 'Charts', 'How good the estimates were. A page of its own, in the list at the left.', rows([`<li><span class="grow">Show charts</span>${sw(p.charts, 'charts', 'Show charts', 'data-ui="charts-switch"')}</li>`]))}</div>`);
+${part('charts', 'Charts', 'How good the estimates were. A page of its own, beside the others.', rows([`<li><span class="grow">Show charts</span>${sw(p.charts, 'charts', 'Show charts', 'data-ui="charts-switch"')}</li>`]))}</div>`);
 }
 
 /* ---------- the Inbox, for all Projects ---------- */
 /* A phone has room for one pane: the list, or the thread that was opened. */
 const phone = matchMedia('(max-width:820px)');
-phone.addEventListener('change', () => { if (place().page === 'inbox') render(); });
+phone.addEventListener('change', () => { if (S.pop === 'more') S.pop = null; render(); });
 /* What goes on or stands still without a question: only what waits for an agent or for something outside. */
 const quietIn = level => S.projects.flatMap(p => S.items.filter(i => i.p === p.id).map(i => ({ id: i.id, t: thread(i.id) })).filter(({ t }) => t && !t.questions.length && t.status.level === level));
 /* The thread that is open: the one of the address, or the first one that waits. That one stays, also when another one comes in. */
@@ -1502,7 +1512,7 @@ ${ch.length ? sendRow(said.length ? `In ${plural(new Set(said.map(x => x.id)).si
   const pane = t ? `<section class="ibt" data-ui="inbox-thread" data-id="${on}" aria-label="The open thread"><div class="ibh">${phone.matches ? `<a class="button bare only" data-ui="inbox-back" href="#inbox" aria-label="Back to the Inbox">${ic('arrow-left')}</a>` : ''}<h2><a data-ui="inbox-title" href="#thread/${on}">${esc(item(on).title)}</a></h2>${strip(t.status)}</div>
 <div class="ibb" data-id="${on}"><a class="link" data-ui="inbox-whole" href="#thread/${on}">Show the whole thread</a>${lately(on, t)}${asked(on, t)}</div>${foot && `<div class="ibw">${foot}</div>`}</section>`
     : phone.matches ? '' : `<section class="ibt">${none}</section>`;
-  return frame({ on: 'inbox', id: 'inbox', bare: 1 }, `<div class="ibx">${phone.matches && t ? pane : list + pane}</div>`);
+  return frame({ on: 'inbox', id: 'inbox', bare: 1, inside: !!t }, `<div class="ibx">${phone.matches && t ? pane : list + pane}</div>`);
 }
 
 /* ---------- the bar of the mock ---------- */
@@ -1540,16 +1550,14 @@ function gives(e) {
 /* The look stands on the root of the page. Without a mode the computer decides. */
 function look() { const d = document.documentElement.dataset; d.theme = S.theme; if (S.mode === 'computer') delete d.mode; else d.mode = S.mode; }
 function render(focus) {
-  const p = place(), keep = ['.cols', '.tw', '.tml', '.threads', '.ibb'].map(c => [c, document.querySelector(c)]).filter(x => x[1]).map(([c, e]) => [c, e.scrollLeft, e.scrollTop, e.dataset.id]);
+  const p = place(), keep = ['.cols', '.table', '.tml', '.threads', '.ibb'].map(c => [c, document.querySelector(c)]).filter(x => x[1]).map(([c, e]) => [c, e.scrollLeft, e.scrollTop, e.dataset.id]);
   if (['thread', 'editor'].includes(p.page) && item(p.id)) S.project = item(p.id).p;
   if (p.page === 'new' && !S.np) S.np = blank();
   S.opens = !!S.panel && !S.shown; S.shown = S.panel;
   document.getElementById('app').innerHTML = bar() + (PAGE[p.page] || home)(p);
   if (S.pressed) { const e = document.querySelector(`[data-ui=card][data-id="${S.pressed}"]`); S.pressed = null; if (e) gives(e); S.byKey = false; }
   for (const [c, x, y, id] of keep) { const e = document.querySelector(c); if (e && e.dataset.id === id) { e.scrollLeft = x; e.scrollTop = y; } }
-  /* On a phone the pages stand in a row that is wider than the window. The open one is in sight. */
-  const row = document.querySelector('.pages'), on = row && row.querySelector('[aria-current]'); if (on) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
-  if (focus) { const e = document.querySelector(focus); if (e) e.focus(); }
+  if (focus) { const e = document.querySelector(focus); if (e) e.focus({ preventScroll: !!e.closest('.bar') }); }
 }
 const sync = () => { const i = item('web-42'); if (S.bug) i.col = S.over['web-42'] === 'dropped' ? 'backlog' : S.bug.merged ? 'done' : S.bug.beat === 'ship' ? 'in-review' : 'in-progress'; };
 const words = (q, key) => S.picks[key] === 'own' ? `"${q.title}" ${S.own[key].trim()}` : q.choices[S.picks[key]][2];
@@ -1595,7 +1603,7 @@ const DO = {
     on(2).forEach(x => addRepo(P(id), x)); S.project = id; S.np = null; go('home');
   },
   quick() { S.quick = { text: '', asked: '', known: false }; S.pop = null; render('[data-ui=quick-text]'); },
-  'quick-close'() { S.quick = null; render('[data-ui=quick-open]'); },
+  'quick-close'() { S.quick = null; render('[data-ui=quick-open],[data-ui=bar-more]'); },
   'quick-example'() { S.quick.text = P().ask[0]; render('[data-ui=quick-ask]'); },
   'quick-ask'() { const Q = S.quick, x = Q.text.trim(); if (!x) return; Q.asked = x; Q.known = !!P().ask && x === P().ask[0]; Q.text = ''; render(Q.known ? '[data-ui=quick-thread]' : '[data-ui=quick-text]'); },
   'quick-thread'() {
@@ -1661,6 +1669,7 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-do]');
   /* A press beside a list closes it. The cursor of the keyboard goes back to what opened it, or into the field that was pressed. */
   if (S.pop && !e.target.closest('.pop')) { const was = S.pop, f = e.target.closest('input,textarea,select'); S.pop = null; if (!el) return render(f && f.dataset.ui ? `[data-ui="${f.dataset.ui}"]` : `[data-do="pop:${was}"]`); }
+  if (S.pop && !el && e.target.closest('.menu a[aria-current]')) return DO.pop(S.pop);
   if (!el || el.disabled) return;
   const [a, ...r] = el.dataset.do.split(':'); DO[a](...r);
 });

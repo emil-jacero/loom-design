@@ -29,7 +29,7 @@ With another workflow than "bugfix", the thread begins and shows the phases of t
 | A new item | "New item" at the foot of Backlog and Ready. It becomes a draft, and work can start on it. |
 | Fields | In the menu "Fields": show other fields, add one of your own, and turn on the items of the type Debt. |
 | Timeline | What the agents did and what they estimate, when the person is needed, and which thread waits for which. The signs are those of the way of a thread. A milestone has a range of two days, and none while one of its threads is paused. |
-| Charts | Off at first. A switch in the settings brings them into the list at the left. |
+| Charts | Off at first. A switch in the settings adds them as a page, beside the others. |
 | Editor | From the list: the default branch of each repo. From the head of a thread: the files of its agent, live. |
 | A thread | At the right, in a window wider than 1240 px: its Claude account, which can be changed, and its documents, which open. Under the questions: what the agent decided itself, and "Change it". |
 | Drop, in the menu of a thread | The card goes back to the backlog, and "Start again" begins with a fresh thread. When another thread waited for this one, it asks you what to do: try it with "Swap a booking with a neighbour". |
@@ -68,4 +68,4 @@ Every part of a screen that a description needs has a name in the attribute `dat
 - The moment when the person approves a plan. The threads that are past it say so, and the plan opens from the thread.
 - What the switches under "An agent asks before" change. They can be pressed, and the agents of the mock ask all the same.
 - How a draft becomes an issue on GitHub.
-- A phone in full. The Inbox, "Waits for you" and the review are made for one. The other screens fit on it, but nobody has designed how they are used there. The documents of a thread cannot be opened on it.
+- A phone in full. The Inbox, "Waits for you", the review and the bar at the lower edge that leads to the pages are made for one. The other screens fit on it, but nobody has designed how they are used there. The documents of a thread cannot be opened on it.

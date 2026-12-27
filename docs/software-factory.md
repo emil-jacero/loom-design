@@ -223,6 +223,7 @@ Every product of Loom has the same look. It stands in the [Design System](../des
 - **There are four themes:** Great grey owl, Tawny owl, Blue-green and Forest. Each has a light and a dark form.
 - **Every product offers all four, and begins with one of its own.** The Software Factory begins with Great grey owl. So the person sees one Loom, and still knows which part of it they are in.
 - **The person picks a theme under "You",** at the lower left, and light, dark or "As the computer". It holds in all their Projects.
+- **On a phone a bar at the lower edge leads to the pages.** Inbox, Home, Board and Timeline are one press away, and the rest stands under "More". Inside a thread or a review the bar makes room for the field where the person writes.
 - **Only what can be pressed looks like a button.** A button has a fill and soft corners. A status outside of a card has round ends, and is only read.
 
 ## Workflows

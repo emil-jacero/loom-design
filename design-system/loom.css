@@ -403,27 +403,34 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .pages{display:flex;flex-direction:column;gap:4px}
 .pages hr{width:100%;height:1px;margin:6px 0;border:0;background:var(--nav-ground)}
 .side .you{margin-top:auto}
-/* On a narrow screen the side lies along the upper edge, and the pages stand in a row that slides sideways. */
+/* On a narrow screen the side is one thin row at the top, with the Project and You. The bar at the lower edge leads to the pages. */
+.shell>.bar{display:none}
 @media (max-width:820px){
-  .shell{grid-template-columns:minmax(0,1fr);align-content:start}
+  .shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
   .shell>.main{padding:16px 16px 32px}
-  .shell>.side{position:static;height:auto;flex-flow:row wrap;align-items:center;padding:8px 12px;border-right:0;border-bottom:1px solid var(--side-line)}
+  .shell>.side{position:static;z-index:21;height:auto;flex-direction:row;align-items:center;padding:8px 12px;border-right:0;border-bottom:1px solid var(--side-line)}
   .shell>.side>.logo{margin:0 4px 0 0}
-  .shell>.side>.logo span,.shell .pages hr{display:none}
-  .shell>.side>:is(.entry,.pop),.shell>.side .pop>.entry{width:auto}
+  .shell>.side>:is(a.entry,.pages),.shell>.side>.logo span,.shell>.side .you .entry span{display:none}
+  .shell>.side .entry{width:auto}
   .shell>.side>.pop:not(.you){flex:0 1 auto;min-width:0}
   .shell>.side .you{margin:0 0 0 auto}
-  .shell>.side .you .entry span{display:none}
-  .shell .pages{order:9;flex:1 0 100%;min-width:0;flex-direction:row;overflow-x:auto}
-  .shell .pages .entry{width:auto}
+  .shell>.bar{display:grid;position:sticky;bottom:0;z-index:20}
+  /* What the keyboard reaches comes to stand above the bar, not behind it. */
+  :root:has(.shell>.bar){scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
-@media (max-width:480px){.shell>.side>.entry>span:not(.count){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
 /* ---------- bar ---------- */
-/* On a narrow screen the pages stand in a bar at the lower edge, each in a place of its own. */
-.bar,.place{}
-.shell>.bar{display:none}
-@media (max-width:820px){.shell>.bar{display:block}}
+/* The lower edge of a page on a phone: the places that a person goes to most, and "More" with the rest. */
+.bar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--side-line);background:var(--side);color:var(--nav)}
+.place{position:relative;isolation:isolate;display:grid;justify-items:center;gap:6px;width:100%;padding:8px 0 4px;border-radius:var(--round-2);color:var(--nav);font-size:var(--small);line-height:18px;font-weight:500;cursor:pointer}
+.place:hover,.place[aria-expanded=true]{color:var(--nav-on)}
+.place[aria-current]{color:var(--nav-on);font-weight:600}
+.place[aria-current]::before{content:"";position:absolute;z-index:-1;top:4px;left:calc(50% - 29px);width:58px;height:30px;border:1px solid var(--nav-line);border-radius:var(--round-2);background:var(--nav-ground)}
+.place .count{position:absolute;top:0;left:calc(50% + 6px);background:var(--count);color:var(--count-ink)}
+.bar .pop{display:grid}
+.bar .menu{top:auto;bottom:calc(100% + 12px)}
+.bar :focus-visible{outline-color:var(--nav-on)}
+.bar .menu :focus-visible{outline-color:var(--act)}
 
 /* Things beside one another. Those in "end" stand at the right. */
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -444,8 +451,8 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .side .pop{display:flex}
 .menu.rt{left:auto;right:0}
 .menu{position:absolute;z-index:40;top:calc(100% + 6px);left:0;display:grid;width:max-content;min-width:240px;padding:8px;border:1px solid var(--line);border-radius:var(--round);background:var(--surface);color:var(--ink);box-shadow:0 12px 32px var(--shade)}
-.menu button{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:var(--round-2);color:var(--ink)}
-.menu button:hover{background:var(--quiet-tint)}
+.menu :is(a,button){display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:var(--round-2);color:var(--ink)}
+.menu :is(a,button):hover{background:var(--quiet-tint)}
 .menu button:disabled{background:none;color:var(--muted)}
 .menu hr{width:100%;height:1px;margin:6px 0;border:0;background:var(--hair)}
 .menu :focus-visible{outline-color:var(--act)}
