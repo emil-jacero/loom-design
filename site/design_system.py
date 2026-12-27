@@ -26,7 +26,7 @@ READ = {
     'act-text': 'ground surface list cards act-tint', 'act-ink': 'act', 'quiet-ink': 'quiet',
     'you-text': 'ground surface list cards strip', 'you-ink': 'you', 'error': 'ground surface list cards strip error-tint', 'error-ink': 'error',
     'surface': 'muted', 'nav': 'side', 'nav-on': 'side nav-ground', 'logo-ink': 'logo', 'count-ink': 'count',
-    'bug-ink': 'bug', 'feature-ink': 'feature', 'docs-ink': 'docs', 'debt-ink': 'debt',
+    'bug-ink': 'bug', 'enhancement-ink': 'enhancement', 'docs-ink': 'docs', 'debt-ink': 'debt',
 }
 # An outline, or the fill of something to press, and what it lies on. Each pair needs 2.5 to 1.
 SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards', 'error': 'cards', 'act': 'ground surface list cards'}

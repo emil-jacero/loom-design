@@ -35,7 +35,7 @@
 
   /* Types of work. */
   --bug:light-dark(#e4e2f1,#38365a); --bug-ink:light-dark(#4d4590,#c9c5f0);
-  --feature:light-dark(#dfe9df,#2b4a3a); --feature-ink:light-dark(#2f5b45,#b0d6bd);
+  --enhancement:light-dark(#dfe9df,#2b4a3a); --enhancement-ink:light-dark(#2f5b45,#b0d6bd);
   --docs:light-dark(#dcebef,#234552); --docs-ink:light-dark(#1d5a6d,#a9d5e3);
   --debt:light-dark(#eeddc8,#523a22); --debt-ink:light-dark(#7a4e24,#ecc99c);
 
@@ -144,10 +144,22 @@ time{font-variant-numeric:tabular-nums}
 /* Cuts a text that is too long for its line. */
 .cut{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+/* ---------- choice ---------- */
+/* The answers that somebody picks from. The picked one has a strong frame and a round tick, and no fill. */
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.choice{position:relative;display:grid;gap:2px;align-content:start;padding:11px 44px 11px 13px;border:1px solid var(--line);border-radius:12px;text-align:left;cursor:pointer}
+.choice b{font-weight:600;line-height:20px}
+.choice small{font-size:var(--second);line-height:19px;color:var(--muted)}
+.choice em{margin-top:4px;font-size:var(--small);line-height:18px;font-style:normal;font-weight:500;color:var(--act-text)}
+.choice:hover{border-color:var(--muted)}
+.choice[aria-pressed=true]{padding:10px 43px 10px 12px;border:2px solid var(--act)}
+.tick{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:10px;background:var(--act);color:var(--act-ink)}
+.choice .tick{position:absolute;right:11px;top:10px}
+
 /* ---------- type ---------- */
 .type{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--quiet);color:var(--quiet-ink)}
 .type[data-type=bug]{background:var(--bug);color:var(--bug-ink)}
-.type[data-type=feature]{background:var(--feature);color:var(--feature-ink)}
+.type[data-type=enhancement]{background:var(--enhancement);color:var(--enhancement-ink)}
 .type[data-type=docs]{background:var(--docs);color:var(--docs-ink)}
 .type[data-type=debt]{background:var(--debt);color:var(--debt-ink)}
 

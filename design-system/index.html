@@ -63,7 +63,7 @@ The rank is one of: strong, clear, quiet, stop, or stop strong. With only an ico
     <p class="says">Press a card, or go there with Tab and press Enter. A second press closes it.</p>
   </div>
   <div class="texts">
-    <div data-ui="part-does"><h3>What it does</h3><ul><li>It stands for one item of work: a bug, a feature, a document or a debt.</li><li>It is one button as a whole, and opens the details of the item at the right.</li><li>It is the same card on every screen.</li></ul></div>
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It stands for one item of work: a bug, an enhancement, a document or a debt.</li><li>It is one button as a whole, and opens the details of the item at the right.</li><li>It is the same card on every screen.</li></ul></div>
     <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>Under the pointer it lifts by 2 px and gets a soft shadow.</li><li>While it is pressed it gives way to 98 %, in 70 ms. A press with Enter or Space shows the same.</li><li>While its details are open, a strong line stands around it. A second press or Escape closes them.</li><li>With "less movement" on the computer, only that line shows.</li><li>Where cards can be moved, it can still be dragged.</li></ul></div>
     <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It has round corners of 16 px, and always lies on a field.</li><li>From the top: the type and where the item comes from, the title, the priority and the version as plain words, the status.</li><li>The status is a strip along the lower edge. One thin line in its colour goes around the whole card and parts the strip from the rest. The corners are round outside and straight inside.</li><li>A card without a status has no line.</li><li>Nothing in a card looks like a button.</li></ul></div>
   </div>
@@ -99,13 +99,13 @@ data-level: working, need, blocked, paused, done, dropped. data-by, with need an
   <h2>Type</h2>
   <div class="shown" data-ui="part-example"><div class="row" id="types" style="gap:32px"></div></div>
   <div class="texts">
-    <div data-ui="part-does"><h3>What it does</h3><ul><li>It says what kind of work an item is: a bug, a feature, a document or a debt.</li></ul></div>
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It says what kind of work an item is: a bug, an enhancement, a document or a debt.</li></ul></div>
     <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It stands first on a card and in a row of a table, and its word stands beside it where there is room.</li><li>It cannot be pressed.</li></ul></div>
     <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It is a square of 28 px with corners of 8 px, in a soft colour with an icon in the strong form of the same colour.</li><li>It is always softer than a status, because what needs the person must win.</li><li>Its colour is the same in every theme.</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;span class="type" data-type="bug"&gt;(icon)&lt;/span&gt;
 
-data-type: bug, feature, docs, debt.</pre></details>
+data-type: bug, enhancement, docs, debt.</pre></details>
 </section>
 </main>
 <script>
@@ -134,7 +134,7 @@ const ICON = {
 };
 const ic = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 const $ = s => document.querySelector(s), all = s => document.querySelectorAll(s);
-const TYPES = { bug: ['Bug', 'bug'], feature: ['Feature', 'puzzle'], docs: ['Docs', 'file-text'], debt: ['Debt', 'wrench'] };
+const TYPES = { bug: ['Bug', 'bug'], enhancement: ['Enhancement', 'puzzle'], docs: ['Docs', 'file-text'], debt: ['Debt', 'wrench'] };
 const STATUS = [['blocked', 'you', 'hand', 'Fix', 'Blocked by you'], ['blocked', 'error', 'triangle-alert', 'Build', 'Blocked by an error'], ['blocked', 'agent', 'hourglass', 'Build', 'Blocked by an agent'], ['blocked', 'outside', 'cable', 'Ship', 'Blocked from outside'],
   ['need', 'you', 'message-circle-question', 'Build', 'Need you'], ['need', 'agent', 'hourglass', 'Idea', 'Need an agent'], ['need', 'outside', 'cable', 'Verify', 'Need something outside'],
   ['working', '', 'loader', 'Build', 'Working'], ['paused', '', 'circle-pause', 'Build', 'Paused'], ['done', '', 'git-merge', 'Ship', 'Merged'], ['dropped', '', 'circle-slash', 'Idea', 'Dropped']];
@@ -142,8 +142,8 @@ const type = t => `<span class="type" data-type="${t}">${ic(TYPES[t][1])}</span>
 const status = ([level, by, icon, phase, text]) => `<span class="status" data-level="${level}"${by ? ` data-by="${by}"` : ''}>${ic(icon, 16)}<span class="phase">${phase}</span><span class="cut">${text}</span></span>`;
 const card = (t, from, title, tags, s) => `<div class="card" role="button" tabindex="0" aria-expanded="false"><span class="about">${type(t)}<span class="words"><b>${TYPES[t][0]}</b><span>${from}</span></span></span><h3>${title}</h3>${tags.length ? `<span class="tags">${tags.map(x => `<span class="tag">${x}</span>`).join('')}</span>` : ''}${s ? status(s) : ''}</div>`;
 
-$('#some-cards').innerHTML = card('bug', 'web #42', 'Two tenants can book the same hour', ['High', 'v1.1'], STATUS[0]) + card('feature', 'web #47', 'Swap a booking with a neighbour', ['High', 'v1.1'], STATUS[4]) + card('docs', 'docs #6', 'A page for new tenants', ['Low'], STATUS[7]) + card('debt', 'web #60', 'The calendar is written twice', ['Low'], null);
-const W = [['bug', 'web #42', 'Two tenants can book the same hour'], ['feature', 'api #19', 'Send a reminder one hour before'], ['feature', 'shop #21', 'Show when a bike is ready'], ['docs', 'docs #4', 'Say how a booking is cancelled'], ['feature', 'web #47', 'Swap a booking with a neighbour'], ['feature', 'web #53', 'Undo a swap'], ['bug', 'api #31', 'A reminder comes twice'], ['feature', 'api #22', 'Print a label for each door'], ['debt', 'web #60', 'The calendar is written twice'], ['bug', 'web #39', 'The calendar begins on Sunday'], ['feature', 'web #58', 'Book the drying room too']];
+$('#some-cards').innerHTML = card('bug', 'web #42', 'Two tenants can book the same hour', ['High', 'v1.1'], STATUS[0]) + card('enhancement', 'web #47', 'Swap a booking with a neighbour', ['High', 'v1.1'], STATUS[4]) + card('docs', 'docs #6', 'A page for new tenants', ['Low'], STATUS[7]) + card('debt', 'web #60', 'The calendar is written twice', ['Low'], null);
+const W = [['bug', 'web #42', 'Two tenants can book the same hour'], ['enhancement', 'api #19', 'Send a reminder one hour before'], ['enhancement', 'shop #21', 'Show when a bike is ready'], ['docs', 'docs #4', 'Say how a booking is cancelled'], ['enhancement', 'web #47', 'Swap a booking with a neighbour'], ['enhancement', 'web #53', 'Undo a swap'], ['bug', 'api #31', 'A reminder comes twice'], ['enhancement', 'api #22', 'Print a label for each door'], ['debt', 'web #60', 'The calendar is written twice'], ['bug', 'web #39', 'The calendar begins on Sunday'], ['enhancement', 'web #58', 'Book the drying room too']];
 $('#all-cards').innerHTML = STATUS.map((s, n) => card(...W[n], [], s)).join('');
 for (const e of all('[data-badges]')) e.innerHTML = STATUS.filter(s => e.dataset.badges === 'rest' ? !s[1] : s[0] === e.dataset.badges).map(status).join('');
 $('#types').innerHTML = Object.keys(TYPES).map(t => `<span class="about">${type(t)}<b>${TYPES[t][0]}</b></span>`).join('');

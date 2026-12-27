@@ -43,7 +43,7 @@
 
   /* Types of work. */
   --bug:light-dark(#e4e2f1,#38365a); --bug-ink:light-dark(#4d4590,#c9c5f0);
-  --feature:light-dark(#dfe9df,#2b4a3a); --feature-ink:light-dark(#2f5b45,#b0d6bd);
+  --enhancement:light-dark(#dfe9df,#2b4a3a); --enhancement-ink:light-dark(#2f5b45,#b0d6bd);
   --docs:light-dark(#dcebef,#234552); --docs-ink:light-dark(#1d5a6d,#a9d5e3);
   --debt:light-dark(#eeddc8,#523a22); --debt-ink:light-dark(#7a4e24,#ecc99c);
 
@@ -152,10 +152,22 @@ time{font-variant-numeric:tabular-nums}
 /* Cuts a text that is too long for its line. */
 .cut{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+/* ---------- choice ---------- */
+/* The answers that somebody picks from. The picked one has a strong frame and a round tick, and no fill. */
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.choice{position:relative;display:grid;gap:2px;align-content:start;padding:11px 44px 11px 13px;border:1px solid var(--line);border-radius:12px;text-align:left;cursor:pointer}
+.choice b{font-weight:600;line-height:20px}
+.choice small{font-size:var(--second);line-height:19px;color:var(--muted)}
+.choice em{margin-top:4px;font-size:var(--small);line-height:18px;font-style:normal;font-weight:500;color:var(--act-text)}
+.choice:hover{border-color:var(--muted)}
+.choice[aria-pressed=true]{padding:10px 43px 10px 12px;border:2px solid var(--act)}
+.tick{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:10px;background:var(--act);color:var(--act-ink)}
+.choice .tick{position:absolute;right:11px;top:10px}
+
 /* ---------- type ---------- */
 .type{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--quiet);color:var(--quiet-ink)}
 .type[data-type=bug]{background:var(--bug);color:var(--bug-ink)}
-.type[data-type=feature]{background:var(--feature);color:var(--feature-ink)}
+.type[data-type=enhancement]{background:var(--enhancement);color:var(--enhancement-ink)}
 .type[data-type=docs]{background:var(--docs);color:var(--docs-ink)}
 .type[data-type=debt]{background:var(--debt);color:var(--debt-ink)}
 
@@ -311,9 +323,7 @@ time{color:var(--muted);font-size:12.5px;line-height:20px;white-space:nowrap}
 .qs{display:grid;gap:12px;margin:0 -16px}.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px;display:grid;gap:12px}
 .q .h{display:flex;justify-content:space-between;align-items:center;gap:12px}.q h3{font-size:15px;line-height:24px;font-weight:650}.q .ctx{color:var(--muted);margin-top:4px}
 
-.op{display:grid;grid-template-columns:1fr 1fr;gap:8px}.op button{min-height:56px;padding:7px 11px;border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:1fr 12px;align-content:start;align-items:center;column-gap:8px}.op button:not([aria-pressed=true]):hover{border-color:var(--ink)}
-.op small{grid-column:1;color:var(--muted);font-size:12.5px;line-height:18px}.op [aria-pressed=true]{border:1.5px solid var(--act);padding:6.5px 10.5px;background:var(--act-tint);color:var(--act-text)}.op [aria-pressed=true] span{font-weight:600}.op [aria-pressed=true] small{color:var(--act-text)}
-.op svg{grid-column:2;grid-row:1;color:var(--act)}.op em{grid-column:1;font-style:normal;font-size:12.5px;line-height:18px;color:var(--act)}
+
 .own{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8px;padding:8px 11px;resize:vertical}
 .fold{position:relative;color:var(--muted);font-size:13px}
 .snd{margin:16px -16px 0;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:16px 0 0 16px;color:var(--muted);font-size:13px}
@@ -338,7 +348,7 @@ time{color:var(--muted);font-size:12.5px;line-height:20px;white-space:nowrap}
 .rv :focus-visible{outline-color:var(--act)}
 
 @media (max-width:1240px){.thr{grid-template-columns:minmax(0,680px)}.rail{display:none}}
-@media (max-width:820px){.pg{padding:16px 16px 32px}.pages{gap:4px}.thr{padding:0 16px}.op{grid-template-columns:1fr}.rb{grid-template-columns:minmax(0,1fr)}.rs{border-left:0;border-top:1px solid var(--line)}.rd{padding:24px 16px}.rv .rt{flex-wrap:wrap;gap:0 12px;padding:12px 16px}.rv .rt b{flex:1 0 100%}
+@media (max-width:820px){.pg{padding:16px 16px 32px}.pages{gap:4px}.thr{padding:0 16px}.rb{grid-template-columns:minmax(0,1fr)}.rs{border-left:0;border-top:1px solid var(--line)}.rd{padding:24px 16px}.rv .rt{flex-wrap:wrap;gap:0 12px;padding:12px 16px}.rv .rt b{flex:1 0 100%}
 .mockbar{flex-wrap:wrap;padding:8px 16px}.mockbar .hint{flex-basis:100%}.g>div,.talk div{grid-template-columns:1fr;gap:0}.me{margin-right:0}}
 /* Menus, switches and small numbers */
 .pop{position:relative;display:inline-flex}.side .pop{display:flex}.menu.rt{left:auto;right:0}
@@ -362,7 +372,7 @@ time{color:var(--muted);font-size:12.5px;line-height:20px;white-space:nowrap}
 .pg.bare{padding:0}
 
 /* Home */
-.hbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1200px}.hb{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px 19px 11px}.hb h2{font-size:13px;line-height:20px;font-weight:650;color:var(--muted);margin-bottom:4px}.hb p{color:var(--muted);padding:6px 0 8px}
+.hb{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px 19px 11px}.hb h2{font-size:13px;line-height:20px;font-weight:650;color:var(--muted);margin-bottom:4px}.hb p{color:var(--muted);padding:6px 0 8px}
 .hb li a{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:36px;margin:0 -8px;padding:4px 8px;border-radius:8px}.hb li a:hover{background:var(--ground)}.hb i{width:8px;height:8px;border-radius:4px}.hb small{color:var(--muted);font-size:12.5px}
 
 /* Views, filter and fields */
@@ -414,7 +424,7 @@ button.ln{width:100%}.ln.work:hover{color:var(--ink)}.did{margin:-12px 0 0 2px;p
 .sts2{max-width:960px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.st{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:32px;padding:20px;border-top:1px solid var(--hair)}.st:first-child{border-top:0}.st h2{font-size:15px;line-height:24px}.st>div:first-child p{color:var(--muted);font-size:13px}.st>div:last-child{display:grid;gap:12px;align-content:start}.st h3{font-size:13px;line-height:20px;color:var(--muted);font-weight:600}
 .rows li{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 0;border-top:1px solid var(--hair)}.rows li:first-child{border-top:0}.rows b{font-weight:600}.tagx{font-size:12px;line-height:20px;padding:0 8px;border-radius:5px;background:var(--act-tint);color:var(--act-text)}.tagx.g{background:var(--ground);color:var(--muted)}.mt{display:grid;grid-template-columns:160px 40px;gap:12px;align-items:center;text-align:right;font-variant-numeric:tabular-nums}.st .inl{display:flex;align-items:center;gap:8px;font-size:14px}.st .inl input{width:72px}
 .ibx{max-width:712px}.ith{margin-bottom:28px}.ith header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px;padding:0 16px}.ith header small{display:block;color:var(--muted);font-size:12.5px;line-height:16px}.ith header a{font-size:16px;line-height:24px;font-weight:650}.ith header a:hover{text-decoration:underline}.ibx .hd{padding:0 16px}.ibx .q,.ibx .qs,.ibx .snd,.ibx .none{margin-left:0;margin-right:0}
-.hb[data-id=still]{grid-column:1/-1}.stl{margin-top:28px}.fold{margin-top:16px}.fold button:first-child{color:var(--muted);line-height:20px}.fold button:first-child:hover{color:var(--ink)}.fold .gut{left:-16px}.fold ul{margin-top:8px;display:grid;gap:4px}.fold li{display:flex;justify-content:space-between;gap:16px;color:var(--ink);line-height:24px}.fold li .link{flex:none}.ibx .fold{margin-left:16px;margin-right:16px}
+.stl{margin-top:28px}.fold{margin-top:16px}.fold button:first-child{color:var(--muted);line-height:20px}.fold button:first-child:hover{color:var(--ink)}.fold .gut{left:-16px}.fold ul{margin-top:8px;display:grid;gap:4px}.fold li{display:flex;justify-content:space-between;gap:16px;color:var(--ink);line-height:24px}.fold li .link{flex:none}.ibx .fold{margin-left:16px;margin-right:16px}
 .row .vd{align-items:center;gap:8px 16px;flex-wrap:wrap;justify-content:flex-end}.vd b{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:1.5px solid var(--act);border-radius:8px;background:var(--act-tint);color:var(--act-text);font-weight:600}
 @media (max-width:820px){.row .vd.sd{margin-left:0;justify-content:flex-start}}.ibx .stl{padding-left:15px;padding-right:15px}
 
@@ -422,7 +432,7 @@ button.ln{width:100%}.ln.work:hover{color:var(--ink)}.did{margin:-12px 0 0 2px;p
 input.ni{height:36px;width:100%;padding:0 11px;border:1px solid var(--act);border-radius:8px;background:var(--surface);outline:0;font-size:13.5px}
 .pick.sm{height:28px;padding:0 8px;margin:-4px 0;background:var(--surface);color:var(--ink)}.rows li .sv{justify-content:flex-end}.rows .sv input,.st .sv input{flex:1 1 120px;min-width:0}.rows .sv,.st .sv{min-width:0;flex-wrap:wrap}.goes{display:flex;align-items:center;gap:6px}.goes svg{flex:none}.doc.cd{tab-size:2}
 @media (max-width:600px){.rows li:has(.sv){flex-wrap:wrap}.rows li .sv{flex:1 1 100%;flex-wrap:nowrap}}
-@media (max-width:1000px){.hbs,.chs{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.chs{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:820px){.shell{grid-template-columns:minmax(0,1fr);align-content:start}.mockbar{position:static}
 .side{position:static;height:auto;flex-flow:row wrap;align-items:center;gap:4px;padding:8px 12px;border-right:0;border-bottom:1px solid var(--side-line)}.side>.logo{margin:0 4px 0 0}.side>.logo span,.pages hr{display:none}
 .side>.entry,.side>.pop,.side .pop>.entry{width:auto}.side>.pop:not(.you){flex:0 1 auto;min-width:0}.side .you{margin:0 0 0 auto}.side .you .entry span{display:none}.pages{order:9;flex:1 0 100%;min-width:0;flex-direction:row;overflow-x:auto}.pages .entry{width:auto}
@@ -442,6 +452,19 @@ input.ni{height:36px;width:100%;padding:0 11px;border:1px solid var(--act);borde
 .button.small{height:32px;padding:0 12px;font-size:var(--second)}.button.small.only{width:32px;padding:0}
 .button.bare{background:none}.button.bare:hover{background:var(--quiet-tint)}
 .rs .v .button{height:44px}
+/* Home */
+.home{display:grid;gap:20px;max-width:1200px}.home h2{font-size:17px;line-height:26px;font-weight:700}
+.needs{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px var(--shade),0 8px 28px var(--shade)}.needs>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding:22px 28px 14px}.needs>header h2{font-size:var(--big);line-height:34px;letter-spacing:-.01em}.needs>header span{color:var(--muted)}
+.needs>p{padding:14px 20px;color:var(--ink-2)}.needs [tabindex]:focus{outline:none}
+.needs .q{padding:0 28px 22px;border:0;border-radius:0;background:none}.needs .q .h{font-weight:500;color:var(--ink-2)}.needs .q .h a:hover{text-decoration:underline}.needs .q h3{font-size:17px}.needs .q .ctx{color:var(--ink-2)}
+.need{display:grid;grid-template-columns:minmax(0,1fr) 236px 112px;align-items:center;gap:20px;padding:14px 28px;border-top:1px solid var(--line)}.needs .need~.q{padding-top:18px;border-top:1px solid var(--line)}.need h3{font-size:var(--body);line-height:20px;font-weight:600}.need small{display:block;margin-top:2px;font-size:var(--second);line-height:18px;color:var(--muted)}.need>.status{justify-self:start}
+.said{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:var(--second);line-height:20px;color:var(--ink-2)}
+.needs .snd{margin:0;padding:14px 28px}
+.home .cards>header{height:auto;padding:4px 8px;align-items:baseline;gap:10px}.home .cards>p{padding:0 8px 8px;color:var(--muted)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media (max-width:1040px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.since h2{margin-bottom:10px}.since>p{color:var(--muted)}.since ul{padding:4px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px}.since li+li{border-top:1px solid var(--hair)}
+.ev{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left}.ev b{font-size:var(--second);line-height:20px;font-weight:600}.ev small{font-size:var(--second);color:var(--muted)}.ev:hover b{text-decoration:underline}
+@media (max-width:820px){.three{grid-template-columns:minmax(0,1fr)}.needs>header{padding:18px 16px 12px}.needs .q{padding:0 16px 18px}.needs .need~.q{padding-top:16px}.needs .q .row{row-gap:0}.need{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:14px 16px}.need>div{grid-column:1/-1}.needs .snd{padding:14px 16px;flex-wrap:wrap;gap:10px 16px}.ev{padding:10px 0}.ev small{grid-column:2}.ev{grid-template-columns:28px minmax(0,1fr);gap:0 12px}}
 </style>
 </head>
 <body>
@@ -587,7 +610,7 @@ const REVIEW = t => {
   ];
 };
 /* ---------- the invented data: two Projects, their items and their threads ---------- */
-const TYPES = { bug: ['Bug', 'bug'], feature: ['Feature', 'puzzle'], docs: ['Docs', 'file-text'], debt: ['Debt', 'wrench'] };
+const TYPES = { bug: ['Bug', 'bug'], enhancement: ['Enhancement', 'puzzle'], docs: ['Docs', 'file-text'], debt: ['Debt', 'wrench'] };
 const COLS = [['backlog', 'Backlog'], ['ready', 'Ready'], ['in-progress', 'In progress'], ['in-review', 'In review'], ['done', 'Done']];
 const WORKFLOWS = { bugfix: ['Reproduce', 'Fix', 'Test', 'Ship'], towpath: ['Idea', 'Build', 'Verify', 'Ship'], research: ['Question', 'Search', 'Report'] };
 const WF_TEXT = { bugfix: 'A fault is made to happen, then fixed, tested and merged.', towpath: 'From an idea to merged code, with two stops for you.', research: 'A question, what was found, and a report.' };
@@ -613,30 +636,30 @@ const projects = () => [
 const it = (p, id, type, col, title, f = {}, text = '') => ({ p, id, type, col, title, f: { priority: f.p, size: f.s, milestone: f.m, 'asked-by': f.a }, text });
 const items = () => [
   it('laundry', 'web-42', 'bug', 'ready', 'Two tenants can book the same hour', { p: 'High', s: 'Small', m: 'v1.1', a: 'A tenant' }, 'Mira and Jonas both had the machine on Sunday at 10:00. The app had said yes to both of them.'),
-  it('laundry', 'web-47', 'feature', 'in-progress', 'Swap a booking with a neighbour', { p: 'High', m: 'v1.1', a: 'A tenant' }),
-  it('laundry', 'api-19', 'feature', 'in-progress', 'Send a reminder one hour before', { p: 'Medium', m: 'v1.1' }),
-  it('laundry', 'web-53', 'feature', 'in-progress', 'Undo a swap', { p: 'Low', s: 'Small', m: 'v1.1' }),
-  it('laundry', 'web-51', 'feature', 'ready', 'Show the free hours of the whole week', { p: 'Medium', m: 'v1.1', a: 'The house' }, 'Today the page shows one day at a time.'),
+  it('laundry', 'web-47', 'enhancement', 'in-progress', 'Swap a booking with a neighbour', { p: 'High', m: 'v1.1', a: 'A tenant' }),
+  it('laundry', 'api-19', 'enhancement', 'in-progress', 'Send a reminder one hour before', { p: 'Medium', m: 'v1.1' }),
+  it('laundry', 'web-53', 'enhancement', 'in-progress', 'Undo a swap', { p: 'Low', s: 'Small', m: 'v1.1' }),
+  it('laundry', 'web-51', 'enhancement', 'ready', 'Show the free hours of the whole week', { p: 'Medium', m: 'v1.1', a: 'The house' }, 'Today the page shows one day at a time.'),
   it('laundry', 'api-31', 'bug', 'ready', 'A reminder comes twice when the clocks change', { p: 'Low' }, 'It happened once, on the last Sunday in October.'),
-  it('laundry', 'draft-1', 'feature', 'backlog', 'Try the page with a screen reader', {}, 'A draft. It stands only in Loom until you make it an issue.'),
-  it('laundry', 'web-58', 'feature', 'backlog', 'Book the drying room too', { m: 'v1.2', a: 'The house' }, 'The same rules as for the washing machines.'),
+  it('laundry', 'draft-1', 'enhancement', 'backlog', 'Try the page with a screen reader', {}, 'A draft. It stands only in Loom until you make it an issue.'),
+  it('laundry', 'web-58', 'enhancement', 'backlog', 'Book the drying room too', { m: 'v1.2', a: 'The house' }, 'The same rules as for the washing machines.'),
   it('laundry', 'docs-6', 'docs', 'backlog', 'A page for new tenants', { s: 'Small' }, 'How to book, how to cancel, whom to ask.'),
   it('laundry', 'web-39', 'bug', 'done', 'The calendar begins on Sunday', { s: 'Small', m: 'v1.1' }),
   it('laundry', 'docs-4', 'docs', 'done', 'Say how a booking is cancelled', { m: 'v1.1' }),
   it('laundry', 'debt-1', 'debt', 'backlog', 'Two ways to write a date', { s: 'Small' }, 'Found while the calendar was changed.'),
   it('laundry', 'debt-2', 'debt', 'backlog', 'The mail text stands in the code', { s: 'Small' }, 'Found while the mails were translated.'),
   it('laundry', 'debt-3', 'debt', 'backlog', 'An old button that nothing uses', { s: 'Small' }, 'Found by a check.'),
-  it('bikes', 'shop-12', 'feature', 'in-progress', 'Show when a bike is ready', { p: 'High', m: 'Spring', a: 'A customer' }),
-  it('bikes', 'shop-9', 'feature', 'in-progress', 'One list of all parts', { p: 'High', m: 'Spring' }),
-  it('bikes', 'stock-7', 'feature', 'in-progress', 'Order missing parts', { p: 'Medium', m: 'Spring' }),
+  it('bikes', 'shop-12', 'enhancement', 'in-progress', 'Show when a bike is ready', { p: 'High', m: 'Spring', a: 'A customer' }),
+  it('bikes', 'shop-9', 'enhancement', 'in-progress', 'One list of all parts', { p: 'High', m: 'Spring' }),
+  it('bikes', 'stock-7', 'enhancement', 'in-progress', 'Order missing parts', { p: 'Medium', m: 'Spring' }),
   it('bikes', 'stock-11', 'bug', 'in-progress', 'Prices with a comma are read wrong', { p: 'High', s: 'Small' }),
   it('bikes', 'stock-3', 'bug', 'in-progress', 'The stock goes below zero', { p: 'Medium' }),
-  it('bikes', 'shop-18', 'feature', 'in-progress', 'Print a label for each bike', { p: 'Low', a: 'The workshop' }),
+  it('bikes', 'shop-18', 'enhancement', 'in-progress', 'Print a label for each bike', { p: 'Low', a: 'The workshop' }),
   it('bikes', 'shop-15', 'docs', 'in-progress', 'How to hand in a bike', { s: 'Small' }),
-  it('bikes', 'shop-21', 'feature', 'ready', 'Remind a customer to fetch the bike', { p: 'Medium', m: 'Summer' }, 'Some bikes stand here for weeks.'),
-  it('bikes', 'draft-2', 'feature', 'backlog', 'Rent out two of the bikes', { m: 'Summer' }, 'A draft. It stands only in Loom until you make it an issue.'),
-  it('bikes', 'shop-5', 'feature', 'done', 'Say what a repair costs', { m: 'Spring' }),
-  it('bikes', 'stock-2', 'feature', 'backlog', 'Count the parts by camera', { p: 'Low' }),
+  it('bikes', 'shop-21', 'enhancement', 'ready', 'Remind a customer to fetch the bike', { p: 'Medium', m: 'Summer' }, 'Some bikes stand here for weeks.'),
+  it('bikes', 'draft-2', 'enhancement', 'backlog', 'Rent out two of the bikes', { m: 'Summer' }, 'A draft. It stands only in Loom until you make it an issue.'),
+  it('bikes', 'shop-5', 'enhancement', 'done', 'Say what a repair costs', { m: 'Spring' }),
+  it('bikes', 'stock-2', 'enhancement', 'backlog', 'Count the parts by camera', { p: 'Low' }),
 ];
 const FOUND = { 'debt-1': 'web', 'debt-2': 'api', 'debt-3': 'web' };
 const source = id => id.startsWith('draft') ? 'draft' : FOUND[id] ? 'from ' + FOUND[id] : id.replace(/-(\d+)$/, ' #$1');
@@ -912,24 +935,41 @@ function frame(o, body) {
 <span class="pop you"><button class="entry" data-ui="you-open" data-do="pop:you" aria-label="You" aria-expanded="${S.pop === 'you'}"><i class="av">Y</i><span>You</span></button>${S.pop === 'you' ? youMenu() : ''}</span></nav>
 <main class="pg${o.bare ? ' bare' : ''}" data-ui="screen" data-id="${o.id}">${body}</main></div>${S.quick ? quick() : ''}${S.doc ? docBox() : ''}`;
 }
+const TICK = `<span class="tick">${ic('check', 14, 3)}</span>`;
+const sendRow = (words, n, which) => `<div class="snd"><span data-ui="answered">${words}</span><button class="button strong" data-ui="send-answers" data-do="send:${which}"${n ? '' : ' disabled'}>${ic('send-horizontal')}${n ? `Send ${plural(n, 'answer', 'answers')}` : 'Send answers'}</button></div>`;
 const back = (to, name) => `<a class="link back" data-ui="back" href="#${to}">${ic('arrow-left', 16)}${name}</a>`;
 const missing = (id, title, text, to = ['board', 'Go to the board']) => frame({ id }, `<div class="none" style="margin:0"><b>${title}</b>${text} <a class="link" href="#${to[0]}">${to[1]}</a></div>`);
 
 /* ---------- Home ---------- */
+/* What needs the person in this Project. One thing is open, at first the first one, and each other one is a line. */
+function needsYou() {
+  const W = waitingIn(S.project), stops = W.filter(x => x.q.stops).length, open = W.find(x => keyOf(x.id, x.q) === S.need) || W[0], ch = W.filter(x => counts(x.q)), n = ch.filter(x => picked(x.q, x.id)).length;
+  if (!W.length) return '<section class="needs" data-ui="home-needs"><p tabindex="-1">Nothing needs you. You hear of it when an agent does.</p></section>';
+  const act = ({ q, id }, said) => q.kind === 'merge' ? `<button class="button clear" data-ui="home-answer" data-do="merge">${ic('git-merge')}Merge</button>`
+    : q.kind === 'review' ? `<a class="button clear" data-ui="home-answer" href="#thread/${id}/review">${ic('eye')}${said ? 'Change' : 'Review'}</a>`
+      : `<button class="button clear" data-ui="home-answer" data-do="need:${keyOf(id, q)}">${ic('message-square-reply')}${said ? 'Change' : 'Answer'}</button>`;
+  const line = x => { const said = counts(x.q) && picked(x.q, x.id); return `<div class="need" data-ui="home-need" data-id="${x.id}"><div><h3>${esc(x.q.title)}</h3><small>${esc(item(x.id).title)}</small>${said ? `<span class="said" data-ui="home-picked">${TICK}<span><b>Answered</b> ${esc(said)}</span></span>` : ''}</div>${strip(x.t.status)}${act(x, said)}</div>`; };
+  return `<section class="needs" data-ui="home-needs"><header><h2 tabindex="-1">${plural(W.length, 'thing needs you', 'things need you')}</h2><span>${W.length === 1 ? stops ? 'It stops the work' : 'The work goes on meanwhile' : stops ? `${stops} of them ${stops === 1 ? 'stops' : 'stop'} the work` : 'None of them stops the work'}</span></header>
+${W.map(x => x === open ? questionCard(x.q, x.id, x.t) : line(x)).join('')}
+${ch.length ? sendRow(n ? `${plural(n, 'answer is', 'answers are')} ready. ${n === 1 ? 'It goes' : 'They go'} out when you send.` : 'Pick an answer. It goes out when you send.', n, 'home') : ''}</section>`;
+}
+/* What happened, with its time. The last chapter of a thread says when it ended. */
+const NEWS = { laundry: ['web-42', '07:50'], bikes: ['shop-21', '08:20'] };
+const ended = t => { const x = (t.chapters[t.chapters.length - 1] || { time: '' }).time.split(' to ')[1]; return x ? ', ' + x.replace('today ', '') : ''; };
 function home() {
-  const p = P(), W = waitingIn(p.id), T = mine().map(i => [i, thread(i.id)]);
-  const run = T.filter(([, t]) => t && ['working', 'need'].includes(t.status.level)), next = mine().filter(i => i.col === 'ready');
-  const e = (id, to, dot, text, end) => `<li><a data-ui="home-entry" data-id="${id}" ${to}><i style="background:var(--${dot})"></i><span>${text}</span><small>${end}</small></a></li>`;
-  const link = i => thread(i.id) ? `href="#thread/${i.id}"` : `href="#board" data-do="show:${i.id}"`;
-  const still = [...stillIn(p.id), ...T.filter(([, t]) => t && t.status.level === 'paused')];
-  const done = T.filter(([i, t]) => t && ['done', 'dropped'].includes(t.status.level)), I = p.id === 'laundry' ? item('web-42') : p.id === 'bikes' ? item('shop-21') : null;
-  const block = (id, title, L, none) => `<section class="hb" data-ui="home-block" data-id="${id}"><h2>${title}</h2>${L.length ? `<ul>${L.join('')}</ul>` : `<p>${none}</p>`}</section>`;
-  const needs = `<section class="hb" data-ui="home-needs"><h2>Waits for you</h2>${W.map(({ q, id }) => `<div class="row" data-ui="home-need" data-id="${id}"><a class="grow" href="#thread/${id}/waits">${esc(q.title)}</a><button class="button clear small" data-ui="home-answer" data-do="home-answer">Answer</button></div>`).join('')}</section>`;
-  return frame({ on: 'home', id: 'home' }, `<div class="hd"><h1>${esc(p.name)}</h1><span>${p.fresh ? 'A new Project' : 'You were last here on Friday evening'}</span></div><div class="hbs">
-${block('since', 'Since you were last here', [...done.map(([i, t]) => e(i.id, link(i), t.status.level === 'done' ? 'muted' : 'line', esc(i.title), t.status.level === 'done' ? 'merged' : 'dropped')), ...(I && !(S.bug && S.bug.merged && I.id === 'web-42') ? [e(I.id, link(I), 'act', `New issue: ${esc(I.title)}`, source(I.id))] : [])], mine().length ? 'Nothing happened yet. The issues of your repos stand on the <a class="link" href="#board">board</a>.' : 'Nothing happened yet. Write the first item on the <a class="link" href="#board">board</a>, or add a repo in the <a class="link" href="#settings">settings</a>.')}
-${needs}
-${block('work', 'Running now', [...still, ...run].map(([i, t]) => e(i.id, link(i), t.status.by === 'error' ? 'error' : 'muted', esc(i.title), t.status.phase)), 'No agent works at the moment.')}
-${block('next', 'Next, from the board', next.map(i => e(i.id, link(i), 'act', esc(i.title), source(i.id))), 'Nothing stands in Ready.')}</div>`);
+  const p = P(), T = mine().map(i => [i, thread(i.id)]).filter(x => x[1]), asks = new Set(waitingIn(p.id).map(x => x.id)), rank = t => ({ blocked: 0, paused: 1 }[t.status.level] ?? 2);
+  const work = T.filter(([i, t]) => !asks.has(i.id) && !['done', 'dropped'].includes(t.status.level)).sort((a, b) => rank(a[1]) - rank(b[1])), still = work.filter(([, t]) => rank(t) < 2).length;
+  const next = mine().filter(i => i.col === 'ready' && (i.type !== 'debt' || p.debt));
+  const field = (id, title, more, L, none) => `<section class="cards" data-ui="home-block" data-id="${id}"><header><h2>${title}</h2>${more ? `<span>${more}</span>` : ''}</header>${L.length ? `<div class="three">${L.map(i => card(i, true)).join('')}</div>` : `<p>${none}</p>`}</section>`;
+  const entry = (i, sign, words, act) => `<li><${act ? 'button' : 'a'} class="ev" data-ui="home-entry" data-id="${i.id}" ${act ? `data-do="details:${i.id}"` : `href="#thread/${i.id}"`}>${sign}<b>${esc(i.title)}</b><small>${words}</small></${act ? 'button' : 'a'}></li>`;
+  const [newId, newAt] = NEWS[p.id] || [], fresh = newId && item(newId), over = T.filter(([, t]) => ['done', 'dropped'].includes(t.status.level));
+  const since = [...over.map(([i, t]) => entry(i, `<span class="type">${ic(sign(t.status))}</span>`, (t.status.level === 'done' ? 'Merged' : 'Dropped') + ' today' + ended(t))),
+    ...(fresh && !over.some(([i]) => i === fresh) ? [entry(fresh, typeIcon(fresh), 'New from GitHub today, ' + newAt, !thread(fresh.id))] : [])];
+  return frame({ on: 'home', id: 'home' }, `<div class="hd"><h1>${esc(p.name)}</h1><span>${p.fresh ? 'A new Project' : 'You were last here on Friday evening'}</span></div><div class="home">
+${needsYou()}
+${field('work', 'At work now', work.length ? plural(work.length, 'thread', 'threads') + (still ? `, ${still} ${still === 1 ? 'stands' : 'stand'} still` : '') : '', work.map(x => x[0]), 'No agent works at the moment.')}
+${field('next', 'Next on the board', '', next, 'Nothing stands in Ready.')}
+<section class="since" data-ui="home-block" data-id="since"><h2>${p.fresh ? 'What happened' : 'Since Friday evening'}</h2>${since.length ? `<ul>${since.join('')}</ul>` : `<p>${mine().length ? 'Nothing happened yet. The issues of your repos stand on the <a class="link" href="#board">board</a>.' : 'Nothing happened yet. Write the first item on the <a class="link" href="#board">board</a>, or add a repo in the <a class="link" href="#settings">settings</a>.'}</p>`}</section></div>`) + overlays();
 }
 
 /* ---------- views, fields and debt: the same on board, table and timeline ---------- */
@@ -957,15 +997,15 @@ ${changed() ? S.saving === null ? `<button class="button quiet" data-ui="view-sa
 const overlays = () => (S.start ? startBox() : '') + (S.panel ? panel() : '');
 
 /* ---------- board ---------- */
-function card(i) {
+function card(i, still) {
   const t = thread(i.id);
-  return `<div class="card${S.drag === i.id ? ' drag' : ''}" role="button" tabindex="0" aria-expanded="${S.panel === i.id}" data-ui="card" data-id="${i.id}" data-do="panel:${i.id}"${t && t.status.level !== 'dropped' ? '' : ' draggable="true"'}>${typeLine(i)}<h3 data-ui="card-title">${esc(i.title)}</h3>${tags(i)}${t ? strip(t.status) : ''}</div>`;
+  return `<div class="card${S.drag === i.id ? ' drag' : ''}" role="button" tabindex="0" aria-expanded="${S.panel === i.id}" data-ui="card" data-id="${i.id}" data-do="panel:${i.id}"${still || t && t.status.level !== 'dropped' ? '' : ' draggable="true"'}>${typeLine(i)}<h3 data-ui="card-title">${esc(i.title)}</h3>${tags(i)}${t ? strip(t.status) : ''}</div>`;
 }
 function board() {
   const V = visible();
   return frame({ on: 'board', id: 'board' }, `${viewHead('Board')}<div class="cols">${COLS.map(([id, name]) => {
     const L = V.filter(i => i.col === id);
-    return `<section class="cards colm" data-ui="column" data-id="${id}" aria-label="${name}"><header>${name}<span data-ui="column-count">${L.length}</span></header>${L.map(card).join('')}${!['backlog', 'ready'].includes(id) ? '' : S.fresh && S.fresh.col === id ? `<input class="ni" data-ui="item-new-title" data-bind="item" aria-label="Title of the new item" placeholder="Title, then Enter" value="${esc(S.fresh.text)}">` : `<button class="button new" data-ui="item-new" data-id="${id}" data-do="new-item:${id}">${ic('plus', 16)}New item</button>`}</section>`;
+    return `<section class="cards colm" data-ui="column" data-id="${id}" aria-label="${name}"><header>${name}<span data-ui="column-count">${L.length}</span></header>${L.map(i => card(i)).join('')}${!['backlog', 'ready'].includes(id) ? '' : S.fresh && S.fresh.col === id ? `<input class="ni" data-ui="item-new-title" data-bind="item" aria-label="Title of the new item" placeholder="Title, then Enter" value="${esc(S.fresh.text)}">` : `<button class="button new" data-ui="item-new" data-id="${id}" data-do="new-item:${id}">${ic('plus', 16)}New item</button>`}</section>`;
   }).join('')}</div>`) + overlays();
 }
 
@@ -1059,12 +1099,13 @@ function inOrder(id, t) {
 <div class="s" style="gap:12px;margin-top:20px">${n ? `<div class="bar" data-ui="waits-bar"><span>${plural(n, 'thing waits', 'things wait')} for you</span><a class="button clear small" data-ui="waits-bar-show" href="#thread/${id}/waits">${ic('arrow-right')}Show ${n === 1 ? 'it' : 'them'}</a></div>` : ''}
 ${['done', 'dropped', 'paused'].includes(t.status.level) ? '' : `<div class="write"><button class="button bare only" aria-label="Add something">${ic('plus', 16)}</button><input data-bind="draft" data-ui="thread-text" aria-label="Write to the thread" placeholder="Write to the thread" value="${esc(S.drafts[id] || '')}"><button class="button strong" data-do="say:${id}" data-ui="thread-send">${ic('send-horizontal')}Send</button></div>`}</div>`;
 }
-function questionCard(q, id) {
+/* On Home the thread stands above its question, with its status. */
+function questionCard(q, id, t) {
   const key = keyOf(id, q), pick = S.picks[key], pr = file('pull request 118');
   const body = q.kind === 'review' ? `<div class="row">${pr}<span class="end vd${picked(q, id) ? ' sd' : ''}">${picked(q, id) ? `<b data-ui="review-said">${ic('check', 16)}${picked(q, id)}</b><a class="link" href="#thread/${id}/review">Open the review again</a>` : `<a class="button clear" href="#thread/${id}/review">${ic('eye')}Open the review</a>`}</span></div>`
     : q.kind === 'merge' ? `<div class="row"><button class="button clear" data-ui="merge-press" data-do="merge">${ic('git-merge')}Merge</button></div>`
-      : `<div class="op">${q.choices.map(([a, b], n) => `<button data-ui="choice" data-do="pick:${key}:${n}" aria-pressed="${pick === n}"><span>${esc(a)}</span>${pick === n ? ic('check', 16) : ''}<small>${esc(b)}</small>${n === 0 ? '<em>The agent recommends this</em>' : ''}</button>`).join('')}</div>${pick === 'own' ? `<textarea class="own" data-bind="own:${key}" aria-label="Your own words" placeholder="Your own words">${esc(S.own[key] || '')}</textarea>` : ''}`;
-  return `<article class="q" data-ui="question" data-id="${q.id}" data-stops="${q.stops ? 'yes' : 'no'}"><div class="h"><span class="status" data-level="${q.stops ? 'blocked' : 'need'}" data-by="you">${ic(q.stops ? 'hand' : 'message-circle-question', 16)}${q.pill}</span><time>${ago(q.since)}</time></div><div><h3>${esc(q.title)}</h3><p class="ctx">${esc(q.ctx)}</p></div>${body}
+      : `<div class="choices">${q.choices.map(([a, b], n) => `<button class="choice" data-ui="choice" data-do="pick:${key}:${n}" aria-pressed="${pick === n}"><b>${esc(a)}</b>${pick === n ? TICK : ''}<small>${esc(b)}</small>${n === 0 ? '<em>The agent recommends this</em>' : ''}</button>`).join('')}</div>${pick === 'own' ? `<textarea class="own" data-bind="own:${key}" aria-label="Your own words" placeholder="Your own words">${esc(S.own[key] || '')}</textarea>` : ''}`;
+  return `<article class="q" data-ui="question" data-id="${q.id}" data-stops="${q.stops ? 'yes' : 'no'}"><div class="h">${t ? `<a href="#thread/${id}">${esc(item(id).title)}</a>${strip(t.status)}` : `<span class="status" data-level="${q.stops ? 'blocked' : 'need'}" data-by="you">${ic(q.stops ? 'hand' : 'message-circle-question', 16)}${q.pill}</span><time>${ago(q.since)}</time>`}</div><div><h3>${esc(q.title)}</h3><p class="ctx">${esc(q.ctx)}</p></div>${body}
 <div class="row" style="gap:20px"><a class="link" data-ui="show-place" data-do="place:${id}-${q.id}" href="#thread/${id}">Show where it came up</a>${q.choices && pick !== 'own' ? `<button class="link" data-do="pick:${key}:own">Answer in your own words</button>` : ''}</div></article>`;
 }
 /* What the agent decided by itself: one line that opens, and each entry can still be changed. */
@@ -1080,7 +1121,7 @@ function waits(id, t) {
   const Q = [...t.questions].sort((a, b) => b.stops - a.stops), ch = Q.filter(counts), n = ch.filter(q => picked(q, id)).length;
   if (!Q.length) return `<div class="none"><b>Nothing waits for you</b>${{ done: 'This thread is done.', dropped: 'You dropped this thread.', paused: t.away ? `This thread is paused. ${plural(t.away, 'question comes', 'questions come')} back when it goes on.` : 'This thread is paused.', blocked: `Nothing is asked of you here. ${esc(t.step)}.` }[t.status.level] || 'The agent works on. You hear of it when it needs you.'}</div>${itself(id, t)}`;
   return `<div class="qs">${Q.map(q => questionCard(q, id)).join('')}</div>${itself(id, t)}
-${ch.length ? `<div class="snd"><span data-ui="answered">${n} of ${ch.length} answered</span><button class="button strong" data-ui="send-answers" data-do="send:${id}"${n ? '' : ' disabled'}>${ic('send-horizontal')}${n ? `Send ${plural(n, 'answer', 'answers')}` : 'Send answers'}</button></div>` : ''}`;
+${ch.length ? sendRow(`${n} of ${ch.length} answered`, n, id) : ''}`;
 }
 function threadPage(p) {
   const t = thread(p.id);
@@ -1097,7 +1138,7 @@ function handoff(p, h, t) {
 }
 function review(id) {
   const c = S.comment.trim();
-  return `<div data-ui="screen" data-id="review"><div class="rv" data-ui="review"><div class="rt"><b>${esc(item(id).title)}</b><span>pull request 118 in web</span><a href="#${S.back}">${S.back === 'inbox' ? 'Back to the Inbox' : 'Back to the thread'}</a></div><div class="rb"><div class="rd"><article><div><h1>What changed</h1><p class="sub">Shown: 3 of 5 files. The other two are tests.</p></div>
+  return `<div data-ui="screen" data-id="review"><div class="rv" data-ui="review"><div class="rt"><b>${esc(item(id).title)}</b><span>pull request 118 in web</span><a href="#${S.back}">Back to ${{ inbox: 'the Inbox', home: 'Home' }[S.back] || 'the thread'}</a></div><div class="rb"><div class="rd"><article><div><h1>What changed</h1><p class="sub">Shown: 3 of 5 files. The other two are tests.</p></div>
 ${REVIEW(S.bug).map(([h, f, d], n) => `<section class="sec"><h2><i>${n + 1}</i>${esc(h)}</h2><p class="from"><code>${f}</code></p><pre class="hunk">${d.split('\n').map(l => `<span class="${l[0] === '+' ? 'a' : l[0] === '-' ? 'd' : ''}">${esc(l)}</span>`).join('')}</pre></section>`).join('')}
 ${S.bug.rounds.length ? `<section class="sec"><h2><i>4</i>Your ${S.bug.rounds.length === 1 ? 'comment is' : 'comments are'} taken in.</h2>${S.bug.rounds.map(x => `<p class="from">You wrote: ${esc(x)}</p>`).join('')}</section>` : ''}<p class="sub">All 64 tests pass. 3 of them are new.</p></article></div>
 <aside class="rs"><h2>Your comment</h2><textarea data-ui="review-comment-text" data-bind="comment" aria-label="Your comment" placeholder="Leave it empty when all is right">${esc(S.comment)}</textarea><small>${S.verdict ? picked({ kind: 'review' }) + '. ' : ''}${S.atOnce && !S.verdict ? 'It reaches the agent when you press.' : 'It goes out when you send your answers.'}</small>
@@ -1127,7 +1168,7 @@ function panel() {
   const bar = (n, [e, a], f, you) => `<div><span class="l"><b>${n}</b><span>${f(a)} of about ${f(e)}</span></span><span class="meter${you ? ' y' : ''}"><i style="width:${Math.min(100, a / e * 100)}%"></i></span></div>`;
   const fields = `<dl class="kv ed2">${P().fields.map(f => { const v = i.f[f.id] || '', d = `data-ui="panel-field" data-id="${f.id}" data-bind="field:${f.id}" aria-label="${esc(f.name)}"`;
     return `<dt>${esc(f.name)}</dt><dd>${f.opts ? `<span class="pick">${v ? esc(v) : '<span class="no">None</span>'}${ic('chevron-down', 16)}<select ${d}><option value="">None</option>${f.opts.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></span>` : `<input ${d} value="${esc(v)}" placeholder="Empty">`}</dd>`; }).join('')}</dl>`;
-  const kind = i.id.startsWith('draft') && !t ? `<dt>Type</dt><dd><span class="pick">${TYPES[i.type][0]}${ic('chevron-down', 16)}<select data-ui="panel-type" data-bind="type" aria-label="Type">${['feature', 'bug', 'docs'].map(k => `<option value="${k}"${k === i.type ? ' selected' : ''}>${TYPES[k][0]}</option>`).join('')}</select></span></dd>` : '';
+  const kind = i.id.startsWith('draft') && !t ? `<dt>Type</dt><dd><span class="pick">${TYPES[i.type][0]}${ic('chevron-down', 16)}<select data-ui="panel-type" data-bind="type" aria-label="Type">${['enhancement', 'bug', 'docs'].map(k => `<option value="${k}"${k === i.type ? ' selected' : ''}>${TYPES[k][0]}</option>`).join('')}</select></span></dd>` : '';
   const body = !t ? `<p>${esc(i.text || '')}</p>${i.type === 'debt' || i.col === 'done' ? '' : `<div><button class="button strong" data-ui="panel-start" data-do="ask-start:${i.id}">${ic('play')}Start work</button></div>`}${fields.replace('<dl class="kv ed2">', x => x + kind)}`
     : `${strip(t.status)}<div class="est" data-ui="panel-estimate">${bar('The agent', t.est.agent, hours)}${bar('You', t.est.you, m => m + ' min', 1)}</div>
 <dl class="kv"><dt>Now</dt> <dd data-ui="panel-step">${esc(t.step)}</dd> <dt>Workflow</dt> <dd>${t.wf}</dd> <dt>Account</dt> <dd>${ACCOUNTS[t.acc]}</dd> <dt>Branch</dt> <dd>${branchOf(t)}</dd> <dt>Sandbox</dt> <dd data-ui="panel-box">${boxOf(t)}</dd></dl><div class="row"><a class="button strong" data-ui="panel-open-thread" href="#thread/${i.id}">${ic('arrow-right')}Open the thread</a>${t.status.level === 'dropped' ? `<button class="button quiet" data-ui="panel-start" data-do="ask-start:${i.id}">${ic('play')}Start again</button>` : ''}</div>${fields}`;
@@ -1164,7 +1205,7 @@ const OFFER = {
   5: [['WEATHER_KEY', 'WEATHER_KEY', 'found in balcony-app, has no value yet'], ['MAIL_KEY', 'MAIL_KEY', 'found in balcony-app, has no value yet']],
 };
 /* The issues that come along with a repo. */
-const ISSUES = { 'balcony-app': [[4, 'bug', 'The water alarm rings at night', 'It rang at three in the morning.'], [7, 'feature', 'Show the week of each plant', 'Today the page shows one day.']], 'balcony-sensor': [[2, 'bug', 'The sensor loses the network', 'After a day it says nothing more.']], 'plant-list': [[1, 'docs', 'Say how a plant is added', '']] };
+const ISSUES = { 'balcony-app': [[4, 'bug', 'The water alarm rings at night', 'It rang at three in the morning.'], [7, 'enhancement', 'Show the week of each plant', 'Today the page shows one day.']], 'balcony-sensor': [[2, 'bug', 'The sensor loses the network', 'After a day it says nothing more.']], 'plant-list': [[1, 'docs', 'Say how a plant is added', '']] };
 const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'new-repo';
 function addRepo(p, r) {
   const name = r === 'new' ? slug(p.name) : r; if (p.repos.includes(name)) return; p.repos.push(name);
@@ -1203,7 +1244,7 @@ function inbox() {
   const L = waitingAll(), ids = [...new Set(L.map(x => x.id))], ch = L.filter(x => counts(x.q)), n = ch.filter(x => picked(x.q, x.id)).length, still = S.projects.flatMap(p => stillIn(p.id));
   return frame({ on: 'inbox', id: 'inbox' }, `<div class="ibx"><div class="hd"><h1>Waits for you</h1><span>${L.length ? `${plural(L.length, 'thing', 'things')} in ${plural(new Set(ids.map(i => item(i).p)).size, 'Project', 'Projects')}` : ''}</span></div>
 ${L.length ? `${ids.map(id => { const i = item(id), T = L.filter(x => x.id === id), t = T[0].t; return `<section class="ith" data-ui="inbox-thread" data-id="${id}"><header><span><small>${esc(P(i.p).name)}</small><a href="#thread/${id}">${esc(i.title)}</a></span>${strip(t.status)}</header><div class="qs">${T.map(x => questionCard(x.q, id)).join('')}</div>${itself(id, t)}</section>`; }).join('')}
-${ch.length ? `<div class="snd"><span data-ui="answered">${n} of ${ch.length} answered</span><button class="button strong" data-ui="send-answers" data-do="send:all"${n ? '' : ' disabled'}>${ic('send-horizontal')}${n ? `Send ${plural(n, 'answer', 'answers')}` : 'Send answers'}</button></div>` : ''}` : '<div class="none" data-ui="inbox-empty"><b>Nothing waits for you</b>In none of your Projects.</div>'}${still.length ? `<section class="hb stl" data-ui="inbox-still"><h2>Stands still, with nothing to answer</h2><ul>${still.map(([i, t]) => `<li><a data-ui="still-entry" data-id="${i.id}" href="#thread/${i.id}"><i style="background:var(--${t.status.by === 'error' ? 'error' : 'muted'})"></i><span>${esc(i.title)} <span class="mut">${esc(t.step)}</span></span><small>${esc(P(i.p).name)}</small></a></li>`).join('')}</ul></section>` : ''}</div>`);
+${ch.length ? sendRow(`${n} of ${ch.length} answered`, n, 'all') : ''}` : '<div class="none" data-ui="inbox-empty"><b>Nothing waits for you</b>In none of your Projects.</div>'}${still.length ? `<section class="hb stl" data-ui="inbox-still"><h2>Stands still, with nothing to answer</h2><ul>${still.map(([i, t]) => `<li><a data-ui="still-entry" data-id="${i.id}" href="#thread/${i.id}"><i style="background:var(--${t.status.by === 'error' ? 'error' : 'muted'})"></i><span>${esc(i.title)} <span class="mut">${esc(t.step)}</span></span><small>${esc(P(i.p).name)}</small></a></li>`).join('')}</ul></section>` : ''}</div>`);
 }
 
 /* ---------- the bar of the mock ---------- */
@@ -1268,12 +1309,13 @@ const DO = {
   project(id) { S.pop = null; if (location.hash === '#home' && id !== S.project) history.pushState(null, ''); S.project = id; S.panel = null; S.saving = null; go('home'); },
   'new-project'() { S.pop = null; S.np = blank(); go('new/1'); },
   go(h) { go(h); },
-  show(id) { S.then = id; },
+  need(...k) { S.need = k.join(':'); render('[data-ui=home-needs] [data-ui=choice]'); },
+  details(id) { S.panel = id; render('[data-ui=panel-close]'); },
   /* A second press on the opened card closes its details. The cursor of the keyboard goes back to where it came from. */
   panel(id) { S.pressed = id; if (S.panel === id) return DO['panel-close'](); S.panel = id; render('[data-ui=panel-close]'); },
   'panel-close'() { const id = S.panel; S.panel = null; render(`[data-do="panel:${id}"]`); },
   'new-item'(col) { S.fresh = { col, text: '' }; render('[data-ui=item-new-title]'); },
-  'add-item'() { const x = S.fresh.text.trim(); if (!x) return; S.items.push(it(S.project, 'draft-' + (20 + ++S.made), 'feature', S.fresh.col, x, {}, 'A draft. It stands only in Loom until you make it an issue.')); P().filter = ''; S.fresh.text = ''; render('[data-ui=item-new-title]'); },
+  'add-item'() { const x = S.fresh.text.trim(); if (!x) return; S.items.push(it(S.project, 'draft-' + (20 + ++S.made), 'enhancement', S.fresh.col, x, {}, 'A draft. It stands only in Loom until you make it an issue.')); P().filter = ''; S.fresh.text = ''; render('[data-ui=item-new-title]'); },
   view(id) { const p = P(), v = p.views.find(x => x.id === id); Object.assign(p, { view: id, filter: v.filter, show: [...v.show], debt: v.debt }); S.saving = null; render(`[data-ui=view][data-id="${id}"]`); },
   'save-view'() { S.saving = ''; render('[data-ui=view-name]'); },
   'save-view-press'() { const p = P(), name = S.saving.trim(); if (!name) return; let id = name.toLowerCase().replace(/\s+/g, '-'); while (p.views.some(v => v.id === id)) id += '-2'; p.views.push(view(id, name, p.filter.trim(), p.show, p.debt)); p.view = id; S.saving = null; render(`[data-ui=view][data-id="${id}"]`); },
@@ -1332,20 +1374,19 @@ const DO = {
   pick(q, n) { S.picks[q] = n === 'own' ? 'own' : S.picks[q] === +n ? undefined : +n; render(n === 'own' ? `[data-bind="own:${q}"]` : `[data-do="pick:${q}:${n}"]`); },
   place(q) { S.jump = q; },
   send(which) {
-    for (const { q, id } of which === 'all' ? waitingAll() : waitingAll().filter(x => x.id === which)) {
+    for (const { q, id } of which === 'all' ? waitingAll() : which === 'home' ? waitingIn(S.project) : waitingAll().filter(x => x.id === which)) {
       if (q.kind === 'review') { if (S.verdict) settle(); continue; }
       const text = q.choices && picked(q, id), key = keyOf(id, q); if (!text) continue;
       if (q.id === 'account') answerReminder(q.id, text, S.picks[key], id); else if (id === 'web-42' && S.bug) S.bug.ans[q.id] = { text, as: words(q, key) }; else if (isRem(id)) answerReminder(q.id, text, S.picks[key], id); else (S.ans[id] = S.ans[id] || {})[q.id] = { text };
       if (q.id === 'lost' && S.picks[key] === 1) { S.over[id] = 'dropped'; item(id).col = 'backlog'; }
       delete S.picks[key]; delete S.own[key];
     }
-    render(which === 'all' ? '[data-ui=inbox-open]' : '[data-ui=tab-waits]');
+    S.need = null; render(which === 'all' ? '[data-ui=inbox-open]' : which === 'home' ? '[data-ui=home-needs] [tabindex]' : '[data-ui=tab-waits]');
   },
   say(id) {
     const text = (S.drafts[id] || '').trim(), t = id === 'web-42' && S.bug ? S.bug : id === 'api-19' && !S.rem.gone ? S.rem : S.threads[id]; if (!text) return;
     (t.said = t.said || []).push({ in: t.beat === 'feedback' ? 'fix' : t.beat, text, late: thread(id).status.by === 'error' || (t === S.rem && t.bad === 'silent') }); delete S.drafts[id]; render('[data-ui=thread-text]');
   },
-  'home-answer'() {}, /* Nothing yet: it opens the thing in its place, with the new Home. */
   itself(id) { S.open['itself:' + id] = !S.open['itself:' + id]; render(`[data-ui=itself][data-id="${id}"]`); },
   change(id, n) { S.drafts[id] = `Please change this: ${thread(id).itself[+n]}. `; go('thread/' + id); const e = document.querySelector('[data-ui=thread-text]'); if (e) { e.focus(); e.setSelectionRange(e.value.length, e.value.length); } },
   doc(id, name) { S.doc = { id, name }; render('[data-ui=doc-close]'); },
@@ -1424,8 +1465,8 @@ document.addEventListener('drop', e => {
 /* The history keeps the Project of each page, because the address does not name it. */
 const keep = () => history.replaceState({ project: S.project }, '');
 function arrive() {
-  if (/\/review$/.test(location.hash) && !/\/review$/.test(S.at)) S.back = S.at === '#inbox' ? 'inbox' : location.hash.slice(1).replace(/review$/, 'waits');
-  S.adding = S.secret = S.kept = S.fresh = S.doc = null; S.at = location.hash; S.panel = S.then || null; S.then = null; S.start = null; S.quick = null; S.pop = null; S.saving = null; render(); window.scrollTo(0, 0);
+  if (/\/review$/.test(location.hash) && !/\/review$/.test(S.at)) S.back = S.at === '#inbox' ? 'inbox' : /^#?(home)?$/.test(S.at) ? 'home' : location.hash.slice(1).replace(/review$/, 'waits');
+  S.adding = S.secret = S.kept = S.fresh = S.doc = null; S.at = location.hash; S.panel = S.start = null; S.quick = null; S.pop = null; S.saving = null; render(); window.scrollTo(0, 0);
   if (S.jump) { const e = document.getElementById('asked-' + S.jump); S.jump = null; if (e) e.scrollIntoView({ block: 'center' }); }
   keep();
 }
