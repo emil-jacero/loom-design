@@ -45,13 +45,17 @@
 .doors span { display: inline-block; margin-top: 12px; color: var(--accent); font-weight: 600; font-size: 15px; }
 
 /* The cards of the mocks */
+.product { margin: 0 0 34px; }
+.product > h2 { margin: 0 0 4px; font-size: 24px; font-weight: 600; }
+.product > p { margin: 0; color: var(--ink-2); }
+.product > .cards { margin-top: 14px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
 .tile { display: flex; flex-direction: column; border: 1px solid var(--box-line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; overflow: hidden; }
 .tile:hover { border-color: var(--accent); }
 .tile .shot2 { display: block; aspect-ratio: 16 / 10; background: var(--ground); border-bottom: 1px solid var(--box-line); overflow: hidden; }
 .tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .tile div { padding: 14px 18px 16px; }
-.tile h2 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
+.tile h3 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
 .tile p { margin: 0; color: var(--ink-2); font-size: 15px; }
 .tile .go { display: inline-block; margin-top: 10px; color: var(--accent); font-weight: 600; font-size: 15px; }
 

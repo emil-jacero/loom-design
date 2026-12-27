@@ -12,7 +12,7 @@ The design of the engine itself stays in [loom-engine](https://github.com/emil-j
 | `research/` | Research notes: what was found about a subject, and what to find out and try before it is designed. |
 | `deep-dives.md` | The one list of every subject that somebody has to look into before it is designed or built. Each has a number. |
 | `diagrams/` | Diagrams. `platform-architecture.html` holds all of them in one page: the overview, and one diagram for each part behind the tabs at the top. A click on a part in the overview opens its diagram. The exported pictures are `platform-architecture.png` and the files in `components/`. |
-| `mocks/` | Mock sites and screens. Each mock has a folder of its own, with an `index.html`. A file `card.json` beside it gives the mock its card on the front page of the site. |
+| `mocks/` | Mock sites and screens. Each mock has a folder of its own, with an `index.html`. A file `card.json` beside it says what stands on the page of the mocks. |
 | `design-system/` | How every product of Loom looks and behaves. `loom.css` holds all of it, `index.html` shows each part live and describes it, and `icons/` and `fonts/` hold the icons and the letters, each with its licence. |
 | `site/` | The front page and the styles of the site, and the script that builds the site. |
 
@@ -35,7 +35,7 @@ Then serve the folder, for example with `python3 -m http.server --directory _sit
 The build reads `docs/roadmap.md` of loom-engine. It looks for a clone of loom-engine in the folder beside this repo. For a clone in another place, set `LOOM_ENGINE` to its folder.
 
 - **A new document** is a new markdown file in `docs/` or `research/`. It gets its page and its line in the list by itself. A link between two documents is written for the repo, and the build turns it into a link on the site.
-- **A new mock** is a new folder in `mocks/`. It gets its card by itself.
+- **A new mock** is a new folder in `mocks/`. Its `card.json` names the product that it belongs to and gives it a card, or a card for each area. A mock with `"card": false` keeps its page and has no card, as the two older mocks of the Software Factory.
 - **A change of the look** is made in `design-system/loom.css`. A mock is one file that loads nothing, so it holds a copy: `python3 site/design_system.py --copy` writes it. The build stops when a copy differs, or when a text gets too pale to read.
 - **A new diagram tab** needs no change to the site.
 - **The roadmap page** is made from two files. [`docs/roadmap.md`](docs/roadmap.md) here names the stages and the parts of Loom, and says what each stage brings to each part. `docs/roadmap.md` of loom-engine gives each milestone: its `Status:` line and its short form. To close a milestone, change its `Status:` line there. The page follows within a day.

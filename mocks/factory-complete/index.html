@@ -572,7 +572,10 @@ header>.heading{margin-bottom:0}
 
 /* From here on the styles of the mock. They place things. What only one screen has gets its look here too: the timeline, the charts, the handoff, the review and the editor. They use the names of loom.css, and no colour of their own. */
 /* The bar of the mock itself. It is no part of Loom. It always stands in Great grey owl, dark, so no theme changes it. */
-.mockbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;min-height:40px;padding:4px 20px;background:var(--side);color:var(--ink-2);font-size:var(--small)}
+/* What stands above every screen: the dark bar, and on the site its green line as well (site/build.py). In a wide window both stay in sight. */
+body{--top:40px}
+@media (min-width:821px){body:has(>.site-line){--top:70px}.site-line{position:sticky;top:0;z-index:31;height:30px}}
+.mockbar{position:sticky;top:calc(var(--top) - 40px);z-index:30;display:flex;align-items:center;gap:12px;min-height:40px;padding:4px 20px;background:var(--side);color:var(--ink-2);font-size:var(--small)}
 .mockbar b{color:var(--ink)}.mockbar .hint{flex:1;min-width:0}
 .mockbar button{height:28px;padding:0 12px;border-radius:7px;background:var(--ink);color:var(--side);font-weight:600;white-space:nowrap}.mockbar button.again{background:none;color:var(--ink-2);font-weight:400;padding:0 4px}.mockbar button.again:hover{color:var(--ink)}
 .mockbar button:disabled{background:var(--surface);color:var(--muted)}
@@ -580,8 +583,8 @@ header>.heading{margin-bottom:0}
 
 /* The frame */
 
-.shell{min-height:calc(100vh - 40px)}
-@media (min-width:821px){.shell>.side{top:40px;height:calc(100vh - 40px)}}.menu.own{max-height:calc(100vh - 72px)}@media (max-width:820px){.menu.own{max-height:calc(100vh - 24px)}}
+.shell{min-height:calc(100vh - var(--top))}
+@media (min-width:821px){.shell>.side{top:var(--top);height:calc(100vh - var(--top))}}.menu.own{max-height:calc(100vh - var(--top) - 32px)}@media (max-width:820px){.menu.own{max-height:calc(100vh - 24px)}}
 
 
 /* Board */
@@ -629,8 +632,8 @@ header>.heading{margin-bottom:0}
 .talk{display:grid;gap:12px;padding:15px 16px}.talk div{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;align-items:baseline}.talk span{color:var(--muted);font-size:var(--second)}
 
 /* The review */
-.rv{background:var(--ground);color:var(--ink);min-height:calc(100vh - 40px);display:flex;flex-direction:column}
-.rv .rt{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 20px;background:var(--ground);border-bottom:1px solid var(--line);color:var(--muted)}.rv .rt b{margin-right:8px;color:var(--ink)}@media (min-width:821px){.rv .rt{position:sticky;top:40px;z-index:2}.rs{position:sticky;top:96px;height:calc(100vh - 96px);overflow:auto}}
+.rv{background:var(--ground);color:var(--ink);min-height:calc(100vh - var(--top));display:flex;flex-direction:column}
+.rv .rt{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 20px;background:var(--ground);border-bottom:1px solid var(--line);color:var(--muted)}.rv .rt b{margin-right:8px;color:var(--ink)}@media (min-width:821px){.rv .rt{position:sticky;top:var(--top);z-index:2}.rs{position:sticky;top:calc(var(--top) + 56px);height:calc(100vh - var(--top) - 56px);overflow:auto}}
 .rb{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 320px}.rd{padding:32px 40px 64px;display:grid;justify-content:center;grid-template-columns:minmax(0,760px)}.rd article{display:grid;gap:20px;align-content:start}
 .rd h1{font-size:var(--big);line-height:32px;letter-spacing:-.01em}.rd .sub{color:var(--muted);font-size:var(--second);margin-top:4px}
 .sec{display:grid;gap:8px}.sec h2{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:var(--lead);line-height:28px;font-weight:600}.sec h2 i{width:28px;height:28px;border-radius:14px;background:var(--quiet);color:var(--quiet-ink);font-size:var(--second);font-style:normal;font-weight:700;display:grid;place-items:center}.sec .from{color:var(--muted);font-size:var(--second)}
@@ -684,7 +687,7 @@ header>.heading{margin-bottom:0}
 .qa{display:grid;gap:12px}.qa .message.yours{margin-right:0}.src{margin-top:8px}
 
 /* The editor */
-.edt{background:var(--ground);color:var(--ink);min-height:calc(100vh - 40px);display:flex;flex-direction:column}.eh{display:flex;align-items:center;gap:16px;min-height:52px;padding:8px 20px;border-bottom:1px solid var(--line);color:var(--muted)}.eh b{color:var(--ink);margin-right:8px}
+.edt{background:var(--ground);color:var(--ink);min-height:calc(100vh - var(--top));display:flex;flex-direction:column}.eh{display:flex;align-items:center;gap:16px;min-height:52px;padding:8px 20px;border-bottom:1px solid var(--line);color:var(--muted)}.eh b{color:var(--ink);margin-right:8px}
 .eb{flex:1;display:grid;grid-template-columns:264px minmax(0,1fr)}.cut{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.et{padding:12px 8px;border-right:1px solid var(--line);background:var(--list)}.et b{padding:0 8px 0 12px}.et li:has(b){display:flex;align-items:baseline;line-height:32px}.et small{color:var(--muted)}.et button{width:100%;height:32px;padding:0 12px 0 20px;border-radius:var(--round-2);display:flex;align-items:center;gap:8px;color:var(--ink-2);font-size:var(--second)}.et button:hover{background:var(--surface)}.et .on{background:var(--line);color:var(--ink)}
 .by{display:grid;color:var(--ink-2)}.en svg{color:var(--ink-2)}.ef{display:flex;flex-direction:column;min-width:0}.en{display:flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:var(--second)}
 .ec{flex:1;position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);padding:12px 0;font:var(--second)/22px var(--code);align-content:start}.ec pre{position:relative;z-index:1;pointer-events:none;margin:0;padding-right:16px;text-align:right;color:var(--muted);font:inherit}.ec textarea{position:relative;outline:0;color:var(--ink);font:inherit;padding:0 16px 0 0;resize:none;tab-size:4;overflow-y:hidden}.el{position:absolute;left:0;right:0;height:22px;background:var(--quiet-tint);border-left:3px solid var(--ink-2)}.en small{margin-left:auto;color:var(--ink)}
@@ -710,7 +713,7 @@ header>.heading{margin-bottom:0}
 @media (max-width:820px){.st{grid-template-columns:minmax(0,1fr);gap:12px}.eb{grid-template-columns:minmax(0,1fr)}.sts li{font-size:0;padding:0}.sts li.on{font-size:var(--second);padding-top:8px;white-space:nowrap}.mt{grid-template-columns:72px 40px}.fl>.field{flex-basis:100%}.mockbar .menu.rt{left:0;right:auto}.fl{position:relative}.fl>.pop{position:static}.fl .menu.rt{left:0;right:auto;top:calc(100% + 4px)}.eh{flex-wrap:wrap}}
 
 /* The Inbox: the list and the open thread, as high as the window. Each scrolls by itself, and its foot stays in sight. */
-.ibx{display:grid;grid-template-columns:clamp(300px,30vw,356px) minmax(0,1fr);height:calc(100vh - 40px)}.ibx>*{display:flex;flex-direction:column;min-width:0;min-height:0}.ibl{border-right:1px solid var(--line);background:var(--list)}
+.ibx{display:grid;grid-template-columns:clamp(300px,30vw,356px) minmax(0,1fr);height:calc(100vh - var(--top))}.ibx>*{display:flex;flex-direction:column;min-width:0;min-height:0}.ibl{border-right:1px solid var(--line);background:var(--list)}
 .ibh{flex:none;display:flex;align-items:center;gap:4px 12px;min-height:64px;padding:12px 20px;border-bottom:1px solid var(--line)}.ibl .ibh{align-items:baseline;padding-top:18px}.ibh h1,.ibh h2{font-size:var(--title);line-height:26px;font-weight:700;letter-spacing:-.005em}.ibl .ibh span{color:var(--muted)}.ibh h1:focus{outline:none}.ibh h2 a:hover{text-decoration:underline;text-underline-offset:3px}
 .ibt .ibh{flex-wrap:wrap;justify-content:space-between;padding:12px max(32px,100% - 744px) 12px 32px}.ibt .ibh .status{flex:none}.ibl .threads{flex:1;min-height:0;overflow:auto}.ibl .sends{flex:none;min-height:72px;margin:0;padding:12px 20px;gap:12px}
 .ibb{flex:1;min-height:0;overflow:auto;display:grid;gap:20px;align-content:start;padding:18px 32px 24px}.ibb>*,.ibw .write{max-width:712px}.ibb>.link{justify-self:start;font-size:var(--second)}.ibb .qs,.ibb .empty,.ibw .write{margin:0}.ibb .message.yours{margin-right:0}.ibb .line.ans{padding-left:17px}.ibb .line.ans .margin{left:-3px}.ibb .fold{margin:0 0 0 17px}.ibb .fold .margin{left:-20px}.ibw{flex:none;padding:11px 32px 12px;border-top:1px solid var(--line)}
@@ -722,7 +725,7 @@ header>.heading{margin-bottom:0}
 .cols{display:grid;grid-template-columns:minmax(173px,1fr) minmax(170px,1fr) minmax(257.5px,1.35fr) minmax(197.5px,1.1fr) minmax(170px,1fr);gap:12px;align-items:stretch;overflow-x:auto;margin:-4px;padding:4px}
 .colm{min-height:560px}.colm.over{outline:2px solid var(--act);outline-offset:-2px}
 .cn{display:flex}
-.panel{top:40px}
+.panel{top:var(--top)}
 .panel .h{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .button.new{width:100%;justify-content:flex-start;padding:0 8px}
 /* Home */
@@ -1820,6 +1823,14 @@ function arrive() {
 }
 window.addEventListener('popstate', e => { if (e.state && P(e.state.project)) { S.project = e.state.project; if (location.hash === S.at) arrive(); } });
 window.addEventListener('hashchange', () => { if (location.hash !== S.at) arrive(); });
+/* Opened at an address inside the thread of the bug, the mock begins at the moment when that page is there: at its two questions, or at its review. */
+function begin() {
+  const p = place(), late = p.sub === 'review' || p.sub === 'handoff' && p.n > 1; if (p.id !== 'web-42') return;
+  S.bug = { beat: late ? 'ship' : 'fix', text: '', files: [], workflow: 'bugfix', acc: best('laundry'), rounds: [], again: false,
+    ans: late ? { see: { text: 'The next free hour', as: 'the second tenant sees the next free hour' }, old: { text: 'Show me a list', as: 'show me a list of the double bookings that exist' } } : {} };
+  const i = item('web-42'); S.items = [i, ...S.items.filter(x => x !== i)]; sync();
+}
+begin();
 arrive();
 </script>
 </body>

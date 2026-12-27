@@ -8,10 +8,9 @@ What the site holds, and where each page comes from:
 
 - index.html: the front page. Its body is site/front.html.
 - diagrams/: the diagram page, diagrams/platform-architecture.html, with the header of the site on top.
-- mocks/: one page with a card for each mock, and every mock in mocks/ as it is.
-  A mock is a folder with an index.html. A file card.json beside it gives the card its title,
-  its text and its pictures.
-- design-system/: the Design System as it is, with the header of the site as a line at its top.
+- mocks/: one page with a group of cards for each product, and every mock in mocks/ as it is.
+  A mock is a folder with an index.html. A file card.json beside it gives it a card, or a card for each of its areas.
+- design-system/: the Design System as it is, with the header of the site above it.
 - documents/: one page for each markdown file in docs/ and research/, and one for GLOSSARY.md and for deep-dives.md,
   made from the markdown. A link between two documents leads to the page on the site.
 
@@ -176,15 +175,20 @@ def build_front(out, parts, documents, today):
 # ---- the mocks ----
 
 def build_mocks(out):
-    """Every mock as it is, with a line at its top that leads back, and one page with a card for each."""
+    """Every mock as it is, with a line at its top that leads back, and one page with their cards.
+
+    The file card.json of a mock says what stands on that page: the product that it belongs to, and one card, or
+    one card for each area of the mock, which opens it at the address "at". With "card": false a mock keeps its
+    page and has no card.
+    """
     shutil.copytree(ROOT / 'mocks', out / 'mocks')
-    bar = ('<div style="display:flex;gap:10px;align-items:center;padding:6px 20px;font:500 13px system-ui,sans-serif;background:#2f5b45;color:#f4eee3">'
+    bar = ('<div class="site-line" style="display:flex;gap:10px;align-items:center;box-sizing:border-box;padding:6px 20px;font:500 13px/18px system-ui,sans-serif;background:#2f5b45;color:#f4eee3">'
            '<a href="../../" style="display:inline-flex;align-items:center;gap:8px;color:#f4eee3;font-weight:600;text-decoration:none">'
            '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">'
            '<path d="M5 4v16M12 4v16M19 4v16M3 9h18M3 15h18"/></svg>Loom design</a>'
            '<span>A mock, with invented data.</span>'
            '<a href="../" style="margin-left:auto;color:#f4eee3">Back to the mocks</a></div>')
-    cards = []
+    groups = {}
     for folder in sorted(p for p in (ROOT / 'mocks').iterdir() if (p / 'index.html').is_file()):
         index = out / 'mocks' / folder.name / 'index.html'
         text = index.read_text()
@@ -193,23 +197,35 @@ def build_mocks(out):
             stop('mocks/%s/index.html has no body' % folder.name)
         index.write_text(text)
 
-        card = json.loads((folder / 'card.json').read_text()) if (folder / 'card.json').is_file() else {}
-        title = card.get('title')
-        if not title:
-            m = re.search(r'<title>(.*?)</title>', text, re.S)
-            title = html.unescape(m.group(1).strip()) if m else folder.name
-        pics = ''
-        if card.get('picture'):
-            alt = html.escape(card.get('alt', title), quote=True)
-            pics = ('<span class="shot2"><img class="light-only" src="%s/%s" alt="%s" loading="lazy">'
-                    '<img class="dark-only" src="%s/%s" alt="%s" loading="lazy"></span>'
-                    % (folder.name, card['picture'], alt, folder.name, card.get('picture_dark', card['picture']), alt))
-        cards.append('<a class="tile" href="%s/">%s<div><h2>%s</h2><p>%s</p><span class="go">Open the mock</span></div></a>'
-                     % (folder.name, pics, html.escape(title), html.escape(card.get('text', ''))))
-    body = ('<h1>Mocks</h1>\n<p class="intro">Screens you can click through. They test the design on a real screen, with invented data.</p>\n'
-            '<div class="cards">\n%s\n</div>' % '\n'.join(cards))
+        about = json.loads((folder / 'card.json').read_text()) if (folder / 'card.json').is_file() else {}
+        if about.get('card') is False:
+            continue
+        said, cards = groups.setdefault(about.get('product', 'Other mocks'), ([], []))
+        if about.get('areas'):
+            said.append(about['text'])
+        for card in about.get('areas') or [about]:
+            title = card.get('title')
+            if not title:
+                m = re.search(r'<title>(.*?)</title>', text, re.S)
+                title = html.unescape(m.group(1).strip()) if m else folder.name
+            pics = ''
+            if card.get('picture'):
+                for name in (card['picture'], card.get('picture_dark', card['picture'])):
+                    if not (folder / name).is_file():
+                        stop('mocks/%s/card.json names the picture %s, which is not there' % (folder.name, name))
+                alt = html.escape(card.get('alt', title), quote=True)
+                pics = ('<span class="shot2"><img class="light-only" src="%s/%s" alt="%s" loading="lazy">'
+                        '<img class="dark-only" src="%s/%s" alt="%s" loading="lazy"></span>'
+                        % (folder.name, card['picture'], alt, folder.name, card.get('picture_dark', card['picture']), alt))
+            cards.append('<a class="tile" href="%s/%s">%s<div><h3>%s</h3><p>%s</p><span class="go">%s</span></div></a>'
+                         % (folder.name, html.escape(card.get('at', ''), quote=True), pics, html.escape(title), html.escape(card.get('text', '')),
+                            'Open it here' if about.get('areas') else 'Open the mock'))
+    body = '<h1>Mocks</h1>\n<p class="intro">Screens you can click through. They test the design on a real screen, with invented data.</p>\n'
+    for product, (said, cards) in groups.items():
+        body += '<section class="product">\n<h2>%s</h2>\n%s<div class="cards">\n%s\n</div>\n</section>\n' % (
+            html.escape(product), ''.join('<p>%s</p>\n' % html.escape(s) for s in said), '\n'.join(cards))
     (out / 'mocks' / 'index.html').write_text(page('Mocks of Loom', 'Mocks', '../', body))
-    return len(cards)
+    return sum(len(cards) for _, cards in groups.values())
 
 
 # ---- the Design System ----
@@ -618,7 +634,7 @@ def build(out):
     today = build_roadmap(out, documents)
     build_front(out, parts, documents, today)
     (out / '.nojekyll').touch()
-    print('built %s: the front page, the roadmap, %d diagrams, %d mocks, the Design System, %d documents' % (out, len(parts['keys']), mocks, len(documents)))
+    print('built %s: the front page, the roadmap, %d diagrams, %d cards for the mocks, the Design System, %d documents' % (out, len(parts['keys']), mocks, len(documents)))
 
 
 if __name__ == '__main__':
