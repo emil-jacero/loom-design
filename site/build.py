@@ -31,7 +31,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
 DIAGRAM = ROOT / 'diagrams' / 'platform-architecture.html'
 REPO = 'https://github.com/emil-jacero/loom-design'
-ENGINE = 'https://github.com/emil-jacero/loom-engine'
+ENGINE = 'https://github.com/emil-jacero/loom-engine'  # Links into it name HEAD, the branch that the build reads as well.
 # The clone of loom-engine that holds the roadmap of the engine. In the workspace it is the folder beside this repo.
 ENGINE_DIR = pathlib.Path(os.environ.get('LOOM_ENGINE') or ROOT.parent / 'loom-engine').resolve()
 LOOM_ROADMAP = 'docs/roadmap.md'
@@ -523,9 +523,9 @@ def build_roadmap(out, documents):
         body = '<h4>What it brings</h4><ul>%s</ul><h4>Done when</h4><p>%s</p>' % (''.join('<li>%s</li>' % inline(b) for b in s['brings']), inline(s['done']))
         if s['happened']:
             body += '<h4>What happened</h4><p>%s</p>' % inline(s['happened'])
-        links = '<a href="%s/blob/main/docs/roadmap.md#%s" target="_blank" rel="noopener">The full text, for the people who build it</a>' % (ENGINE, s['anchor'])
+        links = '<a href="%s/blob/HEAD/docs/roadmap.md#%s" target="_blank" rel="noopener">The full text, for the people who build it</a>' % (ENGINE, s['anchor'])
         if s['records']:
-            links += '<a href="%s/tree/main/%s" target="_blank" rel="noopener">Its records</a>' % (ENGINE, s['records'])
+            links += '<a href="%s/tree/HEAD/%s" target="_blank" rel="noopener">Its records</a>' % (ENGINE, s['records'])
         return ('<li class="rm-ms %s"><span class="rm-dot" aria-hidden="true">%s</span><details class="rm-card" id="m%d">'
                 '<summary><h3>%d. %s</h3><span class="rm-chip %s">%s</span><p>%s</p></summary>'
                 '<div class="rm-body">%s<p class="rm-rec">%s</p></div></details></li>'
@@ -606,7 +606,7 @@ def build_roadmap(out, documents):
             '<nav class="rm-tabs" aria-label="The roadmaps">\n%s\n</nav>\n'
             '<section class="rm-panel" id="all">\n<div class="rm-grid" role="table" aria-label="What each stage brings to each part of Loom">\n%s\n</div>\n</section>\n%s\n'
             '<p class="made">This page is made from <a href="%s/blob/main/%s" target="_blank" rel="noopener"><code>%s</code></a> in this repo, '
-            'and from <a href="%s/blob/main/docs/roadmap.md" target="_blank" rel="noopener"><code>docs/roadmap.md</code></a> in loom-engine.</p>'
+            'and from <a href="%s/blob/HEAD/docs/roadmap.md" target="_blank" rel="noopener"><code>docs/roadmap.md</code></a> in loom-engine.</p>'
             % (now, '\n'.join(tabs), '\n'.join(rows), '\n'.join(panels), REPO, LOOM_ROADMAP, LOOM_ROADMAP, ENGINE))
     (out / 'roadmap').mkdir()
     head = '<meta name="description" content="The roadmap of Loom: in what order it is built, and where it is today.">'
