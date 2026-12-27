@@ -22,7 +22,7 @@ MARKS = {'loom.css': ('/* loom.css: begin', '/* loom.css: end */'), 'icons': ('/
 
 # A text, and the grounds that it stands on. Each pair needs 4.5 to 1, in every theme, light and dark.
 READ = {
-    'ink': 'ground surface list cards strip', 'ink-2': 'ground surface list cards strip quiet-tint', 'muted': 'ground surface list cards strip',
+    'ink': 'ground surface list cards strip', 'ink-2': 'ground surface list cards strip quiet-tint', 'muted': 'ground surface list cards strip quiet-tint',
     'act-text': 'ground surface list cards act-tint', 'act-ink': 'act', 'quiet-ink': 'quiet',
     'you-text': 'ground surface list cards strip', 'you-ink': 'you', 'error': 'ground surface list cards strip error-tint', 'error-ink': 'error',
     'surface': 'muted', 'nav': 'side', 'nav-on': 'side nav-ground', 'logo-ink': 'logo', 'count-ink': 'count',
@@ -79,6 +79,24 @@ def pale(css):
                         out.append('loom.css: --%s %s %s --%s %s in %s, %s: %.2f to 1, and it needs %s'
                                    % (name, value[name], what, ground, value[ground], theme, mode, contrast(value[name], value[ground]), needs))
     return out
+
+
+def pointed(css):
+    """A line for each button whose words are too pale while the pointer is on it. Its fill is then a mix of two colours."""
+    css, out = re.sub(r'/\*.*?\*/', '', css, flags=re.S), []
+    words = dict(re.findall(r'\.button\.([\w.]+)\{background:[^;}]+;color:var\(--([\w-]+)\)', css))
+    fills = re.findall(r'\.button\.([\w.]+):where\(:hover\)\{background:color-mix\(in srgb,var\(--([\w-]+)\) (\d+)%,var\(--([\w-]+)\)\)', css)
+    for rank, a, share, b in fills:
+        for (theme, mode), value in forms(css).items():
+            if rank not in words or not {a, b, words[rank]} <= value.keys():
+                out.append('loom.css: the button "%s" under the pointer has no colour in %s, %s' % (rank, theme, mode))
+                continue
+            one, two = ([int(value[n][i:i + 2], 16) for i in (1, 3, 5)] for n in (a, b))
+            fill = '#' + ''.join('%02x' % round((x * int(share) + y * (100 - int(share))) / 100) for x, y in zip(one, two))
+            if contrast(value[words[rank]], fill) < 4.5:
+                out.append('loom.css: --%s %s is too pale on the button "%s" under the pointer, %s, in %s, %s: %.2f to 1, and it needs 4.5'
+                           % (words[rank], value[words[rank]], rank, fill, theme, mode, contrast(value[words[rank]], fill)))
+    return out if fills else ['loom.css: no button has a fill under the pointer']
 
 
 def alone(css):
@@ -143,7 +161,8 @@ def copies(write=False):
 
 def wrong():
     """Everything that is wrong with the Design System and its copies, a line each."""
-    return pale((HOME / 'loom.css').read_text()) + copies()
+    css = (HOME / 'loom.css').read_text()
+    return pale(css) + pointed(css) + copies()
 
 
 if __name__ == '__main__':

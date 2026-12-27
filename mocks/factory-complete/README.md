@@ -13,7 +13,7 @@ The two Projects, their repos and all numbers are invented. The page keeps every
 | Press "Open the thread", then "Let time pass" | At the top stands the way of the thread: what is used, what is estimated, and when it needs the person. Below it the thread stands in chapters, one for each phase of the workflow. A finished chapter closes itself. |
 | Press "Open the handoff" | A fresh agent takes over at each phase. The page shows what it was given, and what it asked the agent before it. |
 | Open "Waits for you" | All open questions in one place. The one that stops the work comes first. |
-| Pick an answer and send it | The status changes from "Blocked by you" to "Need you", and then to "Working". |
+| Pick an answer and send it | The status changes from "Blocked by you" to "Needs you", and then to "Working". |
 | Press "Let time pass" and open the review | With no comment there is "Approve". With a comment there are "Give feedback", which sends the thread back to its phase Fix, and "Approve with feedback", which keeps the comment for later. |
 | Press one of them, then "Send 1 answer" | A review is an answer like the others, and goes out with them. Until then it can be changed. |
 | Press "Merge" | The person presses it, and the card moves to Done. The last handoff goes to the Project: what to remember, and the way back. |
@@ -51,7 +51,7 @@ Under "Bad moments" in the dark bar. Each happens to the thread "Send a reminder
 
 ## The status of a thread
 
-A strong fill means that the work stands still. An outline means that it goes on, but waits for something. A pale fill means that nothing is needed. Orange is always the person, red is an error, and everything else has the quiet colours of the page. A sign and words say the same. On a card the status is a strip along the lower edge, and everywhere else a badge with round ends. The two Projects together have a card for every status.
+A strong fill means that the work stands still. An outline means that it goes on, but waits for something. A pale fill means that nothing is needed, also when the person paused the thread. Orange is always the person, red is an error, and everything else has the quiet colours of the page. A sign and words say the same. On a card the status is a strip along the lower edge, and everywhere else a badge with round ends. The two Projects together have a card for every status.
 
 ## Addresses
 

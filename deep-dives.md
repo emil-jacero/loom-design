@@ -229,7 +229,7 @@ Two ways, and each has an icon already. In a quorum, several agents vote. In an 
 
 ### 21. Kinds of gates in a thread
 
-A gate may block the whole thread, block only a part of it while the thread goes on, or block nothing because it only informs. The first thought: the agent sets the kind through a flag of the tool, and Loom enforces it. Loom must know the kind so that a gate that blocks a whole thread comes first in the inbox of the person, before the messages of threads that still go on. A guided review and a plain review of a document or a diff are forms of a gate. The [design](docs/software-factory.md) of 2026-12-26 has the two kinds that hold something up, as "Blocked by you" and "Need you". Find out who may set the kind, what work may go on past an open gate, and what is done again when the answer changes the plan.
+A gate may block the whole thread, block only a part of it while the thread goes on, or block nothing because it only informs. The first thought: the agent sets the kind through a flag of the tool, and Loom enforces it. Loom must know the kind so that a gate that blocks a whole thread comes first in the inbox of the person, before the messages of threads that still go on. A guided review and a plain review of a document or a diff are forms of a gate. The [design](docs/software-factory.md) of 2026-12-26 has the two kinds that hold something up, as "Blocked by you" and "Needs you". Find out who may set the kind, what work may go on past an open gate, and what is done again when the answer changes the plan.
 
 - **Source:** [Plannotator](https://github.com/backnotprop/plannotator), whose Inbox has questions that stop the work and questions that hold up a part of it
 - **Added:** 2026-12-20
@@ -303,7 +303,7 @@ Some settings belong to a person and hold in every Project. When a review goes o
 
 ### 31. How much works on a phone
 
-The Inbox, "Waits for you" and the review are made for a phone. Reading a plan there and approving it is not designed, and neither is the board. In a narrow window the account, the branch and the documents of a thread cannot be reached at all. Find out what a person does on a phone, and what each screen shows for it.
+The Inbox, "Waits for you" and the review are made for a phone. Reading a plan there and approving it is not designed, and neither is the board. In a narrow window the documents of a thread cannot be reached at all, and its account and branch only in the opened card. The timeline is one press away in the bar, but it says little there: at first only names and one empty day, and after sliding sideways bars without names. Find out what a person does on a phone, and what each screen shows for it.
 
 - **Source:** [The Software Factory](docs/software-factory.md), under "Open questions", [the mock](mocks/factory-complete/)
 - **Hangs together with:** [29](#29-a-question-that-is-open-in-two-places)
