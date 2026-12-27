@@ -919,17 +919,17 @@ const missing = (id, title, text, to = ['board', 'Go to the board']) => frame({ 
 function home() {
   const p = P(), W = waitingIn(p.id), T = mine().map(i => [i, thread(i.id)]);
   const run = T.filter(([, t]) => t && ['working', 'need'].includes(t.status.level)), next = mine().filter(i => i.col === 'ready');
-  const e = (to, dot, text, end) => `<li><a data-ui="home-entry" ${to}><i style="background:var(--${dot})"></i><span>${text}</span><small>${end}</small></a></li>`;
+  const e = (id, to, dot, text, end) => `<li><a data-ui="home-entry" data-id="${id}" ${to}><i style="background:var(--${dot})"></i><span>${text}</span><small>${end}</small></a></li>`;
   const link = i => thread(i.id) ? `href="#thread/${i.id}"` : `href="#board" data-do="show:${i.id}"`;
   const still = [...stillIn(p.id), ...T.filter(([, t]) => t && t.status.level === 'paused')];
   const done = T.filter(([i, t]) => t && ['done', 'dropped'].includes(t.status.level)), I = p.id === 'laundry' ? item('web-42') : p.id === 'bikes' ? item('shop-21') : null;
   const block = (id, title, L, none) => `<section class="hb" data-ui="home-block" data-id="${id}"><h2>${title}</h2>${L.length ? `<ul>${L.join('')}</ul>` : `<p>${none}</p>`}</section>`;
+  const needs = `<section class="hb" data-ui="home-needs"><h2>Waits for you</h2>${W.map(({ q, id }) => `<div class="row" data-ui="home-need" data-id="${id}"><a class="grow" href="#thread/${id}/waits">${esc(q.title)}</a><button class="button clear small" data-ui="home-answer" data-do="home-answer">Answer</button></div>`).join('')}</section>`;
   return frame({ on: 'home', id: 'home' }, `<div class="hd"><h1>${esc(p.name)}</h1><span>${p.fresh ? 'A new Project' : 'You were last here on Friday evening'}</span></div><div class="hbs">
-${block('since', 'Since you were last here', [...done.map(([i, t]) => e(link(i), t.status.level === 'done' ? 'muted' : 'line', esc(i.title), t.status.level === 'done' ? 'merged' : 'dropped')), ...(I && !(S.bug && S.bug.merged && I.id === 'web-42') ? [e(link(I), 'act', `New issue: ${esc(I.title)}`, source(I.id))] : [])], mine().length ? 'Nothing happened yet. The issues of your repos stand on the <a class="link" href="#board">board</a>.' : 'Nothing happened yet. Write the first item on the <a class="link" href="#board">board</a>, or add a repo in the <a class="link" href="#settings">settings</a>.')}
-${block('waits', 'Waits for you', W.map(({ q, id }) => e(`href="#thread/${id}/waits"`, 'you', esc(q.title), ago(q.since))), 'Nothing. You hear of it when an agent needs you.')}
-${still.length ? block('still', 'Stands still, with nothing to answer', still.map(([i, t]) => e(link(i), t.status.by === 'error' ? 'error' : 'muted', `${esc(i.title)} <span class="mut">${esc(t.step)}</span>`, t.status.by ? by[t.status.by] : 'paused')), '') : ''}
-${block('running', 'Running now', run.map(([i, t]) => e(link(i), 'muted', esc(i.title), t.status.phase)), 'No agent works at the moment.')}
-${block('next', 'Next, from the board', next.map(i => e(link(i), 'act', esc(i.title), source(i.id))), 'Nothing stands in Ready.')}</div>`);
+${block('since', 'Since you were last here', [...done.map(([i, t]) => e(i.id, link(i), t.status.level === 'done' ? 'muted' : 'line', esc(i.title), t.status.level === 'done' ? 'merged' : 'dropped')), ...(I && !(S.bug && S.bug.merged && I.id === 'web-42') ? [e(I.id, link(I), 'act', `New issue: ${esc(I.title)}`, source(I.id))] : [])], mine().length ? 'Nothing happened yet. The issues of your repos stand on the <a class="link" href="#board">board</a>.' : 'Nothing happened yet. Write the first item on the <a class="link" href="#board">board</a>, or add a repo in the <a class="link" href="#settings">settings</a>.')}
+${needs}
+${block('work', 'Running now', [...still, ...run].map(([i, t]) => e(i.id, link(i), t.status.by === 'error' ? 'error' : 'muted', esc(i.title), t.status.phase)), 'No agent works at the moment.')}
+${block('next', 'Next, from the board', next.map(i => e(i.id, link(i), 'act', esc(i.title), source(i.id))), 'Nothing stands in Ready.')}</div>`);
 }
 
 /* ---------- views, fields and debt: the same on board, table and timeline ---------- */
@@ -1345,6 +1345,7 @@ const DO = {
     const text = (S.drafts[id] || '').trim(), t = id === 'web-42' && S.bug ? S.bug : id === 'api-19' && !S.rem.gone ? S.rem : S.threads[id]; if (!text) return;
     (t.said = t.said || []).push({ in: t.beat === 'feedback' ? 'fix' : t.beat, text, late: thread(id).status.by === 'error' || (t === S.rem && t.bad === 'silent') }); delete S.drafts[id]; render('[data-ui=thread-text]');
   },
+  'home-answer'() {}, /* Nothing yet: it opens the thing in its place, with the new Home. */
   itself(id) { S.open['itself:' + id] = !S.open['itself:' + id]; render(`[data-ui=itself][data-id="${id}"]`); },
   change(id, n) { S.drafts[id] = `Please change this: ${thread(id).itself[+n]}. `; go('thread/' + id); const e = document.querySelector('[data-ui=thread-text]'); if (e) { e.focus(); e.setSelectionRange(e.value.length, e.value.length); } },
   doc(id, name) { S.doc = { id, name }; render('[data-ui=doc-close]'); },
