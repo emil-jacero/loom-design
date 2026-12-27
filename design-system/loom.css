@@ -136,6 +136,9 @@ time{font-variant-numeric:tabular-nums}
 /* The words of it. In a narrow card they take a second line, and are never cut. */
 .about .words{display:flex;flex-wrap:wrap;gap:0 8px;min-width:0;line-height:17px}
 .about .left{margin-left:auto}
+/* In a card that is too narrow for it, the time that is left takes a line of its own. */
+.card{container-type:inline-size}
+@container (max-width:206px){.about:has(.left){flex-wrap:wrap}.about .words{flex:1}.about .left{flex:0 0 100%;margin-left:0;padding-left:36px;line-height:16px}}
 
 /* Words that somebody gave to an item. */
 .tags{font-size:var(--small);line-height:18px;color:var(--muted)}
@@ -199,6 +202,39 @@ time{font-variant-numeric:tabular-nums}
 .thread .done{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--act-text)}
 /* What the threads below have in common. */
 .threads h2{padding:18px 20px 8px;border-bottom:1px solid var(--hair);font-size:var(--small);line-height:18px;font-weight:400;color:var(--muted)}
+
+/* ---------- way ---------- */
+/* The time of a thread. What is done is filled, what is estimated is hatched. A timeline has the same two fills and the same mark. */
+.spent{background:var(--ink-2)}
+.ahead{background:repeating-linear-gradient(135deg,var(--quiet) 0 4px,color-mix(in srgb,var(--quiet-line) 45%,var(--quiet)) 4px 6px)}
+/* Where the person is needed: filled for now, dashed for later, pale for where they were needed. A number stands beside the sign when there is more than one thing. */
+.visit{--on:var(--ground);display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:24px;height:24px;border:1.5px solid transparent;border-radius:12px;background:var(--ink);background-clip:border-box;color:var(--ground);box-shadow:0 0 0 2px var(--on);font-size:var(--small);line-height:16px;font-style:normal;font-weight:600}
+.visit:has(b){padding:0 6px 0 4px}
+.visit[data-when=later]{background:var(--on);color:var(--ink-2);border:1.5px dashed var(--ink-2)}
+.visit[data-when=past]{background:var(--quiet);color:var(--quiet-ink)}
+/* One part for each phase, as wide as its time. */
+/* No part is narrower than its words. */
+.way{--least:min-content;display:grid;gap:0 3px}
+.way .part{position:relative;display:block;height:14px}
+.way>:first-child .part{border-radius:7px 0 0 7px}
+.way>:last-child .part{border-radius:0 7px 7px 0}
+.way .spent{position:absolute;inset:0 auto 0 0;border-radius:inherit}
+.way .visit{position:absolute;z-index:1;top:-5px;transform:translateX(-50%)}
+.way>:last-child .visit[data-when=later]{transform:translateX(-100%)}
+.way .phase-name,.way .phase-time{display:block;padding-right:8px;white-space:nowrap}
+.way>:last-child .phase-name,.way>:last-child .phase-time{padding-right:0}
+.way .phase-name{margin-top:10px;font-weight:600}
+.way .phase-time{font-size:var(--second);line-height:18px;color:var(--muted)}
+/* In a card: only the bar. */
+.way.small{--least:6px}
+.way.small .part{height:6px}
+/* On a phone the names stand below the bar as lines. */
+@media (max-width:600px){
+  .way:not(.small){--least:12px;position:relative;padding-bottom:calc(8px + 26px*var(--parts))}
+  .way .phase-name,.way .phase-time{position:absolute;top:calc(24px + 26px*var(--part));margin:0;padding:0;font-size:var(--second);line-height:26px}
+  .way .phase-name{left:0}
+  .way .phase-time{right:0}
+}
 
 /* ---------- side ---------- */
 /* The left edge of every page: the name of the product, the Inbox, the Project with its pages, and You. */
