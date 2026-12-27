@@ -102,15 +102,15 @@ time{font-variant-numeric:tabular-nums}
 .button.stop{background:var(--error-tint);color:var(--error)}
 .button.stop.strong{background:var(--error);color:var(--error-ink)}
 .button.only{width:36px;padding:0}
-.button.strong:hover{background:color-mix(in srgb,var(--act) 86%,var(--ink))}
-.button.clear:hover{background:color-mix(in srgb,var(--act-tint) 86%,var(--act))}
-.button.quiet:hover{background:color-mix(in srgb,var(--quiet-ink) 8%,var(--quiet-tint))}
-.button.stop:hover{background:color-mix(in srgb,var(--error) 18%,var(--surface))}
-.button.stop.strong:hover{background:color-mix(in srgb,var(--error) 86%,var(--ink))}
+.button.strong:where(:hover){background:color-mix(in srgb,var(--act) 86%,var(--ink))}
+.button.clear:where(:hover){background:color-mix(in srgb,var(--act-tint) 86%,var(--act))}
+.button.quiet:where(:hover){background:color-mix(in srgb,var(--quiet-ink) 8%,var(--quiet-tint))}
+.button.stop:where(:hover){background:color-mix(in srgb,var(--error) 18%,var(--surface))}
+.button.stop.strong:where(:hover){background:color-mix(in srgb,var(--error) 86%,var(--ink))}
 .button:active,.button.press{transform:scale(.96);transition-duration:var(--press)}
 /* One of several that is picked: a strong frame, no fill. */
 .button[aria-checked=true]{background:none;color:var(--act-text);box-shadow:inset 0 0 0 2px var(--act)}
-.button:disabled{background:none;color:var(--muted);font-weight:500;outline:1px dashed color-mix(in srgb,var(--muted) 55%,var(--surface));outline-offset:-1px;transform:none;cursor:default}
+.button:disabled,.button.stop.strong:disabled{background:none;color:var(--muted);font-weight:500;outline:1px dashed color-mix(in srgb,var(--muted) 55%,var(--surface));outline-offset:-1px;transform:none;cursor:default}
 
 /* A press inside a text. */
 .link{color:var(--act-text);font-weight:500;cursor:pointer}
@@ -183,6 +183,22 @@ time{font-variant-numeric:tabular-nums}
 .card:has(>.status[data-level=need][data-by=you]){--outline:var(--you-line)}
 .card:has(>.status[data-level=blocked][data-by=you]){--outline:var(--you-edge)}
 .card:has(>.status[data-level=blocked][data-by=error]){--outline:var(--error)}
+
+/* ---------- list of threads ---------- */
+/* Threads below one another. A press on one opens it beside the list. The open one lies on the colour of a card, with a bar at its left edge. */
+.threads{background:var(--list)}
+.thread{position:relative;display:grid;gap:6px;padding:12px 20px 14px;border-bottom:1px solid var(--hair);cursor:pointer}
+.thread:hover{background:color-mix(in srgb,var(--surface) 50%,var(--list))}
+.thread[aria-current]{background:var(--surface)}
+.thread[aria-current]::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--act)}
+.thread:focus-visible{outline-offset:-2px}
+.thread .from{display:flex;justify-content:space-between;gap:12px;font-size:var(--small);line-height:18px;color:var(--muted)}
+.thread h3{font-size:var(--body);line-height:20px;font-weight:600}
+.thread .state{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;font-size:var(--small);line-height:18px;color:var(--muted)}
+/* It is answered, and not sent yet. The status stays as it is until then. */
+.thread .done{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--act-text)}
+/* What the threads below have in common. */
+.threads h2{padding:18px 20px 8px;border-bottom:1px solid var(--hair);font-size:var(--small);line-height:18px;font-weight:400;color:var(--muted)}
 
 /* ---------- side ---------- */
 /* The left edge of every page: the name of the product, the Inbox, the Project with its pages, and You. */
