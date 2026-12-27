@@ -427,6 +427,12 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 }
 @media (max-width:480px){.shell>.side>.entry>span:not(.count){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
+/* ---------- bar ---------- */
+/* On a narrow screen the pages stand in a bar at the lower edge, each in a place of its own. */
+.bar,.place{}
+.shell>.bar{display:none}
+@media (max-width:820px){.shell>.bar{display:block}}
+
 /* Things beside one another. Those in "end" stand at the right. */
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .row>.end{display:flex;gap:8px;margin-left:auto}
@@ -518,7 +524,7 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .message.yours{margin-right:-16px}
 
 .handoff{margin:0 -16px}
-.bar{margin:4px -16px 0;height:48px;padding:0 6.5px 0 14.5px;border:1.5px solid var(--you-line);border-radius:var(--round);background:var(--surface);display:flex;align-items:center;justify-content:space-between;color:var(--you-text);font-weight:600}
+.waits-bar{margin:4px -16px 0;height:48px;padding:0 6.5px 0 14.5px;border:1.5px solid var(--you-line);border-radius:var(--round);background:var(--surface);display:flex;align-items:center;justify-content:space-between;color:var(--you-text);font-weight:600}
 .write{margin:0 -16px}.write.low{padding-left:5px}
 .rail{font-size:var(--second);display:grid;gap:20px;align-content:start;padding-top:4px}.rail h2{font-size:var(--small);line-height:16px;font-weight:600;color:var(--muted);margin-bottom:8px}.rail .facts{grid-template-columns:72px minmax(0,1fr)}
 .rail ul{display:grid;gap:8px}
@@ -1152,7 +1158,8 @@ function frame(o, body) {
 <span class="pop"><button class="entry" data-ui="project-switch" data-do="pop:project" aria-expanded="${S.pop === 'project'}"><span class="cut" data-ui="project-name">${esc(p.name)}</span>${ic('chevron-down', 16)}</button>${S.pop === 'project' ? projectMenu() : ''}</span>
 <span class="pages">${NAV.filter(n => n[0] !== 'charts' || p.charts).map(([h, n, i]) => `<a class="entry" href="#${h}" data-ui="nav" data-id="${h}"${here(h)}>${ic(i)}${n}</a>`).join('')}<hr><button class="entry" data-ui="quick-open" data-do="quick">${ic('message-square')}Ask a question</button></span>
 <span class="pop you"><button class="entry" data-ui="you-open" data-do="pop:you" aria-label="You" aria-expanded="${S.pop === 'you'}"><i class="av">Y</i><span>You</span></button>${S.pop === 'you' ? youMenu() : ''}</span></nav>
-<main class="main pg${o.bare ? ' bare' : ''}" data-ui="screen" data-id="${o.id}">${body}</main></div>${S.quick ? quick() : ''}${S.doc ? docBox() : ''}`;
+<main class="main pg${o.bare ? ' bare' : ''}" data-ui="screen" data-id="${o.id}">${body}</main>
+<nav class="bar" data-ui="bar" aria-label="Pages"><button class="place" data-ui="bar-more">More</button><div data-ui="bar-menu" hidden></div></nav></div>${S.quick ? quick() : ''}${S.doc ? docBox() : ''}`;
 }
 const TICK = `<span class="tick">${ic('check', 14, 3)}</span>`;
 const sendRow = (words, n, which) => `<div class="snd"><span data-ui="answered">${words}</span><button class="button strong" data-ui="send-answers" data-do="send:${which}"${n ? '' : ' disabled'}>${ic('send-horizontal')}${n ? `Send ${plural(n, 'answer', 'answers')}` : 'Send answers'}</button></div>`;
@@ -1315,7 +1322,7 @@ ${t.docs.length ? `<div><h2>Documents</h2><ul>${t.docs.map(d => `<li>${opens(d, 
 function inOrder(id, t) {
   const n = t.questions.length;
   return `<div class="chapters">${t.chapters.map(c => chapter(c, id)).join('')}</div>
-<div class="s" style="gap:12px;margin-top:20px">${n ? `<div class="bar" data-ui="waits-bar"><span>${plural(n, 'thing waits', 'things wait')} for you</span><a class="button clear small" data-ui="waits-bar-show" href="#thread/${id}/waits">${ic('arrow-right')}Show ${n === 1 ? 'it' : 'them'}</a></div>` : ''}
+<div class="s" style="gap:12px;margin-top:20px">${n ? `<div class="waits-bar" data-ui="waits-bar"><span>${plural(n, 'thing waits', 'things wait')} for you</span><a class="button clear small" data-ui="waits-bar-show" href="#thread/${id}/waits">${ic('arrow-right')}Show ${n === 1 ? 'it' : 'them'}</a></div>` : ''}
 ${writeTo(id, t)}</div>`;
 }
 /* The field to write to the agent. */

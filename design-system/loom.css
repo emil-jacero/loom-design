@@ -419,6 +419,12 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 }
 @media (max-width:480px){.shell>.side>.entry>span:not(.count){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
+/* ---------- bar ---------- */
+/* On a narrow screen the pages stand in a bar at the lower edge, each in a place of its own. */
+.bar,.place{}
+.shell>.bar{display:none}
+@media (max-width:820px){.shell>.bar{display:block}}
+
 /* Things beside one another. Those in "end" stand at the right. */
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .row>.end{display:flex;gap:8px;margin-left:auto}
