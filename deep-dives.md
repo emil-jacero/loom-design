@@ -42,6 +42,7 @@ Every subject of Loom that somebody has to look into before it is designed or bu
 - [31. How much works on a phone](#31-how-much-works-on-a-phone)
 - [32. All artifacts of a Project on one screen](#32-all-artifacts-of-a-project-on-one-screen)
 - [33. Rules of a person's own on the board](#33-rules-of-a-persons-own-on-the-board)
+- [51. What the Design System does not hold yet](#51-what-the-design-system-does-not-hold-yet)
 
 **The Integration Platform**
 
@@ -323,6 +324,14 @@ A rule such as "when this happens, move the card". Find out which events and whi
 
 - **Source:** [The Software Factory](docs/software-factory.md), under "The first version"
 - **Added:** 2026-12-26
+
+### 51. What the Design System does not hold yet
+
+The timeline, the charts and the handoff have their look only in the mock. They use the colours of the Design System, but a product that shows one of them finds no part for it there. The review and the editor are the same, and have subjects of their own. Some rules are missing too. Find out which parts these screens need, how small a thing may be that a finger presses, which spaces a part may use, and where the details of a card open when they would cover the card itself, as they do for a card at the right.
+
+- **Source:** [The Design System](design-system/), [the mock](mocks/factory-complete/)
+- **Hangs together with:** [7](#7-an-editor-in-the-browser-and-the-project-as-files), [18](#18-the-guided-review), [31](#31-how-much-works-on-a-phone)
+- **Added:** 2026-12-27
 
 ## The Integration Platform
 
