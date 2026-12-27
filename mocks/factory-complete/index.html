@@ -49,7 +49,11 @@
 
   /* The shadow of what lies above, and what covers the page behind a window. */
   --shade:light-dark(#1c1b1917,#0000004d); --veil:light-dark(#1c1b1959,#0000008c);
+
+  /* The logo of GitHub. Its owner wants it black or white. */
+  --github:light-dark(#000000,#ffffff);
 }
+.github{fill:var(--github);stroke:none}
 [data-mode=light]{color-scheme:light}
 [data-mode=dark]{color-scheme:dark}
 
@@ -195,6 +199,9 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 /* The button that sends comes with the first letter. */
 .composer.low>input:placeholder-shown~.button{display:none}
 
+/* The name of a field stands above it. */
+.label{display:grid;gap:4px;font-size:var(--second);color:var(--muted)}
+
 /* ---------- switch ---------- */
 /* On or off, at once. */
 .switch{flex:none;width:36px;height:20px;padding:2px;border-radius:10px;background:var(--muted);cursor:pointer}
@@ -299,6 +306,23 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 .table tbody tr:hover{background:var(--list)}
 .table tr:focus-visible{outline-offset:-2px}
 
+/* ---------- list ---------- */
+/* Lines below one another on a sheet: strong words, muted words below them, and at the right what can be done. */
+.list>li{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 0;border-top:1px solid var(--hair)}
+.list>li:first-child{border-top:0}
+.list :is(b,small){display:block}
+.list b{font-weight:600}
+.list small{color:var(--muted)}
+/* Names and their values, such as the account and the branch of a thread. */
+.facts{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 12px;align-items:baseline;margin:0;font-size:var(--second)}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0}
+
+/* ---------- empty ---------- */
+/* What stands where nothing is. It says why, and what comes next. */
+.empty{padding:40px 16px;border:1px dashed var(--line);border-radius:var(--round);background:var(--list);text-align:center;color:var(--muted)}
+.empty b{display:block;line-height:24px;color:var(--ink)}
+
 /* ---------- opened card ---------- */
 /* It slides in at the right, and the page stays where it is. */
 .panel{position:fixed;z-index:9;inset:0 0 0 auto;display:flex;flex-direction:column;gap:16px;width:384px;max-width:100vw;padding:20px 24px 24px;overflow:auto;border-left:1px solid var(--line);background:var(--surface);box-shadow:-8px 0 28px var(--shade)}
@@ -316,6 +340,7 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 
 /* ---------- chapter ---------- */
 /* One phase in the story of a thread. When it is over it is folded in, and one or two sentences say what came of it. */
+.chapters{display:grid;gap:20px;align-content:start}
 .chapter{position:relative;display:grid;gap:20px;padding-top:16px;border-top:1px solid var(--line)}
 .chapter:first-child{padding-top:0;border-top:0}
 .chapter>button:first-child{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:16px;width:100%;line-height:20px;text-align:left}
@@ -378,7 +403,7 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 /* The side at the left, and beside it the page. Its head is the title, with a few words beside it. The way back stands above the title. */
 .shell{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}
 .shell>.side{position:sticky;top:0;z-index:20;height:100vh}
-.shell>main{min-width:0;padding:24px 24px 40px}
+.shell>.main{min-width:0;padding:24px 24px 40px}
 .back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px -2px}
 .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-bottom:16px}
 .head h1{font-size:var(--title);line-height:28px;font-weight:700;letter-spacing:-.01em}
@@ -389,7 +414,7 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 /* On a narrow screen the side lies along the upper edge, and the pages stand in a row that slides sideways. */
 @media (max-width:820px){
   .shell{grid-template-columns:minmax(0,1fr);align-content:start}
-  .shell>main{padding:16px 16px 32px}
+  .shell>.main{padding:16px 16px 32px}
   .shell>.side{position:static;height:auto;flex-flow:row wrap;align-items:center;padding:8px 12px;border-right:0;border-bottom:1px solid var(--side-line)}
   .shell>.side>.logo{margin:0 4px 0 0}
   .shell>.side>.logo span,.shell .pages hr{display:none}
@@ -401,6 +426,19 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
   .shell .pages .entry{width:auto}
 }
 @media (max-width:480px){.shell>.side>.entry>span:not(.count){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+/* Things beside one another. Those in "end" stand at the right. */
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.row>.end{display:flex;gap:8px;margin-left:auto}
+.grow{flex:1;min-width:0}
+
+/* ---------- tabs ---------- */
+/* Several views of the same thing, of which one is open. */
+.tabs{display:flex;flex-wrap:wrap;gap:0 24px;border-bottom:1px solid var(--line)}
+.tabs>*{display:inline-flex;align-items:center;gap:8px;height:36px;margin-bottom:-1px;border-bottom:2px solid transparent;font-weight:500;color:var(--muted);white-space:nowrap}
+.tabs>:hover{color:var(--ink)}
+.tabs>:is([aria-current],[aria-selected=true]){border-color:var(--ink);font-weight:600;color:var(--ink)}
+@media (max-width:480px){.tabs{gap:0 20px}}
 
 /* ---------- menu ---------- */
 /* A list that opens at what was pressed. The two stand together in a "pop". */
@@ -414,6 +452,10 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .menu hr{width:100%;height:1px;margin:6px 0;border:0;background:var(--hair)}
 .menu :focus-visible{outline-color:var(--act)}
 .menu [aria-current]{font-weight:600}
+/* Words above some of its lines, and a line that ends something. */
+.menu .title{padding:8px 12px 4px;font-size:var(--small);line-height:16px;font-weight:600;color:var(--muted)}
+.menu .stop{font-weight:600;color:var(--error)}
+.menu small{color:var(--muted)}
 .menu .count{background:var(--quiet);color:var(--quiet-ink)}
 
 /* ---------- picker ---------- */
@@ -460,13 +502,11 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .file{display:inline-flex;align-items:center;gap:8px;height:32px;color:var(--ink)}.file button{padding:4px;color:var(--muted)}.docu{max-width:100%;color:var(--ink);font-weight:500}
 
 /* Start box */
-.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row .end{margin-left:auto;display:flex;gap:8px}
 
 .thumb{width:56px;height:32px;border-radius:var(--round-2);background:linear-gradient(var(--quiet) 0 8px,transparent 8px),repeating-linear-gradient(90deg,var(--surface) 0 12px,var(--quiet) 12px 14px);border:1px solid var(--line)}
 
 /* Panel of a card */
 
-.kv{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 12px;font-size:var(--second);align-items:baseline;margin:0}.kv dt{color:var(--muted)}.kv dd{margin:0}
 .est{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);font-size:var(--second)}.est div{display:flex;justify-content:space-between}.est span{color:var(--muted)}
 .th .way{margin-top:24px}.way-words{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-top:16px;font-size:var(--second);line-height:20px;color:var(--muted)}.way-words p{text-wrap:pretty}.way-words b{color:var(--ink)}.ways{padding-top:6px}.ways .way{--least:20px}.ways .visit{--on:var(--surface)}.ways .way-words{display:grid;margin-top:14px}
 
@@ -474,14 +514,13 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .thr{display:grid;grid-template-columns:minmax(0,680px) 264px;gap:48px;justify-content:start;padding-left:16px}
 .thr>div{min-width:0}.s{display:grid;gap:20px;align-content:start}
 .th h1{font-size:var(--title);line-height:28px;font-weight:700;letter-spacing:-.005em;margin-bottom:12px}
-.sw{display:flex;gap:24px;border-bottom:1px solid var(--line);margin:8px 0 20px}
-.sw a{height:40px;margin-bottom:-1px;border-bottom:2px solid transparent;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--muted)}.sw .on{color:var(--ink);border-color:var(--ink)}
+.sw{margin:12px 0 20px}
 .message.yours{margin-right:-16px}
 
 .handoff{margin:0 -16px}
 .bar{margin:4px -16px 0;height:48px;padding:0 6.5px 0 14.5px;border:1.5px solid var(--you-line);border-radius:var(--round);background:var(--surface);display:flex;align-items:center;justify-content:space-between;color:var(--you-text);font-weight:600}
 .write{margin:0 -16px}.write.low{padding-left:5px}
-.rail{font-size:var(--second);display:grid;gap:20px;align-content:start;padding-top:4px}.rail h2{font-size:var(--small);line-height:16px;font-weight:600;color:var(--muted);margin-bottom:8px}.rail .kv{grid-template-columns:72px minmax(0,1fr)}
+.rail{font-size:var(--second);display:grid;gap:20px;align-content:start;padding-top:4px}.rail h2{font-size:var(--small);line-height:16px;font-weight:600;color:var(--muted);margin-bottom:8px}.rail .facts{grid-template-columns:72px minmax(0,1fr)}
 .rail ul{display:grid;gap:8px}
 
 /* What waits */
@@ -489,7 +528,7 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 
 .fold{position:relative;color:var(--muted);font-size:var(--second)}
 .snd{margin:16px -16px 0;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:16px 0 0 16px;color:var(--muted);font-size:var(--second)}
-.none{margin:0 -16px;padding:40px 16px;text-align:center;color:var(--muted);background:var(--list);border:1px dashed var(--line);border-radius:var(--round)}.none b{display:block;color:var(--ink);font-size:var(--body);line-height:24px}
+.empty{margin:0 -16px}
 
 /* Handoff */
 .ho{max-width:720px;display:grid;gap:16px}.ho h1{font-size:var(--title);line-height:28px}.ho .sub{color:var(--muted)}
@@ -514,8 +553,7 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 /* Menus, switches and small numbers */
 .menu[data-ui=you-menu]{top:auto;bottom:0;left:calc(100% + 20px);width:484px;gap:12px;padding:20px}.menu[data-ui=you-menu] h2{font-size:var(--lead);line-height:22px;font-weight:600}.menu[data-ui=you-menu] h3{margin-bottom:-2px;font-size:var(--second);line-height:20px;font-weight:600;color:var(--muted)}.menu[data-ui=you-menu] p{margin:-8px 0 0 38px;font-size:var(--small);line-height:18px;color:var(--muted)}.menu[data-ui=you-menu] hr{margin:2px 0}
 .menu.pop[data-ui=fields-menu]{width:288px}
-.menu .mh{padding:8px 12px 4px;font-size:var(--small);line-height:16px;color:var(--muted);font-weight:600}.menu small{color:var(--muted)}
-.menu .sure{color:var(--error);font-weight:600}.grow{flex:1;min-width:0}
+
 .sqr{flex:none;width:22px;height:22px;border-radius:7px;background:var(--quiet);color:var(--ink);display:grid;place-items:center;font-size:var(--small);font-weight:700;line-height:20px}.sqr.e{background:none;border:1px solid var(--line)}
 .nf{display:flex;gap:8px;padding:8px 12px}.nf .field{flex:1;min-width:0}
 .mut{color:var(--muted)}.no{color:var(--muted)}
@@ -525,11 +563,10 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .pg.bare{padding:0}
 
 /* Views, filter and fields */
-.vs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px;overflow-x:auto;overflow-y:hidden}.vs button{height:36px;padding:0 12px;border-bottom:2px solid transparent;color:var(--muted);font-weight:500;white-space:nowrap}.vs button:hover{color:var(--ink)}.vs [aria-current]{color:var(--ink);border-color:var(--ink);font-weight:600}
-.vs button:focus-visible{outline-offset:-2px}.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.fl>.field{flex:1;width:auto;min-width:200px;font-family:var(--code);font-size:var(--small)}.sv{display:flex;gap:8px}
+.vs{margin-bottom:12px}.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.fl>.field{flex:1;width:auto;min-width:200px;font-family:var(--code);font-size:var(--small)}.sv{display:flex;gap:8px}
 
 /* Table */
-.tt{display:flex;align-items:center;gap:8px;min-width:240px;white-space:normal}.tt b{font-size:var(--second)}.empty{padding:24px 16px;color:var(--muted);border-top:1px solid var(--hair)}
+.tt{display:flex;align-items:center;gap:8px;min-width:240px;white-space:normal}.tt b{font-size:var(--second)}.nohit{padding:24px 16px;color:var(--muted);border-top:1px solid var(--hair)}
 
 /* Timeline */
 .tml{padding:0;overflow-x:auto}.tw2{min-width:880px;--l:288px}.thd{display:grid;grid-template-columns:var(--l) 1fr;height:36px;background:var(--list);font-size:var(--small);line-height:36px;font-weight:600;color:var(--muted)}.thd>span{padding-left:16px}.thd>div{display:grid;grid-template-columns:repeat(6,1fr)}.thd>div span{padding-left:8px;border-left:1px solid var(--hair)}
@@ -566,31 +603,31 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 
 /* A new Project, the settings and the Inbox */
 .np{max-width:760px;margin:20px auto 0;display:grid;gap:20px}.np h1{font-size:var(--title);line-height:28px}.sts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1.5fr .8fr 1.15fr 1fr .8fr;gap:12px}.sts li{border-top:4px solid var(--line);padding-top:8px;color:var(--muted);font-size:var(--second);line-height:20px}.sts .was{border-color:var(--line);color:var(--muted)}.sts .on{border-color:var(--act);color:var(--ink);font-weight:600}
-.bx{padding:19px;display:grid;gap:16px}.np label,.st label{display:grid;gap:4px;color:var(--muted);font-size:var(--second)}.np label input,.np label textarea,.st label input,.st label textarea{color:var(--ink);font-size:var(--body);width:100%}.nl button:focus-visible{border-radius:var(--round-2);border-color:transparent}.nl button{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0;border-top:1px solid var(--hair)}.nl button:first-child{border-top:0}.nl b,.nl small,.rows b,.rows small{display:block}.nl small,.rows small{color:var(--muted);font-size:var(--small)}
+.bx{padding:19px;display:grid;gap:16px}.nl button:focus-visible{border-radius:var(--round-2);border-color:transparent}.nl button{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0;border-top:1px solid var(--hair)}.nl button:first-child{border-top:0}.nl b,.nl small{display:block}.nl small{color:var(--muted)}
 .sts2{max-width:960px;padding:0}.st{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:32px;padding:20px;border-top:1px solid var(--hair)}.st:first-child{border-top:0}.st h2{font-size:var(--body);line-height:24px}.st>div:first-child p{color:var(--muted);font-size:var(--second)}.st>div:last-child{display:grid;gap:12px;align-content:start}.st h3{font-size:var(--second);line-height:20px;color:var(--muted);font-weight:600}
-.rows li{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 0;border-top:1px solid var(--hair)}.rows li:first-child{border-top:0}.rows b{font-weight:600}.mt{display:grid;grid-template-columns:160px 40px;gap:12px;align-items:center;text-align:right;font-variant-numeric:tabular-nums}.st .inl{display:flex;align-items:center;gap:8px;font-size:var(--body)}.st .inl .field{width:72px}
-.fold{margin-top:16px}.fold button:first-child{color:var(--muted);line-height:20px}.fold button:first-child:hover{color:var(--ink)}.fold .margin{left:-20px}.fold ul{margin-top:8px;display:grid;gap:4px}.fold li{display:flex;justify-content:space-between;gap:16px;color:var(--ink);line-height:24px}.fold li .link{flex:none}
+.mt{display:grid;grid-template-columns:160px 40px;gap:12px;align-items:center;text-align:right;font-variant-numeric:tabular-nums}.st .inl{display:flex;align-items:center;gap:8px;font-size:var(--body)}.st .inl .field{width:72px}
+.fold{margin-top:16px}.fold button:first-child{color:var(--muted);line-height:20px}.fold button:first-child:hover{color:var(--ink)}.fold .margin{left:-20px}.fold ul{margin-top:8px;display:grid;gap:4px}.fold li{display:flex;gap:8px;color:var(--ink);line-height:24px}.fold li>svg{flex:none;margin-top:4px;color:var(--muted)}.fold li .link{flex:none}
 .row .vd{align-items:center;gap:8px 16px;flex-wrap:wrap;justify-content:flex-end}.vd b{display:flex;align-items:center;gap:8px;min-height:36px;color:var(--act-text);font-weight:600}
 @media (max-width:820px){.row .vd.sd{margin-left:0;justify-content:flex-start}}
 
 .doc{margin:0;padding:16px;max-height:56vh;overflow:auto;font-family:inherit;line-height:22px;white-space:pre-wrap;overflow-wrap:anywhere}.doc.cd{font:var(--small)/20px var(--code)}.doc.pc{display:flex;align-items:center;gap:12px;color:var(--muted)}
-.rail .select{margin:-8px 0}.rows li .sv{justify-content:flex-end}.st .sv .field{flex:1 1 120px;min-width:0}.rows .sv,.st .sv{min-width:0;flex-wrap:wrap}.goes{display:flex;align-items:center;gap:6px}.goes svg{flex:none}.doc.cd{tab-size:2}
-@media (max-width:600px){.rows li:has(.sv){flex-wrap:wrap}.rows li .sv{flex:1 1 100%;flex-wrap:nowrap}}
+.rail .select{margin:-8px 0}.list li .sv{justify-content:flex-end}.st .sv .field{flex:1 1 120px;min-width:0}.list .sv,.st .sv{min-width:0;flex-wrap:wrap}.goes{display:flex;align-items:center;gap:6px}.goes svg{flex:none}.doc.cd{tab-size:2}
+@media (max-width:600px){.list li:has(.sv){flex-wrap:wrap}.list li .sv{flex:1 1 100%;flex-wrap:nowrap}}
 @media (max-width:1000px){.chs{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.cr,.cx{grid-template-columns:minmax(0,1fr);gap:0}.cr{height:auto;padding-top:6px}.cx>span:first-child{display:none}}
 @media (max-width:820px){.mockbar{position:static}
 .menu[data-ui=you-menu]{position:fixed;left:12px;right:12px;bottom:12px;width:auto;max-height:calc(100vh - 24px);overflow:auto}.panel{top:0;z-index:35}}
-@media (max-width:480px){.vs{flex-wrap:wrap;gap:2px}.vs button{padding:0 8px}.shell:has(>main:is([data-id=inbox],[data-id=thread])) .pages{display:none}}
+@media (max-width:480px){.shell:has(>main:is([data-id=inbox],[data-id=thread])) .pages{display:none}}
 @media (max-width:820px){.st{grid-template-columns:minmax(0,1fr);gap:12px}.eb{grid-template-columns:minmax(0,1fr)}.sts li{font-size:0;padding:0}.sts li.on{font-size:var(--second);padding-top:8px;white-space:nowrap}.mt{grid-template-columns:72px 40px}.fl>.field{flex-basis:100%}.mockbar .menu.rt{left:0;right:auto}.fl{position:relative}.fl>.pop{position:static}.fl .menu.rt{left:0;right:auto;top:calc(100% + 4px)}.eh{flex-wrap:wrap}}
 
 /* The Inbox: the list and the open thread, as high as the window. Each scrolls by itself, and its foot stays in sight. */
 .ibx{display:grid;grid-template-columns:clamp(300px,30vw,356px) minmax(0,1fr);height:calc(100vh - 40px)}.ibx>*{display:flex;flex-direction:column;min-width:0;min-height:0}.ibl{border-right:1px solid var(--line);background:var(--list)}
 .ibh{flex:none;display:flex;align-items:center;gap:4px 12px;min-height:64px;padding:12px 20px;border-bottom:1px solid var(--line)}.ibl .ibh{align-items:baseline;padding-top:18px}.ibh h1,.ibh h2{font-size:var(--title);line-height:26px;font-weight:700;letter-spacing:-.005em}.ibl .ibh span{color:var(--muted)}.ibh h1:focus{outline:none}.ibh h2 a:hover{text-decoration:underline;text-underline-offset:3px}
 .ibt .ibh{flex-wrap:wrap;justify-content:space-between;padding:12px max(32px,100% - 744px) 12px 32px}.ibt .ibh .status{flex:none}.ibl .threads{flex:1;min-height:0;overflow:auto}.ibl .snd{flex:none;min-height:72px;margin:0;padding:12px 20px;gap:12px}
-.ibb{flex:1;min-height:0;overflow:auto;display:grid;gap:20px;align-content:start;padding:18px 32px 24px}.ibb>*,.ibw .write{max-width:712px}.ibb>.link{justify-self:start;font-size:var(--second)}.ibb .qs,.ibb .none,.ibw .write{margin:0}.ibb .message.yours{margin-right:0}.ibb .line.ans{padding-left:17px}.ibb .line.ans .margin{left:-3px}.ibb .fold{margin:0 0 0 17px}.ibb .fold .margin{left:-20px}.ibw{flex:none;padding:11px 32px 12px;border-top:1px solid var(--line)}
-.ibt>.none{margin:auto;padding:40px;border:0;background:none}.question .why+time{padding-left:26px}
+.ibb{flex:1;min-height:0;overflow:auto;display:grid;gap:20px;align-content:start;padding:18px 32px 24px}.ibb>*,.ibw .write{max-width:712px}.ibb>.link{justify-self:start;font-size:var(--second)}.ibb .qs,.ibb .empty,.ibw .write{margin:0}.ibb .message.yours{margin-right:0}.ibb .line.ans{padding-left:17px}.ibb .line.ans .margin{left:-3px}.ibb .fold{margin:0 0 0 17px}.ibb .fold .margin{left:-20px}.ibw{flex:none;padding:11px 32px 12px;border-top:1px solid var(--line)}
+.ibt>.empty{margin:auto;padding:40px;border:0;background:none}.question .why+time{padding-left:26px}
 @media (max-width:820px){#app:has(.ibx){display:flex;flex-direction:column;height:max(100dvh,600px)}#app:has(.ibx) .shell{flex:1;min-height:0;grid-template-rows:auto minmax(0,1fr)}.pg:has(.ibx){min-height:0;padding:0}.ibx{grid-template-columns:minmax(0,1fr);height:100%}.ibl{border-right:0}
-.ibl .ibh,.thread,.threads h2,.ibl .snd{padding-left:16px;padding-right:16px}.ibt .ibh{display:grid;grid-template-columns:auto minmax(0,1fr);justify-content:start;gap:8px 4px;padding:10px 16px 14px 8px}.ibt .ibh .status{grid-column:1/-1;justify-self:start;margin-left:8px}.ibb{padding:16px 16px 20px}.ibw{padding:11px 16px 12px}.ibw .link{display:block;padding:4px 0 12px}.ibl .none{margin:16px}}
+.ibl .ibh,.thread,.threads h2,.ibl .snd{padding-left:16px;padding-right:16px}.ibt .ibh{display:grid;grid-template-columns:auto minmax(0,1fr);justify-content:start;gap:8px 4px;padding:10px 16px 14px 8px}.ibt .ibh .status{grid-column:1/-1;justify-self:start;margin-left:8px}.ibb{padding:16px 16px 20px}.ibw{padding:11px 16px 12px}.ibw .link{display:block;padding:4px 0 12px}.ibl .empty{margin:16px}}
 
 /* What the first styles of this mock said about parts that loom.css draws now. Here they only get their places. */
 .cols{display:grid;grid-template-columns:minmax(173px,1fr) minmax(170px,1fr) minmax(257.5px,1.35fr) minmax(197.5px,1.1fr) minmax(170px,1fr);gap:12px;align-items:stretch;overflow-x:auto;margin:-4px;padding:4px}
@@ -622,6 +659,8 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ICON = {
 /* icons: begin. Copies of design-system/icons/. python3 site/design_system.py --copy writes them. */
+  'stamp':'<path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"/><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"/><path d="M5 22h14"/>',
+  'scale':'<path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/>',
   'arrow-left':'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
   'arrow-right':'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
   'bug':'<path d="M12 20v-9"/><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"/><path d="M14.12 3.88 16 2"/><path d="M21 21a4 4 0 0 0-3.81-4"/><path d="M21 5a4 4 0 0 1-3.55 3.97"/><path d="M22 13h-4"/><path d="M3 21a4 4 0 0 1 3.81-4"/><path d="M3 5a4 4 0 0 0 3.55 3.97"/><path d="M6 13H2"/><path d="m8 2 1.88 1.88"/><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"/>',
@@ -1113,12 +1152,12 @@ function frame(o, body) {
 <span class="pop"><button class="entry" data-ui="project-switch" data-do="pop:project" aria-expanded="${S.pop === 'project'}"><span class="cut" data-ui="project-name">${esc(p.name)}</span>${ic('chevron-down', 16)}</button>${S.pop === 'project' ? projectMenu() : ''}</span>
 <span class="pages">${NAV.filter(n => n[0] !== 'charts' || p.charts).map(([h, n, i]) => `<a class="entry" href="#${h}" data-ui="nav" data-id="${h}"${here(h)}>${ic(i)}${n}</a>`).join('')}<hr><button class="entry" data-ui="quick-open" data-do="quick">${ic('message-square')}Ask a question</button></span>
 <span class="pop you"><button class="entry" data-ui="you-open" data-do="pop:you" aria-label="You" aria-expanded="${S.pop === 'you'}"><i class="av">Y</i><span>You</span></button>${S.pop === 'you' ? youMenu() : ''}</span></nav>
-<main class="pg${o.bare ? ' bare' : ''}" data-ui="screen" data-id="${o.id}">${body}</main></div>${S.quick ? quick() : ''}${S.doc ? docBox() : ''}`;
+<main class="main pg${o.bare ? ' bare' : ''}" data-ui="screen" data-id="${o.id}">${body}</main></div>${S.quick ? quick() : ''}${S.doc ? docBox() : ''}`;
 }
 const TICK = `<span class="tick">${ic('check', 14, 3)}</span>`;
 const sendRow = (words, n, which) => `<div class="snd"><span data-ui="answered">${words}</span><button class="button strong" data-ui="send-answers" data-do="send:${which}"${n ? '' : ' disabled'}>${ic('send-horizontal')}${n ? `Send ${plural(n, 'answer', 'answers')}` : 'Send answers'}</button></div>`;
 const back = (to, name) => `<a class="link back" data-ui="back" href="#${to}">${ic('arrow-left', 16)}${name}</a>`;
-const missing = (id, title, text, to = ['board', 'Go to the board']) => frame({ id }, `<div class="none" style="margin:0"><b>${title}</b>${text} <a class="link" href="#${to[0]}">${to[1]}</a></div>`);
+const missing = (id, title, text, to = ['board', 'Go to the board']) => frame({ id }, `<div class="empty" style="margin:0"><b>${title}</b>${text} <a class="link" href="#${to[0]}">${to[1]}</a></div>`);
 
 /* ---------- Home ---------- */
 /* What needs the person in this Project. One thing is open, at first the first one, and each other one is a line. */
@@ -1167,10 +1206,10 @@ const changed = () => { const p = P(), v = viewOf(); return p.filter.trim() !== 
 function viewHead(name, more = '') {
   const p = P(), n = visible().length, debt = mine().filter(i => i.type === 'debt').length;
   return `<div class="head"><h1>${name}</h1><span><span data-ui="item-count">${n}</span> ${n === 1 ? 'item' : 'items'}${p.repos.length ? ` from ${plural(p.repos.length, 'repo', 'repos')}` : ''}${more}</span></div>
-<nav class="vs" aria-label="Saved views">${p.views.map(v => `<button data-ui="view" data-id="${v.id}" data-do="view:${v.id}"${v.id === p.view ? ' aria-current="page"' : ''}>${esc(v.name)}</button>`).join('')}</nav>
+<nav class="tabs vs" aria-label="Saved views">${p.views.map(v => `<button data-ui="view" data-id="${v.id}" data-do="view:${v.id}"${v.id === p.view ? ' aria-current="page"' : ''}>${esc(v.name)}</button>`).join('')}</nav>
 <div class="fl"><input class="field" data-ui="filter" data-bind="filter" aria-label="Filter" placeholder="Filter, such as type:bug priority:high" value="${esc(p.filter)}" spellcheck="false">
 ${changed() ? S.saving === null ? `<button class="button quiet" data-ui="view-save" data-do="save-view">${ic('plus')}Save as a view</button>` : `<span class="sv"><input class="field" data-ui="view-name" data-bind="view-name" aria-label="Name of the view" placeholder="Name of the view" value="${esc(S.saving)}"><button class="button strong" data-ui="view-save-press" data-do="save-view-press"${S.saving.trim() ? '' : ' disabled'}>${ic('check')}Save</button></span>` : ''}
-<span class="pop"><button class="button quiet" data-ui="fields-open" data-do="pop:fields" aria-expanded="${S.pop === 'fields'}">Fields${ic('chevron-down', 16)}</button>${S.pop === 'fields' ? `<span class="menu rt" data-ui="fields-menu"><b class="mh">Show on cards and in the table</b>${p.fields.map(f => `<button role="menuitemcheckbox" aria-checked="${p.show.includes(f.id)}" data-ui="field-toggle" data-id="${f.id}" data-do="field:${f.id}"><span class="check">${p.show.includes(f.id) ? ic('check', 16) : ''}</span>${esc(f.name)}</button>`).join('')}
+<span class="pop"><button class="button quiet" data-ui="fields-open" data-do="pop:fields" aria-expanded="${S.pop === 'fields'}">Fields${ic('chevron-down', 16)}</button>${S.pop === 'fields' ? `<span class="menu rt" data-ui="fields-menu"><b class="title">Show on cards and in the table</b>${p.fields.map(f => `<button role="menuitemcheckbox" aria-checked="${p.show.includes(f.id)}" data-ui="field-toggle" data-id="${f.id}" data-do="field:${f.id}"><span class="check">${p.show.includes(f.id) ? ic('check', 16) : ''}</span>${esc(f.name)}</button>`).join('')}
 <span class="nf"><input class="field" data-ui="field-new-name" data-bind="new-field" aria-label="Name of an own field" placeholder="A field of your own" value="${esc(S.newField || '')}"><button class="button quiet" data-ui="field-new-add" data-do="add-field"${(S.newField || '').trim() ? '' : ' disabled'}>${ic('plus')}Add</button></span><hr>
 <button role="menuitemcheckbox" aria-checked="${p.debt}" data-ui="debt-toggle" data-do="debt"><span class="check">${p.debt ? ic('check', 16) : ''}</span><span class="grow">Debt</span><small>${debt}</small></button></span>` : ''}</span></div>`;
 }
@@ -1193,7 +1232,7 @@ function board() {
 function table() {
   const F = shown();
   return frame({ on: 'table', id: 'table' }, `${viewHead('Table')}<div class="sheet table"><table><thead><tr><th>Item</th><th>From</th><th>Column</th><th>Thread</th>${F.map(f => `<th>${esc(f.name)}</th>`).join('')}</tr></thead><tbody>${visible().map(i => { const t = thread(i.id), c = COLS.find(x => x[0] === i.col);
-    return `<tr data-ui="table-row" data-id="${i.id}" data-do="panel:${i.id}" tabindex="0"><td><span class="tt">${typeIcon(i)}<b>${esc(i.title)}</b></span></td><td>${source(i.id)}</td><td><span class="cn">${c[1]}</span></td><td>${t ? strip(t.status) : ''}</td>${F.map(f => `<td data-ui="cell" data-id="${f.id}">${esc(i.f[f.id] || '')}</td>`).join('')}</tr>`; }).join('')}</tbody></table>${visible().length ? '' : '<p class="empty">No item fits this filter.</p>'}</div>`) + overlays();
+    return `<tr data-ui="table-row" data-id="${i.id}" data-do="panel:${i.id}" tabindex="0"><td><span class="tt">${typeIcon(i)}<b>${esc(i.title)}</b></span></td><td>${source(i.id)}</td><td><span class="cn">${c[1]}</span></td><td>${t ? strip(t.status) : ''}</td>${F.map(f => `<td data-ui="cell" data-id="${f.id}">${esc(i.f[f.id] || '')}</td>`).join('')}</tr>`; }).join('')}</tbody></table>${visible().length ? '' : '<p class="nohit">No item fits this filter.</p>'}</div>`) + overlays();
 }
 
 /* ---------- timeline ---------- */
@@ -1217,7 +1256,7 @@ ${you.map(([x, k, now], w) => needsMark('timeline-you', now ? 'now' : x > NOW ? 
   const lines = L.map(i => [i.id, (S.threads[i.id] || {}).waits]).filter(([b, a]) => a && at[a] && at[b] && at[a][1].est.length && at[b][1].est.length).map(([b, a]) => { const x0 = at[a][1].est[0][1], x1 = at[b][1].est[0][0], y0 = at[a][0], y1 = at[b][0], gap = at[a][1].you.some(([x]) => x === x0) ? 14 : 7;
     return `<i class="ln2" data-ui="timeline-line" data-from="${a}" data-to="${b}" title="${source(b)} waits for ${source(a)}" style="left:${pct(x0)};width:${pct(Math.max(.02, x1 - x0))};top:${Math.min(y0, y1) + (y1 > y0 ? gap : 0)}px;height:${Math.abs(y1 - y0) - gap}px"></i>`; }).join('');
   return frame({ on: 'timeline', id: 'timeline' }, `${viewHead('Timeline', `, ${L.length} of them with a thread`)}${L.length ? `<div class="sheet tml"><div class="tw2"><div class="thd"><span>Thread</span><div>${DAYS.map((d, n) => `<span>${d}${n === 2 ? ' (today)' : ''}</span>`).join('')}</div></div><div class="tbody">${rows}<div class="ov">${DAYS.map((d, n) => `<i class="g1" style="left:${pct(n)}"></i>`).join('')}<i class="now" style="left:${pct(NOW)}"></i>${lines}</div></div></div></div>
-<ul class="lg"><li><i class="spent"></i>The agent worked</li><li><i class="ahead"></i>The agent, estimated</li>${[['past', 'Needed you'], ['now', 'Waits for you now'], ['later', 'Will need you, estimated']].map(([k, x]) => `<li><i class="visit" data-when="${k}">${ic('user-round', 14, 2)}</i>${x}</li>`).join('')}<li><i class="k"></i>Waits for the other thread</li></ul>` : '<div class="none" style="margin:0"><b>No thread to show</b>A thread comes onto the timeline when its agent has estimated the work.</div>'}`) + overlays();
+<ul class="lg"><li><i class="spent"></i>The agent worked</li><li><i class="ahead"></i>The agent, estimated</li>${[['past', 'Needed you'], ['now', 'Waits for you now'], ['later', 'Will need you, estimated']].map(([k, x]) => `<li><i class="visit" data-when="${k}">${ic('user-round', 14, 2)}</i>${x}</li>`).join('')}<li><i class="k"></i>Waits for the other thread</li></ul>` : '<div class="empty" style="margin:0"><b>No thread to show</b>A thread comes onto the timeline when its agent has estimated the work.</div>'}`) + overlays();
 }
 
 /* ---------- charts, switched on by the person ---------- */
@@ -1252,7 +1291,7 @@ const LINE = {
   me: (l, id) => `<div class="message yours"><span>${esc(l.text)}</span>${(l.files || []).map(f => opens(f, id)).join('')}${l.at ? `<time>${l.at}</time>` : ''}</div>`,
   work: (l, id, key) => `<button class="line work" data-ui="work-line" data-do="work:${key}" aria-expanded="${!!S.open[key]}">${ic(S.open[key] ? 'chevron-down' : 'chevron-right', 16, 1.75, 'margin')}<span>${l.text}</span>${at(l.at)}</button>${S.open[key] ? `<ul class="did">${steps(l).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`,
   say: (l, id) => `<div class="message"><p>${l.b ? `<b>${esc(l.b)}</b> ` : ''}${esc(l.text)}</p>${(l.files || []).map(f => opens(f, id)).join('')}</div>`,
-  ans: l => `<div class="line ans" data-ui="question-line" data-id="${l.id}">${ic('check', 16, 1.75, 'margin')}<span>${esc(l.q)} <b>${esc(l.a)}</b></span>${at(l.at)}</div>`,
+  ans: l => `<div class="line ans" data-ui="question-line" data-id="${l.id}">${ic('stamp', 16, 1.75, 'margin')}<span>${esc(l.q)} <b>${esc(l.a)}</b></span>${at(l.at)}</div>`,
   note: l => `<div class="line note"${l.ui ? ` data-ui="${l.ui}"` : ''}><span>${esc(l.text)}</span>${at(l.at)}${l.hand ? `<small><a class="link" data-ui="handoff-open" href="#thread/api-19/handoff/${l.hand}">Open the handoff</a></small>` : ''}</div>`,
   ask: (l, id) => `<div class="line ask" data-ui="question-line" data-id="${l.id}" id="asked-${id}-${l.id}">${ic('message-circle-question', 16, 1.75, 'margin')}<b>${esc(l.title)}</b>${at(l.at)}<small><a href="#thread/${id}/waits">Waits for your answer</a></small></div>`,
   live: l => `<div class="line live">${ic('loader', 16, 1.75, 'margin')}<span>${esc(l.text)}</span><time>now</time></div>`,
@@ -1265,17 +1304,17 @@ ${open ? c.lines.map((l, n) => LINE[l.k](l, id, 'w' + key + n)).join('') : ''}${
 }
 function head(id, t, on) {
   const n = t.questions.length, over = S.over[id], ended = ['done', 'dropped'].includes(t.status.level);
-  const menu = `<span class="menu rt">${over === 'paused' ? `<button data-ui="thread-go-on" data-do="go-on:${id}">Go on</button>` : `<button data-ui="thread-pause" data-do="pause:${id}">Pause</button>`}${S.sure === id ? `<button class="sure" data-ui="thread-drop-yes" data-do="drop-yes:${id}">Yes, stop it for good</button>` : `<button data-ui="thread-drop" data-do="drop:${id}">Drop</button>`}</span>`;
-  return `<div class="th"><h1 data-ui="thread-title">${esc(item(id).title)}</h1><div class="row">${strip(t.status)}<span class="end acts"><a class="button quiet small" data-ui="thread-editor" href="#editor/${id}">${ic('code-xml', 18)}Editor</a>${ended ? '' : `<span class="pop"><button class="button quiet small only" data-ui="thread-menu" data-do="pop:thread" aria-label="Pause or drop" aria-expanded="${S.pop === 'thread'}">${ic('ellipsis', 18)}</button>${S.pop === 'thread' ? menu : ''}</span>`}</span></div>${way(id, t)}</div><nav class="sw" aria-label="Views of the thread"><a href="#thread/${id}" class="${on ? '' : 'on'}" data-ui="tab-in-order">In order</a><a href="#thread/${id}/waits" class="${on ? 'on' : ''}" data-ui="tab-waits">Waits for you${n ? `<span class="count" data-ui="waits-count">${n}</span>` : ''}</a></nav>`;
+  const menu = `<span class="menu rt">${over === 'paused' ? `<button data-ui="thread-go-on" data-do="go-on:${id}">Go on</button>` : `<button data-ui="thread-pause" data-do="pause:${id}">Pause</button>`}${S.sure === id ? `<button class="stop" data-ui="thread-drop-yes" data-do="drop-yes:${id}">Yes, stop it for good</button>` : `<button data-ui="thread-drop" data-do="drop:${id}">Drop</button>`}</span>`;
+  return `<div class="th"><h1 data-ui="thread-title">${esc(item(id).title)}</h1><div class="row">${strip(t.status)}<span class="end acts"><a class="button quiet small" data-ui="thread-editor" href="#editor/${id}">${ic('code-xml', 18)}Editor</a>${ended ? '' : `<span class="pop"><button class="button quiet small only" data-ui="thread-menu" data-do="pop:thread" aria-label="Pause or drop" aria-expanded="${S.pop === 'thread'}">${ic('ellipsis', 18)}</button>${S.pop === 'thread' ? menu : ''}</span>`}</span></div>${way(id, t)}</div><nav class="tabs sw" aria-label="Views of the thread"><a href="#thread/${id}" ${on ? '' : 'aria-current="page" '}data-ui="tab-in-order">In order</a><a href="#thread/${id}/waits" ${on ? 'aria-current="page" ' : ''}data-ui="tab-waits">Waits for you${n ? `<span class="count" data-ui="waits-count">${n}</span>` : ''}</a></nav>`;
 }
 function rail(id, t) {
   const i = item(id);
-  return `<aside class="rail" aria-label="About this thread"><div><h2>About this thread</h2><dl class="kv"><dt>Item</dt><dd>${source(id)}</dd><dt>Workflow</dt><dd>${t.wf}</dd><dt>Account</dt><dd data-ui="thread-account">${['done', 'dropped'].includes(t.status.level) || P().accounts.length < 2 ? ACCOUNTS[t.acc] : `<span class="select">${ACCOUNTS[t.acc]}${ic('chevron-down', 16)}<select data-ui="thread-move" data-bind="move:${id}" aria-label="Account of this thread">${P().accounts.map(k => `<option value="${k}"${k === t.acc ? ' selected' : ''}>${ACCOUNTS[k]}, ${S.acc[k].used}% used</option>`).join('')}</select></span>`}</dd><dt>Branch</dt><dd>${branchOf(t)}</dd><dt>Change</dt><dd>${t.status.level === 'dropped' && t.pr === 'none yet' ? 'none' : t.pr}</dd></dl></div>
+  return `<aside class="rail" aria-label="About this thread"><div><h2>About this thread</h2><dl class="facts"><dt>Item</dt><dd>${source(id)}</dd><dt>Workflow</dt><dd>${t.wf}</dd><dt>Account</dt><dd data-ui="thread-account">${['done', 'dropped'].includes(t.status.level) || P().accounts.length < 2 ? ACCOUNTS[t.acc] : `<span class="select">${ACCOUNTS[t.acc]}${ic('chevron-down', 16)}<select data-ui="thread-move" data-bind="move:${id}" aria-label="Account of this thread">${P().accounts.map(k => `<option value="${k}"${k === t.acc ? ' selected' : ''}>${ACCOUNTS[k]}, ${S.acc[k].used}% used</option>`).join('')}</select></span>`}</dd><dt>Branch</dt><dd>${branchOf(t)}</dd><dt>Change</dt><dd>${t.status.level === 'dropped' && t.pr === 'none yet' ? 'none' : t.pr}</dd></dl></div>
 ${t.docs.length ? `<div><h2>Documents</h2><ul>${t.docs.map(d => `<li>${opens(d, id)}</li>`).join('')}</ul></div>` : ''}</aside>`;
 }
 function inOrder(id, t) {
   const n = t.questions.length;
-  return `<div class="s">${t.chapters.map(c => chapter(c, id)).join('')}</div>
+  return `<div class="chapters">${t.chapters.map(c => chapter(c, id)).join('')}</div>
 <div class="s" style="gap:12px;margin-top:20px">${n ? `<div class="bar" data-ui="waits-bar"><span>${plural(n, 'thing waits', 'things wait')} for you</span><a class="button clear small" data-ui="waits-bar-show" href="#thread/${id}/waits">${ic('arrow-right')}Show ${n === 1 ? 'it' : 'them'}</a></div>` : ''}
 ${writeTo(id, t)}</div>`;
 }
@@ -1293,7 +1332,7 @@ function questionCard(q, id, t) {
 /* What the agent decided by itself: one line that opens, and each entry can still be changed. */
 function itself(id, t) {
   const L = t.itself, open = S.open['itself:' + id]; if (!L.length || ['done', 'dropped', 'paused'].includes(t.status.level)) return '';
-  return `<div class="fold"><button data-ui="itself" data-id="${id}" data-do="itself:${id}" aria-expanded="${!!open}">${ic(open ? 'chevron-down' : 'chevron-right', 16, 1.75, 'margin')}The agent decided ${plural(L.length, 'thing', 'things')} itself. You can still change ${L.length === 1 ? 'it' : 'them'}.</button>${open ? `<ul>${L.map((x, n) => `<li data-ui="itself-entry"><span>${esc(x)}</span><button class="link" data-ui="itself-change" data-do="change:${id}:${n}">Change it</button></li>`).join('')}</ul>` : ''}</div>`;
+  return `<div class="fold"><button data-ui="itself" data-id="${id}" data-do="itself:${id}" aria-expanded="${!!open}">${ic(open ? 'chevron-down' : 'chevron-right', 16, 1.75, 'margin')}The agent decided ${plural(L.length, 'thing', 'things')} itself. You can still change ${L.length === 1 ? 'it' : 'them'}.</button>${open ? `<ul>${L.map((x, n) => `<li data-ui="itself-entry">${ic('scale', 16)}<span class="grow">${esc(x)}</span><button class="link" data-ui="itself-change" data-do="change:${id}:${n}">Change it</button></li>`).join('')}</ul>` : ''}</div>`;
 }
 const ago = x => x === 'now' ? 'just now' : 'since ' + x;
 /* A review is an answer like the others, and goes out with them. The person can let it go out at once. */
@@ -1301,7 +1340,7 @@ const counts = q => q.choices || (q.kind === 'review' && (!S.atOnce || S.verdict
 const picked = (q, id) => { if (q.kind === 'review') return !S.verdict ? '' : S.verdict === 'back' ? 'You gave feedback' : S.comment.trim() ? 'You approved it, with feedback' : 'You approved it'; const p = S.picks[keyOf(id, q)]; return p === 'own' ? (S.own[keyOf(id, q)] || '').trim() : p === undefined ? '' : q.choices[p][0]; };
 function asked(id, t) {
   const Q = [...t.questions].sort((a, b) => b.stops - a.stops);
-  if (!Q.length) return `<div class="none"><b>Nothing waits for you</b>${{ done: 'This thread is done.', dropped: 'You dropped this thread.', paused: t.away ? `This thread is paused. ${plural(t.away, 'question comes', 'questions come')} back when it goes on.` : 'This thread is paused.', blocked: `Nothing is asked of you here. ${esc(t.step)}.` }[t.status.level] || 'The agent works on. You hear of it when it needs you.'}</div>${itself(id, t)}`;
+  if (!Q.length) return `<div class="empty"><b>Nothing waits for you</b>${{ done: 'This thread is done.', dropped: 'You dropped this thread.', paused: t.away ? `This thread is paused. ${plural(t.away, 'question comes', 'questions come')} back when it goes on.` : 'This thread is paused.', blocked: `Nothing is asked of you here. ${esc(t.step)}.` }[t.status.level] || 'The agent works on. You hear of it when it needs you.'}</div>${itself(id, t)}`;
   return `<div class="qs">${Q.map(q => questionCard(q, id)).join('')}</div>${itself(id, t)}`;
 }
 function waits(id, t) {
@@ -1350,13 +1389,13 @@ ${text ? `<pre class="sheet doc${/\.md$/.test(name) ? '' : ' cd'}">${esc(text)}<
 const boxOf = t => t.box || { blocked: t.status.by === 'error' ? 'stopped' : 'asleep, everything is saved', paused: 'asleep, everything is saved', done: 'gone, the work is out', dropped: 'gone, the record stays' }[t.status.level] || 'awake, uses 1.4 GB of memory';
 function panel() {
   const i = item(S.panel), t = i && thread(S.panel); if (!i) return '';
-  const fields = `<dl class="kv ed2">${P().fields.map(f => { const v = i.f[f.id] || '', d = `data-ui="panel-field" data-id="${f.id}" data-bind="field:${f.id}" aria-label="${esc(f.name)}"`;
+  const fields = `<dl class="facts ed2">${P().fields.map(f => { const v = i.f[f.id] || '', d = `data-ui="panel-field" data-id="${f.id}" data-bind="field:${f.id}" aria-label="${esc(f.name)}"`;
     return `<dt>${esc(f.name)}</dt><dd>${f.opts ? `<span class="select">${v ? esc(v) : '<span class="no">None</span>'}${ic('chevron-down', 16)}<select ${d}><option value="">None</option>${f.opts.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></span>` : `<input class="field" ${d} value="${esc(v)}" placeholder="Empty">`}</dd>`; }).join('')}</dl>`;
   const kind = i.id.startsWith('draft') && !t ? `<dt>Type</dt><dd><span class="select">${TYPES[i.type][0]}${ic('chevron-down', 16)}<select data-ui="panel-type" data-bind="type" aria-label="Type">${['enhancement', 'bug', 'docs'].map(k => `<option value="${k}"${k === i.type ? ' selected' : ''}>${TYPES[k][0]}</option>`).join('')}</select></span></dd>` : '';
-  const body = !t ? `<p>${esc(i.text || '')}</p>${i.type === 'debt' || i.col === 'done' ? '' : `<div><button class="button strong" data-ui="panel-start" data-do="ask-start:${i.id}">${ic('play')}Start work</button></div>`}${fields.replace('<dl class="kv ed2">', x => x + kind)}`
+  const body = !t ? `<p>${esc(i.text || '')}</p>${i.type === 'debt' || i.col === 'done' ? '' : `<div><button class="button strong" data-ui="panel-start" data-do="ask-start:${i.id}">${ic('play')}Start work</button></div>`}${fields.replace('<dl class="facts ed2">', x => x + kind)}`
     : `${strip(t.status)}${way(i.id, t, 'bar')}
 <div class="est" data-ui="panel-estimate">${[['The agent', t.est.agent, hours], ['You', t.est.you, m => m + ' min']].map(([n, [e, a], f]) => `<div><b>${n}</b><span>${f(a)} of about ${f(e)}</span></div>`).join('')}</div>
-<dl class="kv"><dt>Now</dt> <dd data-ui="panel-step">${esc(t.step)}</dd> <dt>Workflow</dt> <dd>${t.wf}</dd> <dt>Account</dt> <dd>${ACCOUNTS[t.acc]}</dd> <dt>Branch</dt> <dd>${branchOf(t)}</dd> <dt>Sandbox</dt> <dd data-ui="panel-box">${boxOf(t)}</dd></dl><div class="row"><a class="button strong" data-ui="panel-open-thread" href="#thread/${i.id}">${ic('arrow-right')}Open the thread</a>${t.status.level === 'dropped' ? `<button class="button quiet" data-ui="panel-start" data-do="ask-start:${i.id}">${ic('play')}Start again</button>` : ''}</div>${fields}`;
+<dl class="facts"><dt>Now</dt> <dd data-ui="panel-step">${esc(t.step)}</dd> <dt>Workflow</dt> <dd>${t.wf}</dd> <dt>Account</dt> <dd>${ACCOUNTS[t.acc]}</dd> <dt>Branch</dt> <dd>${branchOf(t)}</dd> <dt>Sandbox</dt> <dd data-ui="panel-box">${boxOf(t)}</dd></dl><div class="row"><a class="button strong" data-ui="panel-open-thread" href="#thread/${i.id}">${ic('arrow-right')}Open the thread</a>${t.status.level === 'dropped' ? `<button class="button quiet" data-ui="panel-start" data-do="ask-start:${i.id}">${ic('play')}Start again</button>` : ''}</div>${fields}`;
   return `<aside class="panel${S.opens ? ' opens' : ''}" data-ui="panel" aria-label="${esc(i.title)}"><div class="h">${typeLine(i)}<button class="button bare only" data-ui="panel-close" data-do="panel-close" aria-label="Close">${ic('x', 18)}</button></div><h2>${esc(i.title)}</h2>${body}</aside>`;
 }
 
@@ -1399,7 +1438,7 @@ function addRepo(p, r) {
 const SAYS = { 2: 'Agents may change these repos, each on a branch of its own.', 3: 'Each thread uses one of them. Loom suggests the one with the most left.', 4: 'A workflow is a folder. You can write one of your own later.', 5: 'Agents can use a secret and never see it. You type the value once.' };
 function fresh(p) {
   const N = S.np, n = Math.min(5, Math.max(1, +p.id || 1)), ok = N.name.trim();
-  const body = n === 1 ? `<label>Name<input class="field" data-ui="new-name" data-bind="np:name" value="${esc(N.name)}" placeholder="Balcony garden"></label><label>Description<textarea class="field" data-ui="new-description" data-bind="np:text" rows="3" placeholder="What is it for? Agents read this first.">${esc(N.text)}</textarea></label>`
+  const body = n === 1 ? `<label class="label">Name<input class="field" data-ui="new-name" data-bind="np:name" value="${esc(N.name)}" placeholder="Balcony garden"></label><label class="label">Description<textarea class="field" data-ui="new-description" data-bind="np:text" rows="3" placeholder="What is it for? Agents read this first.">${esc(N.text)}</textarea></label>`
     : `<p class="mut">${SAYS[n]}</p><div class="nl">${OFFER[n].map(([id, a, b]) => `<button role="checkbox" aria-checked="${!!N[n][id]}" data-ui="new-choice" data-id="${id}" data-do="choice:${n}:${id}"><span class="check">${N[n][id] ? ic('check', 16) : ''}</span><span class="grow"><b>${esc(a)}</b><small>${esc(b)}</small></span></button>`).join('')}</div>`;
   return frame({ id: 'new' }, `<div class="np"><h1>New Project</h1><ol class="sts">${STEPS.map((s, k) => `<li data-ui="new-step" data-id="${k + 1}" class="${k + 1 === n ? 'on' : k + 1 < n ? 'was' : ''}"${k + 1 === n ? ' aria-current="step"' : ''}>${ok || k + 1 <= n ? `<a href="#new/${k + 1}">${s}</a>` : `<span>${s}</span>`}</li>`).join('')}</ol><div class="sheet bx">${body}</div>
 <div class="row"><span class="mut">Step ${n} of 5${ok ? '' : '. Only the name is needed'}</span><span class="end">${n > 1 ? `<a class="button quiet" data-ui="new-back" href="#new/${n - 1}">${ic('arrow-left')}Back</a>` : ''}<button class="button ${n < 5 ? 'quiet' : 'strong'}" data-ui="new-create" data-do="create"${ok ? '' : ' disabled'}>${ic('check')}${n < 5 ? 'Create now' : 'Create'}</button>${n < 5 ? `<button class="button strong" data-ui="new-next" data-do="go:new/${n + 1}"${ok ? '' : ' disabled'}>${ic('arrow-right')}Next</button>` : ''}</span></div></div>`);
@@ -1410,12 +1449,12 @@ const NEVER = ['No work is lost when an agent or the computer stops', 'No agent 
 const ASKS = { out: 'What goes out, such as a merge', undo: 'What cannot be undone', security: 'What touches logins or security', dependency: 'A new library or tool', breaking: 'A change that breaks what others use' };
 function settings() {
   const p = P(), part = (id, title, text, body) => `<section class="st" data-ui="settings-part" data-id="${id}"><div><h2>${title}</h2><p>${text}</p></div><div>${body}</div></section>`;
-  const rows = L => `<ul class="rows">${L.join('\n')}</ul>`, row = (a, b, end = '', attr = '') => `<li ${attr}><span class="grow"><b>${a}</b> ${b ? `<small>${b}</small>` : ''}</span> ${end}</li>`, none = x => `<p class="mut">${x}</p>`;
+  const rows = L => `<ul class="list">${L.join('\n')}</ul>`, row = (a, b, end = '', attr = '') => `<li ${attr}><span class="grow"><b>${a}</b> ${b ? `<small>${b}</small>` : ''}</span> ${end}</li>`, none = x => `<p class="mut">${x}</p>`;
   const used = k => S.acc[k].used, more = (n, key, word) => { const L = OFFER[n].filter(([k]) => !p[key].includes(k)); return !L.length ? '' : S.adding === key ? `<div class="nl" data-ui="settings-offer" data-id="${key}">${L.map(([k, a, b]) => `<button data-ui="settings-add-item" data-id="${k}" data-do="add:${key}:${k}"><span class="sqr e">${ic('plus', 16)}</span><span class="grow"><b>${esc(a)}</b><small>${esc(b)}</small></span></button>`).join('')}</div>` : `<div><button class="button quiet" data-ui="settings-add" data-id="${key}" data-do="adding:${key}">${ic('plus')}${word}</button></div>`; };
   const form = named => `<span class="sv grow">${named ? '' : `<input class="field" data-ui="secret-name" data-bind="secret:name" aria-label="Name of the secret" placeholder="NAME_OF_IT" value="${esc(S.secret.name)}">`}<input class="field" type="password" data-ui="secret-value" data-bind="secret:value" aria-label="Its value" placeholder="Its value" value="${esc(S.secret.value)}"><button class="button strong" data-ui="secret-save" data-do="secret-save"${S.secret.name.trim() && S.secret.value ? '' : ' disabled'}>${ic('check')}Save</button></span>`;
   const secret = s => S.secret && S.secret.old && S.secret.name === s ? `<li data-ui="secret"><b><code>${esc(s)}</code></b>${form(1)}</li>` : row(`<code>${esc(s)}</code>`, S.kept === s ? 'Saved. Nobody can read it here again.' : p.blank.includes(s) ? 'has no value yet' : '', `<button class="link" data-ui="secret-change" data-do="secret:${esc(s)}">Type a new value</button>`, 'data-ui="secret"');
   return frame({ on: 'settings', id: 'settings' }, `<div class="head"><h1>Settings</h1><span>${esc(p.name)}</span></div><div class="sheet sts2">
-${part('name', 'Name', 'What this Project is for. Agents read it first.', `<label>Name<input class="field" data-bind="p:name" value="${esc(p.name)}"></label><label>Description<textarea class="field" data-bind="p:text" rows="2">${esc(p.text)}</textarea></label>`)}
+${part('name', 'Name', 'What this Project is for. Agents read it first.', `<label class="label">Name<input class="field" data-bind="p:name" value="${esc(p.name)}"></label><label class="label">Description<textarea class="field" data-bind="p:text" rows="2">${esc(p.text)}</textarea></label>`)}
 ${part('repos', 'Repos', 'Agents may change them, each thread on a branch of its own. Repos of others are only read.', (p.repos.length ? rows([...p.repos.map(r => row(r, 'main', '<small>may be changed</small>')), ...p.external.map(r => row(r, 'of somebody else', '<small>only read</small>'))]) : none('No repos yet.')) + more(2, 'repos', 'Add a repo'))}
 ${part('accounts', 'Claude accounts', 'Each thread uses one of them. Loom asks you before an account reaches its limit.', (p.accounts.length ? rows(p.accounts.map(k => row(ACCOUNTS[k], `reset today at ${hm(S.acc[k].reset)}`, `<span class="mt"><span class="meter"><i style="width:${used(k)}%"></i></span><span>${used(k)}%</span></span>`, `data-ui="account" data-id="${k}"`))) + `<label class="inl">Ask me at <input class="field" type="number" min="50" max="99" data-ui="limit-ask" data-bind="limit" value="${p.limitAsk}"> % of a limit</label>` : none('No account yet. No agent can work before there is one.')) + more(3, 'accounts', 'Add an account'))}
 ${part('workflows', 'Workflows', 'Each is a folder that says how a thread runs and where it stops for you.', (p.workflows.length ? rows(p.workflows.map(w => row(w, WORKFLOWS[w].join(', ')))) : none('No workflow yet. Work can begin when there is one.')) + more(4, 'workflows', 'Add a workflow'))}
@@ -1447,7 +1486,7 @@ function lately(id, t) {
 }
 function inbox() {
   const L = waitingAll(), ids = [...new Set(L.map(x => x.id))], ch = L.filter(x => counts(x.q)), said = ch.filter(x => picked(x.q, x.id)), on = opened(), t = on && thread(on);
-  const none = '<div class="none" data-ui="inbox-empty"><b>Nothing waits for you</b>In none of your Projects. You hear of it when an agent needs you.</div>';
+  const none = '<div class="empty" data-ui="inbox-empty"><b>Nothing waits for you</b>In none of your Projects. You hear of it when an agent needs you.</div>';
   const group = (ui, title, G) => G.length ? `<section data-ui="${ui}"><h2>${title}</h2>${G.map(x => inboxRow(x.id, x.t, x.id === on)).join('')}</section>` : '';
   const list = `<section class="ibl" data-ui="inbox-list" aria-label="Threads"><div class="ibh"><h1 tabindex="-1">Inbox</h1>${L.length ? `<span>${plural(L.length, 'thing', 'things')} in ${plural(new Set(ids.map(i => item(i).p)).size, 'Project', 'Projects')}</span>` : ''}</div>
 <div class="threads">${ids.map(id => inboxRow(id, L.find(x => x.id === id).t, id === on)).join('')}${!L.length && phone.matches ? none : ''}${group('inbox-still', 'Stands still, with nothing to answer', quietIn('blocked'))}${group('inbox-goes-on', 'Goes on, with nothing to answer', quietIn('need'))}</div>

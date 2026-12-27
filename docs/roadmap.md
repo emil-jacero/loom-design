@@ -82,7 +82,7 @@ What exists today:
 
 Milestone 11 follows this design: automations and the Pane, for one person. Milestone 12, teams, was written before this design, so it will change.
 
-### Software Factory Platform
+### Software Factory
 
 Takes an idea to merged code, with agents that work and people who decide.
 

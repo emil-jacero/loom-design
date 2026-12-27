@@ -7,7 +7,7 @@ The design of Loom as a whole: the Loom engine, the products beside it, and how 
 ### Parts of Loom
 
 **Loom**:
-The whole: the Loom engine, the Lab, and the products, which are the Integration Platform and the Software Factory Platform.
+The whole: the Loom engine, the Lab, and the products, which are the Integration Platform and the Software Factory.
 _Avoid_: Loom Platform, AI platform
 
 **Loom engine**:
@@ -22,9 +22,9 @@ _Avoid_: Frontend, portal
 The one part of the Integration Platform that is always on. It keeps time and listens for the triggers, fetches for the live data sources, serves the Pane, and tells people that a gate is open.
 _Avoid_: Platform, loom-platform, server, backend
 
-**Software Factory Platform**:
+**Software Factory**:
 The product that takes an idea to merged code in a Project, with agents that do the work and a person who decides. It runs on Kubernetes and has a store of its own, so it is not built on the Loom engine. Its design is in [the Software Factory document](docs/software-factory.md).
-_Avoid_: Development Platform
+_Avoid_: Software Factory Platform, Development Platform
 
 **Lab**:
 The part that improves workflows offline, from recorded runs.
@@ -43,6 +43,16 @@ _Avoid_: Test, trial, benchmark
 **Person**:
 A human who takes part in Loom: one who reads views, answers at gates and gives feedback. The plural is people.
 _Avoid_: User, human, operator
+
+### Look
+
+**Design System**:
+How every product of Loom looks and behaves: one style file, the icons and the letters, and a page that describes each part. It stands in the folder [design-system](design-system/). What a view of the Pane is built from is the Pane framework.
+_Avoid_: Style guide, component library
+
+**Theme**:
+One set of colours of the Design System, with a light and a dark form. Every product offers all of them, and begins with one of its own.
+_Avoid_: Skin, palette, colour scheme
 
 ### Pane
 
@@ -145,6 +155,10 @@ _Avoid_: Task, ticket, issue
 **Thread**:
 What tracks one item from start to finish. It holds a record and a state, and it outlives every agent that works in it.
 _Avoid_: Session, conversation, chat, run
+
+**Way of a thread**:
+The picture of a thread in time: one part for each phase, with the time that is used, the time that is estimated, and the places where the person is needed.
+_Avoid_: Progress bar, timeline
 
 **Workflow of the Software Factory**:
 A folder that says how a thread runs: its phases, where it stops for the person, and what each phase hands over. A workflow of the engine is something else: a flow of steps that the engine runs.

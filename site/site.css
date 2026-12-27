@@ -34,7 +34,7 @@
 .bigpic .page { max-width: none; margin: 0; padding: 0; pointer-events: none; }
 .bigpic .scroll { overflow: hidden; }
 .bigpic .open { position: absolute; right: 14px; bottom: 14px; padding: 8px 14px; border-radius: 9px; background: var(--surface); border: 1px solid var(--box-line); color: var(--ink); font-weight: 600; font-size: 15px; }
-.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 56px; }
+.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-top: 56px; }
 .doors a { display: block; padding: 18px 20px 20px; border: 1px solid var(--box-line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; }
 .doors a:hover { border-color: var(--c, var(--accent)); }
 .doors h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 20px; font-weight: 600; }
