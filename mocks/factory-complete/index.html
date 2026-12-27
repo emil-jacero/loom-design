@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mock: the Software Factory, from a card to merged code</title>
 <style>
+/* loom.css: begin */
+/* loom.css: end */
 /* The colours and the frame are those of the earlier mocks of Loom. All sizes stand on a grid of 4 px. */
 :root{--ground:#f4f3ee;--bar:#ece9df;--col:#eae7dc;--surface:#fff;--soft:#faf9f5;--ink:#1c1b19;--muted:#5f5e59;--dim:#7d796e;--line:#d6d2c4;--hair:#e6e2d6;
 --teal:#0f6e6e;--teal-ink:#0a4f4f;--teal-tint:#e0f0f0;--teal-line:#b9dada;--need:#9a4a1c;--need-tint:#f7e8dc;--ok:#2f6b3f;--ok-tint:#e3f1e6;--bad:#9c2f24;--blue:#2c4f8f;--grey:#5f5e59;
@@ -236,6 +238,8 @@ button.ni{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;bord
 'use strict';
 /* ---------- small helpers ---------- */
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/* icons: begin */
+/* icons: end */
 const ICON = {
   bug: '<path d="M6 2v4.6M6 9.6v.2"/>', feature: '<path d="M6 2v8M2 6h8"/>', docs: '<path d="M3 1.5h4L9.5 4v6.5H3z"/>', debt: '<path d="M2 3h8M2 6h8M2 9h5"/>',
   right: '<path d="M4.5 2.5 8 6 4.5 9.5"/>', down: '<path d="M2.5 4.5 6 8 9.5 4.5"/>', ok: '<path d="M2 6.5 4.8 9.2 10 3.2"/>', plus: '<path d="M6 1.5v9M1.5 6h9"/>', x: '<path d="M2.5 2.5l7 7m0-7l-7 7"/>',
