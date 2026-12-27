@@ -39,7 +39,8 @@
   --docs:light-dark(#dcebef,#234552); --docs-ink:light-dark(#1d5a6d,#a9d5e3);
   --debt:light-dark(#eeddc8,#523a22); --debt-ink:light-dark(#7a4e24,#ecc99c);
 
-  --shade:light-dark(#1c1b1917,#0000004d);
+  /* The shadow of what lies above, and what covers the page behind a window. */
+  --shade:light-dark(#1c1b1917,#0000004d); --veil:light-dark(#1c1b1959,#0000008c);
 }
 [data-mode=light]{color-scheme:light}
 [data-mode=dark]{color-scheme:dark}
@@ -70,7 +71,7 @@
 [data-theme=forest]{
   --ground:light-dark(#f4eee3,#16120e); --side:light-dark(#f8f3e9,#1b1611); --list:light-dark(#faf6ee,#1b1611); --surface:light-dark(#fffcf5,#221c16); --cards:light-dark(#efe8dc,#312820); --strip:light-dark(#f2ebe0,#231d17); --ink:light-dark(#2a231b,#f0e7d9); --ink-2:light-dark(#51463a,#cfc1ad); --muted:light-dark(#6f6355,#a89a87); --line:light-dark(#ddd0bc,#4a3d30); --hair:light-dark(#e9dfce,#332a21);
   --act:light-dark(#7b4b6d,#cf9cc2); --act-ink:light-dark(#fff,#271b24); --act-tint:light-dark(#f2e7ee,#33232f); --act-text:light-dark(#6a3d5d,#dcb3d1);
-  --quiet:light-dark(#ece5d8,#41362b); --quiet-ink:light-dark(#51463a,#cfc1ad); --quiet-line:light-dark(#897f72,#908373); --quiet-tint:light-dark(#f3eee3,#352c23); --error-tint:light-dark(#f6e5de,#372821);
+  --quiet:light-dark(#ece5d8,#41362b); --quiet-ink:light-dark(#51463a,#cfc1ad); --quiet-line:light-dark(#897f72,#908373); --quiet-tint:light-dark(#ebe3d3,#352c23); --error-tint:light-dark(#f6e5de,#372821);
   --nav:light-dark(#6f6355,#a89a87); --nav-on:light-dark(#2a231b,#f0e7d9); --nav-ground:light-dark(#fffcf5,#2a231b); --nav-line:light-dark(#ddd0bc,#4a3d30); --side-line:light-dark(#ddd0bc,#4a3d30); --logo:light-dark(#7b4b6d,#cf9cc2); --logo-ink:light-dark(#fff,#271b24); --count:light-dark(#2a231b,#f0e7d9); --count-ink:light-dark(#f4eee3,#16120e);
 }
 
@@ -103,7 +104,7 @@ time{font-variant-numeric:tabular-nums}
 .button.only{width:36px;padding:0}
 .button.strong:hover{background:color-mix(in srgb,var(--act) 86%,var(--ink))}
 .button.clear:hover{background:color-mix(in srgb,var(--act-tint) 86%,var(--act))}
-.button.quiet:hover{background:var(--quiet)}
+.button.quiet:hover{background:color-mix(in srgb,var(--quiet-ink) 8%,var(--quiet-tint))}
 .button.stop:hover{background:color-mix(in srgb,var(--error) 18%,var(--surface))}
 .button.stop.strong:hover{background:color-mix(in srgb,var(--error) 86%,var(--ink))}
 .button:active,.button.press{transform:scale(.96);transition-duration:var(--press)}
@@ -132,6 +133,8 @@ time{font-variant-numeric:tabular-nums}
 /* The first line of a card and of an opened one: the type of the work, where it comes from, the time that is left. */
 .about{display:flex;align-items:center;gap:8px;min-width:0;font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowrap}
 .about b{color:var(--ink-2)}
+/* The words of it. In a narrow card they take a second line, and are never cut. */
+.about .words{display:flex;flex-wrap:wrap;gap:0 8px;min-width:0;line-height:17px}
 .about .left{margin-left:auto}
 
 /* Words that somebody gave to an item. */
@@ -168,6 +171,50 @@ time{font-variant-numeric:tabular-nums}
 .card:has(>.status[data-level=need][data-by=you]){--outline:var(--you-line)}
 .card:has(>.status[data-level=blocked][data-by=you]){--outline:var(--you-edge)}
 .card:has(>.status[data-level=blocked][data-by=error]){--outline:var(--error)}
+
+/* ---------- side ---------- */
+/* The left edge of every page: the name of the product, the Inbox, the Project with its pages, and You. */
+.side{display:flex;flex-direction:column;gap:4px;padding:20px 12px 16px;background:var(--side);border-right:1px solid var(--side-line);color:var(--nav)}
+.side>.logo{margin:0 8px 14px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--nav-on)}
+.logo i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--logo);color:var(--logo-ink);font-size:var(--body);font-style:normal;font-weight:700}
+.logo b{display:block;font-size:var(--lead);line-height:18px;font-weight:700}
+.logo small{display:block;font-size:var(--small);line-height:16px;font-weight:500;color:var(--nav)}
+.entry{display:flex;align-items:center;gap:11px;width:100%;height:36px;padding:0 10px;border:1px solid transparent;border-radius:var(--round-2);color:var(--nav);font-weight:500;white-space:nowrap;cursor:pointer}
+.entry:hover,.entry[aria-expanded=true]{color:var(--nav-on)}
+.entry[aria-current]{background:var(--nav-ground);border-color:var(--nav-line);color:var(--nav-on)}
+.entry .count{margin-left:auto}
+.side :focus-visible{outline-color:var(--nav-on)}
+/* Somebody, by a letter. */
+.av{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:10px;background:var(--nav);color:var(--side);font-size:11.5px;font-style:normal;font-weight:700}
+/* A number of things. It is never in the colour of a status. */
+.count{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--quiet);color:var(--quiet-ink);font-size:var(--small);line-height:20px;font-weight:600;text-align:center}
+.side .count{background:var(--count);color:var(--count-ink)}
+
+/* ---------- menu ---------- */
+/* A list that opens at what was pressed. */
+.menu{position:absolute;z-index:40;top:calc(100% + 6px);left:0;display:grid;width:max-content;min-width:240px;padding:8px;border:1px solid var(--line);border-radius:var(--round);background:var(--surface);color:var(--ink);box-shadow:0 12px 32px var(--shade)}
+.menu button{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:var(--round-2);color:var(--ink)}
+.menu button:hover{background:var(--quiet-tint)}
+.menu button:disabled{background:none;color:var(--muted)}
+.menu hr{width:100%;height:1px;margin:6px 0;border:0;background:var(--hair)}
+.menu :focus-visible{outline-color:var(--act)}
+.menu [aria-current]{font-weight:600}
+.menu .count{background:var(--quiet);color:var(--quiet-ink)}
+
+/* ---------- picker ---------- */
+/* One of a few. The picked one has a strong frame and a tick, and no fill. */
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.menu .theme,.theme{display:grid;gap:0;align-content:start;padding:0;border-radius:var(--round-2);background:none;font-weight:600}
+.theme-look{display:grid;grid-template-columns:1fr 1fr;height:92px;margin-bottom:8px;overflow:hidden;border-radius:var(--round-2);box-shadow:0 0 0 1px var(--line)}
+.theme:hover .theme-look{box-shadow:0 0 0 1px var(--muted)}
+.theme[aria-checked=true] .theme-look{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--act)}
+.theme-look i{background:linear-gradient(var(--side) 0 0) 0 0/16% 100%,linear-gradient(var(--ink) 0 0) 45% 12px/50% 6px,linear-gradient(var(--line) 0 0) 71% 25px/66% 6px,linear-gradient(var(--you) 0 0) 71% 38px/66% 12px,linear-gradient(var(--act) 0 0) 71% 57px/66% 15px,var(--ground);background-repeat:no-repeat}
+.theme>span:not(.theme-look){display:flex;justify-content:space-between;align-items:center;min-height:21px}
+.theme small{font-size:var(--small);line-height:18px;font-weight:400;color:var(--muted)}
+.modes{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px}
+.menu .mode,.mode{display:flex;align-items:center;justify-content:center;gap:8px;height:36px;min-height:0;padding:0 12px;border-radius:var(--round-2);color:var(--muted);font-weight:500;white-space:nowrap}
+.menu .mode[aria-checked=true],.mode[aria-checked=true]{color:var(--act-text);font-weight:600;box-shadow:inset 0 0 0 2px var(--act)}
 
 @media (prefers-reduced-motion:reduce){
   *,::before,::after{transition:none!important;animation:none!important}

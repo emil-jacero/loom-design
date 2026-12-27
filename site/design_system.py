@@ -30,6 +30,8 @@ READ = {
 }
 # An outline, or the fill of something to press, and what it lies on. Each pair needs 2.5 to 1.
 SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards', 'error': 'cards', 'act': 'ground surface list cards'}
+# The pale fill of a quiet button. Its words say what it does, and the fill only says that it can be pressed. Each pair needs 1.07 to 1.
+FILL = {'quiet-tint': 'ground surface'}
 
 
 def forms(css):
@@ -68,7 +70,7 @@ def pale(css):
     """A line for each pair that is too close."""
     out = []
     for (theme, mode), value in forms(css).items():
-        for pairs, needs, what in ((READ, 4.5, 'is too pale on'), (SEE, 2.5, 'is hard to see on')):
+        for pairs, needs, what in ((READ, 4.5, 'is too pale on'), (SEE, 2.5, 'is hard to see on'), (FILL, 1.07, 'cannot be told from')):
             for name, grounds in pairs.items():
                 for ground in grounds.split():
                     if name not in value or ground not in value:

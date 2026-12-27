@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="great-grey-owl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -47,7 +47,8 @@
   --docs:light-dark(#dcebef,#234552); --docs-ink:light-dark(#1d5a6d,#a9d5e3);
   --debt:light-dark(#eeddc8,#523a22); --debt-ink:light-dark(#7a4e24,#ecc99c);
 
-  --shade:light-dark(#1c1b1917,#0000004d);
+  /* The shadow of what lies above, and what covers the page behind a window. */
+  --shade:light-dark(#1c1b1917,#0000004d); --veil:light-dark(#1c1b1959,#0000008c);
 }
 [data-mode=light]{color-scheme:light}
 [data-mode=dark]{color-scheme:dark}
@@ -78,7 +79,7 @@
 [data-theme=forest]{
   --ground:light-dark(#f4eee3,#16120e); --side:light-dark(#f8f3e9,#1b1611); --list:light-dark(#faf6ee,#1b1611); --surface:light-dark(#fffcf5,#221c16); --cards:light-dark(#efe8dc,#312820); --strip:light-dark(#f2ebe0,#231d17); --ink:light-dark(#2a231b,#f0e7d9); --ink-2:light-dark(#51463a,#cfc1ad); --muted:light-dark(#6f6355,#a89a87); --line:light-dark(#ddd0bc,#4a3d30); --hair:light-dark(#e9dfce,#332a21);
   --act:light-dark(#7b4b6d,#cf9cc2); --act-ink:light-dark(#fff,#271b24); --act-tint:light-dark(#f2e7ee,#33232f); --act-text:light-dark(#6a3d5d,#dcb3d1);
-  --quiet:light-dark(#ece5d8,#41362b); --quiet-ink:light-dark(#51463a,#cfc1ad); --quiet-line:light-dark(#897f72,#908373); --quiet-tint:light-dark(#f3eee3,#352c23); --error-tint:light-dark(#f6e5de,#372821);
+  --quiet:light-dark(#ece5d8,#41362b); --quiet-ink:light-dark(#51463a,#cfc1ad); --quiet-line:light-dark(#897f72,#908373); --quiet-tint:light-dark(#ebe3d3,#352c23); --error-tint:light-dark(#f6e5de,#372821);
   --nav:light-dark(#6f6355,#a89a87); --nav-on:light-dark(#2a231b,#f0e7d9); --nav-ground:light-dark(#fffcf5,#2a231b); --nav-line:light-dark(#ddd0bc,#4a3d30); --side-line:light-dark(#ddd0bc,#4a3d30); --logo:light-dark(#7b4b6d,#cf9cc2); --logo-ink:light-dark(#fff,#271b24); --count:light-dark(#2a231b,#f0e7d9); --count-ink:light-dark(#f4eee3,#16120e);
 }
 
@@ -111,7 +112,7 @@ time{font-variant-numeric:tabular-nums}
 .button.only{width:36px;padding:0}
 .button.strong:hover{background:color-mix(in srgb,var(--act) 86%,var(--ink))}
 .button.clear:hover{background:color-mix(in srgb,var(--act-tint) 86%,var(--act))}
-.button.quiet:hover{background:var(--quiet)}
+.button.quiet:hover{background:color-mix(in srgb,var(--quiet-ink) 8%,var(--quiet-tint))}
 .button.stop:hover{background:color-mix(in srgb,var(--error) 18%,var(--surface))}
 .button.stop.strong:hover{background:color-mix(in srgb,var(--error) 86%,var(--ink))}
 .button:active,.button.press{transform:scale(.96);transition-duration:var(--press)}
@@ -140,6 +141,8 @@ time{font-variant-numeric:tabular-nums}
 /* The first line of a card and of an opened one: the type of the work, where it comes from, the time that is left. */
 .about{display:flex;align-items:center;gap:8px;min-width:0;font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowrap}
 .about b{color:var(--ink-2)}
+/* The words of it. In a narrow card they take a second line, and are never cut. */
+.about .words{display:flex;flex-wrap:wrap;gap:0 8px;min-width:0;line-height:17px}
 .about .left{margin-left:auto}
 
 /* Words that somebody gave to an item. */
@@ -177,6 +180,50 @@ time{font-variant-numeric:tabular-nums}
 .card:has(>.status[data-level=blocked][data-by=you]){--outline:var(--you-edge)}
 .card:has(>.status[data-level=blocked][data-by=error]){--outline:var(--error)}
 
+/* ---------- side ---------- */
+/* The left edge of every page: the name of the product, the Inbox, the Project with its pages, and You. */
+.side{display:flex;flex-direction:column;gap:4px;padding:20px 12px 16px;background:var(--side);border-right:1px solid var(--side-line);color:var(--nav)}
+.side>.logo{margin:0 8px 14px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--nav-on)}
+.logo i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--logo);color:var(--logo-ink);font-size:var(--body);font-style:normal;font-weight:700}
+.logo b{display:block;font-size:var(--lead);line-height:18px;font-weight:700}
+.logo small{display:block;font-size:var(--small);line-height:16px;font-weight:500;color:var(--nav)}
+.entry{display:flex;align-items:center;gap:11px;width:100%;height:36px;padding:0 10px;border:1px solid transparent;border-radius:var(--round-2);color:var(--nav);font-weight:500;white-space:nowrap;cursor:pointer}
+.entry:hover,.entry[aria-expanded=true]{color:var(--nav-on)}
+.entry[aria-current]{background:var(--nav-ground);border-color:var(--nav-line);color:var(--nav-on)}
+.entry .count{margin-left:auto}
+.side :focus-visible{outline-color:var(--nav-on)}
+/* Somebody, by a letter. */
+.av{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:10px;background:var(--nav);color:var(--side);font-size:11.5px;font-style:normal;font-weight:700}
+/* A number of things. It is never in the colour of a status. */
+.count{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--quiet);color:var(--quiet-ink);font-size:var(--small);line-height:20px;font-weight:600;text-align:center}
+.side .count{background:var(--count);color:var(--count-ink)}
+
+/* ---------- menu ---------- */
+/* A list that opens at what was pressed. */
+.menu{position:absolute;z-index:40;top:calc(100% + 6px);left:0;display:grid;width:max-content;min-width:240px;padding:8px;border:1px solid var(--line);border-radius:var(--round);background:var(--surface);color:var(--ink);box-shadow:0 12px 32px var(--shade)}
+.menu button{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:var(--round-2);color:var(--ink)}
+.menu button:hover{background:var(--quiet-tint)}
+.menu button:disabled{background:none;color:var(--muted)}
+.menu hr{width:100%;height:1px;margin:6px 0;border:0;background:var(--hair)}
+.menu :focus-visible{outline-color:var(--act)}
+.menu [aria-current]{font-weight:600}
+.menu .count{background:var(--quiet);color:var(--quiet-ink)}
+
+/* ---------- picker ---------- */
+/* One of a few. The picked one has a strong frame and a tick, and no fill. */
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.menu .theme,.theme{display:grid;gap:0;align-content:start;padding:0;border-radius:var(--round-2);background:none;font-weight:600}
+.theme-look{display:grid;grid-template-columns:1fr 1fr;height:92px;margin-bottom:8px;overflow:hidden;border-radius:var(--round-2);box-shadow:0 0 0 1px var(--line)}
+.theme:hover .theme-look{box-shadow:0 0 0 1px var(--muted)}
+.theme[aria-checked=true] .theme-look{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--act)}
+.theme-look i{background:linear-gradient(var(--side) 0 0) 0 0/16% 100%,linear-gradient(var(--ink) 0 0) 45% 12px/50% 6px,linear-gradient(var(--line) 0 0) 71% 25px/66% 6px,linear-gradient(var(--you) 0 0) 71% 38px/66% 12px,linear-gradient(var(--act) 0 0) 71% 57px/66% 15px,var(--ground);background-repeat:no-repeat}
+.theme>span:not(.theme-look){display:flex;justify-content:space-between;align-items:center;min-height:21px}
+.theme small{font-size:var(--small);line-height:18px;font-weight:400;color:var(--muted)}
+.modes{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px}
+.menu .mode,.mode{display:flex;align-items:center;justify-content:center;gap:8px;height:36px;min-height:0;padding:0 12px;border-radius:var(--round-2);color:var(--muted);font-weight:500;white-space:nowrap}
+.menu .mode[aria-checked=true],.mode[aria-checked=true]{color:var(--act-text);font-weight:600;box-shadow:inset 0 0 0 2px var(--act)}
+
 @media (prefers-reduced-motion:reduce){
   *,::before,::after{transition:none!important;animation:none!important}
   .card:hover,.card:active,.card.press,.button:active,.button.press{transform:none}
@@ -185,24 +232,29 @@ time{font-variant-numeric:tabular-nums}
 
 /* From here on the styles of the mock. They only place things. */
 /* The bar of the mock itself. It is no part of Loom. It always stands in Great grey owl, dark, so no theme changes it. */
-.mockbar{display:flex;align-items:center;gap:12px;min-height:40px;padding:4px 20px;background:var(--side);color:var(--ink-2);font-size:var(--small)}
+.mockbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;min-height:40px;padding:4px 20px;background:var(--side);color:var(--ink-2);font-size:var(--small)}
 .mockbar b{color:var(--ink)}.mockbar .hint{flex:1;min-width:0}
 .mockbar button{height:28px;padding:0 12px;border-radius:7px;background:var(--ink);color:var(--side);font-weight:600;white-space:nowrap}.mockbar button.again{background:none;color:var(--ink-2);font-weight:400;padding:0 4px}.mockbar button.again:hover{color:var(--ink)}
 .mockbar button:disabled{background:var(--surface);color:var(--muted)}
 .mockbar .menu button{background:none;color:var(--ink);font-weight:400;height:36px;font-size:13px}.mockbar .menu button:hover{background:var(--quiet)}.mockbar .menu button:disabled{background:none;color:var(--muted)}
 
 /* The frame */
-.top{display:flex;align-items:center;gap:12px;height:56px;padding:0 20px;background:var(--cards);border-bottom:1px solid var(--line)}
-.logo{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700}.logo i{width:28px;height:28px;border-radius:7px;background:var(--ink);color:var(--ground);display:grid;place-items:center;font-size:13px;font-style:normal}
-.top .sep{color:var(--muted)}.top .r{margin-left:auto;display:flex;align-items:center;gap:12px}
-.av{width:32px;height:32px;border-radius:16px;background:var(--act);color:var(--act-ink);display:grid;place-items:center;font-size:12px;font-weight:700}
-.shell{display:grid;grid-template-columns:208px minmax(0,1fr);min-height:calc(100vh - 96px)}
-.side{padding:16px 12px;background:var(--list);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
-.side a{display:flex;align-items:center;gap:8px;height:36px;padding:0 11px;border:1px solid transparent;border-radius:8px;color:var(--muted);font-size:13.5px;font-weight:500}
-.side a:hover{background:var(--surface)}.side a.on{background:var(--surface);border-color:var(--line);color:var(--ink)}
-.side .lbl{padding:0 12px 8px;font-size:12px;line-height:16px;color:var(--muted)}.side .lbl b{display:block;color:var(--ink);font-size:13px;line-height:20px}
-.pg{min-width:0;padding:20px 24px 32px}
+
+
+
+
+
+
+
+
+
+.shell{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:calc(100vh - 40px)}
+.side{position:sticky;top:40px;z-index:20;height:calc(100vh - 40px)}.side .you{margin-top:auto}.pages hr{width:100%;height:1px;margin:6px 0;border:0;background:var(--nav-ground)}
+.pg{min-width:0;padding:24px 24px 40px}
+.back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px -2px}
 .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-bottom:16px}.hd h1{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.01em}.hd span{color:var(--muted)}
+
+.pages{display:flex;flex-direction:column;gap:4px}
 
 /* Board */
 
@@ -212,26 +264,26 @@ time{font-variant-numeric:tabular-nums}
 
 .file{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px;color:var(--ink)}
 .file button{margin-right:-4px;padding:4px;color:var(--muted)}
-.n{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--you);color:var(--you-ink);font-size:12px;font-weight:600;line-height:20px;text-align:center}
+
 
 /* Start box */
-.veil{position:fixed;inset:0;background:var(--shade);z-index:10}
-.dlg{position:fixed;z-index:11;left:50%;top:18vh;transform:translateX(-50%);width:min(680px,calc(100vw - 32px));background:var(--ground);border-radius:16px;padding:20px;display:grid;gap:12px;box-shadow:0 16px 48px var(--shade)}
+.veil{position:fixed;inset:0;background:var(--veil);z-index:50}
+.dlg{position:fixed;z-index:51;left:50%;top:18vh;transform:translateX(-50%);width:min(680px,calc(100vw - 32px));background:var(--ground);border-radius:16px;padding:20px;display:grid;gap:12px;box-shadow:0 16px 48px var(--shade)}
 .dlg .h{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:15px;line-height:20px}
 .comp{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}.comp:focus-within{border-color:var(--act)}
 .comp textarea{width:100%;min-height:72px;border:0;padding:0;resize:none;background:none;font-size:15px;line-height:24px;outline:0}.comp textarea::placeholder{color:var(--muted)}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row .end{margin-left:auto;display:flex;gap:8px}
 .pick{position:relative;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--list);display:inline-flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;color:var(--muted)}.pick b{color:var(--ink)}
 .pick select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.pick:focus-within{border-color:var(--act)}
-.menu{position:absolute;z-index:12;left:0;top:44px;width:248px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 24px var(--shade);display:grid}
-.menu button{height:36px;padding:0 12px;border-radius:6px;display:flex;align-items:center;gap:8px}.menu button:hover{background:var(--ground)}
+
+
 .thumb{width:56px;height:32px;border-radius:6px;background:linear-gradient(var(--quiet) 0 8px,transparent 8px),repeating-linear-gradient(90deg,var(--surface) 0 12px,var(--quiet) 12px 14px);border:1px solid var(--line)}
 
 /* Panel of a card */
 
 .kv{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 12px;font-size:13px;align-items:baseline;margin:0}.kv dt{color:var(--muted)}.kv dd{margin:0}
 .est{display:grid;gap:12px;padding:12px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);font-size:13px}.est div{display:grid;gap:4px}.est .l{display:flex;justify-content:space-between}.est .l span{color:var(--muted)}
-.meter{display:block;height:8px;border-radius:4px;background:var(--hair);overflow:hidden}.meter i{display:block;height:100%;border-radius:4px;background:var(--act)}.meter.y i{background:var(--you)}
+.meter{display:block;height:8px;border-radius:4px;background:var(--hair);overflow:hidden}.meter i{display:block;height:100%;border-radius:4px;background:var(--ink-2)}
 
 /* A thread. All text of the stream begins on one line. */
 .thr{display:grid;grid-template-columns:minmax(0,680px) 264px;gap:48px;justify-content:start;padding-left:16px}
@@ -243,12 +295,12 @@ time{font-variant-numeric:tabular-nums}
 .cp .top1{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:16px;width:100%;line-height:20px}.cp h2{font-size:14px;line-height:20px;font-weight:700}.cp h2 span{font-weight:400;color:var(--muted)}
 .cp .sum{grid-column:1/-1;margin-top:4px;color:var(--muted);font-size:13px;line-height:24px}
 time{color:var(--muted);font-size:12.5px;line-height:20px;white-space:nowrap}
-.gut{position:absolute;left:-20px;top:4px;color:var(--muted)}
+.gut{position:absolute;left:-23px;top:2px;color:var(--muted)}.ask .gut{color:var(--you-text)}
 .me{justify-self:end;max-width:82%;background:var(--quiet);border-radius:14px 14px 4px 14px;padding:10px 16px;margin-right:-16px;display:grid;gap:8px;overflow-wrap:anywhere}.me .file{justify-self:start}
 .say p+p{margin-top:8px}.say .file{margin-top:8px}
 .ln{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:16px}.ln.work{padding-left:17px;color:var(--muted);font-size:12.5px}.ln.work .gut{left:-3px}.ln.ans{color:var(--muted);font-size:13px}.ln.ans b{color:var(--ink)}
 .ln.ask small{grid-column:1/-1;color:var(--you-text);font-size:12.5px;line-height:20px;justify-self:start}.ln.live{color:var(--act-text);font-size:13px}.ln.still{color:var(--muted);font-size:13px}.ln.still[data-by=you]{color:var(--you-text)}.ln.still[data-by=error]{color:var(--error)}
-.dot{position:absolute;left:-19px;top:5px;width:10px;height:10px;border-radius:5px;background:var(--you)}.live .dot{background:var(--act)}
+
 .hand{margin:0 -16px;display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 15px;border:1px solid var(--line);border-radius:10px;background:var(--list);font-size:13px;color:var(--muted)}.hand .link{margin-left:auto;white-space:nowrap}
 .bar{margin:4px -16px 0;height:48px;padding:0 6.5px 0 14.5px;border:1.5px solid var(--you-line);border-radius:12px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;color:var(--you-text);font-weight:600}
 .write{margin:0 -16px;display:flex;align-items:center;gap:8px;min-height:48px;padding:5px 7px 5px 5px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.write input{flex:1;min-width:0;border:0;outline:0;background:none;height:36px}.write input::placeholder{color:var(--muted)}.write:focus-within{border-color:var(--act)}
@@ -286,13 +338,15 @@ time{color:var(--muted);font-size:12.5px;line-height:20px;white-space:nowrap}
 .rv :focus-visible{outline-color:var(--act)}
 
 @media (max-width:1240px){.thr{grid-template-columns:minmax(0,680px)}.rail{display:none}}
-@media (max-width:820px){.shell{grid-template-columns:minmax(0,1fr)}.side{display:none}.pg{padding:16px 16px 32px}.thr{padding:0 16px}.op{grid-template-columns:1fr}.rb{grid-template-columns:minmax(0,1fr)}.rs{border-left:0;border-top:1px solid var(--line)}.rd{padding:24px 16px}.rv .rt{flex-wrap:wrap;gap:0 12px;padding:12px 16px}.rv .rt b{flex:1 0 100%}
-.top{padding:0 16px}.top .crumb2{display:none}.mockbar{flex-wrap:wrap;padding:8px 16px}.mockbar .hint{flex-basis:100%}.g>div,.talk div{grid-template-columns:1fr;gap:0}.me{margin-right:0}}
+@media (max-width:820px){.pg{padding:16px 16px 32px}.pages{gap:4px}.thr{padding:0 16px}.op{grid-template-columns:1fr}.rb{grid-template-columns:minmax(0,1fr)}.rs{border-left:0;border-top:1px solid var(--line)}.rd{padding:24px 16px}.rv .rt{flex-wrap:wrap;gap:0 12px;padding:12px 16px}.rv .rt b{flex:1 0 100%}
+.mockbar{flex-wrap:wrap;padding:8px 16px}.mockbar .hint{flex-basis:100%}.g>div,.talk div{grid-template-columns:1fr;gap:0}.me{margin-right:0}}
 /* Menus, switches and small numbers */
-.pop{position:relative;display:inline-flex}.menu.pop{position:absolute;display:grid;top:calc(100% + 4px);left:0;bottom:auto;min-width:240px;z-index:30}.menu.rt{left:auto;right:0}.menu.pop{grid-template-columns:minmax(0,1fr);width:max-content}.menu.pop[data-ui=fields-menu]{width:288px}
-.menu hr,.side hr{width:100%;height:1px;margin:4px 0;border:0;background:var(--hair)}.menu .mh{padding:8px 12px 4px;font-size:12px;line-height:16px;color:var(--muted);font-weight:600}.menu small{color:var(--muted)}
-.menu button:disabled{color:var(--muted);background:none}.menu .sure{color:var(--error);font-weight:600}.grow{flex:1;min-width:0}
-.sqr{flex:none;width:20px;height:20px;border-radius:5px;background:var(--cards);color:var(--ink);display:grid;place-items:center;font-size:11px;font-weight:700;line-height:20px}.sqr.e{background:none;border:1px solid var(--line)}
+.pop{position:relative;display:inline-flex}.side .pop{display:flex}.menu.rt{left:auto;right:0}
+.menu[data-ui=you-menu]{top:auto;bottom:0;left:calc(100% + 20px);width:484px;gap:12px;padding:20px}.menu[data-ui=you-menu] h2{font-size:var(--lead);line-height:22px;font-weight:600}.menu[data-ui=you-menu] h3{margin-bottom:-2px;font-size:var(--second);line-height:20px;font-weight:600;color:var(--muted)}.menu[data-ui=you-menu] p{margin:-8px 0 0 38px;font-size:var(--small);line-height:18px;color:var(--muted)}.menu[data-ui=you-menu] hr{margin:2px 0}
+.menu.pop[data-ui=fields-menu]{width:288px}
+.menu .mh{padding:8px 12px 4px;font-size:12px;line-height:16px;color:var(--muted);font-weight:600}.menu small{color:var(--muted)}
+.menu .sure{color:var(--error);font-weight:600}.grow{flex:1;min-width:0}
+.sqr{flex:none;width:22px;height:22px;border-radius:7px;background:var(--quiet);color:var(--ink);display:grid;place-items:center;font-size:11px;font-weight:700;line-height:20px}.sqr.e{background:none;border:1px solid var(--line)}
 .ck{flex:none;width:18px;height:18px;border:1.5px solid var(--muted);border-radius:5px;display:grid;place-items:center;color:var(--act-ink)}[aria-checked=true]>.ck{background:var(--act);border-color:var(--act)}
 .nf{display:flex;gap:8px;padding:8px 12px}.nf input{flex:1;min-width:0}
 .sw2{flex:none;width:36px;height:20px;border-radius:10px;background:var(--muted);padding:2px}.sw2 i{display:block;width:16px;height:16px;border-radius:8px;background:var(--surface)}.sw2[aria-checked=true]{background:var(--act)}.sw2[aria-checked=true] i{margin-left:16px}
@@ -301,9 +355,9 @@ time{color:var(--muted);font-size:12.5px;line-height:20px;white-space:nowrap}
 .mut{color:var(--muted)}.no{color:var(--muted)}
 
 /* The bar at the top and the list at the left */
-.psw{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;margin:0 -8px;border-radius:8px}.psw:hover,.psw[aria-expanded=true]{background:rgba(255,255,255,.6)}
-.inb{display:flex;align-items:center;gap:8px;height:32px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:var(--list);font-weight:500}.inb:hover,.inb.on{border-color:var(--ink)}
-.side button{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:8px;color:var(--muted);font-size:13.5px;font-weight:500}.side button:hover{background:var(--surface)}.n.q0{background:none;color:var(--you-text);padding:0;min-width:0}
+
+
+
 
 .pg.bare{padding:0}
 
@@ -333,9 +387,9 @@ time{color:var(--muted);font-size:12.5px;line-height:20px;white-space:nowrap}
 /* Charts */
 .chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1200px}.ch{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px 19px}.ch figcaption b{display:block;font-size:15px;line-height:24px}.ch figcaption span{color:var(--muted);font-size:13px}.cb{margin-top:12px}
 .cr,.cx{display:grid;grid-template-columns:192px minmax(0,1fr);gap:12px;align-items:center}.cr{height:32px;border-radius:6px}.cl{font-size:12.5px;line-height:16px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ct{position:relative;height:32px;margin-right:56px;background:linear-gradient(90deg,var(--hair) 1px,transparent 1px) 0 0/25% 100%;border-right:1px solid var(--hair)}
-.ct i{position:absolute;top:9px;height:14px;border-radius:0 4px 4px 0;background:var(--act)}.ct i.you{background:var(--you)}.ct i.mk{width:3px;top:5px;height:22px;margin-left:-2px;border-radius:1px;background:var(--ink);box-shadow:0 0 0 1.5px var(--surface)}.ct em{position:absolute;top:6px;margin-left:4px;padding:0 4px;background:var(--surface);font-style:normal;font-size:12px;line-height:20px;color:var(--muted);white-space:nowrap}
+.ct i{position:absolute;top:9px;height:14px;border-radius:0 4px 4px 0;background:var(--act)}.ct i.you{background:var(--muted)}.ct i.mk{width:3px;top:5px;height:22px;margin-left:-2px;border-radius:1px;background:var(--ink);box-shadow:0 0 0 1.5px var(--surface)}.ct em{position:absolute;top:6px;margin-left:4px;padding:0 4px;background:var(--surface);font-style:normal;font-size:12px;line-height:20px;color:var(--muted);white-space:nowrap}
 .tip{display:none;position:absolute;left:0;bottom:30px;z-index:5;padding:4px 10px;border-radius:6px;background:var(--ink);color:var(--ground);font-size:12px;line-height:20px;white-space:nowrap}.cr:hover .tip,.cr:focus .tip{display:block}.cr:hover{background:var(--list)}
-.cx{height:20px}.cx span{position:relative;margin-right:56px}.cx small{position:absolute;top:-6px;transform:translateX(-50%);font-size:11.5px;line-height:16px;color:var(--muted)}.lg i.tk{width:3px;height:16px;border-radius:1px;background:var(--ink)}.lg i.you{background:var(--you)}.ch .lg .w{border-radius:0 4px 4px 0}.lg .u{color:var(--muted)}
+.cx{height:20px}.cx span{position:relative;margin-right:56px}.cx small{position:absolute;top:-6px;transform:translateX(-50%);font-size:11.5px;line-height:16px;color:var(--muted)}.lg i.tk{width:3px;height:16px;border-radius:1px;background:var(--ink)}.lg i.you{background:var(--muted)}.ch .lg .w{border-radius:0 4px 4px 0}.lg .u{color:var(--muted)}
 .wk{display:flex;margin-top:20px}.wk>div{flex:1;text-align:center;border-radius:6px}.wb{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:148px;border-bottom:1px solid var(--line)}.wb i{width:24px;border-radius:4px 4px 0 0;background:var(--act)}.wb em{font-style:normal;font-size:12.5px;line-height:20px;color:var(--muted)}.wk small{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
 
 /* A thread: what is new to it */
@@ -348,7 +402,7 @@ button.ln{width:100%}.ln.work:hover{color:var(--ink)}.did{margin:-12px 0 0 2px;p
 .qa{display:grid;gap:12px}.me2{background:var(--quiet);border-radius:12px 12px 2px 12px;padding:8px 16px;justify-self:end;max-width:85%}.src{margin-top:8px}
 
 /* The editor */
-.edt{background:var(--ground);color:var(--ink);min-height:calc(100vh - 96px);display:flex;flex-direction:column}.eh{display:flex;align-items:center;gap:16px;min-height:52px;padding:8px 20px;border-bottom:1px solid var(--line);background:var(--list);color:var(--muted)}.eh b{color:var(--ink);margin-right:8px}
+.edt{background:var(--ground);color:var(--ink);min-height:calc(100vh - 40px);display:flex;flex-direction:column}.eh{display:flex;align-items:center;gap:16px;min-height:52px;padding:8px 20px;border-bottom:1px solid var(--line);color:var(--muted)}.eh b{color:var(--ink);margin-right:8px}
 .eb{flex:1;display:grid;grid-template-columns:264px minmax(0,1fr)}.cut{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.et{padding:12px 8px;border-right:1px solid var(--line);background:var(--list)}.et b{padding:0 8px 0 12px}.et li:has(b){display:flex;align-items:baseline;line-height:32px}.et small{color:var(--muted)}.et button{width:100%;height:32px;padding:0 12px 0 20px;border-radius:6px;display:flex;align-items:center;gap:8px;color:var(--ink-2);font-size:13px}.et button:hover{background:var(--surface)}.et .on{background:var(--line);color:var(--ink)}
 .dt{flex:none;width:8px;height:8px;border-radius:4px;background:var(--act)}.dt.lv{background:var(--act)}.ef{display:flex;flex-direction:column;min-width:0}.en{display:flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:13px}
 .ec{flex:1;position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);padding:12px 0;font:13px/22px var(--code);align-content:start}.ec pre{position:relative;z-index:1;pointer-events:none;margin:0;padding-right:16px;text-align:right;color:var(--muted);font:inherit}.ec textarea{position:relative;border:0;outline:0;background:none;color:var(--ink);font:inherit;padding:0 16px 0 0;resize:none;tab-size:4;overflow-y:hidden}.el{position:absolute;left:0;right:0;height:22px;background:var(--act-tint);border-left:3px solid var(--act)}.en small{margin-left:auto;color:var(--act)}
@@ -363,20 +417,25 @@ button.ln{width:100%}.ln.work:hover{color:var(--ink)}.did{margin:-12px 0 0 2px;p
 .hb[data-id=still]{grid-column:1/-1}.stl{margin-top:28px}.fold{margin-top:16px}.fold button:first-child{color:var(--muted);line-height:20px}.fold button:first-child:hover{color:var(--ink)}.fold .gut{left:-16px}.fold ul{margin-top:8px;display:grid;gap:4px}.fold li{display:flex;justify-content:space-between;gap:16px;color:var(--ink);line-height:24px}.fold li .link{flex:none}.ibx .fold{margin-left:16px;margin-right:16px}
 .row .vd{align-items:center;gap:8px 16px;flex-wrap:wrap;justify-content:flex-end}.vd b{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:1.5px solid var(--act);border-radius:8px;background:var(--act-tint);color:var(--act-text);font-weight:600}
 @media (max-width:820px){.row .vd.sd{margin-left:0;justify-content:flex-start}}.ibx .stl{padding-left:15px;padding-right:15px}
-.menu.pop[data-ui=you-menu]{width:280px}.menu[data-ui=you-menu] small{padding:8px 12px 4px;font-size:12px;font-weight:600;color:var(--muted)}.menu[data-ui=you-menu] p{padding:0 12px 8px 38px;font-size:12.5px;line-height:18px;color:var(--muted)}
+
 .op1:hover{border-color:var(--ink)}.doc{margin:0;padding:16px;max-height:56vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;font:14px/22px inherit;font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.doc.cd{font:12.5px/20px var(--code)}.doc.pc{display:flex;align-items:center;gap:12px;color:var(--muted)}
 input.ni{height:36px;width:100%;padding:0 11px;border:1px solid var(--act);border-radius:8px;background:var(--surface);outline:0;font-size:13.5px}
 .pick.sm{height:28px;padding:0 8px;margin:-4px 0;background:var(--surface);color:var(--ink)}.rows li .sv{justify-content:flex-end}.rows .sv input,.st .sv input{flex:1 1 120px;min-width:0}.rows .sv,.st .sv{min-width:0;flex-wrap:wrap}.goes{display:flex;align-items:center;gap:6px}.goes svg{flex:none}.doc.cd{tab-size:2}
 @media (max-width:600px){.rows li:has(.sv){flex-wrap:wrap}.rows li .sv{flex:1 1 100%;flex-wrap:nowrap}}
 @media (max-width:1000px){.hbs,.chs{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:820px){.logo .t,.inb .t{display:none}.st{grid-template-columns:minmax(0,1fr);gap:12px}.eb{grid-template-columns:minmax(0,1fr)}.sts li{font-size:0;padding:0}.sts li.on{font-size:13.5px;padding-top:8px;white-space:nowrap}.ith header{align-items:flex-start;flex-direction:column;gap:8px}.mt{grid-template-columns:72px 40px}.fl>input{flex-basis:100%}.mockbar .menu.rt{left:0;right:auto}.fl{position:relative}.fl>.pop{position:static}.fl .menu.rt{left:0;right:auto;top:calc(100% + 4px)}.eh{flex-wrap:wrap}}
+@media (max-width:820px){.shell{grid-template-columns:minmax(0,1fr);align-content:start}.mockbar{position:static}
+.side{position:static;height:auto;flex-flow:row wrap;align-items:center;gap:4px;padding:8px 12px;border-right:0;border-bottom:1px solid var(--side-line)}.side>.logo{margin:0 4px 0 0}.side>.logo span,.pages hr{display:none}
+.side>.entry,.side>.pop,.side .pop>.entry{width:auto}.side>.pop:not(.you){flex:0 1 auto;min-width:0}.side .you{margin:0 0 0 auto}.side .you .entry span{display:none}.pages{order:9;flex:1 0 100%;min-width:0;flex-direction:row;overflow-x:auto}.pages .entry{width:auto}
+.menu[data-ui=you-menu]{position:fixed;left:12px;right:12px;bottom:12px;width:auto;max-height:calc(100vh - 24px);overflow:auto}.panel{top:0;z-index:35}}
+@media (max-width:480px){.side>.entry>span:not(.count){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.shell:has(>main:is([data-id=inbox],[data-id=thread])) .pages{display:none}}
+@media (max-width:820px){.st{grid-template-columns:minmax(0,1fr);gap:12px}.eb{grid-template-columns:minmax(0,1fr)}.sts li{font-size:0;padding:0}.sts li.on{font-size:13.5px;padding-top:8px;white-space:nowrap}.ith header{align-items:flex-start;flex-direction:column;gap:8px}.mt{grid-template-columns:72px 40px}.fl>input{flex-basis:100%}.mockbar .menu.rt{left:0;right:auto}.fl{position:relative}.fl>.pop{position:static}.fl .menu.rt{left:0;right:auto;top:calc(100% + 4px)}.eh{flex-wrap:wrap}}
 
 /* What the first styles of this mock said about parts that loom.css draws now. Here they only get their places. */
-.cols{display:grid;grid-template-columns:minmax(188px,1fr) minmax(188px,1fr) minmax(256px,1.35fr) minmax(220px,1.1fr) minmax(188px,1fr);gap:14px;align-items:stretch;overflow-x:auto;margin:-4px;padding:4px}
+.cols{display:grid;grid-template-columns:minmax(182px,1fr) minmax(182px,1fr) minmax(236px,1.35fr) minmax(182px,1.1fr) minmax(182px,1fr);gap:12px;align-items:stretch;overflow-x:auto;margin:-4px;padding:4px}
 .colm{min-height:560px}.colm.over{outline:2px solid var(--act);outline-offset:-2px}
 .q .h{flex-wrap:wrap;gap:4px 12px}
 .tw .status{width:224px}.cn{display:flex}
-.panel{position:fixed;z-index:9;right:0;top:96px;bottom:0;width:384px;max-width:100vw;background:var(--surface);border-left:1px solid var(--line);box-shadow:-8px 0 28px var(--shade);padding:20px 24px 24px;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.panel{position:fixed;z-index:9;right:0;top:40px;bottom:0;width:384px;max-width:100vw;background:var(--surface);border-left:1px solid var(--line);box-shadow:-8px 0 28px var(--shade);padding:20px 24px 24px;display:flex;flex-direction:column;gap:16px;overflow:auto}
 .panel.opens{animation:opens var(--open) var(--ease)}@keyframes opens{from{transform:translateX(28px);opacity:0}}
 .panel .h{display:flex;justify-content:space-between;align-items:center;gap:12px}.panel h2{font-size:var(--title);line-height:26px;font-weight:600}.panel>.status{align-self:flex-start}
 .button.new{width:100%;justify-content:flex-start;padding:0 8px;background:none;font-weight:500;color:var(--muted)}.button.new:hover{background:var(--quiet-tint);color:var(--ink)}
@@ -432,9 +491,12 @@ const ICON = {
   'triangle-alert':'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
   'wrench':'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/>',
   'x':'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  'monitor':'<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>',
+  'moon':'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
+  'sun':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
 /* icons: end */
 };
-const ic = (n, s = 18, w = 1.75) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+const ic = (n, s = 18, w = 1.75, c = '') => `<svg${c && ` class="${c}"`} width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 const opens = (n, id) => `<button class="file op1" data-ui="doc-open" data-do="doc:${id}:${esc(n)}">${ic(/\.(png|jpg)$/.test(n) ? 'image' : 'file-text', 16)}${esc(n)}</button>`;
 const file = (n, extra = '', attr = '') => `<span class="file" ${attr}>${ic(/\.(png|jpg)$/.test(n) ? 'image' : 'file-text', 16)}${esc(n)}${extra}</span>`;
 const by = { you: 'by you', agent: 'by an agent', outside: 'from outside', error: 'by an error' };
@@ -662,6 +724,7 @@ const WORK = {
 };
 /* ---------- state ---------- */
 const S = {
+  theme: 'great-grey-owl', mode: 'computer',
   project: 'laundry', projects: projects(), items: items(), threads: threads(), bug: null, rem: { bad: null, beat: 0, acc: 'a', t: 822, log: [] }, lim: null,
   ans: {}, over: { 'shop-15': 'paused' }, pop: null, start: null, menu: false, panel: null, open: {}, picks: {}, own: {}, comment: '', drag: null, sure: null,
   quick: null, saving: null, np: null, file: null, texts: {}, yours: {}, made: 0,
@@ -821,7 +884,7 @@ const SIGN = { working: 'loader', paused: 'circle-pause', dropped: 'circle-slash
 const sign = st => SIGN[st.level] || SIGN[`${st.level} ${st.by}`] || (st.by === 'outside' ? 'cable' : 'hourglass');
 const strip = st => `<span class="status" data-ui="strip" data-level="${st.level}"${st.by ? ` data-by="${st.by}"` : ''}>${ic(sign(st), 16)}<span class="phase">${st.phase}</span><span class="cut">${st.text || LEVEL[st.level] + (st.by ? (st.level === 'need' ? needs : by)[st.by] : '')}</span></span>`;
 const typeIcon = i => `<span class="type" data-type="${i.type}">${ic(TYPES[i.type][1])}</span>`;
-const typeLine = i => `<span class="about">${typeIcon(i)}<span class="cut"><b data-ui="card-type">${TYPES[i.type][0]}</b>&ensp;${source(i.id)}</span></span>`;
+const typeLine = i => `<span class="about">${typeIcon(i)}<span class="words"><b data-ui="card-type">${TYPES[i.type][0]}</b><span>${source(i.id)}</span></span></span>`;
 const shown = () => P().fields.filter(f => P().show.includes(f.id));
 const tags = i => { const L = shown().filter(f => i.f[f.id]); return L.length ? `<span class="tags">${L.map(f => `<span class="tag" data-ui="tag" data-id="${f.id}">${esc(i.f[f.id])}</span>`).join('')}</span>` : ''; };
 const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
@@ -830,20 +893,27 @@ const sw = (on, act, name, attr = '') => `<button class="sw2" role="switch" aria
 
 /* ---------- the frame ---------- */
 const NAV = [['home', 'Home', 'house'], ['board', 'Board', 'square-kanban'], ['table', 'Table', 'table'], ['timeline', 'Timeline', 'calendar-clock'], ['charts', 'Charts', 'chart-column'], ['editor', 'Editor', 'code-xml'], ['settings', 'Settings', 'sliders-horizontal']];
-const inboxLink = on => { const n = waitingAll().length; return `<a class="inb${on ? ' on' : ''}" data-ui="inbox-open" href="#inbox">${ic('inbox', 18)}<span class="t">Inbox</span>${n ? `<span class="n" data-ui="inbox-count">${n}</span>` : ''}</a>`; };
-const count = p => { const n = waitingIn(p).length; return n ? `<span class="n q0">${n}</span>` : ''; };
-const projectMenu = all => `<span class="menu pop" data-ui="project-menu">${S.projects.map(p => `<button data-ui="project-entry" data-id="${p.id}" data-do="project:${p.id}"${p.id === S.project && !all ? ' aria-current="true"' : ''}><span class="sqr">${esc(p.name[0])}</span><span class="grow">${esc(p.name)}</span>${count(p.id)}</button>`).join('')}<hr><button data-ui="project-new" data-do="new-project"><span class="sqr e">${ic('plus', 16)}</span>New Project</button></span>`;
-const THEMES = [['great-grey-owl', 'Great grey owl'], ['tawny-owl', 'Tawny owl'], ['blue-green', 'Blue-green'], ['forest', 'Forest']];
-const MODES = [['computer', 'As the computer'], ['light', 'Light'], ['dark', 'Dark']];
-/* o: { on: the entry of the list, id: the name of the screen, all: a page above the Projects, bare: no space around the page } */
-function frame(crumb, o, body) {
-  const p = P();
-  const side = o.all ? `<div class="lbl"><b>All Projects</b>${plural(S.projects.length, 'Project', 'Projects')}</div>${S.projects.map(x => `<a href="#home" data-do="to-project:${x.id}"><span class="sqr">${esc(x.name[0])}</span><span class="grow">${esc(x.name)}</span>${count(x.id)}</a>`).join('')}<a href="#new/1" data-do="new-blank" class="${o.id === 'new' ? 'on' : ''}"><span class="sqr e">${ic('plus', 16)}</span>New Project</a>`
-    : `<div class="lbl"><b>${esc(p.name)}</b>${p.repos.length ? plural(p.repos.length, 'repo', 'repos') : 'no repos yet'}</div>${NAV.filter(n => n[0] !== 'charts' || p.charts).map(([h, n, i]) => `<a href="#${h}" data-ui="nav" data-id="${h}" class="${o.on === h ? 'on' : ''}">${ic(i)}${n}</a>`).join('')}<hr><button data-ui="quick-open" data-do="quick">${ic('message-square', 18)}Ask a question</button>`;
-  return `<header class="top"><a class="logo" href="#home"><i>L</i><span class="t" data-ui="product-name">Loom</span></a><span class="sep">/</span><span class="pop"><button class="psw" data-ui="project-switch" data-do="pop:project" aria-expanded="${S.pop === 'project'}"><b data-ui="project-name">${o.all ? 'All Projects' : esc(p.name)}</b>${ic('chevron-down', 16)}</button>${S.pop === 'project' ? projectMenu(o.all) : ''}</span><span class="sep crumb2">/</span><span class="crumb2">${crumb}</span><span class="r">${inboxLink(o.id === 'inbox')}<span class="pop"><button class="av" data-ui="you-open" data-do="pop:you" aria-label="You" aria-expanded="${S.pop === 'you'}">Y</button>${S.pop === 'you' ? `<span class="menu pop rt" data-ui="you-menu"><small>For you, in every Project</small>${THEMES.map(([id, n]) => `<button role="radio" aria-checked="${id === 'great-grey-owl'}" data-ui="theme-pick" data-id="${id}" data-do="theme:${id}">${n}</button>`).join('')}${MODES.map(([id, n]) => `<button role="radio" aria-checked="${id === 'computer'}" data-ui="mode-pick" data-id="${id}" data-do="mode:${id}">${n}</button>`).join('')}<button role="menuitemcheckbox" aria-checked="${S.atOnce}" data-ui="review-at-once" data-do="at-once"><span class="ck">${S.atOnce ? ic('check', 16) : ''}</span><span class="grow">A review goes out at once</span></button><p>${S.atOnce ? 'It reaches the agent when you press Approve or Send feedback.' : 'Now it goes out with your other answers.'}</p></span>` : ''}</span></span></header>
-<div class="shell"><nav class="side" data-ui="side" aria-label="${o.all ? 'Projects' : 'Project'}">${side}</nav><main class="pg${o.bare ? ' bare' : ''}" data-ui="screen" data-id="${o.id}">${body}</main></div>${S.quick ? quick() : ''}${S.doc ? docBox() : ''}`;
+const count = (n, ui = '') => n ? `<span class="count"${ui && ` data-ui="${ui}"`}>${n}</span>` : '';
+const projectMenu = () => `<span class="menu" data-ui="project-menu">${S.projects.map(p => `<button data-ui="project-entry" data-id="${p.id}" data-do="project:${p.id}"${p.id === S.project ? ' aria-current="true"' : ''}><span class="sqr">${esc(p.name[0])}</span><span class="grow">${esc(p.name)}</span>${count(waitingIn(p.id).length)}</button>`).join('')}<hr><button data-ui="project-new" data-do="new-project"><span class="sqr e">${ic('plus', 16)}</span>New Project</button></span>`;
+/* What belongs to the person, and holds in every Project. */
+const THEMES = [['great-grey-owl', 'Great grey owl', 'Default of the Software Factory'], ['tawny-owl', 'Tawny owl'], ['blue-green', 'Blue-green', 'Default of the Integration Platform'], ['forest', 'Forest']];
+const MODES = [['computer', 'As the computer', 'monitor'], ['light', 'Light', 'sun'], ['dark', 'Dark', 'moon']];
+const youMenu = () => `<div class="menu" data-ui="you-menu"><h2>For you, in every Project</h2>
+<h3 id="themes">Theme</h3><div class="themes" role="radiogroup" aria-labelledby="themes">${THEMES.map(([id, name, text]) => `<button class="theme" role="radio" aria-checked="${id === S.theme}" data-ui="theme-pick" data-id="${id}" data-do="theme:${id}"><span class="theme-look"><i data-theme="${id}" data-mode="light"></i><i data-theme="${id}" data-mode="dark"></i></span><span>${name}${id === S.theme ? ic('check', 16) : ''}</span>${text ? `<small>${text}</small>` : ''}</button>`).join('')}</div>
+<h3 id="modes">Light or dark</h3><div class="modes" role="radiogroup" aria-labelledby="modes">${MODES.map(([id, name, icon]) => `<button class="mode" role="radio" aria-checked="${id === S.mode}" data-ui="mode-pick" data-id="${id}" data-do="mode:${id}">${ic(icon, 16)}${name}</button>`).join('')}</div>
+<hr><button role="menuitemcheckbox" aria-checked="${S.atOnce}" data-ui="review-at-once" data-do="at-once"><span class="ck">${S.atOnce ? ic('check', 16) : ''}</span><span class="grow">A review goes out at once</span></button><p>${S.atOnce ? 'It reaches the agent when you press Approve or Send feedback.' : 'Now it goes out with your other answers.'}</p></div>`;
+/* o: { on: the entry of the side, id: the name of the screen, bare: no space around the page } */
+function frame(o, body) {
+  const p = P(), here = x => o.on === x ? ' aria-current="page"' : '';
+  return `<div class="shell"><nav class="side" data-ui="side" aria-label="Loom"><a class="logo" href="#home" aria-label="Loom Software Factory, Home"><i>L</i><span><b>Loom</b><small data-ui="product-name">Software Factory</small></span></a>
+<a class="entry" data-ui="inbox-open" href="#inbox"${here('inbox')}>${ic('inbox')}<span>Inbox</span>${count(waitingAll().length, 'inbox-count')}</a>
+<span class="pop"><button class="entry" data-ui="project-switch" data-do="pop:project" aria-expanded="${S.pop === 'project'}"><span class="cut" data-ui="project-name">${esc(p.name)}</span>${ic('chevron-down', 16)}</button>${S.pop === 'project' ? projectMenu() : ''}</span>
+<span class="pages">${NAV.filter(n => n[0] !== 'charts' || p.charts).map(([h, n, i]) => `<a class="entry" href="#${h}" data-ui="nav" data-id="${h}"${here(h)}>${ic(i)}${n}</a>`).join('')}<hr><button class="entry" data-ui="quick-open" data-do="quick">${ic('message-square')}Ask a question</button></span>
+<span class="pop you"><button class="entry" data-ui="you-open" data-do="pop:you" aria-label="You" aria-expanded="${S.pop === 'you'}"><i class="av">Y</i><span>You</span></button>${S.pop === 'you' ? youMenu() : ''}</span></nav>
+<main class="pg${o.bare ? ' bare' : ''}" data-ui="screen" data-id="${o.id}">${body}</main></div>${S.quick ? quick() : ''}${S.doc ? docBox() : ''}`;
 }
-const missing = (id, title, text, crumb = 'Not there', to = ['board', 'Go to the board']) => frame(crumb, { id }, `<div class="none" style="margin:0"><b>${title}</b>${text} <a class="link" href="#${to[0]}">${to[1]}</a></div>`);
+const back = (to, name) => `<a class="link back" data-ui="back" href="#${to}">${ic('arrow-left', 16)}${name}</a>`;
+const missing = (id, title, text, to = ['board', 'Go to the board']) => frame({ id }, `<div class="none" style="margin:0"><b>${title}</b>${text} <a class="link" href="#${to[0]}">${to[1]}</a></div>`);
 
 /* ---------- Home ---------- */
 function home() {
@@ -854,11 +924,11 @@ function home() {
   const still = [...stillIn(p.id), ...T.filter(([, t]) => t && t.status.level === 'paused')];
   const done = T.filter(([i, t]) => t && ['done', 'dropped'].includes(t.status.level)), I = p.id === 'laundry' ? item('web-42') : p.id === 'bikes' ? item('shop-21') : null;
   const block = (id, title, L, none) => `<section class="hb" data-ui="home-block" data-id="${id}"><h2>${title}</h2>${L.length ? `<ul>${L.join('')}</ul>` : `<p>${none}</p>`}</section>`;
-  return frame('Home', { on: 'home', id: 'home' }, `<div class="hd"><h1>${esc(p.name)}</h1><span>${p.fresh ? 'A new Project' : 'You were last here on Friday evening'}</span></div><div class="hbs">
+  return frame({ on: 'home', id: 'home' }, `<div class="hd"><h1>${esc(p.name)}</h1><span>${p.fresh ? 'A new Project' : 'You were last here on Friday evening'}</span></div><div class="hbs">
 ${block('since', 'Since you were last here', [...done.map(([i, t]) => e(link(i), t.status.level === 'done' ? 'muted' : 'line', esc(i.title), t.status.level === 'done' ? 'merged' : 'dropped')), ...(I && !(S.bug && S.bug.merged && I.id === 'web-42') ? [e(link(I), 'act', `New issue: ${esc(I.title)}`, source(I.id))] : [])], mine().length ? 'Nothing happened yet. The issues of your repos stand on the <a class="link" href="#board">board</a>.' : 'Nothing happened yet. Write the first item on the <a class="link" href="#board">board</a>, or add a repo in the <a class="link" href="#settings">settings</a>.')}
 ${block('waits', 'Waits for you', W.map(({ q, id }) => e(`href="#thread/${id}/waits"`, 'you', esc(q.title), ago(q.since))), 'Nothing. You hear of it when an agent needs you.')}
 ${still.length ? block('still', 'Stands still, with nothing to answer', still.map(([i, t]) => e(link(i), t.status.by === 'error' ? 'error' : 'muted', `${esc(i.title)} <span class="mut">${esc(t.step)}</span>`, t.status.by ? by[t.status.by] : 'paused')), '') : ''}
-${block('running', 'Running now', run.map(([i, t]) => e(link(i), t.status.by === 'you' ? 'you' : 'muted', esc(i.title), t.status.phase)), 'No agent works at the moment.')}
+${block('running', 'Running now', run.map(([i, t]) => e(link(i), 'muted', esc(i.title), t.status.phase)), 'No agent works at the moment.')}
 ${block('next', 'Next, from the board', next.map(i => e(link(i), 'act', esc(i.title), source(i.id))), 'Nothing stands in Ready.')}</div>`);
 }
 
@@ -880,7 +950,7 @@ function viewHead(name, more = '') {
 <nav class="vs" aria-label="Saved views">${p.views.map(v => `<button data-ui="view" data-id="${v.id}" data-do="view:${v.id}"${v.id === p.view ? ' aria-current="page"' : ''}>${esc(v.name)}</button>`).join('')}</nav>
 <div class="fl"><input data-ui="filter" data-bind="filter" aria-label="Filter" placeholder="Filter, such as type:bug priority:high" value="${esc(p.filter)}" spellcheck="false">
 ${changed() ? S.saving === null ? `<button class="button quiet" data-ui="view-save" data-do="save-view">${ic('plus')}Save as a view</button>` : `<span class="sv"><input data-ui="view-name" data-bind="view-name" aria-label="Name of the view" placeholder="Name of the view" value="${esc(S.saving)}"><button class="button strong" data-ui="view-save-press" data-do="save-view-press"${S.saving.trim() ? '' : ' disabled'}>${ic('check')}Save</button></span>` : ''}
-<span class="pop"><button class="button quiet" data-ui="fields-open" data-do="pop:fields" aria-expanded="${S.pop === 'fields'}">Fields${ic('chevron-down', 16)}</button>${S.pop === 'fields' ? `<span class="menu pop rt" data-ui="fields-menu"><b class="mh">Show on cards and in the table</b>${p.fields.map(f => `<button role="menuitemcheckbox" aria-checked="${p.show.includes(f.id)}" data-ui="field-toggle" data-id="${f.id}" data-do="field:${f.id}"><span class="ck">${p.show.includes(f.id) ? ic('check', 16) : ''}</span>${esc(f.name)}</button>`).join('')}
+<span class="pop"><button class="button quiet" data-ui="fields-open" data-do="pop:fields" aria-expanded="${S.pop === 'fields'}">Fields${ic('chevron-down', 16)}</button>${S.pop === 'fields' ? `<span class="menu rt" data-ui="fields-menu"><b class="mh">Show on cards and in the table</b>${p.fields.map(f => `<button role="menuitemcheckbox" aria-checked="${p.show.includes(f.id)}" data-ui="field-toggle" data-id="${f.id}" data-do="field:${f.id}"><span class="ck">${p.show.includes(f.id) ? ic('check', 16) : ''}</span>${esc(f.name)}</button>`).join('')}
 <span class="nf"><input data-ui="field-new-name" data-bind="new-field" aria-label="Name of an own field" placeholder="A field of your own" value="${esc(S.newField || '')}"><button class="button quiet small" data-ui="field-new-add" data-do="add-field"${(S.newField || '').trim() ? '' : ' disabled'}>${ic('plus')}Add</button></span><hr>
 <button role="menuitemcheckbox" aria-checked="${p.debt}" data-ui="debt-toggle" data-do="debt"><span class="ck">${p.debt ? ic('check', 16) : ''}</span><span class="grow">Debt</span><small>${debt}</small></button></span>` : ''}</span></div>`;
 }
@@ -893,7 +963,7 @@ function card(i) {
 }
 function board() {
   const V = visible();
-  return frame('Board', { on: 'board', id: 'board' }, `${viewHead('Board')}<div class="cols">${COLS.map(([id, name]) => {
+  return frame({ on: 'board', id: 'board' }, `${viewHead('Board')}<div class="cols">${COLS.map(([id, name]) => {
     const L = V.filter(i => i.col === id);
     return `<section class="cards colm" data-ui="column" data-id="${id}" aria-label="${name}"><header>${name}<span data-ui="column-count">${L.length}</span></header>${L.map(card).join('')}${!['backlog', 'ready'].includes(id) ? '' : S.fresh && S.fresh.col === id ? `<input class="ni" data-ui="item-new-title" data-bind="item" aria-label="Title of the new item" placeholder="Title, then Enter" value="${esc(S.fresh.text)}">` : `<button class="button new" data-ui="item-new" data-id="${id}" data-do="new-item:${id}">${ic('plus', 16)}New item</button>`}</section>`;
   }).join('')}</div>`) + overlays();
@@ -902,7 +972,7 @@ function board() {
 /* ---------- table ---------- */
 function table() {
   const F = shown();
-  return frame('Table', { on: 'table', id: 'table' }, `${viewHead('Table')}<div class="tw"><table><thead><tr><th>Item</th><th>From</th><th>Column</th><th>Thread</th>${F.map(f => `<th>${esc(f.name)}</th>`).join('')}</tr></thead><tbody>${visible().map(i => { const t = thread(i.id), c = COLS.find(x => x[0] === i.col);
+  return frame({ on: 'table', id: 'table' }, `${viewHead('Table')}<div class="tw"><table><thead><tr><th>Item</th><th>From</th><th>Column</th><th>Thread</th>${F.map(f => `<th>${esc(f.name)}</th>`).join('')}</tr></thead><tbody>${visible().map(i => { const t = thread(i.id), c = COLS.find(x => x[0] === i.col);
     return `<tr data-ui="table-row" data-id="${i.id}" data-do="panel:${i.id}" tabindex="0"><td><span class="tt">${typeIcon(i)}<b>${esc(i.title)}</b></span></td><td>${source(i.id)}</td><td><span class="cn">${c[1]}</span></td><td>${t ? strip(t.status) : ''}</td>${F.map(f => `<td data-ui="cell" data-id="${f.id}">${esc(i.f[f.id] || '')}</td>`).join('')}</tr>`; }).join('')}</tbody></table>${visible().length ? '' : '<p class="empty">No item fits this filter.</p>'}</div>`) + overlays();
 }
 
@@ -925,20 +995,20 @@ ${you.map(([x, k, now]) => `<i class="y${x > NOW ? ' d' : ''}" data-ui="timeline
   }).join('');
   const lines = L.map(i => [i.id, (S.threads[i.id] || {}).waits]).filter(([b, a]) => a && at[a] && at[b] && at[a][1].est.length && at[b][1].est.length).map(([b, a]) => { const x0 = at[a][1].est[0][1], x1 = at[b][1].est[0][0], y0 = at[a][0], y1 = at[b][0], gap = at[a][1].you.some(([x]) => x === x0) ? 11 : 7;
     return `<i class="ln2" data-ui="timeline-line" data-from="${a}" data-to="${b}" title="${source(b)} waits for ${source(a)}" style="left:${pct(x0)};width:${pct(Math.max(.02, x1 - x0))};top:${Math.min(y0, y1) + (y1 > y0 ? gap : 0)}px;height:${Math.abs(y1 - y0) - gap}px"></i>`; }).join('');
-  return frame('Timeline', { on: 'timeline', id: 'timeline' }, `${viewHead('Timeline', `, ${L.length} of them with a thread`)}${L.length ? `<div class="tml"><div class="tw2"><div class="thd"><span>Thread</span><div>${DAYS.map((d, n) => `<span>${d}${n === 2 ? ' (today)' : ''}</span>`).join('')}</div></div><div class="tbody">${rows}<div class="ov">${DAYS.map((d, n) => `<i class="g1" style="left:${pct(n)}"></i>`).join('')}<i class="now" style="left:${pct(NOW)}"></i>${lines}</div></div></div></div>
+  return frame({ on: 'timeline', id: 'timeline' }, `${viewHead('Timeline', `, ${L.length} of them with a thread`)}${L.length ? `<div class="tml"><div class="tw2"><div class="thd"><span>Thread</span><div>${DAYS.map((d, n) => `<span>${d}${n === 2 ? ' (today)' : ''}</span>`).join('')}</div></div><div class="tbody">${rows}<div class="ov">${DAYS.map((d, n) => `<i class="g1" style="left:${pct(n)}"></i>`).join('')}<i class="now" style="left:${pct(NOW)}"></i>${lines}</div></div></div></div>
 <ul class="lg"><li><i class="w"></i>The agent worked</li><li><i class="e"></i>The agent, estimated</li><li><i class="y"></i>Needed you, with how many things</li><li><i class="y d"></i>Will need you, estimated</li><li><i class="k"></i>Waits for the other thread</li></ul>` : '<div class="none" style="margin:0"><b>No thread to show</b>A thread comes onto the timeline when its agent has estimated the work.</div>'}`) + overlays();
 }
 
 /* ---------- charts, switched on by the person ---------- */
 function charts() {
-  const p = P(); if (!p.charts) return missing('charts', 'Charts are off', 'You switch them on in the settings.', 'Charts', ['settings', 'Open the settings']);
+  const p = P(); if (!p.charts) return missing('charts', 'Charts are off', 'You switch them on in the settings.', ['settings', 'Open the settings']);
   const fresh = p.id === 'laundry' && S.bug?.merged ? thread('web-42') : null, took = fresh ? [[item('web-42').title, ...fresh.est.agent, ...fresh.est.you], ...p.took] : p.took, weeks = p.weeks.map(([d, n], k) => [d, n + (fresh && k === p.weeks.length - 1 ? 1 : 0)]);
   const max = L => { const m = Math.max(...L); return [1, 2, 4, 8, 10, 20, 40, 60, 80, 100].find(x => x >= m) || m; };
   const pair = (id, title, sub, a, b, fmt, unit) => { const M = max(took.flatMap(r => [r[a], r[b]])), T = [0, .25, .5, .75, 1];
     return `<figure class="ch" data-ui="chart" data-id="${id}"><figcaption><b>${title}</b><span>${sub}</span></figcaption><div class="cb">${took.map(r => `<div class="cr" tabindex="0" aria-label="${esc(r[0])}: took ${fmt(r[b])}, estimated ${fmt(r[a])}"><span class="cl">${esc(r[0])}</span><span class="ct"><i class="${id}" style="width:${r[b] / M * 100}%"></i><i class="mk" style="left:${r[a] / M * 100}%"></i><em style="left:${Math.max(r[a], r[b]) / M * 100}%">${fmt(r[b])}</em><span class="tip">Took ${fmt(r[b])}, estimated ${fmt(r[a])}</span></span></div>`).join('')}
 <div class="cx"><span></span><span>${T.map(t => `<small style="left:${t * 100}%">${+(M * t).toFixed(1)}</small>`).join('')}</span></div></div><ul class="lg"><li><i class="w ${id}"></i>Took</li><li><i class="tk"></i>Estimated</li><li class="u">in ${unit}</li></ul></figure>`; };
   const W = Math.max(1, ...weeks.map(w => w[1])), off = took.length ? Math.round(took.reduce((n, r) => n + r[2], 0) / took.reduce((n, r) => n + r[1], 0) * 100 - 100) : 0;
-  return frame('Charts', { on: 'charts', id: 'charts' }, `<div class="hd"><h1>Charts</h1><span>${took.length ? `The agents took ${Math.abs(off)}% ${off < 0 ? 'less' : 'more'} than they estimated, over ${plural(took.length, 'thread', 'threads')}` : 'No thread is finished yet'}</span></div>${took.length ? `<div class="chs">${pair('agent', 'Hours of the agent', 'Each finished thread', 1, 2, hours, 'hours')}${pair('you', 'Your part', 'Each finished thread', 3, 4, x => x + ' min', 'minutes')}
+  return frame({ on: 'charts', id: 'charts' }, `<div class="hd"><h1>Charts</h1><span>${took.length ? `The agents took ${Math.abs(off)}% ${off < 0 ? 'less' : 'more'} than they estimated, over ${plural(took.length, 'thread', 'threads')}` : 'No thread is finished yet'}</span></div>${took.length ? `<div class="chs">${pair('agent', 'Hours of the agent', 'Each finished thread', 1, 2, hours, 'hours')}${pair('you', 'Your part', 'Each finished thread', 3, 4, x => x + ' min', 'minutes')}
 <figure class="ch" data-ui="chart" data-id="finished"><figcaption><b>Threads finished</b><span>In each week, by its Monday</span></figcaption><div class="wk">${weeks.map(([d, n]) => `<div tabindex="0" aria-label="Week of ${d}: ${n}"><span class="wb"><em>${n}</em><i style="height:${n / W * 120}px"></i></span><small>${d}</small></div>`).join('')}</div></figure></div>` : ''}`);
 }
 function startBox() {
@@ -959,23 +1029,23 @@ const at = m => m ? `<time>${m}</time>` : '<span></span>';
 const steps = l => l.more || l.text.replace(/^[^:]*: /, '').split(', ').map(x => x[0].toUpperCase() + x.slice(1));
 const LINE = {
   me: (l, id) => `<div class="me"><span>${esc(l.text)}</span>${(l.files || []).map(f => opens(f, id)).join('')}${l.at ? `<time>${l.at}</time>` : ''}</div>`,
-  work: (l, id, key) => `<button class="ln work" data-ui="work-line" data-do="work:${key}" aria-expanded="${!!S.open[key]}"><span class="gut">${ic(S.open[key] ? 'chevron-down' : 'chevron-right', 16)}</span><span>${l.text}</span>${at(l.at)}</button>${S.open[key] ? `<ul class="did">${steps(l).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`,
+  work: (l, id, key) => `<button class="ln work" data-ui="work-line" data-do="work:${key}" aria-expanded="${!!S.open[key]}">${ic(S.open[key] ? 'chevron-down' : 'chevron-right', 16, 1.75, 'gut')}<span>${l.text}</span>${at(l.at)}</button>${S.open[key] ? `<ul class="did">${steps(l).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`,
   say: (l, id) => `<div class="say"><p>${l.b ? `<b>${esc(l.b)}</b> ` : ''}${esc(l.text)}</p>${(l.files || []).map(f => opens(f, id)).join('')}</div>`,
-  ans: l => `<div class="ln ans" data-ui="question-line" data-id="${l.id}"><span class="gut" >${ic('check', 16)}</span><span>${esc(l.q)} <b>${esc(l.a)}</b></span>${at(l.at)}</div>`,
+  ans: l => `<div class="ln ans" data-ui="question-line" data-id="${l.id}">${ic('check', 16, 1.75, 'gut')}<span>${esc(l.q)} <b>${esc(l.a)}</b></span>${at(l.at)}</div>`,
   note: l => `<div class="ln note"${l.ui ? ` data-ui="${l.ui}"` : ''}><span>${esc(l.text)}</span>${at(l.at)}${l.hand ? `<small><a class="link" data-ui="handoff-open" href="#thread/api-19/handoff/${l.hand}">Open the handoff</a></small>` : ''}</div>`,
-  ask: (l, id) => `<div class="ln ask" data-ui="question-line" data-id="${l.id}" id="asked-${id}-${l.id}"><i class="dot"></i><b>${esc(l.title)}</b>${at(l.at)}<small><a href="#thread/${id}/waits">Waits for your answer</a></small></div>`,
-  live: l => `<div class="ln live"><i class="dot"></i><span>${esc(l.text)}</span><time>now</time></div>`,
+  ask: (l, id) => `<div class="ln ask" data-ui="question-line" data-id="${l.id}" id="asked-${id}-${l.id}">${ic('message-circle-question', 16, 1.75, 'gut')}<b>${esc(l.title)}</b>${at(l.at)}<small><a href="#thread/${id}/waits">Waits for your answer</a></small></div>`,
+  live: l => `<div class="ln live">${ic('loader', 16, 1.75, 'gut')}<span>${esc(l.text)}</span><time>now</time></div>`,
   still: l => `<div class="ln still" data-by="${l.by || 'none'}"><span>${esc(l.text)}</span><time>${l.at || 'now'}</time></div>`,
 };
 function chapter(c, id) {
   const key = id + c.id, open = S.open[key] === undefined ? !c.done : S.open[key], last = c.lines[c.lines.length - 1], sum = c.done || !last ? c.sum : [last.text];
-  return `<section class="cp" data-ui="chapter" data-id="${c.id}" data-open="${open}"><button data-do="chapter:${key}:${open ? 0 : 1}" aria-expanded="${open}" data-ui="chapter-toggle" class="top1"><span class="gut">${ic(open ? 'chevron-down' : 'chevron-right', 16)}</span><h2>${c.name}${c.done ? ' <span>· done</span>' : c.sub ? ` <span>· ${c.sub}</span>` : ''}</h2><time>${c.time}</time>${open ? '' : `<span class="sum">${sum.map(x => `<span style="display:block">${esc(x)}</span>`).join('')}</span>`}</button>
+  return `<section class="cp" data-ui="chapter" data-id="${c.id}" data-open="${open}"><button data-do="chapter:${key}:${open ? 0 : 1}" aria-expanded="${open}" data-ui="chapter-toggle" class="top1">${ic(open ? 'chevron-down' : 'chevron-right', 16, 1.75, 'gut')}<h2>${c.name}${c.done ? ' <span>· done</span>' : c.sub ? ` <span>· ${c.sub}</span>` : ''}</h2><time>${c.time}</time>${open ? '' : `<span class="sum">${sum.map(x => `<span style="display:block">${esc(x)}</span>`).join('')}</span>`}</button>
 ${open ? c.lines.map((l, n) => LINE[l.k](l, id, 'w' + key + n)).join('') : ''}${c.hand ? `<div class="hand" data-ui="handoff-line"><span>${c.hand.text}</span><a class="link" data-ui="handoff-open" href="#thread/${id}/handoff/${c.hand.n}">Open the handoff</a></div>` : ''}</section>`;
 }
 function head(id, t, on) {
   const n = t.questions.length, over = S.over[id], ended = ['done', 'dropped'].includes(t.status.level);
-  const menu = `<span class="menu pop rt">${over === 'paused' ? `<button data-ui="thread-go-on" data-do="go-on:${id}">Go on</button>` : `<button data-ui="thread-pause" data-do="pause:${id}">Pause</button>`}${S.sure === id ? `<button class="sure" data-ui="thread-drop-yes" data-do="drop-yes:${id}">Yes, stop it for good</button>` : `<button data-ui="thread-drop" data-do="drop:${id}">Drop</button>`}</span>`;
-  return `<div class="th"><h1 data-ui="thread-title">${esc(item(id).title)}</h1><div class="row">${strip(t.status)}<span class="end acts"><a class="button quiet small" data-ui="thread-editor" href="#editor/${id}">${ic('code-xml', 18)}Editor</a>${ended ? '' : `<span class="pop"><button class="button quiet small only" data-ui="thread-menu" data-do="pop:thread" aria-label="Pause or drop" aria-expanded="${S.pop === 'thread'}">${ic('ellipsis', 18)}</button>${S.pop === 'thread' ? menu : ''}</span>`}</span></div></div><nav class="sw" aria-label="Views of the thread"><a href="#thread/${id}" class="${on ? '' : 'on'}" data-ui="tab-in-order">In order</a><a href="#thread/${id}/waits" class="${on ? 'on' : ''}" data-ui="tab-waits">Waits for you${n ? `<span class="n" data-ui="waits-count">${n}</span>` : ''}</a></nav>`;
+  const menu = `<span class="menu rt">${over === 'paused' ? `<button data-ui="thread-go-on" data-do="go-on:${id}">Go on</button>` : `<button data-ui="thread-pause" data-do="pause:${id}">Pause</button>`}${S.sure === id ? `<button class="sure" data-ui="thread-drop-yes" data-do="drop-yes:${id}">Yes, stop it for good</button>` : `<button data-ui="thread-drop" data-do="drop:${id}">Drop</button>`}</span>`;
+  return `<div class="th"><h1 data-ui="thread-title">${esc(item(id).title)}</h1><div class="row">${strip(t.status)}<span class="end acts"><a class="button quiet small" data-ui="thread-editor" href="#editor/${id}">${ic('code-xml', 18)}Editor</a>${ended ? '' : `<span class="pop"><button class="button quiet small only" data-ui="thread-menu" data-do="pop:thread" aria-label="Pause or drop" aria-expanded="${S.pop === 'thread'}">${ic('ellipsis', 18)}</button>${S.pop === 'thread' ? menu : ''}</span>`}</span></div></div><nav class="sw" aria-label="Views of the thread"><a href="#thread/${id}" class="${on ? '' : 'on'}" data-ui="tab-in-order">In order</a><a href="#thread/${id}/waits" class="${on ? 'on' : ''}" data-ui="tab-waits">Waits for you${n ? `<span class="count" data-ui="waits-count">${n}</span>` : ''}</a></nav>`;
 }
 function rail(id, t) {
   const i = item(id);
@@ -1000,7 +1070,7 @@ function questionCard(q, id) {
 /* What the agent decided by itself: one line that opens, and each entry can still be changed. */
 function itself(id, t) {
   const L = t.itself, open = S.open['itself:' + id]; if (!L.length || ['done', 'dropped', 'paused'].includes(t.status.level)) return '';
-  return `<div class="fold"><button data-ui="itself" data-id="${id}" data-do="itself:${id}" aria-expanded="${!!open}"><span class="gut">${ic(open ? 'chevron-down' : 'chevron-right', 16)}</span>The agent decided ${plural(L.length, 'thing', 'things')} itself. You can still change ${L.length === 1 ? 'it' : 'them'}.</button>${open ? `<ul>${L.map((x, n) => `<li data-ui="itself-entry"><span>${esc(x)}</span><button class="link" data-ui="itself-change" data-do="change:${id}:${n}">Change it</button></li>`).join('')}</ul>` : ''}</div>`;
+  return `<div class="fold"><button data-ui="itself" data-id="${id}" data-do="itself:${id}" aria-expanded="${!!open}">${ic(open ? 'chevron-down' : 'chevron-right', 16, 1.75, 'gut')}The agent decided ${plural(L.length, 'thing', 'things')} itself. You can still change ${L.length === 1 ? 'it' : 'them'}.</button>${open ? `<ul>${L.map((x, n) => `<li data-ui="itself-entry"><span>${esc(x)}</span><button class="link" data-ui="itself-change" data-do="change:${id}:${n}">Change it</button></li>`).join('')}</ul>` : ''}</div>`;
 }
 const ago = x => x === 'now' ? 'just now' : 'since ' + x;
 /* A review is an answer like the others, and goes out with them. The person can let it go out at once. */
@@ -1017,11 +1087,11 @@ function threadPage(p) {
   if (!item(p.id) || !t) return missing('thread', 'This thread is not there yet', 'The mock begins again with each reload.');
   const h = p.sub === 'handoff' && (p.n === 'crash' || t.chapters.some(c => c.hand && c.hand.n == p.n)) && handoffOf(p.id, p.n); if (h) return handoff(p, h, t);
   if (p.sub === 'review' && p.id === 'web-42' && S.bug && S.bug.beat === 'ship') return review(p.id);
-  return frame(`<a href="#board">Board</a> / ${source(p.id)}`, { on: 'board', id: 'thread' }, `<div class="thr"><div>${head(p.id, t, p.sub === 'waits')}${p.sub === 'waits' ? waits(p.id, t) : inOrder(p.id, t)}</div>${rail(p.id, t)}</div>`);
+  return frame({ on: 'board', id: 'thread' }, `<div class="thr"><div>${back('board', 'Board')}${head(p.id, t, p.sub === 'waits')}${p.sub === 'waits' ? waits(p.id, t) : inOrder(p.id, t)}</div>${rail(p.id, t)}</div>`);
 }
 function handoff(p, h, t) {
   const g = (id, title, L) => `<section class="g" data-ui="handoff-group" data-id="${id}"><h2>${title}</h2>${L.map(([k, v, x]) => `<div data-ui="handoff-field" data-id="${k.toLowerCase().replace(/ /g, '-')}" data-empty="${v === '' ? 'yes' : 'no'}"><span>${k}</span><p>${v === null ? '<span class="no">Nothing</span>' : v === '' ? `<span class="em">Empty when the agent stopped</span>${esc(x)}` : esc(v)}</p></div>`).join('')}</section>`;
-  return frame(`<a href="#board">Board</a> / <a href="#thread/${p.id}">${source(p.id)}</a> / Handoff`, { on: 'board', id: 'handoff' }, `<div class="ho" data-ui="handoff"><div><a class="link" data-ui="back" href="#thread/${p.id}">Back to the thread</a><h1 style="margin-top:8px">The handoff from ${h.from} to ${h.to}</h1><p class="sub">${esc(item(p.id).title)}</p></div>
+  return frame({ on: 'board', id: 'handoff' }, `<div class="ho" data-ui="handoff"><div>${back('thread/' + p.id, 'Back to the thread')}<h1>The handoff from ${h.from} to ${h.to}</h1><p class="sub">${esc(item(p.id).title)}</p></div>
 <div class="tb">${g('loom', 'Loom fills in', [...h.loom, ['How you work', 'Ask me one thing at a time. No new library without a yes.']])}${g('every', 'The agent fills in, in every workflow', h.every)}${g('workflow', `The agent fills in, because ${t.wf} asks`, h.workflow)}</div>
 <div class="talk" data-ui="handoff-talk">${h.talk.map(([w, x]) => `<div><span>${w}</span><p>${esc(x)}</p></div>`).join('')}</div></div>`);
 }
@@ -1080,7 +1150,7 @@ function editor(p) {
   const name = S.file && base.includes(S.file) ? S.file : file || base[0], own = S.texts[key + '|' + name], was = all[name] || '', text = own === undefined ? was : own;
   const mark = f => S.yours[key + '|' + f], n = base.filter(mark).length, rows = text.split('\n').length;
   const tree = P().repos.map(r => `<li><b>${r}</b><small>${t ? (t.branch === 'none yet' || t.branch === 'none' ? 'main' : esc(t.branch)) : 'main'}</small></li>${base.filter(f => f.startsWith(r + '/')).map(f => `<li><button data-ui="editor-file" data-id="${f}" data-do="file:${f}" class="${f === name ? 'on' : ''}">${ic('file-text', 16)}<span class="grow cut">${f.slice(r.length + 1)}</span>${mark(f) ? '<i class="dt" title="Changed by you"></i>' : live === f ? '<i class="dt lv" title="The agent writes here"></i>' : ''}</button></li>`).join('')}`).join('');
-  return frame(t ? `<a href="#board">Board</a> / <a href="#thread/${p.id}">${source(p.id)}</a> / Editor` : 'Editor', { on: t ? 'board' : 'editor', id: 'editor', bare: 1 }, `<div class="edt"><div class="eh"><span data-ui="editor-about">${t ? `<b>${esc(item(p.id).title)}</b> The files of the agent, live` : `<b>${esc(P().name)}</b> The default branch of each repo`}</span>${t ? `<a class="button quiet small" data-ui="back" href="#thread/${p.id}">${ic('arrow-left')}Back to the thread</a>` : ''}</div>
+  return frame({ on: t ? 'board' : 'editor', id: 'editor', bare: 1 }, `<div class="edt"><div class="eh"><span data-ui="editor-about">${t ? `<b>${esc(item(p.id).title)}</b> The files of the agent, live` : `<b>${esc(P().name)}</b> The default branch of each repo`}</span>${t ? `<a class="button quiet small" data-ui="back" href="#thread/${p.id}">${ic('arrow-left')}Back to the thread</a>` : ''}</div>
 ${base.length ? `<div class="eb"><ul class="et" data-ui="editor-tree">${tree}</ul><div class="ef"><div class="en"><span>${name}</span>${mark(name) ? '<i class="dt"></i>' : ''}${live === name && own === undefined ? `<small>The agent writes in line ${line}</small>` : ''}</div><div class="ec">${live === name && own === undefined ? `<span class="el" data-ui="editor-live" style="top:${(line - 1) * 22 + 12}px"></span>` : ''}<pre aria-hidden="true">${Array.from({ length: rows }, (_, k) => k + 1).join('\n')}</pre><textarea data-ui="editor-text" data-bind="code:${key}|${name}" aria-label="${name}" spellcheck="false" rows="${rows}" wrap="off">${esc(text)}</textarea></div>
 <div class="es">${n ? `<span data-ui="editor-yours">${plural(n, 'file', 'files')} changed by you. ${t ? `The agent sees ${n === 1 ? 'it' : 'them'} at once.</span>` : `${n === 1 ? 'It stays' : 'They stay'} yours until you commit.</span><button class="button strong" data-ui="editor-commit" data-do="commit:${key}">${ic('git-commit-horizontal')}Commit</button>`}` : `<span>${S.committed === key ? 'Committed, on a branch of yours.' : t ? 'You can change a file too. The agent sees it at once.' : 'Change a file to try it.'}</span>`}</div></div></div>` : '<p class="ee">This Project has no repos yet.</p>'}</div>`);
 }
@@ -1105,7 +1175,7 @@ function fresh(p) {
   const N = S.np, n = Math.min(5, Math.max(1, +p.id || 1)), ok = N.name.trim();
   const body = n === 1 ? `<label>Name<input data-ui="new-name" data-bind="np:name" value="${esc(N.name)}" placeholder="Balcony garden"></label><label>Description<textarea data-ui="new-description" data-bind="np:text" rows="3" placeholder="What is it for? Agents read this first.">${esc(N.text)}</textarea></label>`
     : `<p class="mut">${SAYS[n]}</p><div class="nl">${OFFER[n].map(([id, a, b]) => `<button role="checkbox" aria-checked="${!!N[n][id]}" data-ui="new-choice" data-id="${id}" data-do="choice:${n}:${id}"><span class="ck">${N[n][id] ? ic('check', 16) : ''}</span><span class="grow"><b>${esc(a)}</b><small>${esc(b)}</small></span></button>`).join('')}</div>`;
-  return frame('New Project', { all: 1, id: 'new' }, `<div class="np"><h1>New Project</h1><ol class="sts">${STEPS.map((s, k) => `<li data-ui="new-step" data-id="${k + 1}" class="${k + 1 === n ? 'on' : k + 1 < n ? 'was' : ''}"${k + 1 === n ? ' aria-current="step"' : ''}>${ok || k + 1 <= n ? `<a href="#new/${k + 1}">${s}</a>` : `<span>${s}</span>`}</li>`).join('')}</ol><div class="bx">${body}</div>
+  return frame({ id: 'new' }, `<div class="np"><h1>New Project</h1><ol class="sts">${STEPS.map((s, k) => `<li data-ui="new-step" data-id="${k + 1}" class="${k + 1 === n ? 'on' : k + 1 < n ? 'was' : ''}"${k + 1 === n ? ' aria-current="step"' : ''}>${ok || k + 1 <= n ? `<a href="#new/${k + 1}">${s}</a>` : `<span>${s}</span>`}</li>`).join('')}</ol><div class="bx">${body}</div>
 <div class="row"><span class="mut">Step ${n} of 5${ok ? '' : '. Only the name is needed'}</span><span class="end">${n > 1 ? `<a class="button quiet" data-ui="new-back" href="#new/${n - 1}">${ic('arrow-left')}Back</a>` : ''}<button class="button ${n < 5 ? 'quiet' : 'strong'}" data-ui="new-create" data-do="create"${ok ? '' : ' disabled'}>${ic('check')}${n < 5 ? 'Create now' : 'Create'}</button>${n < 5 ? `<button class="button strong" data-ui="new-next" data-do="go:new/${n + 1}"${ok ? '' : ' disabled'}>${ic('arrow-right')}Next</button>` : ''}</span></div></div>`);
 }
 
@@ -1118,7 +1188,7 @@ function settings() {
   const used = k => S.acc[k].used, more = (n, key, word) => { const L = OFFER[n].filter(([k]) => !p[key].includes(k)); return !L.length ? '' : S.adding === key ? `<div class="nl" data-ui="settings-offer" data-id="${key}">${L.map(([k, a, b]) => `<button data-ui="settings-add-item" data-id="${k}" data-do="add:${key}:${k}"><span class="sqr e">${ic('plus', 16)}</span><span class="grow"><b>${esc(a)}</b><small>${esc(b)}</small></span></button>`).join('')}</div>` : `<div><button class="button quiet" data-ui="settings-add" data-id="${key}" data-do="adding:${key}">${ic('plus')}${word}</button></div>`; };
   const form = named => `<span class="sv grow">${named ? '' : `<input data-ui="secret-name" data-bind="secret:name" aria-label="Name of the secret" placeholder="NAME_OF_IT" value="${esc(S.secret.name)}">`}<input type="password" data-ui="secret-value" data-bind="secret:value" aria-label="Its value" placeholder="Its value" value="${esc(S.secret.value)}"><button class="button strong" data-ui="secret-save" data-do="secret-save"${S.secret.name.trim() && S.secret.value ? '' : ' disabled'}>${ic('check')}Save</button></span>`;
   const secret = s => S.secret && S.secret.old && S.secret.name === s ? `<li data-ui="secret"><b><code>${esc(s)}</code></b>${form(1)}</li>` : row(`<code>${esc(s)}</code>`, S.kept === s ? 'Saved. Nobody can read it here again.' : p.blank.includes(s) ? 'has no value yet' : '', `<button class="link" data-ui="secret-change" data-do="secret:${esc(s)}">Type a new value</button>`, 'data-ui="secret"');
-  return frame('Settings', { on: 'settings', id: 'settings' }, `<div class="hd"><h1>Settings</h1><span>${esc(p.name)}</span></div><div class="sts2">
+  return frame({ on: 'settings', id: 'settings' }, `<div class="hd"><h1>Settings</h1><span>${esc(p.name)}</span></div><div class="sts2">
 ${part('name', 'Name', 'What this Project is for. Agents read it first.', `<label>Name<input data-bind="p:name" value="${esc(p.name)}"></label><label>Description<textarea data-bind="p:text" rows="2">${esc(p.text)}</textarea></label>`)}
 ${part('repos', 'Repos', 'Agents may change them, each thread on a branch of its own. Repos of others are only read.', (p.repos.length ? rows([...p.repos.map(r => row(r, 'main', '<span class="tagx">may be changed</span>')), ...p.external.map(r => row(r, 'of somebody else', '<span class="tagx g">only read</span>'))]) : none('No repos yet.')) + more(2, 'repos', 'Add a repo'))}
 ${part('accounts', 'Claude accounts', 'Each thread uses one of them. Loom asks you before an account reaches its limit.', (p.accounts.length ? rows(p.accounts.map(k => row(ACCOUNTS[k], `reset today at ${hm(S.acc[k].reset)}`, `<span class="mt"><span class="meter${used(k) >= p.limitAsk ? ' y' : ''}"><i style="width:${used(k)}%"></i></span><span>${used(k)}%</span></span>`, `data-ui="account" data-id="${k}"`))) + `<label class="inl">Ask me at <input type="number" min="50" max="99" data-ui="limit-ask" data-bind="limit" value="${p.limitAsk}"> % of a limit</label>` : none('No account yet. No agent can work before there is one.')) + more(3, 'accounts', 'Add an account'))}
@@ -1131,7 +1201,7 @@ ${part('charts', 'Charts', 'How good the estimates were. A page of its own, in t
 /* ---------- the Inbox, for all Projects ---------- */
 function inbox() {
   const L = waitingAll(), ids = [...new Set(L.map(x => x.id))], ch = L.filter(x => counts(x.q)), n = ch.filter(x => picked(x.q, x.id)).length, still = S.projects.flatMap(p => stillIn(p.id));
-  return frame('Inbox', { all: 1, id: 'inbox' }, `<div class="ibx"><div class="hd"><h1>Waits for you</h1><span>${L.length ? `${plural(L.length, 'thing', 'things')} in ${plural(new Set(ids.map(i => item(i).p)).size, 'Project', 'Projects')}` : ''}</span></div>
+  return frame({ on: 'inbox', id: 'inbox' }, `<div class="ibx"><div class="hd"><h1>Waits for you</h1><span>${L.length ? `${plural(L.length, 'thing', 'things')} in ${plural(new Set(ids.map(i => item(i).p)).size, 'Project', 'Projects')}` : ''}</span></div>
 ${L.length ? `${ids.map(id => { const i = item(id), T = L.filter(x => x.id === id), t = T[0].t; return `<section class="ith" data-ui="inbox-thread" data-id="${id}"><header><span><small>${esc(P(i.p).name)}</small><a href="#thread/${id}">${esc(i.title)}</a></span>${strip(t.status)}</header><div class="qs">${T.map(x => questionCard(x.q, id)).join('')}</div>${itself(id, t)}</section>`; }).join('')}
 ${ch.length ? `<div class="snd"><span data-ui="answered">${n} of ${ch.length} answered</span><button class="button strong" data-ui="send-answers" data-do="send:all"${n ? '' : ' disabled'}>${ic('send-horizontal')}${n ? `Send ${plural(n, 'answer', 'answers')}` : 'Send answers'}</button></div>` : ''}` : '<div class="none" data-ui="inbox-empty"><b>Nothing waits for you</b>In none of your Projects.</div>'}${still.length ? `<section class="hb stl" data-ui="inbox-still"><h2>Stands still, with nothing to answer</h2><ul>${still.map(([i, t]) => `<li><a data-ui="still-entry" data-id="${i.id}" href="#thread/${i.id}"><i style="background:var(--${t.status.by === 'error' ? 'error' : 'muted'})"></i><span>${esc(i.title)} <span class="mut">${esc(t.step)}</span></span><small>${esc(P(i.p).name)}</small></a></li>`).join('')}</ul></section>` : ''}</div>`);
 }
@@ -1156,7 +1226,7 @@ function moment() {
 const BAD = [['limit', 'An account is nearly used up'], ['crash', 'The sandbox of an agent stops'], ['silent', 'An agent goes silent']];
 function bar() {
   const [can, hint] = moment(), ok = thread('api-19').status.level === 'working' && !S.rem.bad && !S.rem.gone && !limited();
-  return `<div class="mockbar" data-theme="great-grey-owl" data-mode="dark" role="region" aria-label="Mock only"><b>Mock only</b><span class="hint">${esc(hint)}</span><button data-ui="next-moment" data-do="moment"${can ? '' : ' disabled'}>Let time pass</button><span class="pop"><button class="again" data-ui="mock-bad" data-do="pop:bad" aria-expanded="${S.pop === 'bad'}">Bad moments</button>${S.pop === 'bad' ? `<span class="menu pop rt">${BAD.map(([id, x]) => `<button data-ui="mock-bad-entry" data-id="${id}" data-do="bad:${id}"${ok ? '' : ' disabled'}>${x}</button>`).join('')}</span>` : ''}</span><button class="again" data-do="again">Begin again</button></div>`;
+  return `<div class="mockbar" data-theme="great-grey-owl" data-mode="dark" role="region" aria-label="Mock only"><b>Mock only</b><span class="hint">${esc(hint)}</span><button data-ui="next-moment" data-do="moment"${can ? '' : ' disabled'}>Let time pass</button><span class="pop"><button class="again" data-ui="mock-bad" data-do="pop:bad" aria-expanded="${S.pop === 'bad'}">Bad moments</button>${S.pop === 'bad' ? `<span class="menu rt">${BAD.map(([id, x]) => `<button data-ui="mock-bad-entry" data-id="${id}" data-do="bad:${id}"${ok ? '' : ' disabled'}>${x}</button>`).join('')}</span>` : ''}</span><button class="again" data-do="again">Begin again</button></div>`;
 }
 /* ---------- drawing and pressing ---------- */
 const place = () => { const h = decodeURIComponent(location.hash.slice(1)).split('/'); return { page: h[0] || 'home', id: h[1], sub: h[2], n: h[3] }; };
@@ -1168,6 +1238,8 @@ function gives(e) {
   if (S.byKey) e.offsetWidth; e.classList.add('press'); e.offsetWidth;
   setTimeout(() => e.classList.remove('press'), S.byKey ? 90 : 0);
 }
+/* The look stands on the root of the page. Without a mode the computer decides. */
+function look() { const d = document.documentElement.dataset; d.theme = S.theme; if (S.mode === 'computer') delete d.mode; else d.mode = S.mode; }
 function render(focus) {
   const p = place(), keep = ['.cols', '.tw', '.tml'].map(c => [c, (document.querySelector(c) || {}).scrollLeft || 0]);
   if (['thread', 'editor'].includes(p.page) && item(p.id)) S.project = item(p.id).p;
@@ -1176,6 +1248,8 @@ function render(focus) {
   document.getElementById('app').innerHTML = bar() + (PAGE[p.page] || home)(p);
   if (S.pressed) { const e = document.querySelector(`[data-ui=card][data-id="${S.pressed}"]`); S.pressed = null; if (e) gives(e); S.byKey = false; }
   for (const [c, x] of keep) { const e = document.querySelector(c); if (e) e.scrollLeft = x; }
+  /* On a phone the pages stand in a row that is wider than the window. The open one is in sight. */
+  const row = document.querySelector('.pages'), on = row && row.querySelector('[aria-current]'); if (on) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
   if (focus) { const e = document.querySelector(focus); if (e) e.focus(); }
 }
 const sync = () => { const i = item('web-42'); if (S.bug) i.col = S.over['web-42'] === 'dropped' ? 'backlog' : S.bug.merged ? 'done' : S.bug.beat === 'ship' ? 'in-review' : 'in-progress'; };
@@ -1187,10 +1261,12 @@ function settle() {
   S.comment = ''; S.verdict = null; sync();
 }
 const DO = {
-  pop(n) { S.pop = S.pop === n ? null : n; S.sure = null; S.newField = ''; render(); },
+  /* A list opens and closes at what was pressed, and the cursor of the keyboard stays there. */
+  pop(n) { S.pop = S.pop === n ? null : n; S.sure = null; S.newField = ''; render(`[data-do="pop:${n}"]`); },
+  theme(id) { S.theme = id; look(); render(`[data-ui=theme-pick][data-id=${id}]`); },
+  mode(id) { S.mode = id; look(); render(`[data-ui=mode-pick][data-id=${id}]`); },
   project(id) { S.pop = null; if (location.hash === '#home' && id !== S.project) history.pushState(null, ''); S.project = id; S.panel = null; S.saving = null; go('home'); },
-  'to-project'(id) { S.project = id; },
-  'new-project'() { S.pop = null; S.np = blank(); go('new/1'); }, 'new-blank'() { S.np = blank(); },
+  'new-project'() { S.pop = null; S.np = blank(); go('new/1'); },
   go(h) { go(h); },
   show(id) { S.then = id; },
   /* A second press on the opened card closes its details. The cursor of the keyboard goes back to where it came from. */
@@ -1275,7 +1351,6 @@ const DO = {
   'doc-close'() { S.doc = null; render(); },
   approve() { S.verdict = 'ok'; if (S.atOnce) settle(); go(S.back); },
   feedback() { S.verdict = 'back'; if (S.atOnce) settle(); go(S.back); },
-  theme() {}, mode() {}, /* Nothing yet: the pick of a theme comes with the new side. */
   'at-once'() { S.atOnce = !S.atOnce; render('[data-ui=review-at-once]'); },
   merge() { S.bug.merged = true; S.bug.beat = 'done'; sync(); render(); },
   moment() { if (mover() === 'rem') moveReminder(); else { const b = S.bug; b.beat = b.beat === 'reproduce' ? 'fix' : 'ship'; sync(); } render(); },
@@ -1283,7 +1358,8 @@ const DO = {
 };
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-do]');
-  if (S.pop && !e.target.closest('.pop')) { S.pop = null; if (!el) return render(); }
+  /* A press beside a list closes it. The cursor of the keyboard goes back to what opened it, or into the field that was pressed. */
+  if (S.pop && !e.target.closest('.pop')) { const was = S.pop, f = e.target.closest('input,textarea,select'); S.pop = null; if (!el) return render(f && f.dataset.ui ? `[data-ui="${f.dataset.ui}"]` : `[data-do="pop:${was}"]`); }
   if (!el || el.disabled) return;
   const [a, ...r] = el.dataset.do.split(':'); DO[a](...r);
 });
@@ -1296,6 +1372,8 @@ document.addEventListener('keydown', e => {
   /* A key that is held down presses once. */
   if (e.repeat && (e.key === 'Enter' || e.key === ' ') && e.target.closest('button,[role=button],tr')) return e.preventDefault();
   if ((ui === 'card' || ui === 'table-row') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); S.byKey = true; return e.target.click(); }
+  /* The arrows go through what one can pick. */
+  if (/^Arrow/.test(e.key) && e.target.matches('[role=radio]')) { const L = [...e.target.parentNode.children], n = L.indexOf(e.target) + (/Down|Right/.test(e.key) ? 1 : -1); e.preventDefault(); return L[(n + L.length) % L.length].click(); }
   if (e.key !== 'Enter') return;
   if (ui === 'item-new-title') return DO['add-item']();
   if (ui === 'secret-value' || ui === 'secret-name') return DO['secret-save']();
