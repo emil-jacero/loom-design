@@ -929,9 +929,11 @@ const SIGN = { working: 'loader', paused: 'circle-pause', dropped: 'circle-slash
 const sign = st => SIGN[st.level] || SIGN[`${st.level} ${st.by}`] || (st.by === 'outside' ? 'cable' : 'hourglass');
 const strip = st => `<span class="status" data-ui="strip" data-level="${st.level}"${st.by ? ` data-by="${st.by}"` : ''}>${ic(sign(st), 16)}<span class="phase">${st.phase}</span><span class="cut">${st.text || LEVEL[st.level] + (st.by ? (st.level === 'need' ? needs : by)[st.by] : '')}</span></span>`;
 const typeIcon = i => `<span class="type" data-type="${i.type}">${ic(TYPES[i.type][1])}</span>`;
-const typeLine = i => `<span class="about">${typeIcon(i)}<span class="words"><b data-ui="card-type">${TYPES[i.type][0]}</b><span>${source(i.id)}</span></span></span>`;
+const typeLine = (i, end = '') => `<span class="about">${typeIcon(i)}<span class="words"><b data-ui="card-type">${TYPES[i.type][0]}</b><span>${source(i.id)}</span></span>${end}</span>`;
 const shown = () => P().fields.filter(f => P().show.includes(f.id));
 const tags = i => { const L = shown().filter(f => i.f[f.id]); return L.length ? `<span class="tags">${L.map(f => `<span class="tag" data-ui="tag" data-id="${f.id}">${esc(i.f[f.id])}</span>`).join('')}</span>` : ''; };
+/* The way of a thread. Only its names: the minutes, the marks and the look come with the way itself. */
+const way = (id, t, words) => `<div data-ui="way" data-id="${id}"><span style="display:flex;height:6px">${WORKFLOWS[t.wf].map(p => `<i data-ui="way-phase" data-id="${p.toLowerCase()}" style="flex:1"></i>`).join('')}<i data-ui="way-you"></i></span>${words ? '<p data-ui="way-left">What is left</p><p data-ui="way-needs">When it needs you</p>' : ''}</div>`;
 const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 const hours = h => { const m = Math.round(h * 60); return m < 60 ? m + ' min' : m % 60 ? Math.floor(m / 60) + ' h ' + m % 60 + ' min' : m === 60 ? '1 hour' : m / 60 + ' hours'; };
 const sw = (on, act, name, attr = '') => `<button class="sw2" role="switch" aria-checked="${!!on}" aria-label="${esc(name)}" data-do="${act}" ${attr}><i></i></button>`;
@@ -1020,8 +1022,8 @@ const overlays = () => (S.start ? startBox() : '') + (S.panel ? panel() : '');
 
 /* ---------- board ---------- */
 function card(i, still) {
-  const t = thread(i.id);
-  return `<div class="card${S.drag === i.id ? ' drag' : ''}" role="button" tabindex="0" aria-expanded="${S.panel === i.id}" data-ui="card" data-id="${i.id}" data-do="panel:${i.id}"${still || t && t.status.level !== 'dropped' ? '' : ' draggable="true"'}>${typeLine(i)}<h3 data-ui="card-title">${esc(i.title)}</h3>${tags(i)}${t ? strip(t.status) : ''}</div>`;
+  const t = thread(i.id), runs = t && !['done', 'dropped'].includes(t.status.level);
+  return `<div class="card${S.drag === i.id ? ' drag' : ''}" role="button" tabindex="0" aria-expanded="${S.panel === i.id}" data-ui="card" data-id="${i.id}" data-do="panel:${i.id}"${still || t && t.status.level !== 'dropped' ? '' : ' draggable="true"'}>${typeLine(i, runs ? '<span class="left" data-ui="card-left">left</span>' : '')}<h3 data-ui="card-title">${esc(i.title)}</h3>${tags(i)}${runs ? way(i.id, t) : ''}${t ? strip(t.status) : ''}</div>`;
 }
 function board() {
   const V = visible();
@@ -1107,7 +1109,7 @@ ${open ? c.lines.map((l, n) => LINE[l.k](l, id, 'w' + key + n)).join('') : ''}${
 function head(id, t, on) {
   const n = t.questions.length, over = S.over[id], ended = ['done', 'dropped'].includes(t.status.level);
   const menu = `<span class="menu rt">${over === 'paused' ? `<button data-ui="thread-go-on" data-do="go-on:${id}">Go on</button>` : `<button data-ui="thread-pause" data-do="pause:${id}">Pause</button>`}${S.sure === id ? `<button class="sure" data-ui="thread-drop-yes" data-do="drop-yes:${id}">Yes, stop it for good</button>` : `<button data-ui="thread-drop" data-do="drop:${id}">Drop</button>`}</span>`;
-  return `<div class="th"><h1 data-ui="thread-title">${esc(item(id).title)}</h1><div class="row">${strip(t.status)}<span class="end acts"><a class="button quiet small" data-ui="thread-editor" href="#editor/${id}">${ic('code-xml', 18)}Editor</a>${ended ? '' : `<span class="pop"><button class="button quiet small only" data-ui="thread-menu" data-do="pop:thread" aria-label="Pause or drop" aria-expanded="${S.pop === 'thread'}">${ic('ellipsis', 18)}</button>${S.pop === 'thread' ? menu : ''}</span>`}</span></div></div><nav class="sw" aria-label="Views of the thread"><a href="#thread/${id}" class="${on ? '' : 'on'}" data-ui="tab-in-order">In order</a><a href="#thread/${id}/waits" class="${on ? 'on' : ''}" data-ui="tab-waits">Waits for you${n ? `<span class="count" data-ui="waits-count">${n}</span>` : ''}</a></nav>`;
+  return `<div class="th"><h1 data-ui="thread-title">${esc(item(id).title)}</h1><div class="row">${strip(t.status)}<span class="end acts"><a class="button quiet small" data-ui="thread-editor" href="#editor/${id}">${ic('code-xml', 18)}Editor</a>${ended ? '' : `<span class="pop"><button class="button quiet small only" data-ui="thread-menu" data-do="pop:thread" aria-label="Pause or drop" aria-expanded="${S.pop === 'thread'}">${ic('ellipsis', 18)}</button>${S.pop === 'thread' ? menu : ''}</span>`}</span></div>${way(id, t, true)}</div><nav class="sw" aria-label="Views of the thread"><a href="#thread/${id}" class="${on ? '' : 'on'}" data-ui="tab-in-order">In order</a><a href="#thread/${id}/waits" class="${on ? 'on' : ''}" data-ui="tab-waits">Waits for you${n ? `<span class="count" data-ui="waits-count">${n}</span>` : ''}</a></nav>`;
 }
 function rail(id, t) {
   const i = item(id);
@@ -1197,7 +1199,7 @@ function panel() {
     return `<dt>${esc(f.name)}</dt><dd>${f.opts ? `<span class="pick">${v ? esc(v) : '<span class="no">None</span>'}${ic('chevron-down', 16)}<select ${d}><option value="">None</option>${f.opts.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></span>` : `<input ${d} value="${esc(v)}" placeholder="Empty">`}</dd>`; }).join('')}</dl>`;
   const kind = i.id.startsWith('draft') && !t ? `<dt>Type</dt><dd><span class="pick">${TYPES[i.type][0]}${ic('chevron-down', 16)}<select data-ui="panel-type" data-bind="type" aria-label="Type">${['enhancement', 'bug', 'docs'].map(k => `<option value="${k}"${k === i.type ? ' selected' : ''}>${TYPES[k][0]}</option>`).join('')}</select></span></dd>` : '';
   const body = !t ? `<p>${esc(i.text || '')}</p>${i.type === 'debt' || i.col === 'done' ? '' : `<div><button class="button strong" data-ui="panel-start" data-do="ask-start:${i.id}">${ic('play')}Start work</button></div>`}${fields.replace('<dl class="kv ed2">', x => x + kind)}`
-    : `${strip(t.status)}<div class="est" data-ui="panel-estimate">${bar('The agent', t.est.agent, hours)}${bar('You', t.est.you, m => m + ' min', 1)}</div>
+    : `${strip(t.status)}${way(i.id, t, true)}<div class="est" data-ui="panel-estimate">${bar('The agent', t.est.agent, hours)}${bar('You', t.est.you, m => m + ' min', 1)}</div>
 <dl class="kv"><dt>Now</dt> <dd data-ui="panel-step">${esc(t.step)}</dd> <dt>Workflow</dt> <dd>${t.wf}</dd> <dt>Account</dt> <dd>${ACCOUNTS[t.acc]}</dd> <dt>Branch</dt> <dd>${branchOf(t)}</dd> <dt>Sandbox</dt> <dd data-ui="panel-box">${boxOf(t)}</dd></dl><div class="row"><a class="button strong" data-ui="panel-open-thread" href="#thread/${i.id}">${ic('arrow-right')}Open the thread</a>${t.status.level === 'dropped' ? `<button class="button quiet" data-ui="panel-start" data-do="ask-start:${i.id}">${ic('play')}Start again</button>` : ''}</div>${fields}`;
   return `<aside class="panel${S.opens ? ' opens' : ''}" data-ui="panel" aria-label="${esc(i.title)}"><div class="h">${typeLine(i)}<button class="button bare only" data-ui="panel-close" data-do="panel-close" aria-label="Close">${ic('x', 18)}</button></div><h2>${esc(i.title)}</h2>${body}</aside>`;
 }
