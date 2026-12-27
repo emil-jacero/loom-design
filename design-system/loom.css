@@ -313,7 +313,7 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 /* What happened. The whole line is one press. */
 .events{padding:4px 16px}
 .events>li+li{border-top:1px solid var(--hair)}
-.event{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left}
+.event{display:grid;grid-template-columns:28px minmax(12em,1fr) fit-content(50%);align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 0;text-align:left}
 .event b{font-size:var(--second);line-height:20px;font-weight:600}
 .event small{font-size:var(--second);color:var(--muted)}
 .event:hover b{text-decoration:underline}
