@@ -327,7 +327,7 @@ A rule such as "when this happens, move the card". Find out which events and whi
 
 ### 51. What the Design System does not hold yet
 
-The timeline, the charts and the handoff have their look only in the mock. They use the colours of the Design System, but a product that shows one of them finds no part for it there. The review and the editor are the same, and have subjects of their own. No part says what it does while something is being sent, or when that fails, and the mock has no such moment. Some rules are missing too. Find out which parts these screens need, what a button and a field show when the connection is gone, how small a thing may be that a finger presses, which spaces a part may use, and where the details of a card open when they would cover the card itself, as they do for a card at the right.
+The timeline, the handoff and the charts, but for a graph of one line, have their look only in the mock. They use the colours of the Design System, but a product that shows one of them finds no part for it there. The review and the editor are the same, and have subjects of their own. No part says what it does while something is being sent, or when that fails, and the mock has no such moment. Some rules are missing too. Find out which parts these screens need, what a button and a field show when the connection is gone, how small a thing may be that a finger presses, which spaces a part may use, and where the details of a card open when they would cover the card itself, as they do for a card at the right.
 
 - **Source:** [The Design System](design-system/), [the mock](mocks/factory-complete/)
 - **Hangs together with:** [7](#7-an-editor-in-the-browser-and-the-project-as-files), [18](#18-the-guided-review), [31](#31-how-much-works-on-a-phone)

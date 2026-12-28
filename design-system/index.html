@@ -133,7 +133,7 @@ A page only places the parts. Its own styles have no colour, no size of letters 
   </div>
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>It is the frame of every screen: the side at the left, and beside it the page with its title.</li><li>Its title is the name of what it shows. A few muted words beside it say how much there is, or since when.</li></ul></div>
-    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>The side stays, and the page scrolls.</li><li>What needs the person stands first. Further down it does not stand again, except in a list that has to be complete.</li><li>A page that was opened from another one has a way back, which says where it leads. It stands above the title. In the review and the editor, which fill the window, it stands in the line of the title.</li><li>Up to 820 px the side is a thin row at the top with the Project and "You", and the bar at the lower edge leads to the pages. Both stand in the HTML of every page, and the width of the window says which one shows. A page is never wider than the screen. Only the board, a table, a timeline and code slide sideways inside themselves.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>The side stays, and the page scrolls.</li><li>What needs the person stands first. Further down it does not stand again, except in a list that has to be complete.</li><li>A page that was opened from another one has a way back, which says where it leads. It stands above the title. In the review and the editor, which fill the window, it stands in the line of the title.</li><li>Up to 820 px the side is a thin row at the top with the Project, "You", and the figures of the VM where a product has them, and the bar at the lower edge leads to the pages. Both stand in the HTML of every page, and the width of the window says which one shows. A page is never wider than the screen. Only the board, a table, a timeline, code and a terminal slide sideways inside themselves.</li></ul></div>
     <div data-ui="part-looks"><h3>How it looks</h3><ul><li>There are 24 px around the page, and 16 px on a phone.</li><li>The title has the size "title". There is one title, and no line below it. The heading of a group has the size "lead", and a few muted words may stand beside it.</li><li>On a very wide screen cards and charts end at 1200 px, and what somebody reads at about 700 px. The board, the table and the timeline take all the room.</li><li>A page has one strong button at most in each of its places.</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;div class="shell"&gt;
@@ -1116,13 +1116,14 @@ The icon at the left of a line has the class "margin".</pre></details>
   <blockquote><p>A swap is one act. There is no moment in which both have the same hour.</p></blockquote>
   <h3>What each one sees</h3>
   <div class="sheet table"><table><thead><tr><th>Moment</th><th>Who asked</th><th>The other one</th></tr></thead><tbody><tr><td>Asked</td><td>Waits for a yes</td><td>A mail with two buttons</td></tr><tr><td>Agreed</td><td>The new hour</td><td>The new hour</td></tr></tbody></table></div>
+  <h4>What the server does</h4>
   <pre><code>swap(mine="Sun 10:00", yours="Mon 18:00")</code></pre>
 </div>
   </div>
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>It is a long text that somebody reads: a plan, a report, the README of a repo.</li><li>A text in Markdown becomes this, without a class on its parts.</li></ul></div>
     <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A wide table slides sideways inside its frame, and so does code. The text itself never does.</li><li>A table in it is only read. Nothing happens when a line is pressed.</li></ul></div>
-    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>A line ends at 700 px, because a longer one is hard to read.</li><li>The title has the size "big", a heading the size "title", and one below it the size "lead".</li><li>A code word in a sentence has a pale fill. Code by itself lies on the colour of a list, in one colour. What somebody else said has a line at its left edge.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>A line ends at 700 px, because a longer one is hard to read.</li><li>The title has the size "big", a heading the size "title", and one below it the size "lead". The levels after that are as large as the text, and strong.</li><li>A code word in a sentence has a pale fill. Code by itself lies on the colour of a list, in one colour. What somebody else said has a line at its left edge.</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;div class="document"&gt;
   &lt;h1&gt;A swap of two bookings&lt;/h1&gt;
@@ -1132,10 +1133,12 @@ The icon at the left of a line has the class "margin".</pre></details>
   &lt;blockquote&gt;&lt;p&gt;A swap is one act. There is no moment in which both have the same hour.&lt;/p&gt;&lt;/blockquote&gt;
   &lt;h3&gt;What each one sees&lt;/h3&gt;
   &lt;div class="sheet table"&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Moment&lt;/th&gt;&lt;th&gt;Who asked&lt;/th&gt;&lt;th&gt;The other one&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Asked&lt;/td&gt;&lt;td&gt;Waits for a yes&lt;/td&gt;&lt;td&gt;A mail with two buttons&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Agreed&lt;/td&gt;&lt;td&gt;The new hour&lt;/td&gt;&lt;td&gt;The new hour&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+  &lt;h4&gt;What the server does&lt;/h4&gt;
   &lt;pre&gt;&lt;code&gt;swap(mine="Sun 10:00", yours="Mon 18:00")&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 
-A table needs the element around it. Everything else is as Markdown gives it.</pre></details>
+A table needs the element around it. Everything else is as Markdown gives it.
+A long text may be cut into &lt;section&gt;s, and its gaps stay the same. End none of them with a heading.</pre></details>
 </section>
 
 <section class="topic" data-ui="part" data-id="steps" id="steps">

@@ -992,6 +992,16 @@ class WhatIsReadOnly(OnThePage):
                     self.assertGreater(frame['slid'], 0)
                     self.assertLessEqual(frame['end'], .5, 'its end cannot be reached')
 
+    def test_small_headings_and_a_line_across(self):
+        """Level 4, 5 and 6 are as large as the text and strong, and stand closer to what they are about. A line is as pale as every other line."""
+        self.browser.open(self.product('small', '<div class="document">%s<hr><p>z</p></div>' % ''.join('<p>a</p><h%d>H</h%d><p>b</p>' % (n, n) for n in (4, 5, 6))), 1280)
+        for form, was in self.browser.run(SEEN + """return inEveryForm(() => { const S = getComputedStyle, r = e => e.getBoundingClientRect(), text = S(document.querySelector('p')), line = document.querySelector('hr');
+                return {heads: [...document.querySelectorAll('h4,h5,h6')].map(h => ({same: S(h).fontSize === text.fontSize && S(h).color === text.color, weight: +S(h).fontWeight, above: r(h).top - r(h.previousElementSibling).bottom, below: r(h.nextElementSibling).top - r(h).bottom})),
+                  line: [r(line).height, paint(S(line).borderTopColor) === named('line'), r(line).top - r(line.previousElementSibling).bottom, r(line.nextElementSibling).top - r(line).bottom]}; })""").items():
+            with self.subTest(form=form):
+                self.assertEqual(was['heads'], [{'same': True, 'weight': 600, 'above': 16, 'below': 8}] * 3)
+                self.assertEqual(was['line'], [1, True, 12, 12])
+
     def test_a_text_in_sections_has_the_same_gaps(self):
         """A product may cut a long text into sections, so that it stays quick. Nobody sees where it was cut."""
         text = ['<h1>T</h1>', '<p>a</p>', '<p>b</p>', '<h2>H</h2>', '<p>c</p>', '<ul><li>x</li></ul>', '<h3>K</h3>', '<p>d</p>', '<pre><code>e</code></pre>', '<p>f</p>']
