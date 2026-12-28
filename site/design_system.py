@@ -34,6 +34,8 @@ for own in ('ink', 'ink-2'):
     READ[own] += ''.join(' d-%s-fill' % name for name in SET)
 # An outline, or the fill of something to press, and what it lies on. Each pair needs 2.5 to 1.
 SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards list strip surface', 'error': 'cards', 'act': 'ground surface list cards'}
+# The words on the finished bar of a gantt.
+READ['ink'] += ' quiet'
 SEE.update({'d-' + name: 'ground surface' for name in SET})
 # The pale fill of a quiet button. Its words say what it does, and the fill only says that it can be pressed. Each pair needs 1.07 to 1.
 FILL = {'quiet-tint': 'ground surface'}

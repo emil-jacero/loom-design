@@ -22,7 +22,7 @@
     /* lines, and the words on them */
     'muted': 'lineColor arrowheadColor signalColor transitionColor',
     'ink-2': 'signalTextColor transitionLabelColor flowchartEdgeLabelColor loopTextColor labelTextColor '
-      + 'erEdgeLabelColor classEdgeLabelColor pieLegendTextColor commitLabelColor',
+      + 'erEdgeLabelColor classEdgeLabelColor pieLegendTextColor commitLabelColor todayLineColor',
     'surface': 'background edgeLabelBackground flowchartEdgeLabelBackground stateEdgeLabelBackground '
       + 'sequenceNumberColor rowOdd erMarkerFill pieStrokeColor pieOuterStrokeColor altSectionBkgColor',
     /* groups, notes and what is active */
@@ -46,23 +46,27 @@
     names[name].split(' ').forEach(function (its) { tied += '--mermaid-' + its + ':var(--' + name + ');'; });
   });
   for (var slice = 0; slice < 12; slice++) tied += '--mermaid-pie' + (slice + 1) + ':' + set[slice % 5][2] + ';';
+  /* Mermaid writes its own colours as names, and a colour that the text of a diagram gives to a thing as it is written. So this finds
+     the shapes and words that still have the usual colour, and the colours of a text stay. */
+  function usual(part) { return '[' + part + '^="var("]'; }
+  /* What a mark such as ":::main" gives to a box or to a group. */
+  function mark(name, fill, stroke, width) {
+    var its = '.mermaid :is(.node,.cluster,.statediagram-cluster).' + name;
+    if (fill) rules.push(its + '>' + usual('fill') + ':not(text,g){fill:' + fill + '}', its + '>.cluster-label' + usual('fill') + '{fill:var(--ink)}');
+    if (stroke) rules.push(its + '>' + usual('stroke') + '{stroke:' + stroke + (width ? ';stroke-width:' + width : '') + '}');
+    return its;
+  }
   /* What has no name in Mermaid: corners, the weight of words, and the marks that a text gives to a box with ":::". */
   var rules = [
     'svg.mermaid{' + tied + '}',
     '.mermaid .node>rect,.mermaid rect.actor,.mermaid rect.note{rx:var(--round-2);ry:var(--round-2)}',
     '.mermaid .cluster>rect{rx:var(--round);ry:var(--round)}',
     '.mermaid .node text,.mermaid text.actor{font-weight:600}',
-    '.mermaid .cluster-label{font-size:var(--small);font-weight:600;fill:var(--muted)}',
+    '.mermaid .cluster-label{font-size:var(--small);font-weight:600}',
+    '.mermaid .cluster-label' + usual('fill') + '{fill:var(--muted)}',
     '.mermaid .edgeLabel>rect{stroke:none}',
     '.mermaid .edgeLabel text{font-size:var(--second)}',
     '.mermaid .actor-line{stroke-width:1.5px}',
-    '.mermaid .main>:not(text){fill:var(--act-tint);stroke:var(--act);stroke-width:2px}',
-    '.mermaid .you>:not(text){stroke:var(--you-edge);stroke-width:2px}',
-    '.mermaid .planned>:not(text){stroke:var(--line);stroke-width:1px}',
-    '.mermaid .planned text{fill:var(--muted);font-weight:500}',
-    '.mermaid .out>:not(text){stroke-dasharray:5 4}',
-    /* The rows of an er table stand in the box too, and their words would take its frame as a line around each letter. */
-    '.mermaid .node text{stroke:none}',
     /* pie: Mermaid lets the sheet through its slices */
     '.mermaid .pieCircle{opacity:1}',
     /* er: a table has a square frame of its own above the round one, so its corners are cut off */
@@ -74,7 +78,12 @@
     '.mermaid .mindmap-edges path{stroke-width:3px}',
     '.mermaid .mindmap-node-label{fill:var(--ink)}'
   ];
-  set.forEach(function (c) { rules.push('.mermaid .' + c[0] + '>:not(text){fill:' + c[2] + ';stroke:' + c[1] + '}'); });
+  mark('main', 'var(--act-tint)', 'var(--act)', '2px');
+  mark('you', '', 'var(--you-edge)', '2px');
+  var planned = mark('planned', '', 'var(--line)', '1px');
+  rules.push(planned + ' text{font-weight:500}', planned + ' text:is(:not([fill]),' + usual('fill') + '){fill:var(--muted)}');
+  rules.push(mark('out') + '>[stroke]{stroke-dasharray:5 4}');
+  set.forEach(function (c) { mark(c[0], c[2], c[1]); });
   /* Mermaid numbers the branches of a mindmap and of git, and who takes part in a journey. After the fifth the set begins again. */
   for (var n = 0; n < 12; n++) {
     var line = set[n % 5][1], ground = set[n % 5][2];
@@ -108,6 +117,9 @@
   window.loomMermaid = {
     settings: {
       startOnLoad: false, securityLevel: 'strict', suppressErrorRendering: true, theme: 'base',
+      /* What the first line of a text (init) cannot change. The first six are those that Mermaid protects by itself. */
+      secure: ['secure', 'securityLevel', 'startOnLoad', 'maxTextSize', 'suppressErrorRendering', 'maxEdges',
+        'theme', 'themeVariables', 'themeCSS', 'look', 'darkMode', 'fontFamily', 'altFontFamily'],
       /* Mermaid measures the words with these, so they are the letters of loom.css once more. */
       themeVariables: { fontFamily: '"IBM Plex Sans",system-ui,sans-serif', fontSize: '14.5px', commitLabelFontSize: '12.5px', tagLabelFontSize: '12.5px' },
       /* A wide flowchart is made smaller to fit, and its words with it, so the boxes are only as wide as their words. Mermaid itself

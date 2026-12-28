@@ -218,7 +218,7 @@ A person can ask about the code without starting work. An agent reads and answer
 
 ## How it looks
 
-Every product of Loom has the same look. It stands in the [Design System](../design-system/): one style file, the icons and the letters, and a page that shows each part and says what it does, how it behaves and how it looks.
+Every product of Loom has the same look. It stands in the [Design System](../design-system/): one style file, one file that gives Mermaid diagrams the same look, the icons and the letters, and a page that shows each part and says what it does, how it behaves and how it looks.
 
 - **There are four themes:** Great grey owl, Tawny owl, Blue-green and Forest. Each has a light and a dark form.
 - **Every product offers all four, and begins with one of its own.** The Software Factory begins with Great grey owl. So the person sees one Loom, and still knows which part of it they are in.

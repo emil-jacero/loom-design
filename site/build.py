@@ -15,7 +15,7 @@ What the site holds, and where each page comes from:
   made from the markdown. A link between two documents leads to the page on the site.
 
 Before anything is written, site/design_system.py checks the Design System: that every text in it can be
-read, and that the copies in the mocks are the same. When something is wrong, the build stops, and the site
+read, that mermaid.js asks only for colours that loom.css has, and that the copies in the mocks are the same. When something is wrong, the build stops, and the site
 keeps its last version.
 
 Every page has the same header. The styles and the colours of the diagram page are taken out of

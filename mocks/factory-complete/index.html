@@ -589,63 +589,63 @@ header>.heading{margin-bottom:0}
 }
 /* Drawn by hand: one SVG with these classes, on a sheet. What Mermaid draws gets the same look from mermaid.js. */
 .diagram{display:grid;gap:14px;justify-items:center;width:100%;container-type:inline-size}
-.drawing{display:block;max-width:100%;height:auto;font:400 var(--second)/18px var(--letters)}
-.drawing text{fill:var(--ink-2);text-anchor:middle}
-.drawing .name{fill:var(--ink);font-size:var(--body);font-weight:600}
-.drawing .more{fill:var(--muted);font-size:var(--small)}
-.drawing .group-name{fill:var(--muted);font-size:var(--small);font-weight:600;text-anchor:start}
-.drawing :is(.box,.store){fill:var(--list);stroke:var(--quiet-line);stroke-width:1.5}
-.drawing .box{rx:var(--round-2)}
-.drawing .group{fill:var(--strip);stroke:var(--line);rx:var(--round)}
-:is(.drawing,.map) .wire{fill:none;stroke:var(--muted);stroke-width:1.5}
+.diagram .drawing{display:block;max-width:100%;height:auto;font:400 var(--second)/18px var(--letters)}
+.diagram .drawing text{fill:var(--ink-2);text-anchor:middle}
+.diagram .drawing .name{fill:var(--ink);font-size:var(--body);font-weight:600}
+.diagram .drawing .more{fill:var(--muted);font-size:var(--small)}
+.diagram .drawing .group-name{fill:var(--muted);font-size:var(--small);font-weight:600;text-anchor:start}
+.diagram .drawing :is(.box,.store){fill:var(--list);stroke:var(--quiet-line);stroke-width:1.5}
+.diagram .drawing .box{rx:var(--round-2)}
+.diagram .drawing .group{fill:var(--strip);stroke:var(--line);rx:var(--round)}
+.diagram :is(.drawing,.map) .wire{fill:none;stroke:var(--muted);stroke-width:1.5}
 /* The head of an arrow has the colour of its line. An old browser draws it grey. */
-:is(.drawing,.map) .tip{fill:var(--muted);fill:context-stroke;stroke:none}
+.diagram :is(.drawing,.map) .tip{fill:var(--muted);fill:context-stroke;stroke:none}
 /* The words on an arrow lie on the colour of what is behind them, so that the line does not run through them. */
-.drawing .word{paint-order:stroke;stroke:var(--surface);stroke-width:6px;stroke-linejoin:round}
-.drawing .word[data-on=group]{stroke:var(--strip)}
+.diagram .drawing .word{paint-order:stroke;stroke:var(--surface);stroke-width:6px;stroke-linejoin:round}
+.diagram .drawing .word[data-on=group]{stroke:var(--strip)}
 /* What the diagram is about, what is at work, what needs the person, what is planned, and what is outside. */
-.drawing :is(.box,.store):is([data-is=main],[data-is=work]){fill:var(--act-tint);stroke:var(--act);stroke-width:2}
-.drawing :is([data-is=main],[data-is=work],[data-colour])~.more{fill:var(--ink-2)}
-.drawing :is(.box,.store)[data-is=you]{stroke:var(--you-edge);stroke-width:2}
-.drawing :is(.box,.store)[data-is=planned]{stroke:var(--line);stroke-width:1}
-.drawing [data-is=planned]~.name{fill:var(--muted);font-weight:500}
-.drawing :is(.box,.store)[data-is=out]{stroke-dasharray:5 4}
-:is(.drawing,.map) .wire[data-is=on]{stroke:var(--act)}
-.drawing .wire[data-is=later]{stroke-dasharray:5 4}
+.diagram .drawing :is(.box,.store):is([data-is=main],[data-is=work]){fill:var(--act-tint);stroke:var(--act);stroke-width:2}
+.diagram .drawing :is([data-is=main],[data-is=work],[data-colour])~.more{fill:var(--ink-2)}
+.diagram .drawing :is(.box,.store)[data-is=you]{stroke:var(--you-edge);stroke-width:2}
+.diagram .drawing :is(.box,.store)[data-is=planned]{stroke:var(--line);stroke-width:1}
+.diagram .drawing [data-is=planned]~.name{fill:var(--muted);font-weight:500}
+.diagram .drawing :is(.box,.store)[data-is=out]{stroke-dasharray:5 4}
+.diagram :is(.drawing,.map) .wire[data-is=on]{stroke:var(--act)}
+.diagram .drawing .wire[data-is=later]{stroke-dasharray:5 4}
 .diagram [data-colour=blue]{--colour:var(--d-blue);--colour-fill:var(--d-blue-fill)}
 .diagram [data-colour=green]{--colour:var(--d-green);--colour-fill:var(--d-green-fill)}
 .diagram [data-colour=violet]{--colour:var(--d-violet);--colour-fill:var(--d-violet-fill)}
 .diagram [data-colour=olive]{--colour:var(--d-olive);--colour-fill:var(--d-olive-fill)}
 .diagram [data-colour=pink]{--colour:var(--d-pink);--colour-fill:var(--d-pink-fill)}
-.drawing :is(.box,.store)[data-colour]{fill:var(--colour-fill);stroke:var(--colour)}
+.diagram .drawing :is(.box,.store)[data-colour]{fill:var(--colour-fill);stroke:var(--colour)}
 /* What each colour means. */
-.key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:var(--second);line-height:20px;color:var(--ink-2)}
-.key li{display:flex;align-items:center;gap:7px}
-.key li::before{content:"";width:14px;height:14px;border:1.5px solid var(--colour);border-radius:4px;background:var(--colour-fill)}
+.diagram .key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:var(--second);line-height:20px;color:var(--ink-2)}
+.diagram .key li{display:flex;align-items:center;gap:7px}
+.diagram .key li::before{content:"";width:14px;height:14px;border:1.5px solid var(--colour);border-radius:4px;background:var(--colour-fill)}
 /* What Mermaid draws, and its text for as long as it is not drawn. */
-.drawn{width:100%}
-.drawn>svg{display:block;margin:0 auto}
-pre.mermaid{white-space:pre-wrap;font-size:var(--small);line-height:20px;color:var(--ink-2)}
+.diagram .drawn{width:100%}
+.diagram .drawn>svg{display:block;margin:0 auto}
+.diagram pre.mermaid{white-space:pre-wrap;font-size:var(--small);line-height:20px;color:var(--ink-2)}
 /* A wide drawing is at most 760 px wide. It has a second, tall one, which shows as soon as the figure has less room than that. */
-.drawing.tall{display:none}
+.diagram .drawing.tall{display:none}
 @container (max-width:759.98px){
-  .drawing.tall{display:block}
+  .diagram .drawing.tall{display:block}
   .diagram:has(.drawing.tall)>.drawing:not(.tall){display:none}
 }
 /* A map of cards: the same boxes and marks, made of cards of the page. Each row is a div. A script draws the arrows between them. */
-.map{position:relative;display:grid;gap:56px;width:100%;max-width:584px}
-.map>div{display:flex;justify-content:center;gap:24px}
-.map>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.map .box{position:relative;display:grid;gap:2px;align-content:center;flex:0 1 220px;min-width:0;padding:10px 14px;border:1.5px solid var(--quiet-line);border-radius:var(--round-2);background:var(--list);text-align:start;overflow-wrap:anywhere}
-.map .name{font-size:var(--body);line-height:20px;font-weight:600;color:var(--ink)}
-.map .more{font-size:var(--small);line-height:17px;color:var(--muted)}
-.map .box:is([data-is=main],[data-is=work]){background:var(--act-tint);border:2px solid var(--act)}
-.map .box:is([data-is=main],[data-is=work],[data-colour]) .more{color:var(--ink-2)}
-.map .box[data-is=you]{border:2px solid var(--you-edge)}
-.map .box[data-is=planned]{border:1px solid var(--line)}
-.map .box[data-is=planned] .name{color:var(--muted);font-weight:500}
-.map .box[data-is=out]{border-style:dashed}
-.map .box[data-colour]{background:var(--colour-fill);border-color:var(--colour)}
+.diagram .map{position:relative;display:grid;gap:56px;width:100%}
+.diagram .map>div{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.diagram .map>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.diagram .map .box{position:relative;display:grid;gap:2px;align-content:center;flex:1 1 140px;max-width:220px;min-width:0;padding:10px 14px;border:1.5px solid var(--quiet-line);border-radius:var(--round-2);background:var(--list);text-align:start;overflow-wrap:anywhere}
+.diagram .map .name{font-size:var(--body);line-height:20px;font-weight:600;color:var(--ink)}
+.diagram .map .more{font-size:var(--small);line-height:17px;color:var(--muted)}
+.diagram .map .box:is([data-is=main],[data-is=work]){background:var(--act-tint);border:2px solid var(--act)}
+.diagram .map .box:is([data-is=main],[data-is=work],[data-colour]) .more{color:var(--ink-2)}
+.diagram .map .box[data-is=you]{border:2px solid var(--you-edge)}
+.diagram .map .box[data-is=planned]{border:1px solid var(--line)}
+.diagram .map .box[data-is=planned] .name{color:var(--muted);font-weight:500}
+.diagram .map .box[data-is=out]{border-style:dashed}
+.diagram .map .box[data-colour]{background:var(--colour-fill);border-color:var(--colour)}
 /* loom.css: end */
 
 /* From here on the styles of the mock. They place things. What only one screen has gets its look here too: the timeline, the charts, the handoff, the review and the editor. They use the names of loom.css, and no colour of their own. */
