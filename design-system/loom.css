@@ -579,7 +579,7 @@ header>.heading{margin-bottom:0}
   --d-olive:light-dark(#616201,#7e7721); --d-olive-fill:light-dark(#e3e3d1,#3d3a1b);
   --d-pink:light-dark(#af609a,#d778be); --d-pink-fill:light-dark(#f1e2ed,#5c3a50);
 }
-/* Drawn by hand: one SVG with these classes, on a sheet or on the page. What Mermaid draws gets the same look from mermaid.js. */
+/* Drawn by hand: one SVG with these classes, on a sheet. What Mermaid draws gets the same look from mermaid.js. */
 .diagram{display:grid;gap:14px;justify-items:center}
 .drawing{display:block;max-width:100%;height:auto;font:400 var(--second)/18px var(--letters)}
 .drawing text{fill:var(--ink-2);text-anchor:middle}
@@ -614,6 +614,10 @@ header>.heading{margin-bottom:0}
 .key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:var(--second);line-height:20px;color:var(--ink-2)}
 .key li{display:flex;align-items:center;gap:7px}
 .key li::before{content:"";width:14px;height:14px;border:1.5px solid var(--colour);border-radius:4px;background:var(--colour-fill)}
+/* What Mermaid draws, and its text for as long as it is not drawn. */
+.drawn{width:100%}
+.drawn>svg{display:block;margin:0 auto}
+pre.mermaid{white-space:pre-wrap;font-size:var(--small);line-height:20px;color:var(--ink-2)}
 /* A wide drawing has a second, tall one, for a phone. */
 .drawing.tall{display:none}
 @media (max-width:600px){

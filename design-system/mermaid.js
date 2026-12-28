@@ -108,6 +108,7 @@
       /* A wide flowchart is made smaller to fit, and its words with it, so the boxes are only as wide as their words. Mermaid itself
          makes none narrower than 120 px. */
       flowchart: { nodeSpacing: 32, rankSpacing: 28, wrappingWidth: 130, minNodeWidth: 40, padding: 12 },
+      state: { minNodeWidth: 40 },
       sequence: { mirrorActors: false, height: 44, actorMargin: 56, messageFontSize: 13.5, noteFontSize: 13.5 },
       /* A gantt is made as wide as useWidth and then fitted to the page, so a smaller number gives larger words. */
       gantt: { useWidth: 700, fontSize: 13, sectionFontSize: 13, barHeight: 26, barGap: 6, leftPadding: 90, axisFormat: '%d %b' }
