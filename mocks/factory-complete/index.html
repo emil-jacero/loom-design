@@ -575,6 +575,34 @@ header>.heading{margin-bottom:0}
   *,::before,::after{transition:none!important;animation:none!important}
   .card:hover,.card:active,.card.press,.button:active,.button.press{transform:none}
 }
+
+/* ---------- diagram ---------- */
+/* Drawn by hand: one SVG with these classes, on a sheet or on the page. What Mermaid draws gets the same look from mermaid.js. */
+.diagram{display:grid;gap:14px;justify-items:center}
+.drawing{display:block;max-width:100%;height:auto;font:400 var(--second)/18px var(--letters)}
+.drawing text{fill:var(--ink-2);text-anchor:middle}
+.drawing .name{fill:var(--ink);font-size:var(--body);font-weight:600}
+.drawing .more{fill:var(--muted);font-size:var(--small)}
+.drawing .group-name{fill:var(--muted);font-size:var(--small);font-weight:600;text-anchor:start}
+.drawing :is(.box,.store){fill:var(--list);stroke:var(--quiet-line);stroke-width:1.5}
+.drawing .box{rx:var(--round-2)}
+.drawing .group{fill:var(--strip);stroke:var(--line);rx:var(--round)}
+.drawing .wire{fill:none;stroke:var(--muted);stroke-width:1.5}
+.drawing .tip{fill:var(--muted);stroke:none}
+/* The words on an arrow lie on the colour of what is behind them, so that the line does not run through them. */
+.drawing .word{paint-order:stroke;stroke:var(--surface);stroke-width:6px;stroke-linejoin:round}
+.drawing .word[data-on=group]{stroke:var(--strip)}
+/* What the diagram is about, and what is outside of it. */
+.drawing [data-is=main]{fill:var(--act-tint);stroke:var(--act);stroke-width:2}
+.drawing [data-is=main]~.more{fill:var(--ink-2)}
+.drawing :is(.box,.store)[data-is=out]{stroke-dasharray:5 4}
+.drawing .wire[data-is=later]{stroke-dasharray:5 4}
+/* A wide drawing has a second, tall one, for a phone. */
+.drawing.tall{display:none}
+@media (max-width:600px){
+  .drawing.tall{display:block}
+  .diagram:has(.drawing.tall)>.drawing:not(.tall){display:none}
+}
 /* loom.css: end */
 
 /* From here on the styles of the mock. They place things. What only one screen has gets its look here too: the timeline, the charts, the handoff, the review and the editor. They use the names of loom.css, and no colour of their own. */

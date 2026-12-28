@@ -298,25 +298,44 @@ def relink(text, source, target, targets):
     return re.sub(r'\b(href|src)="([^"]*)"', fix, text)
 
 
-MERMAID = '''<script type="module">
-// A diagram written as mermaid text in the document is drawn here.
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-var blocks = document.querySelectorAll('pre.mermaid');
-blocks.forEach(function (b) { b.dataset.text = b.textContent; });
-function dark() { var t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
-function draw() {
-  blocks.forEach(function (b) { b.removeAttribute('data-processed'); b.textContent = b.dataset.text; });
-  // Each diagram gets a counted id. An id from the clock is shared by two diagrams that are drawn in the same millisecond.
-  mermaid.initialize({ startOnLoad: false, deterministicIds: true, theme: dark() ? 'dark' : 'neutral', fontFamily: 'IBM Plex Sans, system-ui, sans-serif' });
-  mermaid.run({ nodes: blocks });
-}
-document.addEventListener('loom-theme', draw);
-draw();
+MERMAID = '''<script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"></script>
+<script src="%sdesign-system/mermaid.js"></script>
+<script>
+// A diagram written as mermaid text in the document is drawn here, with the look of the Design System. It follows light and dark
+// by itself. Until it is drawn, and when it cannot be, its text shows.
+(async function () {
+  if (!window.mermaid || !window.loomMermaid) return;
+  var look = document.createElement('style');
+  look.textContent = loomMermaid.look;
+  document.head.appendChild(look);
+  mermaid.initialize(loomMermaid.settings);
+  // Mermaid measures the words, so the letters have to be there first.
+  try { await Promise.all([400, 600].map(function (w) { return document.fonts.load(w + ' 14px "IBM Plex Sans"'); })); } catch (e) {}
+  var n = 0;
+  for (var block of document.querySelectorAll('pre.mermaid')) {
+    try { block.innerHTML = (await mermaid.render('mermaid-' + ++n, block.textContent)).svg; } catch (e) {}
+  }
+})();
 </script>'''
+
+
+def diagram_names():
+    """The names of loom.css that mermaid.js uses, with the colours of Forest, for the diagrams in a document.
+    A document does not load loom.css itself, because that would restyle its text."""
+    css = re.sub(r'/\*.*?\*/', '', (ROOT / 'design-system' / 'loom.css').read_text(), flags=re.S)
+    has = {}
+    for chosen in (r':root', r'\[data-theme=forest\]'):
+        for body in re.findall(r'^%s\{(.*?)^\}' % chosen, css, re.S | re.M):
+            has.update(re.findall(r'--([\w-]+):\s*([^;]+);', body))
+    names = design_system.mermaid_names()
+    if names - has.keys():
+        stop('the diagrams of the documents miss %s in loom.css' % ', '.join(sorted(names - has.keys())))
+    return '<style>.doc pre.mermaid{%s}</style>' % ''.join('--%s:%s;' % (n, has[n]) for n in sorted(names))
 
 
 def build_documents(out, documents):
     targets = {d['source']: d['target'] for d in documents}
+    names = diagram_names()
     for d in documents:
         source = (ROOT / d['source']).read_text()
         md = markdown.Markdown(extensions=['tables', 'fenced_code', 'toc', 'sane_lists', 'nl2br'])
@@ -336,7 +355,7 @@ def build_documents(out, documents):
                 % (up, d['group'], text, REPO, d['source'], d['source']))
         target = out / d['target']
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(page(d['title'] + ' · Loom design', 'Documents', up, body, tail=MERMAID if has_mermaid else ''))
+        target.write_text(page(d['title'] + ' · Loom design', 'Documents', up, body, head=names if has_mermaid else '', tail=MERMAID % up if has_mermaid else ''))
 
     # The page that lists them.
     groups = [('Design', 'The design, one document for each subject.'), ('Words', ''), ('Research', 'What was found, and what to find out before it is designed.')]

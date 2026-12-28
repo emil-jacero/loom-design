@@ -22,14 +22,14 @@ MARKS = {'loom.css': ('/* loom.css: begin', '/* loom.css: end */'), 'icons': ('/
 
 # A text, and the grounds that it stands on. Each pair needs 4.5 to 1, in every theme, light and dark.
 READ = {
-    'ink': 'ground surface list cards strip', 'ink-2': 'ground surface list cards strip quiet-tint', 'muted': 'ground surface list cards strip quiet-tint',
+    'ink': 'ground surface list cards strip quiet-tint act-tint', 'ink-2': 'ground surface list cards strip quiet-tint act-tint', 'muted': 'ground surface list cards strip quiet-tint',
     'act-text': 'ground surface list cards act-tint', 'act-ink': 'act', 'quiet-ink': 'quiet',
     'you-text': 'ground surface list cards strip', 'you-ink': 'you', 'error': 'ground surface list cards strip error-tint', 'error-ink': 'error',
     'surface': 'muted', 'nav': 'side', 'nav-on': 'side nav-ground', 'logo-ink': 'logo', 'count-ink': 'count',
     'bug-ink': 'bug', 'enhancement-ink': 'enhancement', 'docs-ink': 'docs', 'debt-ink': 'debt',
 }
 # An outline, or the fill of something to press, and what it lies on. Each pair needs 2.5 to 1.
-SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards', 'error': 'cards', 'act': 'ground surface list cards'}
+SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards list strip surface', 'error': 'cards', 'act': 'ground surface list cards'}
 # The pale fill of a quiet button. Its words say what it does, and the fill only says that it can be pressed. Each pair needs 1.07 to 1.
 FILL = {'quiet-tint': 'ground surface'}
 
@@ -163,10 +163,24 @@ def copies(write=False):
     return out
 
 
+def mermaid_names():
+    """The names of loom.css that mermaid.js uses."""
+    js = re.sub(r'/\*.*?\*/', '', (HOME / 'mermaid.js').read_text(), flags=re.S)
+    ties = re.search(r'var names = \{(.*?)\};', js, re.S)
+    tied = set(re.findall(r"^\s*'([\w-]+)':", ties[1], re.M)) if ties else set()
+    return tied | {n for n in re.findall(r'var\(--([\w-]+)\)', js) if not n.startswith('mermaid-')}
+
+
+def unknown(css):
+    """A line for each name in mermaid.js that loom.css does not have. The browser would say nothing, and Mermaid would take a colour of its own."""
+    has = set(re.findall(r'--([\w-]+)\s*:', re.sub(r'/\*.*?\*/', '', css, flags=re.S)))
+    return ['mermaid.js: loom.css has no name --%s' % n for n in sorted(mermaid_names() - has)]
+
+
 def wrong():
     """Everything that is wrong with the Design System and its copies, a line each."""
     css = (HOME / 'loom.css').read_text()
-    return pale(css) + pointed(css) + copies()
+    return pale(css) + pointed(css) + unknown(css) + copies()
 
 
 if __name__ == '__main__':

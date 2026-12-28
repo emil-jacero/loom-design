@@ -32,6 +32,7 @@ h1{font-size:var(--big);line-height:34px;font-weight:700;letter-spacing:-.01em}
 .shown>label{max-width:444px}.shown .chapters{padding-left:20px}.shown>.composer{width:100%;max-width:600px}
 /* These lie at the edge of the window or over the page. Here they stay in their example. */
 .held{justify-self:start;max-width:100%;border-radius:var(--round);overflow:hidden;box-shadow:0 0 0 1px var(--line)}.held:has(>.threads){width:356px}.held>.panel{position:static;max-width:100%}.held.phone{width:390px}.held>.side{width:216px;height:600px}.shown>.window{position:static;transform:none;width:auto;max-width:680px}.shown .visit{--on:var(--surface)}.shown>.pop{display:grid;justify-items:start;gap:6px}.shown>.pop>.menu{position:static}.shown>.shell{min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--round);background:var(--ground)}.shown>.shell>.side{position:static;height:auto}@media (min-width:821px){.shown>.shell>.side{min-height:380px}}
+.shown pre.mermaid{white-space:pre-wrap;font-size:var(--small);line-height:20px;color:var(--ink-2)}.drawn{width:100%}.drawn>svg{margin:0 auto}
 </style>
 </head>
 <body>
@@ -62,7 +63,7 @@ data-theme is one of great-grey-owl, tawny-owl, blue-green, forest. With data-mo
 A page only places the parts. Its own styles have no colour, no size of letters and no corner that is not a name of loom.css.</pre></details>
 </header>
 
-<nav class="contents" data-ui="contents" aria-label="What this page holds"><a class="link" href="#colours">Colours</a><a class="link" href="#letters">Letters, corners and movement</a><a class="link" href="#icons">Icons</a><a class="link" href="#page">Page</a><a class="link" href="#button">Button</a><a class="link" href="#card">Card</a><a class="link" href="#status">Status</a><a class="link" href="#type">Type</a><a class="link" href="#tag">Tag</a><a class="link" href="#choice">Choice</a><a class="link" href="#way">Way of a thread</a><a class="link" href="#side">Side</a><a class="link" href="#bar">Bar</a><a class="link" href="#tabs">Tabs</a><a class="link" href="#menu">Menu</a><a class="link" href="#threads">List of threads</a><a class="link" href="#needs">What needs you</a><a class="link" href="#opened-card">Opened card</a><a class="link" href="#picker">Picker</a><a class="link" href="#field">Field</a><a class="link" href="#switch">Switch</a><a class="link" href="#list">List</a><a class="link" href="#table">Table</a><a class="link" href="#empty">Empty</a><a class="link" href="#meter">Meter</a><a class="link" href="#window">Window</a><a class="link" href="#chapter">Chapter</a><a class="link" href="#message">Message</a><a class="link" href="#question">Question</a></nav>
+<nav class="contents" data-ui="contents" aria-label="What this page holds"><a class="link" href="#colours">Colours</a><a class="link" href="#letters">Letters, corners and movement</a><a class="link" href="#icons">Icons</a><a class="link" href="#page">Page</a><a class="link" href="#button">Button</a><a class="link" href="#card">Card</a><a class="link" href="#status">Status</a><a class="link" href="#type">Type</a><a class="link" href="#tag">Tag</a><a class="link" href="#choice">Choice</a><a class="link" href="#way">Way of a thread</a><a class="link" href="#side">Side</a><a class="link" href="#bar">Bar</a><a class="link" href="#tabs">Tabs</a><a class="link" href="#menu">Menu</a><a class="link" href="#threads">List of threads</a><a class="link" href="#needs">What needs you</a><a class="link" href="#opened-card">Opened card</a><a class="link" href="#picker">Picker</a><a class="link" href="#field">Field</a><a class="link" href="#switch">Switch</a><a class="link" href="#list">List</a><a class="link" href="#table">Table</a><a class="link" href="#empty">Empty</a><a class="link" href="#meter">Meter</a><a class="link" href="#window">Window</a><a class="link" href="#chapter">Chapter</a><a class="link" href="#message">Message</a><a class="link" href="#question">Question</a><a class="link" href="#diagram">Diagram</a><a class="link" href="#mermaid">Mermaid</a></nav>
 
 <section class="topic" id="colours" data-ui="basics" data-id="colours">
   <h2>Colours</h2>
@@ -871,6 +872,109 @@ The icon at the left of a line has the class "margin".</pre></details>
       &lt;div class="row"&gt;&lt;button class="link"&gt;Show where it came up&lt;/button&gt;&lt;button class="link"&gt;Answer in your own words&lt;/button&gt;&lt;/div&gt;
     &lt;/article&gt;</pre></details>
 </section>
+<section class="topic" data-ui="part" data-id="diagram" id="diagram">
+  <h2>Diagram</h2>
+  <div class="shown" data-ui="part-example">
+    <figure class="diagram">
+      <svg class="drawing" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="A neighbour asks on the page of the house. The bookings swap both hours in the calendar, and the caretaker gets a note.">
+        <defs><marker id="swap-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs>
+        <rect class="group" x="176" y="16" width="392" height="268"/><text class="group-name" x="192" y="38">The house</text>
+        <g><rect class="box" x="8" y="72" width="128" height="56" data-is="out"/><text class="name" x="72" y="97">Neighbour</text><text class="more" x="72" y="114">asks for a swap</text></g>
+        <g><rect class="box" x="208" y="72" width="144" height="56"/><text class="name" x="280" y="97">Page</text><text class="more" x="280" y="114">what they see</text></g>
+        <g><rect class="box" x="208" y="196" width="144" height="56" data-is="main"/><text class="name" x="280" y="221">Bookings</text><text class="more" x="280" y="238">the rules of a swap</text></g>
+        <g><path class="store" d="M408 200a68 8 0 0 1 136 0v46a68 8 0 0 1-136 0zM408 200a68 8 0 0 0 136 0"/><text class="name" x="476" y="227">Calendar</text><text class="more" x="476" y="243">who has which hour</text></g>
+        <g><rect class="box" x="624" y="196" width="128" height="56" data-is="out"/><text class="name" x="688" y="221">Caretaker</text><text class="more" x="688" y="238">reads the notes</text></g>
+        <path class="wire" marker-end="url(#swap-tip)" d="M136 100H206"/><text class="word" x="156" y="90">asks</text>
+        <path class="wire" marker-end="url(#swap-tip)" d="M280 128V194"/><text class="word" data-on="group" x="280" y="165">both agree</text>
+        <path class="wire" marker-end="url(#swap-tip)" d="M352 224H406"/>
+        <path class="wire" marker-end="url(#swap-tip)" d="M476 192V110Q476 100 466 100H354"/><text class="word" data-on="group" x="476" y="150">the new hours</text>
+        <path class="wire" data-is="later" marker-end="url(#swap-tip)" d="M544 224H622"/><text class="word" x="596" y="214">a note</text>
+      </svg>
+      <svg class="drawing tall" width="310" height="520" viewBox="0 0 310 520" role="img" aria-label="The same, for a narrow screen">
+        <defs><marker id="swap-tall-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs>
+        <rect class="group" x="8" y="104" width="294" height="308"/><text class="group-name" x="24" y="126">The house</text>
+        <g><rect class="box" x="83" y="8" width="144" height="56" data-is="out"/><text class="name" x="155" y="33">Neighbour</text><text class="more" x="155" y="50">asks for a swap</text></g>
+        <g><rect class="box" x="83" y="140" width="144" height="56"/><text class="name" x="155" y="165">Page</text><text class="more" x="155" y="182">what they see</text></g>
+        <g><rect class="box" x="83" y="236" width="144" height="56" data-is="main"/><text class="name" x="155" y="261">Bookings</text><text class="more" x="155" y="278">the rules of a swap</text></g>
+        <g><path class="store" d="M83 340a72 8 0 0 1 144 0v46a72 8 0 0 1-144 0zM83 340a72 8 0 0 0 144 0"/><text class="name" x="155" y="367">Calendar</text><text class="more" x="155" y="383">who has which hour</text></g>
+        <g><rect class="box" x="83" y="456" width="144" height="56" data-is="out"/><text class="name" x="155" y="481">Caretaker</text><text class="more" x="155" y="498">reads the notes</text></g>
+        <path class="wire" marker-end="url(#swap-tall-tip)" d="M155 64V138"/><text class="word" x="155" y="90">asks</text>
+        <path class="wire" marker-end="url(#swap-tall-tip)" d="M155 196V234"/><text class="word" data-on="group" x="155" y="220">both agree</text>
+        <path class="wire" marker-end="url(#swap-tall-tip)" d="M155 292V330"/>
+        <path class="wire" marker-end="url(#swap-tall-tip)" d="M227 364H256Q266 364 266 354V178Q266 168 256 168H229"/>
+        <path class="wire" data-is="later" marker-end="url(#swap-tall-tip)" d="M155 392V454"/><text class="word" x="155" y="434">a note</text>
+      </svg>
+    </figure>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows what has a place: an overview, layers, a before and after. It is drawn by hand.</li><li>What follows an order, such as a flow, a sequence or states, is for <a class="link" href="#mermaid">Mermaid</a>.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>One that is wider than a phone has a second, tall drawing. Up to 600 px only that one shows.</li><li>It follows the theme by itself.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It is quiet: everything is neutral, but for the one box that the diagram is about. That one has the colour of the theme.</li><li>A box with a dashed frame is outside of what the diagram is about.</li><li>A dashed line is an answer that comes back, or something that happens only sometimes.</li><li>Lines are straight, with round corners.</li></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;figure class="diagram"&gt;
+      &lt;svg class="drawing" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="A neighbour asks on the page of the house. The bookings swap both hours in the calendar, and the caretaker gets a note."&gt;
+        &lt;defs&gt;&lt;marker id="swap-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;
+        &lt;rect class="group" x="176" y="16" width="392" height="268"/&gt;&lt;text class="group-name" x="192" y="38"&gt;The house&lt;/text&gt;
+        &lt;g&gt;&lt;rect class="box" x="8" y="72" width="128" height="56" data-is="out"/&gt;&lt;text class="name" x="72" y="97"&gt;Neighbour&lt;/text&gt;&lt;text class="more" x="72" y="114"&gt;asks for a swap&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" x="208" y="72" width="144" height="56"/&gt;&lt;text class="name" x="280" y="97"&gt;Page&lt;/text&gt;&lt;text class="more" x="280" y="114"&gt;what they see&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" x="208" y="196" width="144" height="56" data-is="main"/&gt;&lt;text class="name" x="280" y="221"&gt;Bookings&lt;/text&gt;&lt;text class="more" x="280" y="238"&gt;the rules of a swap&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;path class="store" d="M408 200a68 8 0 0 1 136 0v46a68 8 0 0 1-136 0zM408 200a68 8 0 0 0 136 0"/&gt;&lt;text class="name" x="476" y="227"&gt;Calendar&lt;/text&gt;&lt;text class="more" x="476" y="243"&gt;who has which hour&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" x="624" y="196" width="128" height="56" data-is="out"/&gt;&lt;text class="name" x="688" y="221"&gt;Caretaker&lt;/text&gt;&lt;text class="more" x="688" y="238"&gt;reads the notes&lt;/text&gt;&lt;/g&gt;
+        &lt;path class="wire" marker-end="url(#swap-tip)" d="M136 100H206"/&gt;&lt;text class="word" x="156" y="90"&gt;asks&lt;/text&gt;
+        &lt;path class="wire" marker-end="url(#swap-tip)" d="M280 128V194"/&gt;&lt;text class="word" data-on="group" x="280" y="165"&gt;both agree&lt;/text&gt;
+        &lt;path class="wire" marker-end="url(#swap-tip)" d="M352 224H406"/&gt;
+        &lt;path class="wire" marker-end="url(#swap-tip)" d="M476 192V110Q476 100 466 100H354"/&gt;&lt;text class="word" data-on="group" x="476" y="150"&gt;the new hours&lt;/text&gt;
+        &lt;path class="wire" data-is="later" marker-end="url(#swap-tip)" d="M544 224H622"/&gt;&lt;text class="word" x="596" y="214"&gt;a note&lt;/text&gt;
+      &lt;/svg&gt;
+      &lt;svg class="drawing tall" width="310" height="520" viewBox="0 0 310 520" role="img" aria-label="The same, for a narrow screen"&gt;
+        &lt;defs&gt;&lt;marker id="swap-tall-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;
+        &lt;rect class="group" x="8" y="104" width="294" height="308"/&gt;&lt;text class="group-name" x="24" y="126"&gt;The house&lt;/text&gt;
+        &lt;g&gt;&lt;rect class="box" x="83" y="8" width="144" height="56" data-is="out"/&gt;&lt;text class="name" x="155" y="33"&gt;Neighbour&lt;/text&gt;&lt;text class="more" x="155" y="50"&gt;asks for a swap&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" x="83" y="140" width="144" height="56"/&gt;&lt;text class="name" x="155" y="165"&gt;Page&lt;/text&gt;&lt;text class="more" x="155" y="182"&gt;what they see&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" x="83" y="236" width="144" height="56" data-is="main"/&gt;&lt;text class="name" x="155" y="261"&gt;Bookings&lt;/text&gt;&lt;text class="more" x="155" y="278"&gt;the rules of a swap&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;path class="store" d="M83 340a72 8 0 0 1 144 0v46a72 8 0 0 1-144 0zM83 340a72 8 0 0 0 144 0"/&gt;&lt;text class="name" x="155" y="367"&gt;Calendar&lt;/text&gt;&lt;text class="more" x="155" y="383"&gt;who has which hour&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" x="83" y="456" width="144" height="56" data-is="out"/&gt;&lt;text class="name" x="155" y="481"&gt;Caretaker&lt;/text&gt;&lt;text class="more" x="155" y="498"&gt;reads the notes&lt;/text&gt;&lt;/g&gt;
+        &lt;path class="wire" marker-end="url(#swap-tall-tip)" d="M155 64V138"/&gt;&lt;text class="word" x="155" y="90"&gt;asks&lt;/text&gt;
+        &lt;path class="wire" marker-end="url(#swap-tall-tip)" d="M155 196V234"/&gt;&lt;text class="word" data-on="group" x="155" y="220"&gt;both agree&lt;/text&gt;
+        &lt;path class="wire" marker-end="url(#swap-tall-tip)" d="M155 292V330"/&gt;
+        &lt;path class="wire" marker-end="url(#swap-tall-tip)" d="M227 364H256Q266 364 266 354V178Q266 168 256 168H229"/&gt;
+        &lt;path class="wire" data-is="later" marker-end="url(#swap-tall-tip)" d="M155 392V454"/&gt;&lt;text class="word" x="155" y="434"&gt;a note&lt;/text&gt;
+      &lt;/svg&gt;
+    &lt;/figure&gt;
+
+The id of the marker is another one in each drawing of a page.</pre></details>
+</section>
+
+<section class="topic" data-ui="part" data-id="mermaid" id="mermaid">
+  <h2>Mermaid</h2>
+  <div class="shown" data-ui="part-example">
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="flowchart">flowchart TB
+  N["Neighbour"]:::out --&gt;|"asks to swap"| P
+  subgraph H["The house"]
+    P["Page of the house"] --&gt; B["Bookings"]:::main
+    B --&gt;|"both agree"| C[("Calendar")]
+  end
+  C -.-&gt;|"a note"| K["Caretaker"]:::out</pre></div>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows what follows an order: a flow, a sequence, states. Its text is written, and Mermaid places the boxes.</li><li>What has a place is <a class="link" href="#diagram">drawn by hand</a>.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It follows the theme by itself, without a new drawing.</li><li>When Mermaid does not load, or the text has a mistake, the text shows.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It has the boxes, lines and letters of a diagram that is drawn by hand.</li><li><code>:::main</code> behind a box says that the diagram is about it, and <code>:::out</code> that it is outside.</li></ul></div>
+  </div>
+  <details class="how"><summary>The text of it, and how a page draws it</summary><pre>flowchart TB
+  N["Neighbour"]:::out --&gt;|"asks to swap"| P
+  subgraph H["The house"]
+    P["Page of the house"] --&gt; B["Bookings"]:::main
+    B --&gt;|"both agree"| C[("Calendar")]
+  end
+  C -.-&gt;|"a note"| K["Caretaker"]:::out
+
+&lt;script defer src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"&gt;&lt;/script&gt;
+&lt;script defer src="mermaid.js"&gt;&lt;/script&gt;
+
+The page calls mermaid.initialize(loomMermaid.settings), and puts loomMermaid.look into a style element. It draws when the letters are there, because Mermaid measures the words.
+mermaid.js goes with this version of Mermaid. Look at this page before you take another one.</pre></details>
+</section>
 </main>
 <script>
 'use strict';
@@ -1007,6 +1111,18 @@ document.addEventListener('keydown', e => {
   if (!e.target.matches('.card') || (e.key !== 'Enter' && e.key !== ' ')) return;
   e.preventDefault(); if (e.repeat) return; press(e.target); e.target.classList.add('press'); setTimeout(() => e.target.classList.remove('press'), 90);
 });
+
+/* Diagrams that are written as Mermaid text. Until one is drawn, and when it cannot be, its text shows. */
+addEventListener('DOMContentLoaded', async () => {
+  if (!window.mermaid || !window.loomMermaid) return;
+  const look = document.createElement('style'); look.textContent = loomMermaid.look; document.head.append(look);
+  mermaid.initialize(loomMermaid.settings);
+  await Promise.all([400, 600].map(w => document.fonts.load(w + ' 14px "IBM Plex Sans"')));
+  let n = 0;
+  for (const e of all('pre.mermaid')) try { const drawn = await mermaid.render('mermaid-' + ++n, e.textContent); const d = document.createElement('div'); d.className = 'drawn'; for (const k in e.dataset) d.dataset[k] = e.dataset[k]; d.innerHTML = drawn.svg; e.replaceWith(d); } catch { }
+});
 </script>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"></script>
+<script defer src="mermaid.js"></script>
 </body>
 </html>
