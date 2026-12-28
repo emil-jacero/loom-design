@@ -65,7 +65,7 @@ A model is not in the table. A model chooses, but it never acts alone: every act
 A step lives in a sandbox, and it reaches the world only through doors that the kernel holds. There are three doors for a step and one for the outside.
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["Person"] -->|"starts a run, answers a gate"| K
     X["Program or agent outside Loom"] -->|"the way in"| K
     subgraph LOOM["One install of Loom"]
