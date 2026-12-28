@@ -9,7 +9,7 @@
 /* This page only places things. How they look stands in loom.css. */
 .page{max-width:1120px;margin:0 auto;padding:40px 24px 96px;display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
 .page>header{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.page>header p{max-width:680px;font-size:var(--lead);line-height:25px;color:var(--ink-2)}
-h1{font-size:var(--big);line-height:34px;font-weight:700;letter-spacing:-.01em}
+.page>header h1{font-size:var(--big);line-height:34px;font-weight:700;letter-spacing:-.01em}
 .pickers{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:8px}.pickers div{display:flex;flex-wrap:wrap;gap:4px}
 .topic{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;scroll-margin-top:24px}.topic>h2{font-size:var(--title);line-height:26px;font-weight:700}
 /* What an example puts above the rest of its screen, such as a menu or a window, stays inside the example and never lies over the bar of the site. */
@@ -29,7 +29,7 @@ h1{font-size:var(--big);line-height:34px;font-weight:700;letter-spacing:-.01em}
 .of span{font-weight:400}.swatches{display:flex;flex-wrap:wrap;gap:14px}.swatches span{display:grid;gap:6px;width:112px;font-size:var(--small);color:var(--muted)}.swatches i{height:44px;border-radius:var(--round-2);box-shadow:inset 0 0 0 1px var(--line)}
 .size{line-height:1.5}.size code,.corner code{margin-left:8px;font-size:var(--small);color:var(--muted)}.corner{padding:14px 18px;background:var(--quiet);color:var(--quiet-ink)}.corner code{color:inherit}
 .icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:18px 14px}.icons li{display:grid;gap:3px;align-content:start;font-size:var(--small);line-height:17px}.icons li>svg{margin-bottom:4px}.icons b{font-weight:500;color:var(--ink-2);overflow-wrap:anywhere}.icons small{font-size:inherit;color:var(--muted)}
-.graphs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}.beside{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}@media (max-width:820px){.beside{grid-template-columns:minmax(0,1fr)}}.made{display:grid;gap:8px;align-content:start;height:260px;padding:20px;background:var(--list)}.made i{border-radius:6px;background:var(--quiet)}.sides{display:flex;flex-wrap:wrap;align-items:start;gap:16px}.sides>.side{width:216px;padding:8px 12px;border-radius:var(--round-2)}.shown>label{max-width:444px}.shown .chapters{padding-left:20px}.shown>.composer{width:100%;max-width:600px}
+.graphs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}.beside{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}@media (max-width:820px){.beside{grid-template-columns:minmax(0,1fr)}}.made{display:grid;gap:8px;align-content:start;height:260px;padding:20px;background:var(--list)}.made i{border-radius:6px;background:var(--quiet)}.sides{display:flex;flex-wrap:wrap;align-items:start;gap:16px}.sides>.side{width:216px;padding:8px 12px;border-radius:var(--round-2)}.shown>.steps{max-width:360px}.shown>label{max-width:444px}.shown .chapters{padding-left:20px}.shown>.composer{width:100%;max-width:600px}
 /* These lie at the edge of the window or over the page. Here they stay in their example. */
 .held{justify-self:start;max-width:100%;border-radius:var(--round);overflow:hidden;box-shadow:0 0 0 1px var(--line)}.held:has(>.threads){width:356px}.held>.panel{position:static;max-width:100%}.held.phone{width:390px}.held>.side{width:216px;height:600px}.shown>.window{position:static;transform:none;width:auto;max-width:680px}.shown .visit{--on:var(--surface)}.shown>.pop{display:grid;justify-items:start;gap:6px}.shown>.pop>.menu{position:static}.shown>.shell{min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--round);background:var(--ground)}.shown>.shell>.side{position:static;height:auto}@media (min-width:821px){.shown>.shell>.side{min-height:380px}}
 </style>
@@ -62,7 +62,7 @@ data-theme is one of great-grey-owl, tawny-owl, blue-green, forest. With data-mo
 A page only places the parts. Its own styles have no colour, no size of letters and no corner that is not a name of loom.css.</pre></details>
 </header>
 
-<nav class="contents" data-ui="contents" aria-label="What this page holds"><a class="link" href="#colours">Colours</a><a class="link" href="#letters">Letters, corners and movement</a><a class="link" href="#icons">Icons</a><a class="link" href="#page">Page</a><a class="link" href="#button">Button</a><a class="link" href="#card">Card</a><a class="link" href="#status">Status</a><a class="link" href="#type">Type</a><a class="link" href="#tag">Tag</a><a class="link" href="#choice">Choice</a><a class="link" href="#way">Way of a thread</a><a class="link" href="#side">Side</a><a class="link" href="#bar">Bar</a><a class="link" href="#tabs">Tabs</a><a class="link" href="#menu">Menu</a><a class="link" href="#threads">List of threads</a><a class="link" href="#needs">What needs you</a><a class="link" href="#opened-card">Opened card</a><a class="link" href="#picker">Picker</a><a class="link" href="#field">Field</a><a class="link" href="#switch">Switch</a><a class="link" href="#list">List</a><a class="link" href="#table">Table</a><a class="link" href="#files">Files</a><a class="link" href="#code">Code</a><a class="link" href="#versions">Two versions</a><a class="link" href="#empty">Empty</a><a class="link" href="#meter">Meter</a><a class="link" href="#graph">Graph</a><a class="link" href="#figures">Figures</a><a class="link" href="#window">Window</a><a class="link" href="#chapter">Chapter</a><a class="link" href="#message">Message</a><a class="link" href="#question">Question</a></nav>
+<nav class="contents" data-ui="contents" aria-label="What this page holds"><a class="link" href="#colours">Colours</a><a class="link" href="#letters">Letters, corners and movement</a><a class="link" href="#icons">Icons</a><a class="link" href="#page">Page</a><a class="link" href="#button">Button</a><a class="link" href="#card">Card</a><a class="link" href="#status">Status</a><a class="link" href="#type">Type</a><a class="link" href="#tag">Tag</a><a class="link" href="#choice">Choice</a><a class="link" href="#way">Way of a thread</a><a class="link" href="#side">Side</a><a class="link" href="#bar">Bar</a><a class="link" href="#tabs">Tabs</a><a class="link" href="#menu">Menu</a><a class="link" href="#threads">List of threads</a><a class="link" href="#needs">What needs you</a><a class="link" href="#opened-card">Opened card</a><a class="link" href="#picker">Picker</a><a class="link" href="#field">Field</a><a class="link" href="#along">Files that go along</a><a class="link" href="#switch">Switch</a><a class="link" href="#list">List</a><a class="link" href="#table">Table</a><a class="link" href="#files">Files</a><a class="link" href="#code">Code</a><a class="link" href="#versions">Two versions</a><a class="link" href="#empty">Empty</a><a class="link" href="#notice">Notice</a><a class="link" href="#meter">Meter</a><a class="link" href="#graph">Graph</a><a class="link" href="#figures">Figures</a><a class="link" href="#window">Window</a><a class="link" href="#chapter">Chapter</a><a class="link" href="#document">Document</a><a class="link" href="#steps">Steps</a><a class="link" href="#message">Message</a><a class="link" href="#question">Question</a></nav>
 
 <section class="topic" id="colours" data-ui="basics" data-id="colours">
   <h2>Colours</h2>
@@ -661,6 +661,29 @@ Add the class "opens" when it comes. It slides in then.</pre></details>
     &lt;div class="composer low"&gt;&lt;input aria-label="Write to the thread" value="Take the older one" placeholder="Write to the thread"&gt;&lt;button class="button strong"&gt;(icon send-horizontal)Send&lt;/button&gt;&lt;/div&gt;</pre></details>
 </section>
 
+<section class="topic" data-ui="part" data-id="along" id="along">
+  <h2>Files that go along</h2>
+  <div class="shown" data-ui="part-example">
+    <div class="composer"><ul class="along"><li><img alt="The old calendar" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 80 80%27%3E%3Cpath fill=%27%239db8a5%27 d=%27M0 0h80v80H0z%27/%3E%3Ccircle cx=%2756%27 cy=%2724%27 r=%2710%27 fill=%27%23f3e2a9%27/%3E%3Cpath fill=%27%234f7560%27 d=%27M0 64l26-30 20 22 12-12 22 24v12H0z%27/%3E%3C/svg%3E"><button class="button" aria-label="Take the picture away"><i data-icon="x" data-size="14"></i></button></li><li><span class="name">rules-of-the-laundry-2026.pdf</span><small>PDF · 240 KB</small><button class="button" aria-label="Take rules-of-the-laundry-2026.pdf away"><i data-icon="x" data-size="14"></i></button></li></ul><textarea aria-label="What do you want?">Tenants get a mail the evening before their hour</textarea><div class="row"><button class="button bare only" aria-label="Add files"><i data-icon="plus"></i></button><small class="says">2 files, 1.3 MB</small></div></div>
+    <h3 class="of">While somebody drags files over it</h3>
+    <div class="composer drop"><div class="here">Let go here, and the files go along</div></div>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>They are the files that go out together with what somebody writes.</li><li>They stand in the field itself, above the words.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>Three ways bring a file in: the button with the plus, dragging it over the field, and pasting a picture.</li><li>The small button at its corner takes a file away.</li><li>While files are dragged over it, the field says that they can be let go.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>A picture shows itself. Another file shows its name, its kind and its size.</li><li>A long name takes a second line, and is cut after that.</li><li>The button is 26 px wide, and a finger can hit it from 9 px around it.</li><li>A dashed frame in the colour of the strong button says where files can be dropped.</li></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;div class="composer"&gt;
+  &lt;ul class="along"&gt;
+    &lt;li&gt;&lt;img alt="The old calendar" src="…"&gt;&lt;button class="button" aria-label="Take the picture away"&gt;(icon x)&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class="name"&gt;rules-of-the-laundry-2026.pdf&lt;/span&gt;&lt;small&gt;PDF · 240 KB&lt;/small&gt;&lt;button class="button" aria-label="Take rules-of-the-laundry-2026.pdf away"&gt;(icon x)&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;textarea aria-label="What do you want?"&gt;&lt;/textarea&gt;
+&lt;/div&gt;
+
+&lt;div class="composer drop"&gt;&lt;div class="here"&gt;Let go here, and the files go along&lt;/div&gt;&lt;/div&gt;</pre></details>
+</section>
+
 <section class="topic" data-ui="part" data-id="switch" id="switch">
   <h2>Switch</h2>
   <div class="shown" data-ui="part-example">
@@ -830,6 +853,21 @@ data-off stands at the one that a phone hides. A wide screen shows both, and lea
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;div class="empty"&gt;&lt;b&gt;Nothing waits for you&lt;/b&gt;In none of your Projects. You hear of it when an agent needs you.&lt;/div&gt;</pre></details>
 </section>
 
+<section class="topic" data-ui="part" data-id="notice" id="notice">
+  <h2>Notice</h2>
+  <div class="shown" data-ui="part-example">
+    <div class="notice" role="status"><i data-icon="refresh-cw"></i><span>Updating. What stands here is from 16:02.</span></div>
+    <div class="notice" data-by="error" role="alert"><i data-icon="triangle-alert"></i><span>The server does not answer. What stands here is from 16:02. What you write is kept, and goes out as soon as it answers.</span></div>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It says that something goes on with the whole page, or that something failed, such as the connection.</li><li>It says what still holds: what stands on the page, and from when it is.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It stands above the page, and goes by itself when that is over.</li><li>It cannot be pressed. When the person has to do something, that is a question or a button.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It is one line, or a few sentences, on a pale fill. For an error it is red.</li><li>It is never orange, because nothing waits for the person.</li><li>An icon stands before the words: refresh-cw for something that goes on, triangle-alert for an error.</li></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;div class="notice" role="status"&gt;(icon refresh-cw)&lt;span&gt;Updating. What stands here is from 16:02.&lt;/span&gt;&lt;/div&gt;
+&lt;div class="notice" data-by="error" role="alert"&gt;(icon triangle-alert)&lt;span&gt;The server does not answer. What stands here is from 16:02. What you write is kept, and goes out as soon as it answers.&lt;/span&gt;&lt;/div&gt;</pre></details>
+</section>
+
 <section class="topic" data-ui="part" data-id="meter" id="meter">
   <h2>Meter</h2>
   <div class="shown" data-ui="part-example">
@@ -962,6 +1000,64 @@ Before it stands &lt;div class="veil"&gt;&lt;/div&gt;, which makes the page dark
     &lt;/div&gt;
 
 The icon at the left of a line has the class "margin".</pre></details>
+</section>
+
+<section class="topic" data-ui="part" data-id="document" id="document">
+  <h2>Document</h2>
+  <div class="shown" data-ui="part-example">
+    <div class="document">
+  <h1>A swap of two bookings</h1>
+  <p>Two tenants can <b>exchange their hours</b> without the caretaker. The rules stand in <a href="#document">docs/rules.md</a>, and the hour itself in <code>booking.hour</code>.</p>
+  <h2>What must hold</h2>
+  <ol><li>Both have said yes before anything changes.</li><li>Nobody loses an hour when one of them says no.<ul><li>Also not when the mail never arrives.</li></ul></li></ol>
+  <blockquote><p>A swap is one act. There is no moment in which both have the same hour.</p></blockquote>
+  <h3>What each one sees</h3>
+  <div class="sheet table"><table><thead><tr><th>Moment</th><th>Who asked</th><th>The other one</th></tr></thead><tbody><tr><td>Asked</td><td>Waits for a yes</td><td>A mail with two buttons</td></tr><tr><td>Agreed</td><td>The new hour</td><td>The new hour</td></tr></tbody></table></div>
+  <pre><code>swap(mine="Sun 10:00", yours="Mon 18:00")</code></pre>
+</div>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It is a long text that somebody reads: a plan, a report, the README of a repo.</li><li>A text in Markdown becomes this, without a class on its parts.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A wide table slides sideways inside its frame, and so does code. The text itself never does.</li><li>A table in it is only read. Nothing happens when a line is pressed.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>A line ends at 700 px, because a longer one is hard to read.</li><li>The title has the size "big", a heading the size "title", and one below it the size "lead".</li><li>A code word in a sentence has a pale fill. Code by itself lies on the colour of a list, in one colour. What somebody else said has a line at its left edge.</li></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;div class="document"&gt;
+  &lt;h1&gt;A swap of two bookings&lt;/h1&gt;
+  &lt;p&gt;Two tenants can &lt;b&gt;exchange their hours&lt;/b&gt; without the caretaker. The rules stand in &lt;a href="#document"&gt;docs/rules.md&lt;/a&gt;, and the hour itself in &lt;code&gt;booking.hour&lt;/code&gt;.&lt;/p&gt;
+  &lt;h2&gt;What must hold&lt;/h2&gt;
+  &lt;ol&gt;&lt;li&gt;Both have said yes before anything changes.&lt;/li&gt;&lt;li&gt;Nobody loses an hour when one of them says no.&lt;ul&gt;&lt;li&gt;Also not when the mail never arrives.&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ol&gt;
+  &lt;blockquote&gt;&lt;p&gt;A swap is one act. There is no moment in which both have the same hour.&lt;/p&gt;&lt;/blockquote&gt;
+  &lt;h3&gt;What each one sees&lt;/h3&gt;
+  &lt;div class="sheet table"&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Moment&lt;/th&gt;&lt;th&gt;Who asked&lt;/th&gt;&lt;th&gt;The other one&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Asked&lt;/td&gt;&lt;td&gt;Waits for a yes&lt;/td&gt;&lt;td&gt;A mail with two buttons&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Agreed&lt;/td&gt;&lt;td&gt;The new hour&lt;/td&gt;&lt;td&gt;The new hour&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+  &lt;pre&gt;&lt;code&gt;swap(mine="Sun 10:00", yours="Mon 18:00")&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
+
+A table needs the element around it. Everything else is as Markdown gives it.</pre></details>
+</section>
+
+<section class="topic" data-ui="part" data-id="steps" id="steps">
+  <h2>Steps</h2>
+  <div class="shown" data-ui="part-example">
+    <ul class="steps"><li data-step="done"><i data-icon="circle-check"></i><span>Idea</span></li><li data-step="now"><i data-icon="loader"></i><span>Build</span><ul class="steps"><li data-step="done"><i data-icon="circle-check"></i><span>The mail is written</span></li><li data-step="dropped"><i data-icon="circle-slash"></i><span>It goes out by text message<small>No tenant wanted it</small></span></li><li data-step="asks"><i data-icon="message-circle-question"></i><span>When it goes out<small>Waits for your answer</small></span></li><li data-step="now"><i data-icon="loader"></i><span>Tenants can switch it off</span></li><li data-step="later"><i data-icon="circle"></i><span>Who has no address</span></li></ul></li><li data-step="later"><i data-icon="circle"></i><span>Verify</span></li><li data-step="later"><i data-icon="circle"></i><span>Ship</span></li></ul>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It says what the steps of a thread are, and how each of them stands.</li><li>The way of a thread says how far it is. This list says what is done, and what comes.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It is only read.</li><li>A step can hold steps of its own. They show while the step is at work.</li><li>A dropped step stays in the list, and a few words say why.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>Each step has the icon of how it stands: done, at work, later, needs you, dropped. They are those of the status, but for done and later.</li><li>What is at work is strong, and what comes later is muted. A dropped one is crossed out.</li><li>Orange is only for the step that waits for the person.</li></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;ul class="steps"&gt;
+  &lt;li data-step="done"&gt;(icon circle-check)&lt;span&gt;Idea&lt;/span&gt;&lt;/li&gt;
+  &lt;li data-step="now"&gt;(icon loader)&lt;span&gt;Build&lt;/span&gt;
+    &lt;ul class="steps"&gt;
+      &lt;li data-step="dropped"&gt;(icon circle-slash)&lt;span&gt;It goes out by text message&lt;small&gt;No tenant wanted it&lt;/small&gt;&lt;/span&gt;&lt;/li&gt;
+      &lt;li data-step="asks"&gt;(icon message-circle-question)&lt;span&gt;When it goes out&lt;small&gt;Waits for your answer&lt;/small&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li data-step="later"&gt;(icon circle)&lt;span&gt;Ship&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+data-step and the icon: done (circle-check), now (loader), later (circle), asks (message-circle-question), dropped (circle-slash).
+Somebody who cannot see the icon hears nothing of it. So give the icon a label, or put the word into the line.</pre></details>
 </section>
 
 <section class="topic" data-ui="part" data-id="message" id="message">

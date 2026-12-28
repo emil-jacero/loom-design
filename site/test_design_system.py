@@ -772,7 +772,7 @@ class TheGraph(unittest.TestCase):
         looks = self.browser.run('''
             const R = document.documentElement, topic = document.querySelector('#graph .shown'), S = getComputedStyle, out = {};
             const ref = topic.appendChild(document.createElement('div')); ref.innerHTML = '<span class="meter"><i></i></span><u style="color:var(--error)"></u>';
-            const ground = e => { for (; e; e = e.parentElement) { const c = S(e).backgroundColor; if (!/, 0\\)$/.test(c)) return c; } };
+            const ground = e => { for (; e; e = e.parentElement) { const c = S(e).backgroundColor; if (!/^rgba.*, 0\\)$/.test(c)) return c; } };
             for (const d of topic.querySelectorAll('details')) d.open = true;
             for (const theme of ['great-grey-owl', 'tawny-owl', 'blue-green', 'forest']) for (const mode of ['light', 'dark']) { R.dataset.theme = theme; R.dataset.mode = mode;
               out[theme + ' ' + mode] = {used: S(ref.querySelector('i')).backgroundColor, error: S(ref.querySelector('u')).color,
@@ -886,7 +886,7 @@ SEEN = """
     /* Everything in a part that has the orange of what needs the person, or the red of an error. */
     const loud = from => { const not = new Map(['you', 'you-text', 'you-line', 'you-edge', 'error', 'error-tint'].map(n => [named(n), n])), out = [];
       for (const e of [from, ...from.querySelectorAll('*')]) { const s = getComputedStyle(e);
-        for (const k of ['color', 'backgroundColor', 'borderTopColor', 'borderLeftColor', 'fill', 'stroke']) { const c = s[k]; if (c === 'none' || /, 0\\)$/.test(c)) continue;
+        for (const k of ['color', 'backgroundColor', 'borderTopColor', 'borderLeftColor', 'fill', 'stroke']) { const c = s[k]; if (c === 'none' || /^rgba.*, 0\\)$/.test(c)) continue;
           if (not.has(paint(c))) out.push(`${e.className || e.localName}: ${k} is --${not.get(paint(c))}`); } }
       return out; };
     const inEveryForm = look => { const R = document.documentElement, out = {}; for (const theme of ['great-grey-owl', 'tawny-owl', 'blue-green', 'forest'])
@@ -957,6 +957,48 @@ class TheCode(OnThePage):
                     was = self.slid(width, inside, True)
                     self.assertEqual(was['slid'], 0)
                     self.assertLessEqual(was['end'], .5, 'the long line is cut')
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class WhatIsReadOnly(OnThePage):
+    """Document, steps, notice, and files that go along."""
+    LOUD = {'document': {}, 'steps': {'[data-step=asks]': 'you'}, 'notice': {'[data-by=error]': 'error'}, 'along': {}}
+
+    def test_orange_and_red_have_their_one_meaning(self):
+        """Orange only at the step that asks the person, red only at an error, and there they are."""
+        self.browser.open(self.PAGE, 1280)
+        for id, may in self.LOUD.items():
+            for form, was in self.browser.run(SEEN + """return inEveryForm(() => [...document.querySelectorAll(`#${given[0]} .shown *`)].flatMap(e => {
+                    const own = loud(e).filter(x => x.startsWith(`${e.className || e.localName}:`)); return own.length ? [[given[1].find(s => e.closest(s)) || e.outerHTML.slice(0, 80), own[0].replace(/.*is --(you|error).*/, '$1')]] : []; }))""", id, list(may)).items():
+                with self.subTest(topic=id, form=form):
+                    self.assertEqual({tuple(w) for w in was}, set(may.items()))
+
+    def test_what_is_wide_slides_in_its_own_frame(self):
+        """A table with many columns, long code and a long address do not make the text wider, and their end can be reached."""
+        row = ''.join('<td>a-long-cell-%d</td>' % n for n in range(14))
+        page = self.product('document', '<div class="document"><p>%s</p><p><code>%s</code></p><div class="sheet table"><table><tbody><tr>%s</tr></tbody></table></div><pre><code>%s</code></pre></div>' % ('x' * 300, 'y' * 300, row, 'z' * 300))
+        for width in (1280, 390):
+            with self.subTest(width=width):
+                self.browser.open(page, width)
+                was = self.browser.run("""const d = document.querySelector('.document'), r = d.getBoundingClientRect(); return {page: document.documentElement.scrollWidth, wide: r.width,
+                    text: [...d.querySelectorAll('p')].map(p => p.scrollWidth - p.clientWidth), frames: [...d.querySelectorAll('.table,pre')].map(e => { e.scrollLeft = 99999; const i = e.querySelector('td:last-child,code');
+                      return {out: e.getBoundingClientRect().right - r.right, slid: e.scrollLeft, end: i.getBoundingClientRect().right - e.getBoundingClientRect().right}; })}""")
+                self.assertLessEqual(was['page'], width)
+                self.assertLessEqual(was['wide'], 700)
+                self.assertEqual(was['text'], [0, 0])
+                self.assertEqual(len(was['frames']), 2)
+                for frame in was['frames']:
+                    self.assertLessEqual(frame['out'], .5)
+                    self.assertGreater(frame['slid'], 0)
+                    self.assertLessEqual(frame['end'], .5, 'its end cannot be reached')
+
+    def test_a_long_name_leaves_the_kind_in_sight(self):
+        page = self.product('along', '<div class="composer"><ul class="along">%s</ul><textarea></textarea></div>' % ('<li><span class="name">%s.pdf</span><small>PDF · 240 KB</small><button class="button" aria-label="Take it away">x</button></li>' % ('rules' * 40) * 6))
+        self.browser.open(page, 390)
+        for name, kind, file, button in self.browser.run("return [...document.querySelectorAll('.along li')].map(e => [e.querySelector('.name'), e.querySelector('small'), e, e.querySelector('.button')].map(x => { const r = x.getBoundingClientRect(); return [r.top, r.bottom, r.right]; }))"):
+            self.assertLessEqual(name[1], kind[0] + .5)
+            self.assertLessEqual(kind[1], file[1])
+            self.assertLessEqual(button[2], 390)
 
 
 @unittest.skipUnless(chromium(), 'there is no Chromium')
