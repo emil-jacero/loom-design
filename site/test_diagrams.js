@@ -17,7 +17,36 @@
     root.querySelectorAll('*').forEach(function (e) { if (e.shadowRoot) out = out.concat(all(e.shadowRoot, chosen)); });
     return out;
   }
-  var DRAWN = 'svg[aria-roledescription]', FLOW = 'svg[aria-roledescription^=flowchart]';
+  var DRAWN = 'svg[aria-roledescription]';
+
+  // How much of the colour of an element comes through, because of its opacity and that of what it stands in.
+  function solid(e, svg) {
+    for (var out = parseFloat(getComputedStyle(e).fillOpacity), up = e; up && up !== svg; up = up.parentElement) out *= getComputedStyle(up).opacity;
+    return out;
+  }
+  // The filled shapes that lie under the middle of each word, the lowest first.
+  function grounds(svg) {
+    var shapes = [].slice.call(svg.querySelectorAll('rect,path,circle,ellipse,polygon')).filter(function (e) { return e.getClientRects().length && !e.closest('defs,marker'); });
+    return worded(svg).map(function (t) {
+      var b = t.getBoundingClientRect(), middle = new DOMPoint(b.x + b.width / 2, b.y + b.height / 2);
+      return { text: t, on: shapes.filter(function (s) {
+        return s.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING && s.isPointInFill(middle.matrixTransform(s.getScreenCTM().inverse()));
+      }) };
+    });
+  }
+  // The elements that hold words themselves, and not only through another one.
+  function worded(svg) {
+    return [].slice.call(svg.querySelectorAll('text,tspan')).filter(function (e) {
+      return e.getClientRects().length && [].some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.data.trim(); });
+    });
+  }
+  // The colour of each word, and what it lies on: [colour, how much of it comes through], the lowest first.
+  function read(svg, under) {
+    return under.map(function (u) {
+      return { words: u.text.textContent.trim(), colour: getComputedStyle(u.text).fill, solid: solid(u.text, svg),
+        on: u.on.map(function (s) { return [getComputedStyle(s).fill, solid(s, svg)]; }).filter(function (c) { return c[0] !== 'none' && c[0] !== 'rgba(0, 0, 0, 0)' && c[1]; }) };
+    });
+  }
 
   // How each shape and each word of a drawing looks. '' is a colour that nobody sees.
   function look(svg) {
@@ -27,10 +56,14 @@
       // The head of an arrow that is drawn by hand can stand in a marker, which has no place of its own.
       return e.matches('.tip') || e.getClientRects().length && css(e).visibility === 'visible' && !e.closest('defs,marker');
     }).map(function (e) {
-      var s = css(e), box = e.closest('.node'), text = e.tagName === 'text';
+      var s = css(e), box = e.closest('.node'), text = e.tagName === 'text', id = e.closest('[data-id]');
+      // The words of a text can stand in parts of it, each with a colour of its own.
+      var part = text && [].slice.call(e.querySelectorAll('tspan')).filter(function (t) { return t.childElementCount === 0 && t.textContent.trim(); })[0];
       return {
         tag: e.tagName, is: e.dataset.is || (e.matches('.tip') ? 'tip' : ''), box: box ? box.dataset.id || '' : '', words: text ? e.textContent.trim() : '',
-        fill: seen(s.fill), stroke: seen(s.stroke), width: seen(s.stroke) && s.strokeWidth, dash: s.strokeDasharray, corner: parseFloat(s.rx) || 0,
+        id: id && svg.contains(id) ? id.dataset.id : '', is_a: e.getAttribute('class') || '',
+        // A line has no inside.
+        fill: e.tagName === 'line' ? '' : seen(part ? css(part).fill : s.fill), stroke: seen(s.stroke), width: seen(s.stroke) && s.strokeWidth, dash: s.strokeDasharray, corner: parseFloat(s.rx) || 0, solid: solid(e, svg),
         size: text ? parseFloat(s.fontSize) : 0, weight: text ? s.fontWeight : '', letters: text ? s.fontFamily.split(',')[0].replace(/"/g, '') : ''
       };
     });
@@ -59,7 +92,7 @@
 
   async function system() {
     var f = await open('/site/design-system/index.html'), d = f.contentDocument, out = { flow: null, hand: null, parts: {} };
-    var flow = await until(function () { return all(d, FLOW)[0]; }, 10000);
+    var flow = await until(function () { return all(d, '#mermaid svg[aria-roledescription^=flowchart]')[0]; }, 10000);
     var hand = all(d, 'figure.diagram svg.drawing').filter(function (e) { return e.getClientRects().length; })[0];
     ['.box', '.name', '.wire', '.tip'].forEach(function (c) { out.parts[c] = hand ? hand.querySelectorAll(c).length : 0; });
     out.scripts = foreign(d);
@@ -171,6 +204,63 @@
     return out;
   }
 
+  // Where a drawing lies: its own width, the one that it has here, and whether something cuts it off or has to be pushed sideways.
+  function placed(svg) {
+    var b = svg.getBoundingClientRect(), cut = false;
+    for (var up = svg.parentElement; up; up = up.parentElement) {
+      var u = up.getBoundingClientRect();
+      if (b.left < u.left - 1 || b.right > u.right + 1) cut = true;
+    }
+    return { own: svg.viewBox.baseVal.width, width: b.width, cut: cut };
+  }
+
+  // What the chapter "Mermaid" shows. Its texts are read from the file, because a drawing takes the place of its text.
+  async function written() {
+    var f = await open('/site/design-system/index.html'), d = f.contentDocument, out = { forms: {}, widths: {} };
+    var file = new DOMParser().parseFromString(await (await fetch('/site/design-system/index.html')).text(), 'text/html');
+    var texts = [].slice.call(file.querySelectorAll('#mermaid pre.mermaid')).map(function (e) { return e.textContent.trim(); });
+    var copies = [].slice.call(file.querySelectorAll('#mermaid details pre')).map(function (e) { return e.textContent; });
+    await until(function () { return all(d.querySelector('#mermaid'), DRAWN).length === texts.length; }, 15000);
+    await d.fonts.ready;
+    var drawn = all(d.querySelector('#mermaid'), DRAWN), held = drawn.map(holder);
+    out.texts = texts;
+    out.kinds = drawn.map(function (svg) { return svg.getAttribute('aria-roledescription'); });
+    out.copied = texts.map(function (t) { return copies.some(function (c) { return c.indexOf(t) >= 0; }); });
+    var prose = file.querySelector('#mermaid');
+    prose.querySelectorAll('pre').forEach(function (e) { e.remove(); });
+    out.prose = prose.textContent.replace(/\s+/g, ' ');
+    for (var theme of THEMES) for (var mode of ['light', 'dark']) {
+      d.querySelector('#themes [data-id="' + theme + '"]').click();
+      d.querySelector('#modes [data-id="' + mode + '"]').click();
+      await wait(100);
+      out.forms[theme + ' ' + mode] = held.map(function (h) { return h(); });
+    }
+    for (var width of [390, 1280]) {
+      f.style.width = width + 'px';
+      await wait(300);
+      out.widths[width] = { page: d.documentElement.scrollWidth, screen: f.clientWidth, drawings: drawn.map(placed) };
+    }
+    close(f);
+    return out;
+  }
+
+  // A page that cannot draw all of its diagrams. It waits for as many drawings as there should be, and then a little longer.
+  async function failed(at, count) {
+    var f = await open(at), d = f.contentDocument;
+    var drawings = function () { return all(d, DRAWN).filter(function (e) { return e.getAttribute('aria-roledescription') !== 'error'; }); };
+    await until(function () { return drawings().length >= count; }, 15000);
+    await wait(1500);
+    var out = {
+      // The chapter has the id "mermaid", so window.mermaid is that element when the script is not there.
+      mermaid: !!(f.contentWindow.mermaid || {}).render, drawn: drawings().length,
+      texts: [].slice.call(d.querySelectorAll('pre.mermaid')).filter(function (e) { return visible(e) && !e.querySelector('svg'); }).map(function (e) { return e.textContent.trim(); }),
+      // What Mermaid leaves behind when it fails: its picture of a mistake, or the place where it measured.
+      left: d.querySelectorAll('[aria-roledescription=error],body>[id^=dmermaid]').length
+    };
+    close(f);
+    return out;
+  }
+
   // The text of a document, in both modes: the look around the diagrams.
   function around(d) {
     return ['body', '.doc h1', '.doc p', '.site', '.site .brand'].map(function (c) {
@@ -193,13 +283,16 @@
     var out = { at: is.at, flows: [], around: [], scripts: foreign(d), styles: [].slice.call(d.styleSheets).map(function (s) { return s.href || ''; }) };
     await d.fonts.ready;
     await wait(300);
-    var flows = drawn.map(function (svg, i) { return { svg: svg, text: is.first + i }; }).filter(function (x) { return x.svg.matches(FLOW); });
-    out.flows = flows.map(function (x) { return { text: x.text, version: x.svg.dataset.mermaidVersion || '', forms: [], see: holder(x.svg) }; });
+    var flows = drawn.map(function (svg, i) { return { svg: svg, text: is.first + i }; });
+    out.flows = flows.map(function (x) { return { text: x.text, kind: x.svg.getAttribute('aria-roledescription'), version: x.svg.dataset.mermaidVersion || '', forms: [], see: holder(x.svg) }; });
     for (var i = 0; i < 3; i++) {
       if (i) await press(d);
       if (i < 2) out.around.push(around(d));
       out.flows.forEach(function (x) { x.forms.push(x.see()); });
     }
+    f.style.width = '390px';
+    await wait(300);
+    out.phone = { page: d.documentElement.scrollWidth, screen: f.clientWidth, drawings: drawn.map(placed) };
     close(f);
     return out;
   }
@@ -225,14 +318,17 @@
       for (var i = 0; i < texts.length; i++) {
         var at = document.createElement('div').attachShadow({ mode: 'open' }), svg = (await mermaid.render('test-' + i, texts[i])).svg;
         at.innerHTML = '<style>' + loomMermaid.look + '</style>' + svg;
+        // As wide as the text of a document at most.
+        at.host.style.width = '900px';
         document.body.append(at.host);
-        seen.push(holder(at.querySelector('svg')));
+        seen.push([holder(at.querySelector('svg')), at.querySelector('svg'), grounds(at.querySelector('svg'))]);
       }
       for (var theme of THEMES) for (var mode of ['light', 'dark']) {
         root.dataset.theme = theme; root.dataset.mode = mode;
         await wait(100);
-        out.forms[theme + ' ' + mode] = seen.map(function (s) { return s(); });
+        out.forms[theme + ' ' + mode] = seen.map(function (s) { return Object.assign(s[0](), { read: read(s[1], s[2]) }); });
       }
+      out.places = seen.map(function (s) { return placed(s[1]); });
     } catch (e) { out.sorry = String(e && e.stack || e); }
     window.saw = out;
   }
@@ -242,6 +338,9 @@
     localStorage.clear();
     saw.system = await system();
     saw.chapter = await chapter();
+    saw.written = await written();
+    saw.failed = {};
+    for (var page of await (await fetch('/site/test-failures.json')).json()) saw.failed[page.at] = await failed(page.at, page.drawn);
     saw.hand = await hand();
     saw.tree = await tree();
     saw.plain = await plain();
