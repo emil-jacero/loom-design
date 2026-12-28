@@ -28,8 +28,13 @@ READ = {
     'surface': 'muted', 'nav': 'side', 'nav-on': 'side nav-ground', 'logo-ink': 'logo', 'count-ink': 'count',
     'bug-ink': 'bug', 'enhancement-ink': 'enhancement', 'docs-ink': 'docs', 'debt-ink': 'debt',
 }
+# The set of colours for diagrams. Words stand on each fill, and each frame lies on a sheet or on the page.
+SET = ('blue', 'green', 'violet', 'olive', 'pink')
+for own in ('ink', 'ink-2'):
+    READ[own] += ''.join(' d-%s-fill' % name for name in SET)
 # An outline, or the fill of something to press, and what it lies on. Each pair needs 2.5 to 1.
 SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards list strip surface', 'error': 'cards', 'act': 'ground surface list cards'}
+SEE.update({'d-' + name: 'ground surface' for name in SET})
 # The pale fill of a quiet button. Its words say what it does, and the fill only says that it can be pressed. Each pair needs 1.07 to 1.
 FILL = {'quiet-tint': 'ground surface'}
 

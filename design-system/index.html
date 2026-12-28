@@ -875,15 +875,16 @@ The icon at the left of a line has the class "margin".</pre></details>
 <section class="topic" data-ui="part" data-id="diagram" id="diagram">
   <h2>Diagram</h2>
   <div class="shown" data-ui="part-example">
+    <h3 class="of">What the parts of a house do. A box, a store, a group, and arrows with words</h3>
     <figure class="diagram">
       <svg class="drawing" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="A neighbour asks on the page of the house. The bookings swap both hours in the calendar, and the caretaker gets a note.">
         <defs><marker id="swap-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs>
         <rect class="group" x="176" y="16" width="392" height="268"/><text class="group-name" x="192" y="38">The house</text>
-        <g><rect class="box" x="8" y="72" width="128" height="56" data-is="out"/><text class="name" x="72" y="97">Neighbour</text><text class="more" x="72" y="114">asks for a swap</text></g>
+        <g><rect class="box" data-is="out" x="8" y="72" width="128" height="56"/><text class="name" x="72" y="97">Neighbour</text><text class="more" x="72" y="114">asks for a swap</text></g>
         <g><rect class="box" x="208" y="72" width="144" height="56"/><text class="name" x="280" y="97">Page</text><text class="more" x="280" y="114">what they see</text></g>
-        <g><rect class="box" x="208" y="196" width="144" height="56" data-is="main"/><text class="name" x="280" y="221">Bookings</text><text class="more" x="280" y="238">the rules of a swap</text></g>
+        <g><rect class="box" data-is="main" x="208" y="196" width="144" height="56"/><text class="name" x="280" y="221">Bookings</text><text class="more" x="280" y="238">the rules of a swap</text></g>
         <g><path class="store" d="M408 200a68 8 0 0 1 136 0v46a68 8 0 0 1-136 0zM408 200a68 8 0 0 0 136 0"/><text class="name" x="476" y="227">Calendar</text><text class="more" x="476" y="243">who has which hour</text></g>
-        <g><rect class="box" x="624" y="196" width="128" height="56" data-is="out"/><text class="name" x="688" y="221">Caretaker</text><text class="more" x="688" y="238">reads the notes</text></g>
+        <g><rect class="box" data-is="out" x="624" y="196" width="128" height="56"/><text class="name" x="688" y="221">Caretaker</text><text class="more" x="688" y="238">reads the notes</text></g>
         <path class="wire" marker-end="url(#swap-tip)" d="M136 100H206"/><text class="word" x="156" y="90">asks</text>
         <path class="wire" marker-end="url(#swap-tip)" d="M280 128V194"/><text class="word" data-on="group" x="280" y="165">both agree</text>
         <path class="wire" marker-end="url(#swap-tip)" d="M352 224H406"/>
@@ -893,11 +894,11 @@ The icon at the left of a line has the class "margin".</pre></details>
       <svg class="drawing tall" width="310" height="520" viewBox="0 0 310 520" role="img" aria-label="The same, for a narrow screen">
         <defs><marker id="swap-tall-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs>
         <rect class="group" x="8" y="104" width="294" height="308"/><text class="group-name" x="24" y="126">The house</text>
-        <g><rect class="box" x="83" y="8" width="144" height="56" data-is="out"/><text class="name" x="155" y="33">Neighbour</text><text class="more" x="155" y="50">asks for a swap</text></g>
+        <g><rect class="box" data-is="out" x="83" y="8" width="144" height="56"/><text class="name" x="155" y="33">Neighbour</text><text class="more" x="155" y="50">asks for a swap</text></g>
         <g><rect class="box" x="83" y="140" width="144" height="56"/><text class="name" x="155" y="165">Page</text><text class="more" x="155" y="182">what they see</text></g>
-        <g><rect class="box" x="83" y="236" width="144" height="56" data-is="main"/><text class="name" x="155" y="261">Bookings</text><text class="more" x="155" y="278">the rules of a swap</text></g>
+        <g><rect class="box" data-is="main" x="83" y="236" width="144" height="56"/><text class="name" x="155" y="261">Bookings</text><text class="more" x="155" y="278">the rules of a swap</text></g>
         <g><path class="store" d="M83 340a72 8 0 0 1 144 0v46a72 8 0 0 1-144 0zM83 340a72 8 0 0 0 144 0"/><text class="name" x="155" y="367">Calendar</text><text class="more" x="155" y="383">who has which hour</text></g>
-        <g><rect class="box" x="83" y="456" width="144" height="56" data-is="out"/><text class="name" x="155" y="481">Caretaker</text><text class="more" x="155" y="498">reads the notes</text></g>
+        <g><rect class="box" data-is="out" x="83" y="456" width="144" height="56"/><text class="name" x="155" y="481">Caretaker</text><text class="more" x="155" y="498">reads the notes</text></g>
         <path class="wire" marker-end="url(#swap-tall-tip)" d="M155 64V138"/><text class="word" x="155" y="90">asks</text>
         <path class="wire" marker-end="url(#swap-tall-tip)" d="M155 196V234"/><text class="word" data-on="group" x="155" y="220">both agree</text>
         <path class="wire" marker-end="url(#swap-tall-tip)" d="M155 292V330"/>
@@ -905,21 +906,74 @@ The icon at the left of a line has the class "margin".</pre></details>
         <path class="wire" data-is="later" marker-end="url(#swap-tall-tip)" d="M155 392V454"/><text class="word" x="155" y="434">a note</text>
       </svg>
     </figure>
+    <h3 class="of">How far a work is. Finished, at work, needs you, planned</h3>
+    <figure class="diagram">
+      <svg class="drawing" width="760" height="60" viewBox="0 0 760 60" role="img" aria-label="The bookings are finished, the calendar is at work, the fees need you, and the mail is planned.">
+        <defs><marker id="work-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs>
+        <g><rect class="box" x="2" y="2" width="150" height="56"/><text class="name" x="77" y="27">Bookings</text><text class="more" x="77" y="44">finished</text></g>
+        <g><rect class="box" data-is="work" x="204" y="2" width="150" height="56"/><text class="name" x="279" y="27">Calendar</text><text class="more" x="279" y="44">an agent is on it</text></g>
+        <g><rect class="box" data-is="you" x="406" y="2" width="150" height="56"/><text class="name" x="481" y="27">Fees</text><text class="more" x="481" y="44">two open questions</text></g>
+        <g><rect class="box" data-is="planned" x="608" y="2" width="150" height="56"/><text class="name" x="683" y="27">Mail</text><text class="more" x="683" y="44">planned</text></g>
+        <path class="wire" data-is="on" marker-end="url(#work-tip)" d="M152 30H202"/>
+        <path class="wire" marker-end="url(#work-tip)" d="M354 30H404"/>
+        <path class="wire" marker-end="url(#work-tip)" d="M556 30H606"/>
+      </svg>
+      <svg class="drawing tall" width="310" height="344" viewBox="0 0 310 344" role="img" aria-label="The same, for a narrow screen">
+        <defs><marker id="work-tall-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs>
+        <g><rect class="box" x="75" y="2" width="160" height="56"/><text class="name" x="155" y="27">Bookings</text><text class="more" x="155" y="44">finished</text></g>
+        <g><rect class="box" data-is="work" x="75" y="96" width="160" height="56"/><text class="name" x="155" y="121">Calendar</text><text class="more" x="155" y="138">an agent is on it</text></g>
+        <g><rect class="box" data-is="you" x="75" y="190" width="160" height="56"/><text class="name" x="155" y="215">Fees</text><text class="more" x="155" y="232">two open questions</text></g>
+        <g><rect class="box" data-is="planned" x="75" y="284" width="160" height="56"/><text class="name" x="155" y="309">Mail</text><text class="more" x="155" y="326">planned</text></g>
+        <path class="wire" data-is="on" marker-end="url(#work-tall-tip)" d="M155 58V94"/>
+        <path class="wire" marker-end="url(#work-tall-tip)" d="M155 152V188"/>
+        <path class="wire" marker-end="url(#work-tall-tip)" d="M155 246V282"/>
+      </svg>
+    </figure>
+    <h3 class="of">Who looks after what. The set of colours, with a key</h3>
+    <figure class="diagram">
+      <svg class="drawing" width="760" height="164" viewBox="0 0 760 164" role="img" aria-label="Ten parts of a house, coloured by who looks after them.">
+        <defs><marker id="who-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs>
+        <g><rect class="box" data-colour="blue" x="4" y="2" width="136" height="56"/><text class="name" x="72" y="27">Bookings</text><text class="more" x="72" y="44">the rules of a swap</text></g><g><rect class="box" data-colour="blue" x="4" y="106" width="136" height="56"/><text class="name" x="72" y="131">Calendar</text><text class="more" x="72" y="148">who has which hour</text></g>
+        <g><rect class="box" data-colour="green" x="158" y="2" width="136" height="56"/><text class="name" x="226" y="27">Laundry</text><text class="more" x="226" y="44">two machines</text></g><g><rect class="box" data-colour="green" x="158" y="106" width="136" height="56"/><text class="name" x="226" y="131">Bikes</text><text class="more" x="226" y="148">the repair stand</text></g>
+        <g><rect class="box" data-colour="violet" x="312" y="2" width="136" height="56"/><text class="name" x="380" y="27">Mail</text><text class="more" x="380" y="44">to the tenants</text></g><g><rect class="box" data-colour="violet" x="312" y="106" width="136" height="56"/><text class="name" x="380" y="131">Notes</text><text class="more" x="380" y="148">to the caretaker</text></g>
+        <g><rect class="box" data-colour="olive" x="466" y="2" width="136" height="56"/><text class="name" x="534" y="27">Fees</text><text class="more" x="534" y="44">what a guest pays</text></g><g><rect class="box" data-colour="olive" x="466" y="106" width="136" height="56"/><text class="name" x="534" y="131">Year</text><text class="more" x="534" y="148">the sum of the year</text></g>
+        <g><rect class="box" data-colour="pink" x="620" y="2" width="136" height="56"/><text class="name" x="688" y="27">Doors</text><text class="more" x="688" y="44">which key opens</text></g><g><rect class="box" data-colour="pink" x="620" y="106" width="136" height="56"/><text class="name" x="688" y="131">Guests</text><text class="more" x="688" y="148">a key for a day</text></g>
+        <path class="wire" marker-end="url(#who-tip)" d="M72 58V104"/>
+        <path class="wire" marker-end="url(#who-tip)" d="M226 58V104"/>
+        <path class="wire" marker-end="url(#who-tip)" d="M380 58V104"/>
+        <path class="wire" marker-end="url(#who-tip)" d="M534 58V104"/>
+        <path class="wire" marker-end="url(#who-tip)" d="M688 58V104"/>
+      </svg>
+      <svg class="drawing tall" width="310" height="364" viewBox="0 0 310 364" role="img" aria-label="The same, for a narrow screen">
+        <defs><marker id="who-tall-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs>
+        <g><rect class="box" data-colour="blue" x="2" y="2" width="136" height="56"/><text class="name" x="70" y="27">Bookings</text><text class="more" x="70" y="44">the rules of a swap</text></g><g><rect class="box" data-colour="blue" x="172" y="2" width="136" height="56"/><text class="name" x="240" y="27">Calendar</text><text class="more" x="240" y="44">who has which hour</text></g>
+        <g><rect class="box" data-colour="green" x="2" y="78" width="136" height="56"/><text class="name" x="70" y="103">Laundry</text><text class="more" x="70" y="120">two machines</text></g><g><rect class="box" data-colour="green" x="172" y="78" width="136" height="56"/><text class="name" x="240" y="103">Bikes</text><text class="more" x="240" y="120">the repair stand</text></g>
+        <g><rect class="box" data-colour="violet" x="2" y="154" width="136" height="56"/><text class="name" x="70" y="179">Mail</text><text class="more" x="70" y="196">to the tenants</text></g><g><rect class="box" data-colour="violet" x="172" y="154" width="136" height="56"/><text class="name" x="240" y="179">Notes</text><text class="more" x="240" y="196">to the caretaker</text></g>
+        <g><rect class="box" data-colour="olive" x="2" y="230" width="136" height="56"/><text class="name" x="70" y="255">Fees</text><text class="more" x="70" y="272">what a guest pays</text></g><g><rect class="box" data-colour="olive" x="172" y="230" width="136" height="56"/><text class="name" x="240" y="255">Year</text><text class="more" x="240" y="272">the sum of the year</text></g>
+        <g><rect class="box" data-colour="pink" x="2" y="306" width="136" height="56"/><text class="name" x="70" y="331">Doors</text><text class="more" x="70" y="348">which key opens</text></g><g><rect class="box" data-colour="pink" x="172" y="306" width="136" height="56"/><text class="name" x="240" y="331">Guests</text><text class="more" x="240" y="348">a key for a day</text></g>
+        <path class="wire" marker-end="url(#who-tall-tip)" d="M138 30H170"/>
+        <path class="wire" marker-end="url(#who-tall-tip)" d="M138 106H170"/>
+        <path class="wire" marker-end="url(#who-tall-tip)" d="M138 182H170"/>
+        <path class="wire" marker-end="url(#who-tall-tip)" d="M138 258H170"/>
+        <path class="wire" marker-end="url(#who-tall-tip)" d="M138 334H170"/>
+      </svg>
+      <ul class="key"><li data-colour="blue">the board</li><li data-colour="green">the caretaker</li><li data-colour="violet">the office</li><li data-colour="olive">the accountant</li><li data-colour="pink">the locksmith</li></ul>
+    </figure>
   </div>
   <div class="texts">
-    <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows what has a place: an overview, layers, a before and after. It is drawn by hand.</li><li>What follows an order, such as a flow, a sequence or states, is for <a class="link" href="#mermaid">Mermaid</a>.</li></ul></div>
-    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>One that is wider than a phone has a second, tall drawing. Up to 600 px only that one shows.</li><li>It follows the theme by itself.</li></ul></div>
-    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It is quiet: everything is neutral, but for the one box that the diagram is about. That one has the colour of the theme.</li><li>A box with a dashed frame is outside of what the diagram is about.</li><li>A dashed line is an answer that comes back, or something that happens only sometimes.</li><li>Lines are straight, with round corners.</li></ul></div>
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows what has a place: an overview, layers, a before and after. It is drawn by hand.</li><li>What follows an order, such as a flow, a sequence or states, is for <a class="link" href="#mermaid">Mermaid</a>.</li><li>A box is a thing, with its name and what it does. A store is a thing that keeps something. A group is what belongs together.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It follows the theme by itself.</li><li>One that is wider than a phone is drawn a second time, tall. Up to 600 px only that one shows.</li><li>It is quiet, until at least two kinds of things have to be told apart, and place, groups and words do not do it. Then it takes the set of colours: blue, green, violet, olive and pink, in this order. Each means one thing, and a key or a name says what. Nothing in that diagram has the colour of the theme.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>A box in the colour of the theme is what the diagram is about, or a part that is at work.</li><li>A box with an orange frame needs the person.</li><li>A pale box with grey words is planned.</li><li>A box with a dashed frame is outside of what the diagram is about.</li><li>Arrows are grey, and straight with round corners. One in the colour of the theme says that what it comes from is finished, so the next one can go on.</li><li>A dashed line is an answer that comes back, or something that happens only sometimes.</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;figure class="diagram"&gt;
       &lt;svg class="drawing" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="A neighbour asks on the page of the house. The bookings swap both hours in the calendar, and the caretaker gets a note."&gt;
         &lt;defs&gt;&lt;marker id="swap-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;
         &lt;rect class="group" x="176" y="16" width="392" height="268"/&gt;&lt;text class="group-name" x="192" y="38"&gt;The house&lt;/text&gt;
-        &lt;g&gt;&lt;rect class="box" x="8" y="72" width="128" height="56" data-is="out"/&gt;&lt;text class="name" x="72" y="97"&gt;Neighbour&lt;/text&gt;&lt;text class="more" x="72" y="114"&gt;asks for a swap&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="out" x="8" y="72" width="128" height="56"/&gt;&lt;text class="name" x="72" y="97"&gt;Neighbour&lt;/text&gt;&lt;text class="more" x="72" y="114"&gt;asks for a swap&lt;/text&gt;&lt;/g&gt;
         &lt;g&gt;&lt;rect class="box" x="208" y="72" width="144" height="56"/&gt;&lt;text class="name" x="280" y="97"&gt;Page&lt;/text&gt;&lt;text class="more" x="280" y="114"&gt;what they see&lt;/text&gt;&lt;/g&gt;
-        &lt;g&gt;&lt;rect class="box" x="208" y="196" width="144" height="56" data-is="main"/&gt;&lt;text class="name" x="280" y="221"&gt;Bookings&lt;/text&gt;&lt;text class="more" x="280" y="238"&gt;the rules of a swap&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="main" x="208" y="196" width="144" height="56"/&gt;&lt;text class="name" x="280" y="221"&gt;Bookings&lt;/text&gt;&lt;text class="more" x="280" y="238"&gt;the rules of a swap&lt;/text&gt;&lt;/g&gt;
         &lt;g&gt;&lt;path class="store" d="M408 200a68 8 0 0 1 136 0v46a68 8 0 0 1-136 0zM408 200a68 8 0 0 0 136 0"/&gt;&lt;text class="name" x="476" y="227"&gt;Calendar&lt;/text&gt;&lt;text class="more" x="476" y="243"&gt;who has which hour&lt;/text&gt;&lt;/g&gt;
-        &lt;g&gt;&lt;rect class="box" x="624" y="196" width="128" height="56" data-is="out"/&gt;&lt;text class="name" x="688" y="221"&gt;Caretaker&lt;/text&gt;&lt;text class="more" x="688" y="238"&gt;reads the notes&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="out" x="624" y="196" width="128" height="56"/&gt;&lt;text class="name" x="688" y="221"&gt;Caretaker&lt;/text&gt;&lt;text class="more" x="688" y="238"&gt;reads the notes&lt;/text&gt;&lt;/g&gt;
         &lt;path class="wire" marker-end="url(#swap-tip)" d="M136 100H206"/&gt;&lt;text class="word" x="156" y="90"&gt;asks&lt;/text&gt;
         &lt;path class="wire" marker-end="url(#swap-tip)" d="M280 128V194"/&gt;&lt;text class="word" data-on="group" x="280" y="165"&gt;both agree&lt;/text&gt;
         &lt;path class="wire" marker-end="url(#swap-tip)" d="M352 224H406"/&gt;
@@ -929,19 +983,68 @@ The icon at the left of a line has the class "margin".</pre></details>
       &lt;svg class="drawing tall" width="310" height="520" viewBox="0 0 310 520" role="img" aria-label="The same, for a narrow screen"&gt;
         &lt;defs&gt;&lt;marker id="swap-tall-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;
         &lt;rect class="group" x="8" y="104" width="294" height="308"/&gt;&lt;text class="group-name" x="24" y="126"&gt;The house&lt;/text&gt;
-        &lt;g&gt;&lt;rect class="box" x="83" y="8" width="144" height="56" data-is="out"/&gt;&lt;text class="name" x="155" y="33"&gt;Neighbour&lt;/text&gt;&lt;text class="more" x="155" y="50"&gt;asks for a swap&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="out" x="83" y="8" width="144" height="56"/&gt;&lt;text class="name" x="155" y="33"&gt;Neighbour&lt;/text&gt;&lt;text class="more" x="155" y="50"&gt;asks for a swap&lt;/text&gt;&lt;/g&gt;
         &lt;g&gt;&lt;rect class="box" x="83" y="140" width="144" height="56"/&gt;&lt;text class="name" x="155" y="165"&gt;Page&lt;/text&gt;&lt;text class="more" x="155" y="182"&gt;what they see&lt;/text&gt;&lt;/g&gt;
-        &lt;g&gt;&lt;rect class="box" x="83" y="236" width="144" height="56" data-is="main"/&gt;&lt;text class="name" x="155" y="261"&gt;Bookings&lt;/text&gt;&lt;text class="more" x="155" y="278"&gt;the rules of a swap&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="main" x="83" y="236" width="144" height="56"/&gt;&lt;text class="name" x="155" y="261"&gt;Bookings&lt;/text&gt;&lt;text class="more" x="155" y="278"&gt;the rules of a swap&lt;/text&gt;&lt;/g&gt;
         &lt;g&gt;&lt;path class="store" d="M83 340a72 8 0 0 1 144 0v46a72 8 0 0 1-144 0zM83 340a72 8 0 0 0 144 0"/&gt;&lt;text class="name" x="155" y="367"&gt;Calendar&lt;/text&gt;&lt;text class="more" x="155" y="383"&gt;who has which hour&lt;/text&gt;&lt;/g&gt;
-        &lt;g&gt;&lt;rect class="box" x="83" y="456" width="144" height="56" data-is="out"/&gt;&lt;text class="name" x="155" y="481"&gt;Caretaker&lt;/text&gt;&lt;text class="more" x="155" y="498"&gt;reads the notes&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="out" x="83" y="456" width="144" height="56"/&gt;&lt;text class="name" x="155" y="481"&gt;Caretaker&lt;/text&gt;&lt;text class="more" x="155" y="498"&gt;reads the notes&lt;/text&gt;&lt;/g&gt;
         &lt;path class="wire" marker-end="url(#swap-tall-tip)" d="M155 64V138"/&gt;&lt;text class="word" x="155" y="90"&gt;asks&lt;/text&gt;
         &lt;path class="wire" marker-end="url(#swap-tall-tip)" d="M155 196V234"/&gt;&lt;text class="word" data-on="group" x="155" y="220"&gt;both agree&lt;/text&gt;
         &lt;path class="wire" marker-end="url(#swap-tall-tip)" d="M155 292V330"/&gt;
         &lt;path class="wire" marker-end="url(#swap-tall-tip)" d="M227 364H256Q266 364 266 354V178Q266 168 256 168H229"/&gt;
         &lt;path class="wire" data-is="later" marker-end="url(#swap-tall-tip)" d="M155 392V454"/&gt;&lt;text class="word" x="155" y="434"&gt;a note&lt;/text&gt;
       &lt;/svg&gt;
-    &lt;/figure&gt;
-
+    &lt;/figure&gt;</pre><pre>    &lt;figure class="diagram"&gt;
+      &lt;svg class="drawing" width="760" height="60" viewBox="0 0 760 60" role="img" aria-label="The bookings are finished, the calendar is at work, the fees need you, and the mail is planned."&gt;
+        &lt;defs&gt;&lt;marker id="work-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;
+        &lt;g&gt;&lt;rect class="box" x="2" y="2" width="150" height="56"/&gt;&lt;text class="name" x="77" y="27"&gt;Bookings&lt;/text&gt;&lt;text class="more" x="77" y="44"&gt;finished&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="work" x="204" y="2" width="150" height="56"/&gt;&lt;text class="name" x="279" y="27"&gt;Calendar&lt;/text&gt;&lt;text class="more" x="279" y="44"&gt;an agent is on it&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="you" x="406" y="2" width="150" height="56"/&gt;&lt;text class="name" x="481" y="27"&gt;Fees&lt;/text&gt;&lt;text class="more" x="481" y="44"&gt;two open questions&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="planned" x="608" y="2" width="150" height="56"/&gt;&lt;text class="name" x="683" y="27"&gt;Mail&lt;/text&gt;&lt;text class="more" x="683" y="44"&gt;planned&lt;/text&gt;&lt;/g&gt;
+        &lt;path class="wire" data-is="on" marker-end="url(#work-tip)" d="M152 30H202"/&gt;
+        &lt;path class="wire" marker-end="url(#work-tip)" d="M354 30H404"/&gt;
+        &lt;path class="wire" marker-end="url(#work-tip)" d="M556 30H606"/&gt;
+      &lt;/svg&gt;
+      &lt;svg class="drawing tall" width="310" height="344" viewBox="0 0 310 344" role="img" aria-label="The same, for a narrow screen"&gt;
+        &lt;defs&gt;&lt;marker id="work-tall-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;
+        &lt;g&gt;&lt;rect class="box" x="75" y="2" width="160" height="56"/&gt;&lt;text class="name" x="155" y="27"&gt;Bookings&lt;/text&gt;&lt;text class="more" x="155" y="44"&gt;finished&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="work" x="75" y="96" width="160" height="56"/&gt;&lt;text class="name" x="155" y="121"&gt;Calendar&lt;/text&gt;&lt;text class="more" x="155" y="138"&gt;an agent is on it&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="you" x="75" y="190" width="160" height="56"/&gt;&lt;text class="name" x="155" y="215"&gt;Fees&lt;/text&gt;&lt;text class="more" x="155" y="232"&gt;two open questions&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="planned" x="75" y="284" width="160" height="56"/&gt;&lt;text class="name" x="155" y="309"&gt;Mail&lt;/text&gt;&lt;text class="more" x="155" y="326"&gt;planned&lt;/text&gt;&lt;/g&gt;
+        &lt;path class="wire" data-is="on" marker-end="url(#work-tall-tip)" d="M155 58V94"/&gt;
+        &lt;path class="wire" marker-end="url(#work-tall-tip)" d="M155 152V188"/&gt;
+        &lt;path class="wire" marker-end="url(#work-tall-tip)" d="M155 246V282"/&gt;
+      &lt;/svg&gt;
+    &lt;/figure&gt;</pre><pre>    &lt;figure class="diagram"&gt;
+      &lt;svg class="drawing" width="760" height="164" viewBox="0 0 760 164" role="img" aria-label="Ten parts of a house, coloured by who looks after them."&gt;
+        &lt;defs&gt;&lt;marker id="who-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="blue" x="4" y="2" width="136" height="56"/&gt;&lt;text class="name" x="72" y="27"&gt;Bookings&lt;/text&gt;&lt;text class="more" x="72" y="44"&gt;the rules of a swap&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="blue" x="4" y="106" width="136" height="56"/&gt;&lt;text class="name" x="72" y="131"&gt;Calendar&lt;/text&gt;&lt;text class="more" x="72" y="148"&gt;who has which hour&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="green" x="158" y="2" width="136" height="56"/&gt;&lt;text class="name" x="226" y="27"&gt;Laundry&lt;/text&gt;&lt;text class="more" x="226" y="44"&gt;two machines&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="green" x="158" y="106" width="136" height="56"/&gt;&lt;text class="name" x="226" y="131"&gt;Bikes&lt;/text&gt;&lt;text class="more" x="226" y="148"&gt;the repair stand&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="violet" x="312" y="2" width="136" height="56"/&gt;&lt;text class="name" x="380" y="27"&gt;Mail&lt;/text&gt;&lt;text class="more" x="380" y="44"&gt;to the tenants&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="violet" x="312" y="106" width="136" height="56"/&gt;&lt;text class="name" x="380" y="131"&gt;Notes&lt;/text&gt;&lt;text class="more" x="380" y="148"&gt;to the caretaker&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="olive" x="466" y="2" width="136" height="56"/&gt;&lt;text class="name" x="534" y="27"&gt;Fees&lt;/text&gt;&lt;text class="more" x="534" y="44"&gt;what a guest pays&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="olive" x="466" y="106" width="136" height="56"/&gt;&lt;text class="name" x="534" y="131"&gt;Year&lt;/text&gt;&lt;text class="more" x="534" y="148"&gt;the sum of the year&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="pink" x="620" y="2" width="136" height="56"/&gt;&lt;text class="name" x="688" y="27"&gt;Doors&lt;/text&gt;&lt;text class="more" x="688" y="44"&gt;which key opens&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="pink" x="620" y="106" width="136" height="56"/&gt;&lt;text class="name" x="688" y="131"&gt;Guests&lt;/text&gt;&lt;text class="more" x="688" y="148"&gt;a key for a day&lt;/text&gt;&lt;/g&gt;
+        &lt;path class="wire" marker-end="url(#who-tip)" d="M72 58V104"/&gt;
+        &lt;path class="wire" marker-end="url(#who-tip)" d="M226 58V104"/&gt;
+        &lt;path class="wire" marker-end="url(#who-tip)" d="M380 58V104"/&gt;
+        &lt;path class="wire" marker-end="url(#who-tip)" d="M534 58V104"/&gt;
+        &lt;path class="wire" marker-end="url(#who-tip)" d="M688 58V104"/&gt;
+      &lt;/svg&gt;
+      &lt;svg class="drawing tall" width="310" height="364" viewBox="0 0 310 364" role="img" aria-label="The same, for a narrow screen"&gt;
+        &lt;defs&gt;&lt;marker id="who-tall-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="blue" x="2" y="2" width="136" height="56"/&gt;&lt;text class="name" x="70" y="27"&gt;Bookings&lt;/text&gt;&lt;text class="more" x="70" y="44"&gt;the rules of a swap&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="blue" x="172" y="2" width="136" height="56"/&gt;&lt;text class="name" x="240" y="27"&gt;Calendar&lt;/text&gt;&lt;text class="more" x="240" y="44"&gt;who has which hour&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="green" x="2" y="78" width="136" height="56"/&gt;&lt;text class="name" x="70" y="103"&gt;Laundry&lt;/text&gt;&lt;text class="more" x="70" y="120"&gt;two machines&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="green" x="172" y="78" width="136" height="56"/&gt;&lt;text class="name" x="240" y="103"&gt;Bikes&lt;/text&gt;&lt;text class="more" x="240" y="120"&gt;the repair stand&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="violet" x="2" y="154" width="136" height="56"/&gt;&lt;text class="name" x="70" y="179"&gt;Mail&lt;/text&gt;&lt;text class="more" x="70" y="196"&gt;to the tenants&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="violet" x="172" y="154" width="136" height="56"/&gt;&lt;text class="name" x="240" y="179"&gt;Notes&lt;/text&gt;&lt;text class="more" x="240" y="196"&gt;to the caretaker&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="olive" x="2" y="230" width="136" height="56"/&gt;&lt;text class="name" x="70" y="255"&gt;Fees&lt;/text&gt;&lt;text class="more" x="70" y="272"&gt;what a guest pays&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="olive" x="172" y="230" width="136" height="56"/&gt;&lt;text class="name" x="240" y="255"&gt;Year&lt;/text&gt;&lt;text class="more" x="240" y="272"&gt;the sum of the year&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="pink" x="2" y="306" width="136" height="56"/&gt;&lt;text class="name" x="70" y="331"&gt;Doors&lt;/text&gt;&lt;text class="more" x="70" y="348"&gt;which key opens&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="pink" x="172" y="306" width="136" height="56"/&gt;&lt;text class="name" x="240" y="331"&gt;Guests&lt;/text&gt;&lt;text class="more" x="240" y="348"&gt;a key for a day&lt;/text&gt;&lt;/g&gt;
+        &lt;path class="wire" marker-end="url(#who-tall-tip)" d="M138 30H170"/&gt;
+        &lt;path class="wire" marker-end="url(#who-tall-tip)" d="M138 106H170"/&gt;
+        &lt;path class="wire" marker-end="url(#who-tall-tip)" d="M138 182H170"/&gt;
+        &lt;path class="wire" marker-end="url(#who-tall-tip)" d="M138 258H170"/&gt;
+        &lt;path class="wire" marker-end="url(#who-tall-tip)" d="M138 334H170"/&gt;
+      &lt;/svg&gt;
+      &lt;ul class="key"&gt;&lt;li data-colour="blue"&gt;the board&lt;/li&gt;&lt;li data-colour="green"&gt;the caretaker&lt;/li&gt;&lt;li data-colour="violet"&gt;the office&lt;/li&gt;&lt;li data-colour="olive"&gt;the accountant&lt;/li&gt;&lt;li data-colour="pink"&gt;the locksmith&lt;/li&gt;&lt;/ul&gt;
+    &lt;/figure&gt;</pre><pre>A mark stands on the box or the store: data-is="main", "work", "you", "planned" or "out", or data-colour="blue", "green", "violet", "olive" or "pink".
+On an arrow stands data-is="on", for the colour of the theme, or "later", for a dashed line. Words that lie on a group have data-on="group".
 The id of the marker is another one in each drawing of a page.</pre></details>
 </section>
 

@@ -577,6 +577,16 @@ header>.heading{margin-bottom:0}
 }
 
 /* ---------- diagram ---------- */
+/* The set of colours, for a diagram that has to tell things apart. They are taken in this order. Any two can be told apart with weak
+   sight for red or green, and none is close to the orange of what needs the person or to the red of an error. With a sixth that was
+   not so any more. The first is for a line or a frame, and "fill" for a ground with words on it. */
+:root{
+  --d-blue:light-dark(#0895da,#44a5f2); --d-blue-fill:light-dark(#d3ecf8,#2a4962);
+  --d-green:light-dark(#30a560,#45b570); --d-green-fill:light-dark(#daefe2,#2a4f36);
+  --d-violet:light-dark(#564291,#7668ad); --d-violet-fill:light-dark(#e1ddeb,#3b354b);
+  --d-olive:light-dark(#616201,#7e7721); --d-olive-fill:light-dark(#e3e3d1,#3d3a1b);
+  --d-pink:light-dark(#af609a,#d778be); --d-pink-fill:light-dark(#f1e2ed,#5c3a50);
+}
 /* Drawn by hand: one SVG with these classes, on a sheet or on the page. What Mermaid draws gets the same look from mermaid.js. */
 .diagram{display:grid;gap:14px;justify-items:center}
 .drawing{display:block;max-width:100%;height:auto;font:400 var(--second)/18px var(--letters)}
@@ -588,15 +598,30 @@ header>.heading{margin-bottom:0}
 .drawing .box{rx:var(--round-2)}
 .drawing .group{fill:var(--strip);stroke:var(--line);rx:var(--round)}
 .drawing .wire{fill:none;stroke:var(--muted);stroke-width:1.5}
-.drawing .tip{fill:var(--muted);stroke:none}
+/* The head of an arrow has the colour of its line. An old browser draws it grey. */
+.drawing .tip{fill:var(--muted);fill:context-stroke;stroke:none}
 /* The words on an arrow lie on the colour of what is behind them, so that the line does not run through them. */
 .drawing .word{paint-order:stroke;stroke:var(--surface);stroke-width:6px;stroke-linejoin:round}
 .drawing .word[data-on=group]{stroke:var(--strip)}
-/* What the diagram is about, and what is outside of it. */
-.drawing [data-is=main]{fill:var(--act-tint);stroke:var(--act);stroke-width:2}
-.drawing [data-is=main]~.more{fill:var(--ink-2)}
+/* What the diagram is about, what is at work, what needs the person, what is planned, and what is outside. */
+.drawing :is(.box,.store):is([data-is=main],[data-is=work]){fill:var(--act-tint);stroke:var(--act);stroke-width:2}
+.drawing :is([data-is=main],[data-is=work],[data-colour])~.more{fill:var(--ink-2)}
+.drawing :is(.box,.store)[data-is=you]{stroke:var(--you-edge);stroke-width:2}
+.drawing :is(.box,.store)[data-is=planned]{stroke:var(--line);stroke-width:1}
+.drawing [data-is=planned]~.name{fill:var(--muted);font-weight:500}
 .drawing :is(.box,.store)[data-is=out]{stroke-dasharray:5 4}
+.drawing .wire[data-is=on]{stroke:var(--act)}
 .drawing .wire[data-is=later]{stroke-dasharray:5 4}
+.diagram [data-colour=blue]{--colour:var(--d-blue);--colour-fill:var(--d-blue-fill)}
+.diagram [data-colour=green]{--colour:var(--d-green);--colour-fill:var(--d-green-fill)}
+.diagram [data-colour=violet]{--colour:var(--d-violet);--colour-fill:var(--d-violet-fill)}
+.diagram [data-colour=olive]{--colour:var(--d-olive);--colour-fill:var(--d-olive-fill)}
+.diagram [data-colour=pink]{--colour:var(--d-pink);--colour-fill:var(--d-pink-fill)}
+.drawing :is(.box,.store)[data-colour]{fill:var(--colour-fill);stroke:var(--colour)}
+/* What each colour means. */
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:var(--second);line-height:20px;color:var(--ink-2)}
+.key li{display:flex;align-items:center;gap:7px}
+.key li::before{content:"";width:14px;height:14px;border:1.5px solid var(--colour);border-radius:4px;background:var(--colour-fill)}
 /* A wide drawing has a second, tall one, for a phone. */
 .drawing.tall{display:none}
 @media (max-width:600px){
