@@ -721,6 +721,7 @@ class TheChapterDiagram(Diagrams):
                                   ('mermaid', 'Write it as a number such as #ff6347, because Mermaid does not know every colour word.'),
                                   ('mermaid', 'A mark works in a flowchart, and in a state, a class and an er diagram.'),
                                   ('mermaid', 'The set has five colours, and the sixth thing gets the first one again.'),
+                                  ('mermaid', 'Mermaid also draws other lines dashed: the one from a note, the one between two halves of a state, and some in a class and an er diagram.'),
                                   ('mermaid', 'Only the ten kinds on this page have the look of Loom.')):
             with self.subTest(sentence=sentence):
                 self.assertTrue([one for one in rules[chapter] if sentence in one], 'not among the rules of the chapter "%s"' % chapter)
