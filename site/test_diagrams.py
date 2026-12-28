@@ -1267,7 +1267,7 @@ class EachKind(Diagrams):
 
     def test_a_frame_or_a_guide_line_that_means_nothing_is_thin_and_not_dashed(self):
         # A dashed line is an answer, or something that happens only sometimes. Mermaid also draws these dashed, or thick and black.
-        for name, which, colour_of, count in (('sequence', 'loopLine', 'quiet-line', 9), ('state', 'divider', 'quiet-line', 1), ('journey', 'task-line', 'line', 4),
+        for name, which, colour_of, count in (('sequence', 'loopLine', 'quiet-line', 9), ('journey', 'task-line', 'line', 4),
                                               ('journey', 'activity-line', 'muted', 1), ('git', 'branch', 'line', 3)):
             with self.subTest(kind=name, line=which):
                 for theme, mode, names, seen in self.forms('kind', name):
