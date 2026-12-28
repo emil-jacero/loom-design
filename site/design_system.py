@@ -32,6 +32,16 @@ READ = {
 SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards', 'error': 'cards', 'act': 'ground surface list cards'}
 # The pale fill of a quiet button. Its words say what it does, and the fill only says that it can be pressed. Each pair needs 1.07 to 1.
 FILL = {'quiet-tint': 'ground surface'}
+# The sections of loom.css in which each rule with a colour of its own is listed below. A new part goes in here.
+LISTED = ('status',)
+# Such a rule, by its selector, and the grounds that its text stands on. The colour is read from the rule itself, and needs 4.5 to 1 too.
+TEXTS = {
+    '.head span:where(:not(.status,.status *))': 'ground',
+    # "Working", "Paused" and "At rest" have the look of every status.
+    '.status': 'quiet',
+    '.status[data-level=need]': 'ground surface strip', '.status[data-level=need][data-by=you]': 'ground surface strip',
+    '.status[data-level=blocked]': 'muted', '.status[data-level=blocked][data-by=you]': 'you', '.status[data-level=blocked][data-by=error]': 'error',
+}
 
 
 def forms(css):
@@ -82,6 +92,56 @@ def pale(css):
                     elif contrast(value[name], value[ground]) < needs:
                         out.append('loom.css: --%s %s %s --%s %s in %s, %s: %.2f to 1, and it needs %s'
                                    % (name, value[name], what, ground, value[ground], theme, mode, contrast(value[name], value[ground]), needs))
+    return out
+
+
+def apart(chosen):
+    """The selectors of a rule. A comma inside brackets does not part them."""
+    out, deep = [''], 0
+    for c in chosen:
+        deep += (c in '([') - (c in ')]')
+        if c == ',' and not deep:
+            out.append('')
+        else:
+            out[-1] += c
+    return [' '.join(one.split()) for one in out]
+
+
+def coloured(css):
+    """Each selector whose rule has a colour for its text: (section, selector, colour)."""
+    out, parts = [], re.split(r'/\* -{10} (.+?) -{10} \*/', css)
+    for section, body in zip([''] + parts[1::2], parts[::2]):
+        for chosen, rule in re.findall(r'([^{}]+)\{([^{}]*)\}', re.sub(r'/\*.*?\*/', '', body, flags=re.S)):
+            for colour in re.findall(r'(?:^|;)\s*color\s*:\s*([^;]+)', rule):
+                out += [(section, one, colour.strip()) for one in apart(chosen.split(';')[-1])]
+    return out
+
+
+def faint(css):
+    """A line for each listed text that is too pale on its ground, or gone, and for each colour that nobody listed."""
+    found, out = coloured(css), []
+    for section in LISTED:
+        if '/* ---------- %s ---------- */' % section not in css:
+            out.append('loom.css: the section "%s" is gone' % section)
+    for section, one, colour in found:
+        if section in LISTED and one not in TEXTS and colour != 'inherit':
+            out.append('loom.css: the text %s has a colour, and TEXTS in site/design_system.py does not say on which ground it stands' % one)
+    for one, grounds in TEXTS.items():
+        colours = [colour for _, name, colour in found if name == one]
+        if not colours:
+            out.append('loom.css: the text %s has no rule with a colour any more' % one)
+        for colour in colours:
+            name = re.fullmatch(r'var\(--([\w-]+)\)', colour)
+            for (theme, mode), value in forms(css).items():
+                if not name or name[1] not in value:
+                    out.append('loom.css: the text %s has the colour %s, which is no name with a value in %s, %s' % (one, colour, theme, mode))
+                    continue
+                for ground in grounds.split():
+                    if ground not in value:
+                        out.append('loom.css: the text %s stands on --%s, which has no colour in %s, %s' % (one, ground, theme, mode))
+                    elif contrast(value[name[1]], value[ground]) < 4.5:
+                        out.append('loom.css: the text %s is too pale: --%s %s on --%s %s in %s, %s: %.2f to 1, and it needs 4.5'
+                                   % (one, name[1], value[name[1]], ground, value[ground], theme, mode, contrast(value[name[1]], value[ground])))
     return out
 
 
@@ -166,7 +226,7 @@ def copies(write=False):
 def wrong():
     """Everything that is wrong with the Design System and its copies, a line each."""
     css = (HOME / 'loom.css').read_text()
-    return pale(css) + pointed(css) + copies()
+    return pale(css) + faint(css) + pointed(css) + copies()
 
 
 if __name__ == '__main__':

@@ -222,7 +222,7 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 .type[data-type=debt]{background:var(--debt);color:var(--debt-ink)}
 
 /* ---------- status ---------- */
-/* A badge: round ends, and only to read. A strong fill: the work stands still, until somebody or something acts. No fill: it goes on, and waits for something. Pale: nothing is needed, also when the person paused it. */
+/* A badge: round ends, and only to read. A strong fill: the work stands still, until somebody or something acts. No fill: it goes on, and waits for something. Pale: nothing is needed. The words say whether the person paused it, or whether the agent is at rest. */
 .status{display:inline-flex;align-items:center;gap:6px;max-width:100%;height:26px;padding:0 12px 0 8px;border:1.5px solid transparent;border-radius:13px;background:var(--quiet);color:var(--quiet-ink);font-size:var(--small);line-height:16px;font-weight:600;white-space:nowrap}
 .status .phase{display:flex;align-items:center;align-self:stretch;margin-right:3px;padding-right:9px;border-right:1px solid color-mix(in srgb,currentColor 45%,transparent);font-weight:500}
 /* A filled badge has no frame, so that the line reaches its edges. */
@@ -464,7 +464,8 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px -2px}
 .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-bottom:16px}
 .head h1{font-size:var(--title);line-height:28px;font-weight:700;letter-spacing:-.01em}
-.head span{color:var(--muted)}
+/* Muted words may stand beside the title. A status there keeps its own colours. */
+.head span:where(:not(.status,.status *)){color:var(--muted)}
 /* The heading of a group of things on a page. */
 .heading{margin-bottom:10px;font-size:var(--lead);line-height:26px;font-weight:700}
 header>.heading{margin-bottom:0}
