@@ -1219,6 +1219,31 @@ class TwoVersions(OnThePage):
             self.browser.key(key)
             self.assertEqual(self.one(self.look()), picks[n], key)
 
+    def test_the_switch_stays_in_sight(self):
+        """On a phone the page scrolls below it, and somebody switches at the place where they are. On a computer nothing stays."""
+        self.browser.open(self.PAGE, 1280)
+        html = self.browser.run("const p = document.querySelector('#versions .shown .pair'); return p.previousElementSibling.outerHTML + p.outerHTML")
+        script = ("<script>for (const s of document.querySelectorAll('.pair>section')) s.insertAdjacentHTML('beforeend', '<div class=\"long\" style=\"height:3000px;background:linear-gradient(red,blue)\"></div>');"
+                  "document.querySelector('.either').onclick = e => { const L = [...e.currentTarget.children], n = L.indexOf(e.target.closest('button')); [...document.querySelector('.pair').children].forEach((x, k) => x.toggleAttribute('data-off', k !== n)); }</script>")
+        for name, style in (('plain', ''), ('grid', 'display:grid;gap:12px')):
+            with self.subTest(around=name):
+                page = self.product('long', '<div class="around" style="padding:16px;%s"><h1>A mock</h1>%s</div>%s' % (style, html, script))
+                self.browser.open(page, 390)
+                look = """const e = document.querySelector('.either'), r = e.getBoundingClientRect(), b = [...e.children].map(x => { const q = x.getBoundingClientRect(); return [q.x + q.width / 2, q.y + q.height / 2, !!document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2)?.closest('.either')]; });
+                    return {top: r.top, high: r.height, buttons: b, at: scrollY, shown: [...document.querySelectorAll('.pair>section')].map(x => !x.hasAttribute('data-off')), ground: getComputedStyle(e).backgroundColor, wide: document.documentElement.scrollWidth}"""
+                self.browser.run("scrollTo({top: 1500, behavior: 'instant'})")
+                was = self.browser.run(look)
+                self.assertTrue(0 <= was['top'] < 24, 'the switch has scrolled away')
+                self.assertLess(was['high'], 60)
+                self.assertLessEqual(was['wide'], 390)
+                self.assertTrue(all(b[2] for b in was['buttons']), 'something lies over it')
+                self.assertNotIn(was['ground'], ('rgba(0, 0, 0, 0)', 'transparent'), 'what scrolls below it shines through')
+                self.browser.press(*was['buttons'][0][:2])
+                now = self.browser.run(look)
+                self.assertEqual((now['shown'], now['at']), ([True, False], 1500), 'it does not switch at the same place')
+                self.browser.open(page, 1280)
+                self.assertFalse(self.browser.run(SEEN + "return there(document.querySelector('.either'))"))
+
     def test_the_pick_does_not_matter_on_a_computer(self):
         """Somebody who turns the tablet sees both, and then again the one that was picked."""
         self.browser.open(self.PAGE, 390)
@@ -1358,6 +1383,27 @@ class TheFigures(OnThePage):
                 self.assertLessEqual(was['figures']['bottom'], was['you']['top'], '"You" stands below them')
                 self.assertLess(was['you']['top'] - was['figures']['bottom'], 24, 'there is a hole between them and "You"')
                 self.assertLess(was['side']['bottom'] - was['you']['bottom'], 24, '"You" is no longer at the foot')
+
+    PROJECT = '<div class="pop"><button class="entry" aria-expanded="false"><span class="cut">Laundry booking</span><svg width="16" height="16"></svg></button></div>'
+
+    def test_a_project_keeps_its_name_on_a_phone(self):
+        """Beside a Project the numbers are left out there, and only the word stands in the row, when it matters. The side of a computer has both in full."""
+        body = self.BODY.replace('<div class="pages">', self.PROJECT + '<div class="pages">')
+        for state, width, on in self.each(1280, 390, 360):
+            with on:
+                self.browser.open(self.product('project', body % ('', self.example(state))), width)
+                was = self.browser.run(self.LOOK)
+                name, tab, right = self.browser.run("const n = document.querySelector('.side .cut'), f = document.querySelector('.figures'), y = document.querySelector('.you').getBoundingClientRect(); f.focus(); return [n.scrollWidth <= n.clientWidth, document.activeElement === f, document.querySelector('.side').getBoundingClientRect().right - y.right]")
+                self.assertTrue(name, 'the name of the Project is cut')
+                self.assertEqual(was['bad'], [])
+                if width == 1280:
+                    self.assertEqual(len(was['meters']), 0 if state == 'none' else 3)
+                    continue
+                says = ' '.join(w['text'] for w in sorted(was['said'], key=lambda w: w['left']))
+                self.assertRegex(says, {'room': r'^$', 'tight': r'^(Tight|Busy)$', 'none': r'^Not measured$'}[state])
+                self.assertEqual(tab, state != 'room', 'the keyboard goes to something that nobody sees' if state == 'room' else 'the keyboard does not reach it')
+                self.assertLess(right, 24, '"You" does not stand at the right')
+                self.assertLessEqual(max((w['right'] for w in was['said']), default=0), was['av']['left'])
 
     def test_a_low_window_keeps_them_in_sight(self):
         """Guard. Only the pages scroll, as before."""
@@ -2142,6 +2188,15 @@ class TheColours(unittest.TestCase):
         page, css = (design_system.HOME / 'index.html').read_text(), (design_system.HOME / 'loom.css').read_text()
         names = {name for value in design_system.forms(css).values() for name in value}
         self.assertEqual(names - set(re.findall(r'data-ui="colour" data-id="([\w-]+)"', page)), set())
+
+
+class TheLetters(unittest.TestCase):
+    def test_the_rule_for_the_names_of_files(self):
+        """Word for word, as the person approved it, and the example of a document keeps it."""
+        page = (design_system.HOME / 'index.html').read_text()
+        says = re.sub(r'<[^>]+>', '', page)
+        self.assertIn('Code, the name of a file inside a sentence, and the filter stand in the letters that the computer has for code: --code. In a list of files, and in the head above a file, a name stands in the letters of every other text.', says)
+        self.assertIn('<code>docs/rules.md</code>', page)
 
 
 class TheSite(unittest.TestCase):

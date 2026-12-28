@@ -447,14 +447,14 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 .code [data-word=number]{color:var(--code-number)}
 
 /* ---------- two versions ---------- */
-/* Two of the same thing beside each other. On a phone one of them shows, and two buttons switch. */
+/* Two of the same thing beside each other. On a phone one of them shows, and two buttons switch. They stay at the top while the page scrolls below them. */
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .either{display:none;gap:4px}
 .either .button{flex:1}
 @media (max-width:820px){
   .pair{grid-template-columns:minmax(0,1fr)}
   .pair>[data-off]{display:none}
-  .either{display:flex}
+  .either{display:flex;position:sticky;top:8px;z-index:5;margin-bottom:8px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 6px 18px var(--shade)}
 }
 
 /* ---------- terminal ---------- */
@@ -698,6 +698,9 @@ header>.heading{margin-bottom:0}
   .shell>.side>.figures .brief{display:inline}
   .shell>.side>.figures[data-full] .says-it{order:9;display:flex}
   .shell>.side>.figures~.you{margin-left:0}
+  /* A Project keeps its name there. The numbers go, and the word stands beside it when it matters. */
+  .shell>.side:has(>.pop:not(.you))>.figures .brief{display:none}
+  .shell>.side:has(>.pop:not(.you))>.figures:not([data-full]){visibility:hidden}
 }
 @media (max-width:380px){.shell>.side>.figures{gap:8px}}
 

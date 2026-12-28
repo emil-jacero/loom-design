@@ -89,7 +89,7 @@ A page only places the parts. Its own styles have no colour, no size of letters 
     <div><h3 class="of">Six sizes of IBM Plex Sans</h3><p class="size" style="font-size:var(--big)">The one thing that the page is about <code>--big</code></p><p class="size" style="font-size:var(--title)">The title of a page or of a thread <code>--title</code></p><p class="size" style="font-size:var(--lead)">The heading of a group <code>--lead</code></p><p class="size" style="font-size:var(--body)">Text, buttons, and the title of a card <code>--body</code></p><p class="size" style="font-size:var(--second)">What explains the text above it <code>--second</code></p><p class="size" style="font-size:var(--small)">Badges, times, and the first line of a card <code>--small</code></p></div>
     <div><h3 class="of">Two corners</h3><div class="row"><span class="corner" style="border-radius:var(--round)">16 px <code>--round</code></span><span class="corner" style="border-radius:var(--round-2)">10 px <code>--round-2</code></span></div></div>
   </div>
-  <ul class="rules"><li>What lies on a page, such as a card or a sheet, has corners of 16 px. What is pressed or filled in has 10 px. Badges, numbers, marks and switches have round ends.</li><li>A frame around things with round corners is a little rounder than they are: 20 px for the field of cards, 14 px for the picker of light and dark. Signs of up to 30 px have 5 to 9 px, and bars 7 px or less.</li><li>Between things that belong together there are 8 to 12 px, and between groups 20 to 24 px. The spaces inside a part come with <code>loom.css</code>.</li><li>A press answers within 70 ms. The details of a card slide in within 200 ms, and a menu is there at once. Nothing moves by itself.</li><li>With "less movement" on the computer nothing moves, and only lines and fills change.</li><li>Code, the names of files and the filter stand in the letters that the computer has for code: <code>--code</code>.</li></ul>
+  <ul class="rules"><li>What lies on a page, such as a card or a sheet, has corners of 16 px. What is pressed or filled in has 10 px. Badges, numbers, marks and switches have round ends.</li><li>A frame around things with round corners is a little rounder than they are: 20 px for the field of cards, 14 px for the picker of light and dark. Signs of up to 30 px have 5 to 9 px, and bars 7 px or less.</li><li>Between things that belong together there are 8 to 12 px, and between groups 20 to 24 px. The spaces inside a part come with <code>loom.css</code>.</li><li>A press answers within 70 ms. The details of a card slide in within 200 ms, and a menu is there at once. Nothing moves by itself.</li><li>With "less movement" on the computer nothing moves, and only lines and fills change.</li><li>Code, the name of a file inside a sentence, and the filter stand in the letters that the computer has for code: <code>--code</code>. In a list of files, and in the head above a file, a name stands in the letters of every other text.</li></ul>
 </section>
 
 <section class="topic" id="icons" data-ui="basics" data-id="icons">
@@ -910,8 +910,8 @@ A paragraph directly after the header says something about what is shown.</pre><
   </div>
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows two versions of the same thing beside each other, so that somebody sees what became different.</li></ul></div>
-    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>Each side has a list of the versions in its head. So any two can be compared.</li><li>Up to 820 px one of them shows at a time, and two buttons above switch. The place on the page stays the same.</li><li>"Open full" shows one of them by itself.</li></ul></div>
-    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>Each version lies in a sheet with a head, as code does. One or two sentences below the head say what is new in it.</li><li>Both are equally wide, and the older one stands at the left.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>Each side has a list of the versions in its head. So any two can be compared.</li><li>Up to 820 px one of them shows at a time, and two buttons above switch. They stay at the top while the page scrolls, and the place on the page stays the same.</li><li>"Open full" shows one of them by itself.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>Each version lies in a sheet with a head, as code does. One or two sentences below the head say what is new in it.</li><li>Both are equally wide, and the older one stands at the left.</li><li>On a phone the two buttons have a frame, so that they stand apart from what scrolls below them.</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;div class="either" role="radiogroup" aria-label="Which version"&gt;
   &lt;button class="button quiet" role="radio" aria-checked="false"&gt;Revision 3&lt;/button&gt;
@@ -926,7 +926,8 @@ A paragraph directly after the header says something about what is shown.</pre><
   &lt;section class="sheet framed"&gt;(the other one)&lt;/section&gt;
 &lt;/div&gt;
 
-data-off stands at the one that a phone hides. A wide screen shows both, and leaves the two buttons out.</pre></details>
+data-off stands at the one that a phone hides. A wide screen shows both, and leaves the two buttons out.
+The buttons stay 8 px below the upper edge of a phone. A page with a bar of its own there gives "either" a larger top.</pre></details>
 </section>
 
 <section class="topic" data-ui="part" data-id="terminal" id="terminal">
@@ -1038,7 +1039,7 @@ loom.css has no script. The product moves dot and hair, and writes the number an
   </div>
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>It says how full the computer is that a product runs on: the processor, the memory and the disk.</li><li>It is in sight on every page, because agents stop when one of the three is full.</li></ul></div>
-    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A press opens the page with the graphs.</li><li>One word says what the three mean together: "Has room", "Busy" or "Tight". When nothing could be measured, "Not measured" stands there without numbers.</li><li>Up to 820 px it stands in the row at the top as three short numbers. There the word shows only when it matters.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A press opens the page with the graphs.</li><li>One word says what the three mean together: "Has room", "Busy" or "Tight". When nothing could be measured, "Not measured" stands there without numbers.</li><li>Up to 820 px it stands in the row at the top as three short numbers. There the word shows only when it matters.</li><li>Where a Project stands in that row, its name stays and the numbers are left out. Only the word stands beside it, when it matters.</li></ul></div>
     <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It stands at the foot of the side, above "You", between two thin lines.</li><li>A bar in it is 6 px high, and has the colour of the words beside it.</li><li>The word gets strong when the computer is busy or tight, or was not measured. It is never orange, because nothing waits for the person.</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;nav class="side" aria-label="Pages"&gt;
@@ -1120,7 +1121,7 @@ The icon at the left of a line has the class "margin".</pre></details>
   <div class="shown" data-ui="part-example">
     <div class="document">
   <h1>A swap of two bookings</h1>
-  <p>Two tenants can <b>exchange their hours</b> without the caretaker. The rules stand in <a href="#document">docs/rules.md</a>, and the hour itself in <code>booking.hour</code>.</p>
+  <p>Two tenants can <b>exchange their hours</b> without the caretaker. The rules stand in <a href="#document"><code>docs/rules.md</code></a>, and the hour itself in <code>booking.hour</code>.</p>
   <h2>What must hold</h2>
   <ol><li>Both have said yes before anything changes.</li><li>Nobody loses an hour when one of them says no.<ul><li>Also not when the mail never arrives.</li></ul></li></ol>
   <blockquote><p>A swap is one act. There is no moment in which both have the same hour.</p></blockquote>
@@ -1137,7 +1138,7 @@ The icon at the left of a line has the class "margin".</pre></details>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;div class="document"&gt;
   &lt;h1&gt;A swap of two bookings&lt;/h1&gt;
-  &lt;p&gt;Two tenants can &lt;b&gt;exchange their hours&lt;/b&gt; without the caretaker. The rules stand in &lt;a href="#document"&gt;docs/rules.md&lt;/a&gt;, and the hour itself in &lt;code&gt;booking.hour&lt;/code&gt;.&lt;/p&gt;
+  &lt;p&gt;Two tenants can &lt;b&gt;exchange their hours&lt;/b&gt; without the caretaker. The rules stand in &lt;a href="#document"&gt;&lt;code&gt;docs/rules.md&lt;/code&gt;&lt;/a&gt;, and the hour itself in &lt;code&gt;booking.hour&lt;/code&gt;.&lt;/p&gt;
   &lt;h2&gt;What must hold&lt;/h2&gt;
   &lt;ol&gt;&lt;li&gt;Both have said yes before anything changes.&lt;/li&gt;&lt;li&gt;Nobody loses an hour when one of them says no.&lt;ul&gt;&lt;li&gt;Also not when the mail never arrives.&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ol&gt;
   &lt;blockquote&gt;&lt;p&gt;A swap is one act. There is no moment in which both have the same hour.&lt;/p&gt;&lt;/blockquote&gt;
