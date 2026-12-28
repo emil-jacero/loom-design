@@ -397,10 +397,11 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 .framed>p{padding:10px 16px;border-bottom:1px solid var(--hair);font-size:var(--second);line-height:20px;color:var(--ink-2)}
 @media (max-width:820px){.framed>header>.grow:has(b){flex:1 0 100%}}
 /* Each line is an element with its number. The number stays in sight while a long line slides, and is not copied along. */
-.code{padding:10px 0;overflow:auto;font:400 var(--second)/21px var(--code);tab-size:4}
+.code{display:grid;grid-template-columns:minmax(max-content,1fr);padding:10px 0;overflow:auto;font:400 var(--second)/21px var(--code);tab-size:4}
 .code [data-n]{display:grid;grid-template-columns:58px minmax(0,1fr);width:max-content;min-width:100%;white-space:pre}
 .code [data-n]::before{content:attr(data-n);position:sticky;left:0;padding-right:16px;background:var(--surface);color:var(--muted);text-align:right}
 .code [data-n]>span{padding-right:16px}
+.code.wrap{grid-template-columns:minmax(0,1fr)}
 .code.wrap [data-n]{width:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 @media (max-width:820px){
   .code [data-n]{grid-template-columns:44px minmax(0,1fr)}

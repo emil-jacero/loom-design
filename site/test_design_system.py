@@ -927,6 +927,39 @@ class OnThePage(unittest.TestCase):
 
 
 @unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheCode(OnThePage):
+    """The numbers of the lines, when a product shows a long file and somebody slides it."""
+
+    def slid(self, width, inside, wrap):
+        lines = ''.join('<div data-n="%d"><span>%s</span></div>' % (n, 'x' * long) for n, long in ((1, 20), (2, 400), (3, 0), (4, 20)))
+        page = self.product('code', '<section class="sheet framed"><div class="code%s">%s</div></section>' % (' wrap' if wrap else '', inside % lines))
+        self.browser.open(page, width)
+        return self.browser.run("""const c = document.querySelector('.code'), box = c.getBoundingClientRect(); c.scrollLeft = 99999;
+            const rows = [...c.querySelectorAll('[data-n]')];
+            return {slid: c.scrollLeft, wide: box.width, page: document.documentElement.scrollWidth, end: rows[1].firstElementChild.getBoundingClientRect().right - box.right,
+              /* A number stays at the left for as long as its line reaches there. */
+              numbers: rows.map(r => r.getBoundingClientRect().right - box.left - parseFloat(getComputedStyle(r, '::before').width))}""")
+
+    def test_the_numbers_stay_when_the_lines_slide(self):
+        for width in (1280, 390):
+            for name, inside in (('plain', '%s'), ('in sections', '<section style="content-visibility:auto">%s</section>')):
+                with self.subTest(width=width, lines=name):
+                    was = self.slid(width, inside, False)
+                    self.assertGreater(was['slid'], was['wide'], 'it did not slide by more than its own width, so this shows nothing')
+                    self.assertGreaterEqual(min(was['numbers']), 0, 'the number of a short line slides away')
+                    self.assertLessEqual(was['end'], .5, 'the end of the long line cannot be reached')
+                    self.assertLessEqual(was['page'], width)
+
+    def test_lines_that_wrap_do_not_slide(self):
+        for width in (1280, 390):
+            for name, inside in (('plain', '%s'), ('in sections', '<section style="content-visibility:auto">%s</section>')):
+                with self.subTest(width=width, lines=name):
+                    was = self.slid(width, inside, True)
+                    self.assertEqual(was['slid'], 0)
+                    self.assertLessEqual(was['end'], .5, 'the long line is cut')
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
 class TwoVersions(OnThePage):
     """Beside each other on a computer, and on a phone one at a time with a switch above them."""
     LOOK = SEEN + """
