@@ -127,6 +127,84 @@
   }
   function flat(e) { return e.outerHTML.replace(/\s+/g, ' ').replace(/> /g, '>').replace(/ </g, '<'); }
 
+  // The advice of a chapter: its heading and its words, whether it stands below every rule, and the words of the rules.
+  function advice(section) {
+    var parts = [].slice.call(section.querySelectorAll('[data-ui=part-advice]')), rules = [].slice.call(section.querySelectorAll('[data-ui=part-does],[data-ui=part-behaves],[data-ui=part-looks]'));
+    function words(e) { return e.textContent.replace(/\s+/g, ' ').trim(); }
+    return parts.map(function (part) {
+      var body = part.cloneNode(true), heads = [].slice.call(body.querySelectorAll('h1,h2,h3,h4'));
+      heads.forEach(function (h) { h.remove(); });
+      return { heading: heads.map(words).join(' '), words: words(body), shown: visible(part), rules: rules.map(words).join(' '),
+        below: rules.length > 0 && rules.every(function (e) { return !!(e.compareDocumentPosition(part) & Node.DOCUMENT_POSITION_FOLLOWING) && !e.contains(part); }) };
+    });
+  }
+
+  // How the cards of a map lie, and where each arrow between them begins and ends, in the window.
+  function lies(map) {
+    var cards = [].slice.call(map.querySelectorAll('.box')), at = function (r) { return { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; };
+    return {
+      map: at(map.getBoundingClientRect()), page: map.ownerDocument.documentElement.scrollWidth, screen: map.ownerDocument.defaultView.innerWidth,
+      cards: cards.map(function (c) {
+        c.scrollIntoView({ block: 'center' });
+        var b = c.getBoundingClientRect(), hit = map.ownerDocument.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+        return { id: c.id, tag: c.tagName, after: (c.dataset.after || '').split(/\s+/).filter(Boolean), done: 'done' in c.dataset, is: c.dataset.is || '',
+          names: c.querySelectorAll('.name').length, reached: !!hit && c.contains(hit),
+          out: [].slice.call(c.querySelectorAll('.name,.more')).filter(function (e) { var w = e.getBoundingClientRect(); return w.left < b.left || w.right > b.right + .5 || w.top < b.top || w.bottom > b.bottom + .5; }).length };
+      }).map(function (seen, i) { seen.at = at(cards[i].getBoundingClientRect()); return seen; }),
+      wires: [].slice.call(map.querySelectorAll('svg .wire')).map(function (w) {
+        var long = w.getTotalLength(), m = w.getScreenCTM(), slant = 0, put = function (n) { var p = w.getPointAtLength(n).matrixTransform(m); return [p.x, p.y]; };
+        for (var n = 0; n + 1 <= long; n++) { var a = put(n), b = put(n + 1); if (Math.abs(a[0] - b[0]) > .05 && Math.abs(a[1] - b[1]) > .05) slant++; }
+        var tip = /#([^"')]+)/.exec(w.getAttribute('marker-end') || ''), head = tip && map.ownerDocument.getElementById(tip[1]);
+        return { from: put(0), to: put(long), slant: slant, on: w.dataset.is === 'on', tip: !!(head && head.querySelector('.tip')), stroke: getComputedStyle(w).stroke, dash: getComputedStyle(w).strokeDasharray };
+      })
+    };
+  }
+
+  // The map in the chapter, in each theme, on a computer and on a phone.
+  async function live() {
+    var f = await open('/site/design-system/index.html'), d = f.contentDocument, map = d.querySelector('#diagram figure.diagram .map'), out = null;
+    if (map) {
+      await d.fonts.ready;
+      out = { forms: {}, widths: {}, cards: [].slice.call(map.querySelectorAll('.box')).map(flat), copied: [] };
+      d.querySelectorAll('#diagram details pre').forEach(function (pre) {
+        var there = new DOMParser().parseFromString(pre.textContent, 'text/html').querySelector('figure.diagram .map');
+        if (there) out.copied = [].slice.call(there.querySelectorAll('.box')).map(flat);
+      });
+      for (var theme of THEMES) for (var mode of ['light', 'dark']) {
+        d.querySelector('#themes [data-id="' + theme + '"]').click();
+        d.querySelector('#modes [data-id="' + mode + '"]').click();
+        await wait(150);
+        out.forms[theme + ' ' + mode] = lies(map);
+      }
+      for (var width of [390, 1280]) { f.style.width = width + 'px'; await wait(500); out.widths[width] = lies(map); }
+    }
+    close(f);
+    return out;
+  }
+
+  // A page with nothing but loom.css and the copied HTML, while its cards change. "steps" says what is changed.
+  async function copied(at, steps) {
+    var f = await open(at), d = f.contentDocument, map = d.querySelector('.map'), out = null;
+    if (map) {
+      var cards = [].slice.call(map.querySelectorAll('.box')), last = cards[cards.length - 1];
+      var change = {
+        start: function () { },
+        'a card gets more lines': function () { for (var i = 0; i < 3; i++) { var line = d.createElement('span'); line.className = 'more'; line.textContent = 'one more line'; cards[0].append(line); } },
+        'a card is moved': function () { last.style.position = 'relative'; last.style.left = '14px'; last.style.top = '20px'; },
+        'two cards change places': function () { var here = d.createComment(''); cards[0].replaceWith(here); last.replaceWith(cards[0]); here.replaceWith(last); },
+        'what was finished is not, and the other way round': function () { cards.forEach(function (c) { c.toggleAttribute('data-done'); }); },
+        'the window gets narrow': function () { f.style.width = '390px'; },
+        'the window gets wide again': function () { f.style.width = '1280px'; }
+      };
+      await d.fonts.ready;
+      out = { steps: {} };
+      for (var step of steps) { change[step](); await wait(500); out.steps[step] = lies(map); }
+      out.wrong = f.contentWindow.wrong;
+    }
+    f.remove();
+    return out;
+  }
+
   async function chapter() {
     var f = await open('/site/design-system/index.html'), d = f.contentDocument, figs = figures(d), out = { forms: {}, widths: {} };
     var has = function (c) { return figs.some(function (x) { return x.querySelector(c); }); };
@@ -141,8 +219,9 @@
     });
     out.copied = figs.map(function (x) { return copies.indexOf(flat(x)) >= 0; });
     var prose = d.querySelector('#diagram').cloneNode(true);
-    prose.querySelectorAll('pre,svg,.key').forEach(function (e) { e.remove(); });
+    prose.querySelectorAll('pre,svg,.key,[data-ui=part-advice]').forEach(function (e) { e.remove(); });
     out.prose = prose.textContent.replace(/\s+/g, ' ');
+    out.advice = { diagram: advice(d.querySelector('#diagram')), mermaid: advice(d.querySelector('#mermaid')) };
     await d.fonts.ready;
     for (var theme of THEMES) for (var mode of ['light', 'dark']) {
       d.querySelector('#themes [data-id="' + theme + '"]').click();
@@ -194,6 +273,13 @@
           return { tag: e.tagName, fill: s.fill, stroke: s.stroke, width: parseFloat(s.strokeWidth), dash: s.strokeDasharray, faint: faint * s.fillOpacity * s.strokeOpacity };
         });
       });
+      var cards = (out.cards = out.cards || {})[theme + ' ' + mode] = {};
+      d.querySelectorAll('[data-card]').forEach(function (e) {
+        var s = getComputedStyle(e), word = function (c) { var w = getComputedStyle(e.querySelector(c)); return { colour: w.color, letters: w.fontFamily.split(',')[0].replace(/"/g, ''), size: w.fontSize, weight: w.fontWeight, line: w.textDecorationLine, align: w.textAlign }; };
+        var a = e.querySelector('.name').getBoundingClientRect(), b = e.querySelector('.more').getBoundingClientRect();
+        cards[e.dataset.card] = { ground: s.backgroundColor, frame: s.borderTopColor, width: parseFloat(s.borderTopWidth), style: s.borderTopStyle, corner: parseFloat(s.borderTopLeftRadius), solid: parseFloat(s.opacity),
+          line: s.textDecorationLine, name: word('.name'), more: word('.more'), below: b.top >= a.bottom - 1 };
+      });
     }
     for (var width of [390, 600, 601, 1280]) {
       f.style.width = width + 'px';
@@ -227,7 +313,7 @@
     out.kinds = drawn.map(function (svg) { return svg.getAttribute('aria-roledescription'); });
     out.copied = texts.map(function (t) { return copies.some(function (c) { return c.indexOf(t) >= 0; }); });
     var prose = file.querySelector('#mermaid');
-    prose.querySelectorAll('pre').forEach(function (e) { e.remove(); });
+    prose.querySelectorAll('pre,[data-ui=part-advice]').forEach(function (e) { e.remove(); });
     out.prose = prose.textContent.replace(/\s+/g, ' ');
     for (var theme of THEMES) for (var mode of ['light', 'dark']) {
       d.querySelector('#themes [data-id="' + theme + '"]').click();
@@ -341,6 +427,9 @@
     saw.written = await written();
     saw.failed = {};
     for (var page of await (await fetch('/site/test-failures.json')).json()) saw.failed[page.at] = await failed(page.at, page.drawn);
+    saw.live = await live();
+    saw.copied = await copied('/map.html', ['start', 'a card gets more lines', 'a card is moved', 'two cards change places', 'what was finished is not, and the other way round', 'the window gets narrow', 'the window gets wide again']);
+    saw.unknown = await copied('/map-unknown.html', ['start', 'a card gets more lines']);
     saw.hand = await hand();
     saw.tree = await tree();
     saw.plain = await plain();

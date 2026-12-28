@@ -33,6 +33,8 @@ FLOWCHART = '''flowchart TB
   C -.->|"a note"| K["Caretaker"]:::out
 '''
 MARKS = ('main', 'work', 'you', 'planned', 'out')
+# A card of a map, and what it is made of. A link or a button can be pressed.
+CARDS = {'card': 'div', 'link': 'a href="#"', 'button': 'button type="button"'}
 COLOURS = ('blue', 'green', 'violet', 'olive', 'pink')
 
 # One text of each kind that Mermaid draws in the look of Loom. No box has a mark. Every commit has a name, because Mermaid
@@ -195,12 +197,19 @@ OWN = {
 FOR_THE_WHOLE = '%%{init: ' + json.dumps({'themeVariables': dict.fromkeys(
     ('mainBkg', 'primaryColor', 'nodeBorder', 'lineColor', 'textColor', 'actorBkg', 'stateBkg', 'taskBkgColor', 'doneTaskBkgColor', 'critBkgColor',
      'rowOdd', 'rowEven', 'faceColor', 'fillType0', 'cScale0', 'cScale1', 'pie1', 'pie2', 'git0', 'git1', 'gitBranchLabel0'), '#ff0000')}) + '}%%\n'
+# The advice of each chapter. In the page ":::main" stands in <code>, without the marks of a text around it.
+ADVICE = {
+    'diagram': ('Words smaller than 12.5 px are hard to read, on a phone above all.',
+                'A drawing by hand that is at most 310 px wide needs no second one for a phone.'),
+    'mermaid': ('A flowchart from top to bottom fits a phone better than one from left to right.',
+                'A colour of your own does not follow the theme. Look at it in light and in dark, or take a mark such as :::main instead.'),
+}
 # What nobody can draw.
 WITH_A_MISTAKE = 'flowchart TB\n  A["One" --> --> B]]'
 
 
 def by_hand():
-    """Drawings that use only the names of the plan: each box and store with each mark and each colour, and each arrow."""
+    """Drawings that use only the names of the plan: each box and store with each mark and each colour, each arrow, and each card of a map."""
     shapes = {'box': '<rect class="box" width="140" height="56"%s/>',
               'store': '<path class="store" d="M0 8a70 8 0 0 1 140 0v46a70 8 0 0 1-140 0zM0 8a70 8 0 0 0 140 0"%s/>'}
     words = '<text class="name" x="70" y="25">Name</text><text class="more" x="70" y="42">more</text>'
@@ -211,12 +220,22 @@ def by_hand():
             out.append('<g data-test="%s">%s%s</g>' % (name, shape % mark, words))
     for mark in ('', 'on', 'later'):
         out.append('<g data-test="%s"><path class="wire" d="M0 0H90"%s/></g>' % (('wire ' + mark).strip(), ' data-is="%s"' % mark if mark else ''))
+    cards = ''.join('<%s class="box" data-card="%s"%s><b class="name">Name</b><span class="more">more</span></%s>' % (tag, (kind + ' ' + mark).strip(), ' data-is="%s"' % mark if mark else '', tag.split()[0])
+                    for kind, tag in CARDS.items() for mark in ('', *MARKS))
     drawing = '<svg class="drawing%s" id="%s" width="%d" height="60" viewBox="0 0 %d 60">%s</svg>'
     return ('<figure class="diagram">%s</figure>' % drawing % ('', 'alone', 300, 300, ''.join(out))
-            + '<figure class="diagram">%s%s</figure>' % (drawing % ('', 'wide', 760, 760, ''), drawing % (' tall', 'tall', 310, 310, '')))
+            + '<figure class="diagram">%s%s</figure>' % (drawing % ('', 'wide', 760, 760, ''), drawing % (' tall', 'tall', 310, 310, ''))
+            + '<figure class="diagram"><div class="map">%s<svg></svg></div></figure>' % cards)
 
 
 PAGE = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Test</title>%s</head><body>%s</body></html>'
+
+
+def the_map():
+    """The HTML of the map of cards that the chapter "Diagram" gives to copy, with its script."""
+    chapter = re.search(r'<section[^>]*id="diagram".*?</section>', (design_system.HOME / 'index.html').read_text(), re.S)[0]
+    copies = [html.unescape(t) for t in re.findall(r'<pre[^>]*>(.*?)</pre>', chapter, re.S)]
+    return '\n'.join(t for t in copies if 'class="map"' in t or '<script' in t) if any('class="map"' in t for t in copies) else ''
 
 
 def browser():
@@ -245,6 +264,13 @@ class Site(http.server.SimpleHTTPRequestHandler):
                       'text/html', {'Content-Security-Policy': POLICY})
         elif path == '/hand.html':
             self.give(PAGE % ('<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/site/design-system/loom.css">', by_hand()), 'text/html')
+        elif path in ('/map.html', '/map-unknown.html'):
+            # What somebody has who copies the map, and in the second one a card also comes after one that is not there.
+            text = the_map()
+            if path == '/map-unknown.html':
+                text = re.sub(r'(data-after="[^"]*)"', r'\1 nobody"', text, count=1)
+            self.give(PAGE % ('<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/site/design-system/loom.css">'
+                              '<script>window.wrong=[];addEventListener("error",function(e){wrong.push(e.message)})</script>', text), 'text/html')
         elif path == '/test_diagrams.js':
             self.give((HERE / 'test_diagrams.js').read_text(), 'text/javascript')
         elif path == '/mermaid.min.js':
@@ -355,6 +381,13 @@ def mixed(colour, solid, under):
     return '#' + ''.join('%02x' % round(a * solid + b * (1 - solid)) for a, b in zip(one, two))
 
 
+def at_the_edge(point, card):
+    """Whether a point lies at the edge of a card, or at most 6 px outside of it."""
+    x, y = point
+    out = max(card['left'] - x, x - card['right'], card['top'] - y, y - card['bottom'])
+    return -3 <= out <= 6
+
+
 def of(drawing, box):
     """The shapes of one box of a flowchart, without its words."""
     return [m for m in drawing if m['box'] == box and m['tag'] != 'text']
@@ -427,7 +460,7 @@ class PageOfTheDesignSystem(Diagrams):
 
 
 class TheChapterDiagram(Diagrams):
-    """What the page of the Design System shows of drawing by hand. The map of cards is not looked at here."""
+    """What the page of the Design System shows of drawing by hand. The map of cards has its own tests below."""
     def forms(self):
         """(theme, mode, colours of the names, figure) for each figure with a drawing by hand."""
         for saw in SAW.values():
@@ -589,6 +622,156 @@ class DrawnByHand(Diagrams):
     def test_the_tall_form_shows_up_to_600_px_and_one_without_it_always(self):
         self.assertEqual(SAW['light']['hand']['widths'],
                          {'390': ['alone', 'tall'], '600': ['alone', 'tall'], '601': ['alone', 'wide'], '1280': ['alone', 'wide']})
+
+
+class AMapOfCards(Diagrams):
+    """Cards of the page with arrows between them, for what changes by itself. The arrows are measured: where each begins and ends."""
+    def there(self, which):
+        seen = SAW['light'][which]
+        self.assertTrue(seen, {'live': 'the chapter "Diagram" shows no map of cards (figure.diagram .map)'}.get(which, 'the chapter "Diagram" gives no map of cards to copy'))
+        return seen
+
+    def right(self, seen, what):
+        """One arrow for each card that another one comes after, from the one to the other, on when the first is finished."""
+        cards = {c['id']: c for c in seen['cards']}
+        wanted = [(before, c['id']) for c in seen['cards'] for before in c['after'] if before in cards]
+        self.assertTrue(wanted, '%s: no card comes after another one' % what)
+        left = list(seen['wires'])
+        for one, other in wanted:
+            fits = [w for w in left if at_the_edge(w['from'], cards[one]['at']) and at_the_edge(w['to'], cards[other]['at'])]
+            self.assertTrue(fits, '%s: no arrow goes from the card "%s" to "%s"' % (what, one, other))
+            self.assertEqual(fits[0]['on'], cards[one]['done'], '%s: the arrow from "%s" to "%s" says that "%s" is finished' % (what, one, other, one))
+            self.assertTrue(fits[0]['tip'], '%s: an arrow without a head' % what)
+            left.remove(fits[0])
+        self.assertEqual(len(left), 0, '%s: arrows too many' % what)
+
+    def test_the_chapter_shows_one_and_says_what_it_is_for(self):
+        self.assertGreaterEqual(len(self.there('live')['cards']), 3, 'cards')
+        prose = SAW['light']['chapter']['prose'].lower()
+        self.assertIn('map of cards', prose)
+        self.assertRegex(prose, r'\bchanges?\b')
+
+    def test_the_example_shows_both_arrows_and_a_card_that_can_be_pressed(self):
+        seen = self.there('live')['widths']['1280']
+        self.assertEqual({w['on'] for w in seen['wires']}, {True, False}, 'from what is finished (true) and from what is not')
+        self.assertTrue({c['tag'] for c in seen['cards']} & {'A', 'BUTTON'}, 'no card is a link or a button')
+        self.assertEqual([c['id'] for c in seen['cards'] if c['names'] != 1], [], 'cards without one name')
+
+    def test_the_html_to_copy_has_the_same_cards(self):
+        seen = self.there('live')
+        self.assertEqual(seen['copied'], seen['cards'])
+
+    def test_each_arrow_goes_from_card_to_card_on_a_computer_and_on_a_phone(self):
+        for width, seen in self.there('live')['widths'].items():
+            self.right(seen, 'at %s px' % width)
+
+    def test_the_cards_lie_beside_each_other_inside_of_the_page_with_all_their_words(self):
+        for which in ('live', 'copied'):
+            there = self.there(which)
+            for what, seen in (there['widths'] if which == 'live' else {k: v for k, v in there['steps'].items() if 'window' in k or k == 'start'}).items():
+                self.assertLessEqual(seen['page'], seen['screen'], '%s: the page is wider than the screen' % what)
+                for i, card in enumerate(seen['cards']):
+                    self.assertEqual(card['out'], 0, '%s: words run out of the card "%s"' % (what, card['id']))
+                    self.assertTrue(seen['map']['left'] - 1 <= card['at']['left'] and card['at']['right'] <= seen['map']['right'] + 1, '%s: the card "%s" lies outside of the map' % (what, card['id']))
+                    for other in seen['cards'][:i] if which == 'live' else ():
+                        a, b = card['at'], other['at']
+                        self.assertTrue(a['left'] >= b['right'] or b['left'] >= a['right'] or a['top'] >= b['bottom'] or b['top'] >= a['bottom'],
+                                        '%s: the cards "%s" and "%s" lie over each other' % (what, other['id'], card['id']))
+
+    def test_the_arrows_do_not_lie_over_what_can_be_pressed(self):
+        for what, seen in self.there('live')['widths'].items():
+            self.assertEqual([c['id'] for c in seen['cards'] if not c['reached']], [], 'cards that a press at %s px does not reach' % what)
+
+    def test_the_arrows_are_straight_with_round_corners_and_have_the_colours_of_each_theme(self):
+        for form, seen in self.there('live')['forms'].items():
+            names = NAMES[tuple(form.split())]
+            self.assertTrue(seen['wires'], 'no arrows')
+            for wire in seen['wires']:
+                self.assertLessEqual(wire['slant'], 40, 'px that run aslant, and two round corners need about 32')
+                self.assertEqual(colour(wire['stroke']), names['act' if wire['on'] else 'muted'].lower(), form)
+                self.assertEqual(wire['dash'], 'none')
+
+    def test_the_copied_map_works_alone_and_draws_again_after_each_change(self):
+        seen = self.there('copied')
+        self.assertEqual(seen['wrong'], [], 'mistakes of the script')
+        for step, lies in seen['steps'].items():
+            with self.subTest(after=step):
+                self.right(lies, step)
+
+    def test_the_changes_did_change_the_map(self):
+        steps = list(self.there('copied')['steps'].values())
+        for (step, now), before in zip(list(self.there('copied')['steps'].items())[1:], steps):
+            self.assertNotEqual([(c['at'], c['done']) for c in now['cards']], [(c['at'], c['done']) for c in before['cards']], '%s: the cards lie as before, so nothing was seen' % step)
+
+    def test_a_card_that_comes_after_one_that_is_not_there_harms_no_other_arrow(self):
+        seen = self.there('unknown')
+        self.assertTrue(any('nobody' in c['after'] for c in seen['steps']['start']['cards']))
+        self.assertEqual(seen['wrong'], [], 'mistakes of the script')
+        for step, lies in seen['steps'].items():
+            self.right(lies, step)
+
+    def cards(self):
+        """(theme and mode, colours of the names, {card: what was seen}) on the page that uses only the names of the plan."""
+        for theme in THEMES:
+            for mode in ('light', 'dark'):
+                yield '%s, %s' % (theme, mode), NAMES[theme, mode], SAW['light']['hand']['cards']['%s %s' % (theme, mode)]
+
+    def test_a_mark_means_on_a_card_what_it_means_in_a_drawing(self):
+        for where, names, seen in self.cards():
+            for kind in CARDS:
+                plain = seen[kind]
+                self.assertEqual((colour(plain['frame']), colour(plain['ground'])), (names['quiet-line'].lower(), names['list'].lower()), '%s in %s' % (kind, where))
+                for mark in ('main', 'work'):
+                    card = seen[kind + ' ' + mark]
+                    self.assertEqual((colour(card['frame']), colour(card['ground'])), (names['act'].lower(), names['act-tint'].lower()), '%s %s in %s' % (kind, mark, where))
+                self.assertIn(colour(seen[kind + ' you']['frame']), {names[n].lower() for n in ('you', 'you-line', 'you-edge')}, '%s in %s' % (kind, where))
+                planned = seen[kind + ' planned']
+                # A browser draws a border of 1.5 px as 1 px on a common screen, so it can be as thin as the plain one there, but never thicker.
+                self.assertLessEqual(planned['width'], min(plain['width'], 1), 'the frame of what is planned')
+                self.assertLess(design_system.contrast(colour(planned['frame']), names['surface']), design_system.contrast(colour(plain['frame']), names['surface']))
+                self.assertEqual({colour(planned[w]['colour']) for w in ('name', 'more')}, {names['muted'].lower()}, 'the words of what is planned')
+                self.assertEqual([m for m in ('', *MARKS) if seen[(kind + ' ' + m).strip()]['style'] == 'dashed'], ['out'], 'dashed frames, %s in %s' % (kind, where))
+
+    def test_a_card_that_can_be_pressed_looks_like_one_that_cannot(self):
+        for where, names, seen in self.cards():
+            for mark in ('', *MARKS):
+                card, link, button = (seen[(kind + ' ' + mark).strip()] for kind in CARDS)
+                self.assertGreater(card['corner'], 0, 'the corners')
+                self.assertTrue(card['below'], 'the second line stands beside the name')
+                self.assertEqual(card['name']['letters'], 'IBM Plex Sans')
+                self.assertEqual((link, button), (card, card), '"%s" in %s' % (mark, where))
+
+    def test_the_words_of_every_card_can_be_read(self):
+        for where, names, seen in self.cards():
+            for what, card in seen.items():
+                self.assertEqual(card['solid'], 1, '%s in %s lets its ground through' % (what, where))
+                for word in ('name', 'more'):
+                    self.assertRegex(colour(card['ground']), '^#', '%s in %s has no ground of its own' % (what, where))
+                    self.assertGreaterEqual(design_system.contrast(colour(card[word]['colour']), colour(card['ground'])), 4.5, '%s in %s' % (what, where))
+
+
+class TheAdvice(unittest.TestCase):
+    """The four sentences that the person said yes to, word for word. They stand apart from the rules, and below them."""
+    def test_each_chapter_has_its_sentences_and_no_other(self):
+        for chapter, sentences in ADVICE.items():
+            with self.subTest(chapter=chapter):
+                parts = SAW['light']['chapter']['advice'][chapter]
+                self.assertEqual(len(parts), 1, 'parts with advice (data-ui="part-advice")')
+                rest = parts[0]['words']
+                for sentence in sentences:
+                    self.assertEqual(rest.count(sentence), 1, sentence)
+                    rest = rest.replace(sentence, '')
+                self.assertEqual(rest.strip(), '', 'words that nobody said yes to')
+                self.assertTrue(parts[0]['shown'])
+
+    def test_it_is_called_advice_and_stands_below_the_rules_and_not_among_them(self):
+        for chapter, sentences in ADVICE.items():
+            with self.subTest(chapter=chapter):
+                parts = SAW['light']['chapter']['advice'][chapter]
+                self.assertTrue(parts, 'there is no advice')
+                self.assertRegex(parts[0]['heading'], r'(?i)\badvice\b')
+                self.assertTrue(parts[0]['below'], 'it does not stand below the rules')
+                self.assertEqual([one for one in sentences if one in parts[0]['rules']], [], 'advice among the rules')
 
 
 class InATreeOfItsOwn(Diagrams):
