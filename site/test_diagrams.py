@@ -10,7 +10,7 @@ there, and says what it saw. What is right is decided here.
 It needs what site/build.py needs, the network for Mermaid, and a Chromium: the one that CHROMIUM names, or the one on
 the path, or the one that Playwright keeps. Without one the tests fail, because then nothing was looked at.
 """
-import contextlib, functools, html, http.server, io, json, os, pathlib, queue, re, shutil, subprocess, sys, tempfile, threading, unittest, urllib.request
+import contextlib, datetime, functools, html, http.server, io, json, math, os, pathlib, queue, re, shutil, subprocess, sys, tempfile, threading, unittest, urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build, design_system
@@ -154,17 +154,25 @@ MANY = {
     'journey': 'journey\n' + ''.join('  section S%d\n    Do %d: 3: %s\n' % (n, n, t) for n, t in enumerate(THINGS)),
     'git': 'gitGraph\n  commit id: "start"\n' + ''.join('  branch b%d\n  commit id: "c%d"\n' % (n, n) for n in range(1, 10)),
 }
-# Every mark that a text gives to a box. The name of each box is its mark, with a capital letter. A planned table has a second line too.
+# Every mark that a text gives to a box. The name of each box is its mark, with a capital letter. Each class and each table has a second line.
 EACH = ('main', 'out', 'you', 'planned', *COLOURS)
 MARKED = {
     'flowchart': 'flowchart LR\n' + ''.join('  %s["%s"]:::%s\n' % (m.title(), m, m) for m in EACH) + '  Plain["plain"] --> Main\n',
     'store': 'flowchart LR\n' + ''.join('  %s[("%s")]:::%s\n' % (m.title(), m, m) for m in EACH) + '  Plain[("plain")] --> Main\n',
     'decision': 'flowchart LR\n' + ''.join('  %s{"%s"}:::%s\n' % (m.title(), m, m) for m in EACH) + '  Plain{"plain"} --> Main\n',
     'state': 'stateDiagram-v2\n' + ''.join('  Plain --> %s:::%s\n' % (m.title(), m) for m in EACH),
-    'class': 'classDiagram\n  class Plain\n' + ''.join('  class %s:::%s\n' % (m.title(), m) for m in EACH) + '  Planned : +hour\n',
-    'er': 'erDiagram\n' + ''.join('  Plain ||--o{ %s:::%s : has\n' % (m.title(), m) for m in EACH) + '  Planned {\n    int hour\n  }\n',
+    'class': 'classDiagram\n  class Plain\n' + ''.join('  class %s:::%s\n' % (m.title(), m) for m in EACH) + ''.join('  %s : +hour\n' % m.title() for m in ('plain', *EACH)),
+    'er': 'erDiagram\n' + ''.join('  Plain ||--o{ %s:::%s : has\n' % (m.title(), m) for m in EACH) + ''.join('  %s {\n    int hour\n    string room\n  }\n' % m.title() for m in ('plain', *EACH)),
 }
-# Colours that a text names for one box, line or section: (its name in the drawing, 'fill' or 'stroke', the colour).
+# A group with each colour of the set. The name of each group is its colour, with a capital letter.
+GROUPS = {
+    'flowchart': 'flowchart LR\n' + ''.join('  subgraph %s["The %s one"]\n    in%s["In it"]\n  end\n  class %s %s\n' % (c.title(), c, c, c.title(), c) for c in COLOURS),
+    'state': 'stateDiagram-v2\n' + ''.join('  state %s {\n    a%s --> b%s\n  }\n  class %s %s\n' % (c.title(), c, c, c.title(), c) for c in COLOURS),
+}
+# Colours that a text names for one box, line, group or section: (its name in the drawing, what, the colour). 'words' is for all of its words.
+ONE, TWO, THREE = ('#102030', '#405060', '#f0f1f2'), ('#112233', '#445566', '#ddeeff'), ('#223344', '#556677', '#eeddcc')
+def named(*boxes):
+    return {(box, part, c) for box, colours in boxes for part, c in zip(('fill', 'stroke', 'words'), colours)}
 OWN = {
     'flowchart': ('''flowchart TB
   subgraph H["The house"]
@@ -172,11 +180,46 @@ OWN = {
   end
   B --> C["Three"]:::mine
   style A fill:#102030,stroke:#405060,color:#f0f1f2
-  style H fill:#708090,stroke:#a0b0c0
+  style H fill:#708090,stroke:#a0b0c0,color:#0f0e0d
   linkStyle 0 stroke:#d0e0f0
   classDef mine fill:red,stroke:#654321
-''', {('A', 'fill', '#102030'), ('A', 'stroke', '#405060'), ('A', 'fill', '#f0f1f2'), ('H', 'fill', '#708090'), ('H', 'stroke', '#a0b0c0'),
-      ('C', 'fill', '#ff0000'), ('C', 'stroke', '#654321'), ('*', 'stroke', '#d0e0f0')}),
+''', {*named(('A', ONE), ('H', ('#708090', '#a0b0c0', '#0f0e0d')), ('C', ('#ff0000', '#654321'))), ('*', 'stroke', '#d0e0f0')}),
+    'flowchart, on boxes with a mark': ('''flowchart TB
+  A["One"]:::main --> B[("Two")]:::blue
+  B --> C{"Three"}:::you
+  C --> D["Four"]:::planned
+  D --> E["Five"]:::out
+  E --> F["Six"]:::main
+  F --> G["Seven"]:::green
+  style A fill:#102030,stroke:#405060,color:#f0f1f2
+  style B fill:#112233,stroke:#445566,color:#ddeeff
+  style C fill:#223344,stroke:#556677,color:#eeddcc
+  style D fill:#102030,stroke:#405060,color:#f0f1f2
+  style E fill:#112233,stroke:#445566,color:#ddeeff
+  style F fill:#708090
+  style G color:#0f0e0d
+''', {*named(('A', ONE), ('B', TWO), ('C', THREE), ('D', ONE), ('E', TWO)), ('F', 'fill', '#708090'), ('G', 'words', '#0f0e0d')}),
+    'flowchart, classes called like a mark': ('''flowchart TB
+  A["One"]:::main --> B["Two"]:::blue
+  B --> C["Three"]:::out
+  C --> D["Four"]:::planned
+  classDef main fill:#102030,stroke:#405060,color:#f0f1f2
+  classDef blue fill:#112233,stroke:#445566,color:#ddeeff
+  classDef out fill:#223344,stroke:#556677,color:#eeddcc
+  classDef planned fill:#102030,stroke:#405060,color:#f0f1f2
+''', named(('A', ONE), ('B', TWO), ('C', THREE), ('D', ONE))),
+    'flowchart, on groups with a mark': ('''flowchart TB
+  subgraph H["The house"]
+    A["One"]
+  end
+  subgraph G["The garden"]
+    B["Two"]
+  end
+  class H blue
+  class G mine
+  style H fill:#102030,stroke:#405060,color:#f0f1f2
+  classDef mine fill:#112233,stroke:#445566,color:#ddeeff
+''', named(('H', ONE), ('G', TWO))),
     'sequence': ('''sequenceDiagram
   box rgb(16,32,48) The house
     participant A
@@ -187,13 +230,42 @@ OWN = {
   end
 ''', {('*', 'fill', '#102030'), ('*', 'fill', '#405060')}),
     'state': ('''stateDiagram-v2
-  classDef mine fill:#102030,stroke:#405060
+  classDef mine fill:#102030,stroke:#405060,color:#f0f1f2
+  classDef main fill:#112233,stroke:#445566,color:#ddeeff
+  classDef blue fill:#223344,stroke:#556677,color:#eeddcc
   a --> b:::mine
-''', {('b', 'fill', '#102030'), ('b', 'stroke', '#405060')}),
+  b --> c:::main
+  state Big {
+    d --> e
+  }
+  class Big blue
+''', named(('b', ONE), ('c', TWO), ('Big', THREE))),
     'class': ('''classDiagram
-  class Booking
-  style Booking fill:#102030,stroke:#405060
-''', {('Booking', 'fill', '#102030'), ('Booking', 'stroke', '#405060')}),
+  class Booking:::main {
+    +hour
+  }
+  class Person:::blue {
+    +name
+  }
+  class Room
+  style Booking fill:#102030,stroke:#405060,color:#f0f1f2
+  classDef blue fill:#112233,stroke:#445566,color:#ddeeff
+  style Room fill:#223344,stroke:#556677,color:#eeddcc
+''', named(('Booking', ONE), ('Person', TWO), ('Room', THREE))),
+    'er': ('''erDiagram
+  BOOKING:::main {
+    int hour
+  }
+  PERSON:::blue {
+    string name
+  }
+  ROOM {
+    int size
+  }
+  style BOOKING fill:#102030,stroke:#405060,color:#f0f1f2
+  classDef blue fill:#112233,stroke:#445566,color:#ddeeff
+  style ROOM fill:#223344,stroke:#556677,color:#eeddcc
+''', named(('BOOKING', ONE), ('PERSON', TWO), ('ROOM', THREE))),
 }
 # Colours for the whole diagram, which do not show. The names are those that Mermaid gives to its colours.
 FOR_THE_WHOLE = '%%{init: ' + json.dumps({'themeVariables': dict.fromkeys(
@@ -205,6 +277,20 @@ ADVICE = {
                 'A drawing by hand that is at most 310 px wide needs no second one for a phone.'),
     'mermaid': ('A flowchart from top to bottom fits a phone better than one from left to right.',
                 'A colour of your own does not follow the theme. Look at it in light and in dark, or take a mark such as :::main instead.'),
+}
+# Everything else for the whole diagram that Mermaid takes in its init line.
+FOR_THE_WHOLE_TOO = {name: '%%{init: ' + json.dumps(what) + '}%%\n' for name, what in {
+    'theme dark': {'theme': 'dark'}, 'theme forest': {'theme': 'forest'}, 'themeCSS': {'themeCSS': 'rect,path,circle,text{fill:#ff0000 !important;stroke:#ff0000 !important}'},
+    'look handDrawn': {'look': 'handDrawn'}, 'darkMode': {'darkMode': True}}.items()}
+DAY = lambda n: (datetime.date.today() + datetime.timedelta(n)).isoformat()
+OTHER = {
+    # Mermaid draws a line where today is.
+    'today': 'gantt\n  dateFormat YYYY-MM-DD\n  section Build\n  Finished :done, a, %s, 5d\n  Later : b, %s, 8d\n' % (DAY(-9), DAY(-4)),
+    # Two kinds that nobody promises a look for. Mermaid has a class "main" of its own there.
+    'quadrant': 'quadrantChart\n  title Reach\n  x-axis Low --> High\n  y-axis Few --> Many\n  quadrant-1 First\n  quadrant-2 Second\n  Laundry: [0.3, 0.6]\n  Bikes: [0.7, 0.2]\n',
+    'xychart': 'xychart-beta\n  title "Hours"\n  x-axis [jan, feb, mar]\n  y-axis "Hours" 0 --> 10\n  bar [5, 6, 7]\n  line [5, 6, 7]\n',
+    'short boxes': 'flowchart TB\n  A["Yes"] --> B["No"]\n',
+    'short states': 'stateDiagram-v2\n  on --> off\n',
 }
 # What nobody can draw.
 WITH_A_MISTAKE = 'flowchart TB\n  A["One" --> --> B]]'
@@ -222,10 +308,13 @@ def by_hand():
             out.append('<g data-test="%s">%s%s</g>' % (name, shape % mark, words))
     for mark in ('', 'on', 'later'):
         out.append('<g data-test="%s"><path class="wire" d="M0 0H90"%s/></g>' % (('wire ' + mark).strip(), ' data-is="%s"' % mark if mark else ''))
-    cards = ''.join('<%s class="box" data-card="%s"%s><b class="name">Name</b><span class="more">more</span></%s>' % (tag, (kind + ' ' + mark).strip(), ' data-is="%s"' % mark if mark else '', tag.split()[0])
-                    for kind, tag in CARDS.items() for mark in ('', *MARKS))
+    cards = ''.join('<%s class="box" data-card="%s"%s><b class="name">Name</b><span class="more">more</span></%s>' % (tag, (kind + ' ' + mark).strip(), ' data-%s="%s"' % ('colour' if mark in COLOURS else 'is', mark) if mark else '', tag.split()[0])
+                    for kind, tag in CARDS.items() for mark in ('', *MARKS, *COLOURS))
     drawing = '<svg class="drawing%s" id="%s" width="%d" height="60" viewBox="0 0 %d 60">%s</svg>'
-    return ('<div id="room"><figure class="diagram">%s</figure>' % drawing % ('', 'alone', 300, 300, ''.join(out))
+    return ('<svg class="drawing" width="300" height="100" viewBox="0 0 300 100"><defs><marker id="one-tip"><path data-part="tip" class="tip" d="M0 0 8 4 0 8z"/></marker></defs>'.join(['<figure class="diagram">', ''])
+            + '<rect data-part="group" class="group" width="200" height="90"/><rect data-part="box" class="box" width="90" height="40"/><path data-part="wire" class="wire" marker-end="url(#one-tip)" d="M0 50H90"/>'
+              '<text data-part="word" class="word" x="250" y="50">asks</text><text data-part="word on a group" class="word" data-on="group" x="100" y="60">agrees</text></svg></figure>'
+            + '<div id="room"><figure class="diagram">%s</figure>' % drawing % ('', 'alone', 300, 300, ''.join(out))
             + '<figure class="diagram">%s%s</figure>' % (drawing % ('', 'wide', 760, 760, ''), drawing % (' tall', 'tall', 310, 310, '')) + '</div>'
             + '<figure class="diagram"><div class="map">%s<svg></svg></div></figure>' % cards)
 
@@ -238,6 +327,56 @@ def the_map():
     chapter = re.search(r'<section[^>]*id="diagram".*?</section>', (design_system.HOME / 'index.html').read_text(), re.S)[0]
     copies = [html.unescape(t) for t in re.findall(r'<pre[^>]*>(.*?)</pre>', chapter, re.S)]
     return '\n'.join(t for t in copies if 'class="map"' in t or '<script' in t) if any('class="map"' in t for t in copies) else ''
+
+
+def of_other_people():
+    """Maps with other cards, drawn by the script that is copied. A row is a div, as in the map of the chapter."""
+    script, tips = (re.findall(what, the_map(), re.S) for what in (r'<script\b.*?</script>', r'<svg\b.*?</svg>'))
+    if not script or not tips:
+        return ''
+    names = ('Bookings', 'Calendar', 'Mail', 'Fees', 'Laundry', 'Caretaker')
+    def card(id, name, after='', more='Two open questions', extra=''):
+        return '<a class="box" href="#" id="%s"%s%s><b class="name">%s</b><span class="more">%s</span></a>' % (id, ' data-after="%s"' % after if after else '', extra, name, more)
+    maps = {}
+    for n in range(3, 7):
+        maps['a row of %d' % n] = [[card('r%d-a' % n, 'Plan', extra=' data-done')], [card('r%d-%d' % (n, i), names[i], 'r%d-a' % n) for i in range(n)],
+                                    [card('r%d-z' % n, 'Year', 'r%d-0 r%d-1' % (n, n))]]
+    wide = ' style="flex:1 1 100%"'
+    for order in ('a b', 'b a'):
+        for name, extra in (('', ''), (', a wide card between', wide)):
+            p = 's%d' % len(maps)
+            maps['a row is skipped, "%s"%s' % (order, name)] = [[card(p + 'a', 'Bookings', extra=' data-done')], [card(p + 'b', 'Calendar', p + 'a', extra=extra)],
+                                                                [card(p + 'c', 'Mail', ' '.join(p + one for one in order.split()))]]
+    maps['a row that wraps is skipped'] = [[card('wa', 'Bookings', extra=' data-done')], [card('w%d' % i, names[i + 1], 'wa') for i in range(4)], [card('wc', 'Year', 'wa w0 w3')]]
+    maps['a row is skipped beside others'] = [[card('ba', 'Bookings', extra=' data-done'), card('bb', 'Calendar')], [card('b%d' % i, names[i + 2], 'ba bb'[3 * (i % 2):][:2]) for i in range(3)],
+                                              [card('bc', 'Year', 'ba b1'), card('bd', 'Sum', 'b2 bb')]]
+    return ''.join('<div class="sheet"><figure class="diagram"><div class="map" data-test="%s">%s%s</div></figure></div>'
+                   % (html.escape(name), re.sub(r'(\bid="|url\(#)([\w-]+)', r'\g<1>\g<2>-%d' % i, tips[0]), ''.join('<div>%s</div>' % ''.join(row) for row in rows))
+                   for i, (name, rows) in enumerate(maps.items())) + ''.join(script)
+
+
+def for_diagrams():
+    """The part of loom.css on diagrams: (what stands before it, the part, what comes after it)."""
+    css = (design_system.HOME / 'loom.css').read_text()
+    start = css.index('/* ---------- diagram ---------- */')
+    end = css.find('/* ----------', start + 10)
+    return css[:start], css[start:end if end > 0 else len(css)], css[end:] if end > 0 else ''
+
+
+def outside_of_a_diagram():
+    """Every class of that part, on elements that do not stand in a diagram."""
+    part = re.sub(r'/\*.*?\*/', '', for_diagrams()[1], flags=re.S)
+    marks = [*(' data-is="%s"' % m for m in (*MARKS, 'on', 'later')), *(' data-colour="%s"' % c for c in COLOURS), ' data-on="group"', '']
+    names = sorted(set(re.findall(r'\.([a-zA-Z][\w-]*)', re.sub(r'\{[^{}]*\}', '{}', part))) - {'diagram'})
+    shapes = ''.join('<g>%s<text class="name" x="9" y="20">Name</text><text class="more" x="9" y="40">more</text></g>' % shape % m for m in marks
+                     for shape in ('<rect class="box" width="90" height="50"%s/>', '<path class="store" d="M0 0H90V50H0z"%s/>'))
+    inside = ('<rect class="group" width="90" height="50"/><text class="group-name">Group</text>'
+              + ''.join('<path class="wire" d="M0 0H90"%s/><text class="word"%s>word</text>' % (m, m) for m in marks) + '<path class="tip" d="M0 0 8 4 0 8z"/>')
+    cards = ''.join('<div class="box"%s><b class="name">Name</b><span class="more">more</span></div>' % m for m in marks)
+    return (''.join('<svg class="%s" width="900" height="60" viewBox="0 0 900 60">%s</svg>' % (c, shapes + inside) for c in ('drawing', 'drawing tall'))
+            + '<div class="map"><svg class="none">%s</svg><div>%s</div></div>' % (inside, cards) + '<ul class="key">%s</ul>' % ''.join('<li%s>one</li>' % m for m in marks)
+            + '<div class="drawn"><svg class="mermaid" width="90" height="50"></svg></div><pre class="mermaid">flowchart TB\n  A --> B</pre>'
+            + ''.join('<div class="%s"%s>one</div>' % (n, m) for n in names for m in marks))
 
 
 def browser():
@@ -273,6 +412,21 @@ class Site(http.server.SimpleHTTPRequestHandler):
                 text = re.sub(r'(data-after="[^"]*)"', r'\1 nobody"', text, count=1)
             self.give(PAGE % ('<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/site/design-system/loom.css">'
                               '<script>window.wrong=[];addEventListener("error",function(e){wrong.push(e.message)})</script>', text), 'text/html')
+        elif path == '/maps.html':
+            self.give(PAGE % ('<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/site/design-system/loom.css">'
+                              '<script>window.wrong=[];addEventListener("error",function(e){wrong.push(e.message)})</script>', of_other_people()), 'text/html')
+        elif path == '/site/design-system/copied-script.html':
+            # It stands beside mermaid.js, as the page that it is copied from.
+            chapter = re.search(r'<section[^>]*id="mermaid".*?</section>', (design_system.HOME / 'index.html').read_text(), re.S)[0]
+            given = ''.join(one for t in re.findall(r'<details.*?</details>', chapter, re.S) for one in re.findall(r'<script\b.*?</script>', html.unescape(t), re.S))
+            self.give(PAGE % ('<link rel="stylesheet" href="loom.css"><script>window.wrong=[];addEventListener("error",function(e){wrong.push(e.message)});addEventListener("unhandledrejection",function(e){wrong.push(String(e.reason))})</script>',
+                              ''.join('<pre class="mermaid">%s</pre>' % html.escape(t) for t in (KINDS['flowchart'], WITH_A_MISTAKE)) + given), 'text/html')
+        elif path in ('/outside.html', '/outside-without.html'):
+            sheet = '/site/design-system/loom.css' if path == '/outside.html' else '/site/design-system/without-diagrams.css'
+            self.give(PAGE % ('<link rel="stylesheet" href="%s">' % sheet, outside_of_a_diagram()), 'text/html')
+        elif path == '/site/design-system/without-diagrams.css':
+            before, part, after = for_diagrams()
+            self.give(before + ''.join(re.findall(r'^:root\{.*?^\}', part, re.S | re.M)) + after, 'text/css')
         elif path == '/test_diagrams.js':
             self.give((HERE / 'test_diagrams.js').read_text(), 'text/javascript')
         elif path == '/mermaid.min.js':
@@ -354,7 +508,9 @@ def setUpModule():
     # Where each text stands among all that the page with a tree of its own draws.
     AT, texts = {}, [*((('kind', k), t) for k, t in KINDS.items()), *((('many', k), t) for k, t in MANY.items()),
                      *((('marked', k), t) for k, t in MARKED.items()), *((('own', k), t) for k, (t, _) in OWN.items()),
-                     *((('whole', k), FOR_THE_WHOLE + t) for k, t in KINDS.items()), *((('page', i), t) for i, t in enumerate(PAGE_TEXTS))]
+                     *((('groups', k), t) for k, t in GROUPS.items()), *((('other', k), t) for k, t in OTHER.items()),
+                     *((('whole', k), FOR_THE_WHOLE + t) for k, t in KINDS.items()),
+                     *(((what, k), first + t) for what, first in FOR_THE_WHOLE_TOO.items() for k, t in KINDS.items()), *((('page', i), t) for i, t in enumerate(PAGE_TEXTS))]
     for name, text in texts:
         AT[name] = len(Site.sources)
         Site.sources.append(text)
@@ -555,6 +711,15 @@ class TheChapterDiagram(Diagrams):
         self.assertTrue(dashed, 'no rule on the dashed frame')
         self.assertTrue([one for one in dashed if 'What is outside stands outside of the group.' in one], 'the rule on the dashed frame says only %s' % dashed)
 
+    def test_these_rules_stand_there_word_for_word(self):
+        rules = SAW['light']['chapter']['rules']
+        for chapter, sentence in (('diagram', 'What follows an order, such as a flow, a sequence or states, is for Mermaid.'),
+                                  ('diagram', 'A box with an orange frame needs the person.'),
+                                  ('mermaid', 'When Mermaid does not load, or the text has a mistake, the text shows.'),
+                                  ('mermaid', 'Write it as a number such as #ff6347, because Mermaid does not know every colour word.')):
+            with self.subTest(sentence=sentence):
+                self.assertTrue([one for one in rules[chapter] if sentence in one], 'not among the rules of the chapter "%s"' % chapter)
+
     def test_the_examples_keep_what_is_outside_out_of_the_group(self):
         seen = SAW['light']['written']['outside']
         self.assertEqual({one['by'] for one in seen}, {'hand', 'mermaid'}, 'examples with a box that is outside')
@@ -632,6 +797,25 @@ class DrawnByHand(Diagrams):
                     shape = seen['%s %s' % (kind, c)][0]
                     self.assertEqual((colour(shape['stroke']), colour(shape['fill'])), (names.get('d-' + c, 'no --d-' + c), names.get('d-%s-fill' % c, 'no --d-%s-fill' % c)),
                                      '%s %s in %s' % (kind, c, where))
+
+    def test_a_group_a_box_the_head_of_an_arrow_and_its_words_have_their_look(self):
+        for theme in THEMES:
+            for mode in ('light', 'dark'):
+                names, seen = NAMES[theme, mode], SAW['light']['hand']['parts']['%s %s' % (theme, mode)]
+                with self.subTest(theme=theme, mode=mode):
+                    self.assertEqual((colour(seen['group']['fill']), colour(seen['group']['stroke'])), (names['strip'].lower(), names['line'].lower()), 'a group')
+                    self.assertGreater(seen['group']['corner'], 0, 'the corners of a group')
+                    self.assertGreater(seen['box']['corner'], 0, 'the corners of a box')
+                    self.assertEqual(seen['tip']['fill'], 'context-stroke', 'the head of an arrow has the colour of its line')
+                    for word, ground in (('word', 'surface'), ('word on a group', 'strip')):
+                        self.assertEqual(colour(seen[word]['stroke']), names[ground].lower(), 'the ground behind a ' + word)
+                        self.assertGreaterEqual(seen[word]['width'], 4, 'how far it reaches')
+                        self.assertTrue(seen[word]['order'].startswith('stroke'), 'it lies over the letters')
+
+    def test_no_rule_for_diagrams_reaches_what_stands_outside_of_one(self):
+        for computer, saw in SAW.items():
+            self.assertGreater(saw['outside']['looked'], 100)
+            self.assertEqual(saw['outside']['differs'][:8], [], 'elements outside of a .diagram that these rules change')
 
     def test_the_words_of_every_box_can_be_read(self):
         for where, names, seen in self.parts():
@@ -735,6 +919,67 @@ class AMapOfCards(Diagrams):
         self.assertEqual(seen['wrong'], [], 'mistakes of the script')
         for step, lies in seen['steps'].items():
             self.right(lies, step)
+
+    def maps(self):
+        """(name of the map with the width of the window, what was seen) of maps with other cards."""
+        seen = SAW['light']['maps']
+        self.assertEqual(seen['wrong'], [], 'mistakes of the script')
+        for width in ('320', '390', '1280'):
+            self.assertGreaterEqual(len(seen[width]), 10, 'maps')
+            for name, lies in seen[width].items():
+                yield '%s, at %s px' % (name, width), lies
+
+    def test_a_row_with_many_cards_breaks_no_word_on_a_phone(self):
+        for what, seen in self.maps():
+            with self.subTest(map=what):
+                self.assertLessEqual(seen['page'], seen['screen'], 'the page is wider than the screen')
+                for i, card in enumerate(seen['cards']):
+                    at = card['at']
+                    self.assertEqual(card['broken'], [], 'words of the card "%s" that stand on two lines' % card['id'])
+                    self.assertEqual(card['out'], 0, 'words run out of the card "%s"' % card['id'])
+                    self.assertGreaterEqual(at['right'] - at['left'], 120, 'how wide the card "%s" is' % card['id'])
+                    self.assertTrue(0 <= at['left'] and at['right'] <= seen['screen'], 'the card "%s" lies outside of the screen' % card['id'])
+                    for other in seen['cards'][:i]:
+                        b = other['at']
+                        self.assertTrue(at['left'] >= b['right'] or b['left'] >= at['right'] or at['top'] >= b['bottom'] or b['top'] >= at['bottom'],
+                                        'the cards "%s" and "%s" lie over each other' % (other['id'], card['id']))
+
+    def test_each_arrow_of_other_maps_goes_from_card_to_card(self):
+        for what, seen in self.maps():
+            with self.subTest(map=what):
+                self.right(seen, what)
+
+    def test_no_arrow_runs_through_or_behind_a_card(self):
+        live = [('the map of the chapter, at %s px' % width, seen) for width, seen in self.there('live')['widths'].items()]
+        for what, seen in [*live, *self.maps()]:
+            with self.subTest(map=what):
+                self.assertTrue(seen['wires'], 'no arrows')
+                for wire in seen['wires']:
+                    for card in seen['cards']:
+                        # An arrow touches its own two cards at the edge. A frame may be drawn 1 px over that.
+                        at = card['at']
+                        inside = [p for p in wire['way'] if at['left'] + 1 < p[0] < at['right'] - 1 and at['top'] + 1 < p[1] < at['bottom'] - 1]
+                        self.assertEqual(inside[:1], [], 'the arrow from %s to %s runs through the card "%s"' % (wire['from'], wire['to'], card['id']))
+                    self.assertTrue(all(0 <= x <= seen['screen'] for x, _ in wire['way']), 'an arrow leaves the screen')
+
+    def test_an_arrow_that_is_on_and_one_that_is_not_do_not_end_at_the_same_point(self):
+        found = 0
+        for what, seen in self.maps():
+            with self.subTest(map=what):
+                for card in seen['cards']:
+                    ends = {on: [w['to'] for w in seen['wires'] if w['on'] == on and at_the_edge(w['to'], card['at'])] for on in (True, False)}
+                    for a in ends[True]:
+                        for b in ends[False]:
+                            found += 1
+                            self.assertGreaterEqual(math.dist(a, b), 6, 'px between the heads of two arrows at the card "%s"' % card['id'])
+        self.assertGreater(found, 10, 'cards with both arrows, so nothing was seen here')
+
+    def test_a_colour_of_the_set_colours_a_card(self):
+        for where, names, seen in self.cards():
+            for kind in CARDS:
+                for c in COLOURS:
+                    card = seen['%s %s' % (kind, c)]
+                    self.assertEqual((colour(card['frame']), colour(card['ground'])), (names['d-' + c].lower(), names['d-%s-fill' % c].lower()), '%s %s in %s' % (kind, c, where))
 
     def cards(self):
         """(theme and mode, colours of the names, {card: what was seen}) on the page that uses only the names of the plan."""
@@ -895,7 +1140,7 @@ class EachKind(Diagrams):
 
     def test_all_words_can_be_read_on_what_they_lie_on(self):
         for which, name in AT:
-            if which not in ('kind', 'many', 'marked'):
+            if which not in ('kind', 'many', 'marked', 'groups'):
                 continue
             with self.subTest(kind=name, text=which):
                 for theme, mode, names, seen in self.forms(which, name):
@@ -943,6 +1188,53 @@ class EachKind(Diagrams):
         for theme, mode, names, seen in self.forms('kind', 'gantt'):
             bands = [colour(m['fill']) for m in seen['look'] if 'section' in m['is_a'].split() and m['tag'] == 'rect']
             self.assertEqual(set(bands), {names['strip'].lower(), names['surface'].lower()}, '%s, %s' % (theme, mode))
+
+    def test_the_line_of_today_in_a_gantt_has_no_colour_of_mermaid_and_is_no_error(self):
+        for theme, mode, names, seen in self.forms('other', 'today'):
+            self.from_names(seen['look'], theme, mode, 'a gantt with today in it')
+            red = [m['is_a'] or m['tag'] for m in seen['look'] if names['error'].lower() in (colour(m['fill']), colour(m['stroke']))]
+            self.assertEqual(red, [], 'in the red of an error, %s, %s' % (theme, mode))
+
+    def test_a_kind_without_a_look_is_not_hit_by_the_mark_for_what_it_is_about(self):
+        for name in ('quadrant', 'xychart'):
+            with self.subTest(kind=name):
+                for theme, mode, names, seen in self.forms('other', name):
+                    self.assertTrue(seen['look'], 'nothing is drawn')
+                    act = {names['act'].lower(), names['act-tint'].lower()}
+                    self.assertEqual([m['words'] or m['is_a'] or m['tag'] for m in seen['look'] if {colour(m['fill']), colour(m['stroke'])} & act], [], 'in the colour of the theme, %s, %s' % (theme, mode))
+                    self.assertEqual([m['words'] for m in seen['look'] if m['tag'] == 'text' and m['stroke']], [], 'words with a line around them')
+
+    def test_a_short_box_is_only_as_wide_as_its_words(self):
+        for name in ('short boxes', 'short states'):
+            with self.subTest(text=name):
+                wide = SAW['light']['tree']['boxes'][AT['other', name]]
+                self.assertEqual(len(wide), 2, 'boxes')
+                for box, px in wide.items():
+                    self.assertLess(px, 100, box)
+
+    def test_after_the_fifth_the_set_begins_again_with_blue(self):
+        # Mermaid gives numbers to the first eight branches of git, and to more of the others.
+        for name, thing in {'pie': 'pieCircle', 'mindmap': 'node-bkg', 'journey': r'actor-\d+', 'git': 'branchLabelBkg'}.items():
+            with self.subTest(kind=name):
+                for theme, mode, names, seen in self.forms('many', name):
+                    shapes = [m for m in seen['look'] if re.search(r'(?:^|\s)%s(?:\s|$)' % thing, m['is_a']) and m['id'] != 'n:root']
+                    self.assertEqual([self.in_the_set(names, m['fill']) for m in shapes[:8]], [*COLOURS, *COLOURS[:3]], '%s, %s' % (theme, mode))
+
+    def test_a_group_has_the_ground_of_a_group_and_round_corners(self):
+        for name, group in {'flowchart': 'H', 'state': 'asked'}.items():
+            with self.subTest(kind=name):
+                for theme, mode, names, seen in self.forms('kind', name):
+                    outer = next((m for m in seen['look'] if m['id'] == group and m['tag'] == 'rect'), None)
+                    self.assertTrue(outer, 'the group is not drawn')
+                    self.assertEqual(colour(outer['fill']), names['strip'].lower(), '%s, %s' % (theme, mode))
+                    self.assertGreater(outer['corner'], 0, 'its corners')
+
+    def test_the_signs_of_a_merge_and_a_reverse_have_the_colour_of_the_sheet(self):
+        for theme, mode, names, seen in self.forms('kind', 'git'):
+            for sign, part in (('commit-merge', 'fill'), ('commit-reverse', 'stroke')):
+                shapes = [m for m in seen['look'] if sign in m['is_a'].split()]
+                self.assertTrue(shapes, 'no ' + sign)
+                self.assertEqual({colour(m[part]) for m in shapes}, {names['surface'].lower()}, '%s in %s, %s' % (sign, theme, mode))
 
     def test_a_gantt_has_the_larger_words(self):
         for saw in SAW.values():
@@ -1019,10 +1311,39 @@ class WhatATextSays(Diagrams):
 
     def test_a_colour_that_the_text_names_shows_as_it_is_written_in_every_theme(self):
         for name, (text, wanted) in OWN.items():
-            with self.subTest(kind=name):
+            with self.subTest(text=name):
                 for theme, mode, names, seen in self.forms('own', name):
-                    has = {(id, part, colour(m[part])) for m in seen['look'] for part in ('fill', 'stroke') for id in (m['id'], '*')}
-                    self.assertEqual(wanted - has, set(), '%s, %s' % (theme, mode))
+                    has, words = set(), {}
+                    for m in seen['look']:
+                        for one in {m['box'], m['id'], '*'}:
+                            if m['tag'] == 'text':
+                                words.setdefault(one, set()).add(colour(m['fill']))
+                            else:
+                                has |= {(one, part, colour(m[part])) for part in ('fill', 'stroke')}
+                    has |= {(one, 'words', *colours) for one, colours in words.items() if len(colours) == 1}
+                    self.assertEqual(wanted - has, set(), 'colours that the text names, and that do not show in %s, %s' % (theme, mode))
+                    # A box for which the text names all three has no other colour left.
+                    for box in {b for b, part, _ in wanted if part == 'words'} & {b for b, part, _ in wanted if part == 'fill'} & {b for b, part, _ in wanted if part == 'stroke'}:
+                        others = {c for b, part, c in has if b == box and c} - {c for b, _, c in wanted if b == box}
+                        self.assertEqual(others, set(), 'other colours on "%s" in %s, %s' % (box, theme, mode))
+
+    def test_a_group_with_a_colour_of_the_set_has_its_look(self):
+        for name in GROUPS:
+            for c in COLOURS:
+                with self.subTest(kind=name, colour=c):
+                    for theme, mode, names, seen in self.forms('groups', name):
+                        group = next((m for m in seen['look'] if m['id'] == c.title() and m['tag'] == 'rect'), None)
+                        self.assertTrue(group, 'the group is not drawn')
+                        self.assertEqual((colour(group['fill']), colour(group['stroke'])), (names['d-%s-fill' % c].lower(), names['d-' + c].lower()), '%s, %s' % (theme, mode))
+
+    def test_nothing_else_for_the_whole_diagram_changes_it(self):
+        for what in FOR_THE_WHOLE_TOO:
+            for name in KINDS:
+                with self.subTest(init=what, kind=name):
+                    for (theme, mode, names, seen), (*_, plain) in zip(self.forms(what, name), self.forms('kind', name), strict=True):
+                        self.assertEqual(seen['look'], plain['look'], '%s, %s' % (theme, mode))
+                    here, there = (SAW['light']['tree']['places'][AT[one, name]]['own'] for one in (what, 'kind'))
+                    self.assertEqual(here, there, 'how wide it is')
 
     def test_a_colour_for_the_whole_diagram_does_not_show(self):
         for name in KINDS:
@@ -1042,6 +1363,14 @@ class TheChapterMermaid(Diagrams):
     def test_the_text_of_each_stands_there_to_copy(self):
         self.assertGreaterEqual(len(PAGE_TEXTS), len(KINDS), 'the chapter does not have a text of each kind')
         self.assertEqual([t for t, there in zip(PAGE_TEXTS, SAW['light']['written']['copied'], strict=True) if not there], [], 'texts that nobody can copy')
+
+    def test_the_script_to_copy_draws_on_an_otherwise_empty_page(self):
+        for computer, saw in SAW.items():
+            seen = saw['script']
+            self.assertEqual(seen['wrong'], [], 'mistakes of the script')
+            self.assertEqual((seen['drawn'], seen['texts']), (1, [WITH_A_MISTAKE]), 'how many are drawn, and which texts still show')
+            there = saw['tree']['forms']['great-grey-owl ' + computer][AT['kind', 'flowchart']]
+            self.assertEqual(seen['look'], there['look'], 'beside the same text in a tree of its own')
 
     def test_each_has_the_colours_of_each_theme_and_is_the_same_drawing(self):
         self.assertGreaterEqual(len(SAW['light']['written']['kinds']), len(KINDS), 'the chapter does not show each kind')

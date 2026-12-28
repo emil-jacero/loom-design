@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests the five colours of diagrams, and that the check of the Design System guards them.
 
-    python3 site/test_design_system.py
+    python3 site/test_diagram_colours.py
 
 It needs no browser and no network. test_diagrams.py looks at the drawings themselves.
 """
@@ -83,7 +83,7 @@ class TheFiveColours(unittest.TestCase):
 
 class TheCheck(unittest.TestCase):
     """site/design_system.py, run as the build runs it, on a copy of the project."""
-    def check(self, change=lambda css: css):
+    def check(self, change=lambda css: css, script_of_mermaid=lambda js: js):
         with tempfile.TemporaryDirectory() as folder:
             root = pathlib.Path(folder)
             for part in ('design-system', 'mocks'):
@@ -92,6 +92,8 @@ class TheCheck(unittest.TestCase):
             script = shutil.copy(design_system.__file__, root / 'site')
             css = root / 'design-system' / 'loom.css'
             css.write_text(change(css.read_text()))
+            look = root / 'design-system' / 'mermaid.js'
+            look.write_text(script_of_mermaid(look.read_text()))
             # The copy in the mock is made new first, so that only the colour itself can be wrong.
             subprocess.run([sys.executable, script, '--copy'], capture_output=True)
             return subprocess.run([sys.executable, script], capture_output=True, text=True)
@@ -119,6 +121,28 @@ class TheCheck(unittest.TestCase):
                     run = self.check(self.changed('d-' + c, i, pale))
                     self.assertNotEqual(run.returncode, 0)
                     self.assertRegex(run.stderr, r'--d-%s\b(?!-)' % c)
+
+    def test_it_stops_when_mermaid_js_uses_a_name_that_loom_css_does_not_have(self):
+        # Once in the list of names that are tied to those of Mermaid, and once in a rule.
+        for old, new in (("'list': 'mainBkg", "'no-such': 'mainBkg"), ('var(--act-tint)', 'var(--no-such)')):
+            with self.subTest(instead_of=old):
+                self.assertIn(old, (design_system.HOME / 'mermaid.js').read_text(), 'this test looks for a place that is not there any more')
+                run = self.check(script_of_mermaid=lambda js: js.replace(old, new, 1))
+                self.assertNotEqual(run.returncode, 0)
+                self.assertRegex(run.stderr, r'--no-such\b')
+
+    def test_it_stops_when_the_words_of_a_diagram_cannot_be_read_on_what_they_lie_on(self):
+        # On --quiet stands only --ink: the words of a bar in a gantt that is finished.
+        for ground, words in {'quiet': ['ink'], **dict.fromkeys(('list', 'strip', 'quiet-tint', 'act-tint', *('d-%s-fill' % c for c in FIVE)), ['ink', 'ink-2'])}.items():
+            def grey(css):
+                out, n = re.subn(r'(--%s:\s*)light-dark\([^)]*\)' % ground, r'\1light-dark(#808080,#808080)', css)
+                self.assertGreater(n, 0, 'loom.css gives --%s no light and dark form' % ground)
+                return out
+            with self.subTest(ground=ground):
+                run = self.check(grey)
+                self.assertNotEqual(run.returncode, 0)
+                for word in words:
+                    self.assertRegex(run.stderr, r'--%s #\w+ is too pale on --%s ' % (word, ground))
 
     def test_it_stops_when_words_cannot_be_read_on_a_ground(self):
         for c in FIVE:
