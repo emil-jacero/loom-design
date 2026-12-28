@@ -294,6 +294,7 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
   .way .phase-time{right:0}
 }
 
+/* ---------- graph ---------- */
 /* ---------- sheet and table ---------- */
 /* What lies on a page and is no card: a table, a chart, a group of settings. Nothing happens when it is pressed. */
 .sheet{padding:16px;border:1px solid var(--line);border-radius:var(--round);background:var(--surface)}
