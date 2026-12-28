@@ -36,6 +36,7 @@ FILL = {'quiet-tint': 'ground surface'}
 # The sections of loom.css in which each rule with a colour of its own is listed below. A new part goes in here.
 LISTED = ('card', 'choice', 'picker', 'status', 'graph', 'files', 'code', 'two versions', 'figures', 'files that go along', 'document', 'steps', 'notice', 'field that searches', 'terminal')
 # Such a rule, by its selector, and the grounds that its text stands on. The colour is read from the rule itself, and needs 4.5 to 1 too.
+# The check does not see `opacity`. A text that is made pale with it passes, so look at it.
 TEXTS = {
     '.head span:where(:not(.status,.status *))': 'ground',
     # "Working", "Paused" and "At rest" have the look of every status.
