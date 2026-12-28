@@ -34,7 +34,7 @@ SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards su
 # The pale fill of a quiet button. Its words say what it does, and the fill only says that it can be pressed. Each pair needs 1.07 to 1.
 FILL = {'quiet-tint': 'ground surface'}
 # The sections of loom.css in which each rule with a colour of its own is listed below. A new part goes in here.
-LISTED = ('status', 'graph', 'files', 'code', 'two versions', 'figures', 'files that go along', 'document', 'steps', 'notice', 'field that searches', 'terminal')
+LISTED = ('card', 'choice', 'picker', 'status', 'graph', 'files', 'code', 'two versions', 'figures', 'files that go along', 'document', 'steps', 'notice', 'field that searches', 'terminal')
 # Such a rule, by its selector, and the grounds that its text stands on. The colour is read from the rule itself, and needs 4.5 to 1 too.
 TEXTS = {
     '.head span:where(:not(.status,.status *))': 'ground',
@@ -44,7 +44,7 @@ TEXTS = {
     '.status[data-level=blocked]': 'muted', '.status[data-level=blocked][data-by=you]': 'you', '.status[data-level=blocked][data-by=error]': 'error',
     '.graph .is': 'surface', '.graph .is b': 'surface', '.plot': 'surface', '.graph .marks': 'surface',
     '.path': 'ground surface', '.path b': 'ground surface',
-    '.folder svg': 'surface quiet-tint', '.folder :is(small,time)': 'surface quiet-tint', '.folder [aria-current]': 'act-tint',
+    '.folder svg': 'surface quiet-tint', '.folder :is(small,time)': 'surface quiet-tint act-tint', '.folder [aria-current]': 'act-tint',
     '.framed>header small': 'surface', '.framed>p': 'surface', '.code [data-n]::before': 'surface', '.code [data-word=comment]': 'surface',
     '.code [data-word=keyword]': 'surface', '.code [data-word=text]': 'surface', '.code [data-word=number]': 'surface',
     '.figures': 'side', '.figures b': 'side', '.figures[data-full] .says-it span': 'side',
@@ -54,6 +54,9 @@ TEXTS = {
     '.steps li:is([data-step=later],[data-step=dropped])': 'surface', '.steps [data-step=asks]>:is(svg,span)': 'surface',
     '.notice': 'quiet-tint', '.notice[data-by=error]': 'error-tint',
     'a.card h3 svg': 'surface', '.finds [role=option] b': 'surface quiet-tint', '.terminal': 'terminal',
+    '.cards>header span': 'cards', '.card': 'surface', '.about': 'surface', '.about b': 'surface', '.tags': 'surface',
+    '.tick': 'act', '.choice small': 'surface', '.choice em': 'surface', '.choice:disabled': 'surface', '.choice:disabled:hover': 'surface',
+    '.theme small': 'surface', '.menu .mode': 'surface', '.mode': 'surface', '.menu .mode[aria-checked=true]': 'surface', '.mode[aria-checked=true]': 'surface',
 }
 
 # The thin edge of something to press, by its selector, and what it lies on. The colour is read from its box-shadow, and needs 2.5 to 1.
