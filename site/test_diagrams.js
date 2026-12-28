@@ -205,6 +205,12 @@
     return out;
   }
 
+  // How wide something can be where it stands.
+  function roomOf(e) {
+    var s = getComputedStyle(e.parentElement);
+    return e.parentElement.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+  }
+
   async function chapter() {
     var f = await open('/site/design-system/index.html'), d = f.contentDocument, figs = figures(d), out = { forms: {}, widths: {} };
     var has = function (c) { return figs.some(function (x) { return x.querySelector(c); }); };
@@ -221,6 +227,10 @@
     var prose = d.querySelector('#diagram').cloneNode(true);
     prose.querySelectorAll('pre,svg,.key,[data-ui=part-advice]').forEach(function (e) { e.remove(); });
     out.prose = prose.textContent.replace(/\s+/g, ' ');
+    out.rules = {};
+    ['diagram', 'mermaid'].forEach(function (id) {
+      out.rules[id] = [].slice.call(d.querySelectorAll(['does', 'behaves', 'looks'].map(function (part) { return '#' + id + ' [data-ui=part-' + part + '] li'; }).join())).map(function (li) { return li.textContent.replace(/\s+/g, ' ').trim(); });
+    });
     out.advice = { diagram: advice(d.querySelector('#diagram')), mermaid: advice(d.querySelector('#mermaid')) };
     await d.fonts.ready;
     for (var theme of THEMES) for (var mode of ['light', 'dark']) {
@@ -236,14 +246,15 @@
         };
       });
     }
-    for (var width of [390, 600, 601, 1280]) {
+    for (var width of [390, 600, 601, 700, 768, 820, 860, 1000, 1280]) {
       f.style.width = width + 'px';
       await wait(300);
       out.widths[width] = { page: d.documentElement.scrollWidth, screen: f.clientWidth, figures: figs.map(function (x) {
+        var room = roomOf(x);
         return [].slice.call(x.querySelectorAll('svg.drawing')).map(function (svg) {
           var shown = visible(svg), v = svg.viewBox.baseVal;
           return {
-            tall: svg.classList.contains('tall'), shown: shown, own: v.width, width: svg.getBoundingClientRect().width,
+            tall: svg.classList.contains('tall'), shown: shown, room: room, own: v.width, width: svg.getBoundingClientRect().width,
             names: [].slice.call(svg.querySelectorAll('.name')).map(function (e) { return e.textContent.trim(); }).sort(),
             outside: shown ? [].slice.call(svg.querySelectorAll('text')).filter(function (t) {
               var b = t.getBBox(), shape = t.matches('.name,.more') && t.parentNode.querySelector('.box,.store'), s = shape && shape.getBBox();
@@ -259,7 +270,7 @@
 
   // A page that uses nothing but the names of the plan, as an agent would that copies a part.
   async function hand() {
-    var f = await open('/hand.html'), d = f.contentDocument, root = d.documentElement, out = { forms: {}, widths: {} };
+    var f = await open('/hand.html'), d = f.contentDocument, root = d.documentElement, out = { forms: {}, rooms: {} };
     await d.fonts.ready;
     for (var theme of THEMES) for (var mode of ['light', 'dark']) {
       root.dataset.theme = theme; root.dataset.mode = mode;
@@ -281,10 +292,12 @@
           line: s.textDecorationLine, name: word('.name'), more: word('.more'), below: b.top >= a.bottom - 1 };
       });
     }
-    for (var width of [390, 600, 601, 1280]) {
+    // The room of the figures and the width of the window change apart from each other.
+    for (var width of [390, 1280]) for (var room of [310, 600, 601, 759, 760, 1000]) {
       f.style.width = width + 'px';
+      d.getElementById('room').style.width = room + 'px';
       await wait(100);
-      out.widths[width] = [].slice.call(d.querySelectorAll('.drawing')).filter(visible).map(function (e) { return e.id; });
+      out.rooms[width + ' ' + room] = [].slice.call(d.querySelectorAll('.drawing')).filter(visible).map(function (e) { return [e.id, Math.round(e.getBoundingClientRect().width)]; });
     }
     f.remove();
     return out;
@@ -321,6 +334,14 @@
       await wait(100);
       out.forms[theme + ' ' + mode] = held.map(function (h) { return h(); });
     }
+    // Each box in the examples that is marked as outside, by hand and with Mermaid, and whether it stands in a group.
+    out.outside = [].slice.call(d.querySelectorAll('#diagram svg.drawing [data-is=out], #mermaid .node.out')).filter(visible).map(function (e) {
+      var b = e.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2, svg = e.closest('svg');
+      return { by: e.closest('#diagram') ? 'hand' : 'mermaid', inside: [].some.call(svg.querySelectorAll('.group,.cluster>rect'), function (g) {
+        var r = g.getBoundingClientRect();
+        return x > r.left && x < r.right && y > r.top && y < r.bottom;
+      }) };
+    });
     for (var width of [390, 1280]) {
       f.style.width = width + 'px';
       await wait(300);

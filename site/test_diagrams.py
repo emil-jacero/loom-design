@@ -36,6 +36,8 @@ MARKS = ('main', 'work', 'you', 'planned', 'out')
 # A card of a map, and what it is made of. A link or a button can be pressed.
 CARDS = {'card': 'div', 'link': 'a href="#"', 'button': 'button type="button"'}
 COLOURS = ('blue', 'green', 'violet', 'olive', 'pink')
+# How wide a wide drawing by hand is at most, in px. Where a figure has less room, its tall form shows.
+WIDE = 760
 
 # One text of each kind that Mermaid draws in the look of Loom. No box has a mark. Every commit has a name, because Mermaid
 # makes up another one each time.
@@ -152,15 +154,15 @@ MANY = {
     'journey': 'journey\n' + ''.join('  section S%d\n    Do %d: 3: %s\n' % (n, n, t) for n, t in enumerate(THINGS)),
     'git': 'gitGraph\n  commit id: "start"\n' + ''.join('  branch b%d\n  commit id: "c%d"\n' % (n, n) for n in range(1, 10)),
 }
-# Every mark that a text gives to a box. The name of each box is its mark, with a capital letter.
-EACH = ('main', 'out', *COLOURS)
+# Every mark that a text gives to a box. The name of each box is its mark, with a capital letter. A planned table has a second line too.
+EACH = ('main', 'out', 'you', 'planned', *COLOURS)
 MARKED = {
     'flowchart': 'flowchart LR\n' + ''.join('  %s["%s"]:::%s\n' % (m.title(), m, m) for m in EACH) + '  Plain["plain"] --> Main\n',
     'store': 'flowchart LR\n' + ''.join('  %s[("%s")]:::%s\n' % (m.title(), m, m) for m in EACH) + '  Plain[("plain")] --> Main\n',
     'decision': 'flowchart LR\n' + ''.join('  %s{"%s"}:::%s\n' % (m.title(), m, m) for m in EACH) + '  Plain{"plain"} --> Main\n',
     'state': 'stateDiagram-v2\n' + ''.join('  Plain --> %s:::%s\n' % (m.title(), m) for m in EACH),
-    'class': 'classDiagram\n  class Plain\n' + ''.join('  class %s:::%s\n' % (m.title(), m) for m in EACH),
-    'er': 'erDiagram\n' + ''.join('  Plain ||--o{ %s:::%s : has\n' % (m.title(), m) for m in EACH),
+    'class': 'classDiagram\n  class Plain\n' + ''.join('  class %s:::%s\n' % (m.title(), m) for m in EACH) + '  Planned : +hour\n',
+    'er': 'erDiagram\n' + ''.join('  Plain ||--o{ %s:::%s : has\n' % (m.title(), m) for m in EACH) + '  Planned {\n    int hour\n  }\n',
 }
 # Colours that a text names for one box, line or section: (its name in the drawing, 'fill' or 'stroke', the colour).
 OWN = {
@@ -223,8 +225,8 @@ def by_hand():
     cards = ''.join('<%s class="box" data-card="%s"%s><b class="name">Name</b><span class="more">more</span></%s>' % (tag, (kind + ' ' + mark).strip(), ' data-is="%s"' % mark if mark else '', tag.split()[0])
                     for kind, tag in CARDS.items() for mark in ('', *MARKS))
     drawing = '<svg class="drawing%s" id="%s" width="%d" height="60" viewBox="0 0 %d 60">%s</svg>'
-    return ('<figure class="diagram">%s</figure>' % drawing % ('', 'alone', 300, 300, ''.join(out))
-            + '<figure class="diagram">%s%s</figure>' % (drawing % ('', 'wide', 760, 760, ''), drawing % (' tall', 'tall', 310, 310, ''))
+    return ('<div id="room"><figure class="diagram">%s</figure>' % drawing % ('', 'alone', 300, 300, ''.join(out))
+            + '<figure class="diagram">%s%s</figure>' % (drawing % ('', 'wide', 760, 760, ''), drawing % (' tall', 'tall', 310, 310, '')) + '</div>'
             + '<figure class="diagram"><div class="map">%s<svg></svg></div></figure>' % cards)
 
 
@@ -339,12 +341,14 @@ def setUpModule():
         if texts:
             documents.append({'at': '/site/' + d['target'], 'first': len(Site.sources), 'count': len(texts)})
             Site.sources += texts
-    # A document that nobody sees but these tests, with every kind. The site makes a page of it as of every other.
-    paper = pathlib.Path(folder.name) / 'every-kind.md'
-    paper.write_text('# Every kind\n\nOne of each.\n\n' + '\n'.join('```mermaid\n%s```\n' % t for t in KINDS.values()))
-    build.build_documents(pathlib.Path(folder.name) / 'beside', [{'source': str(paper), 'target': 'documents/every-kind.html', 'group': 'Design'}])
-    shutil.copy(pathlib.Path(folder.name) / 'beside/documents/every-kind.html', out / 'documents')
-    documents.append({'at': '/site/documents/every-kind.html', 'first': len(Site.sources), 'count': len(KINDS)})
+    # Two documents that nobody sees but these tests: one with every kind, and one with every mark. The site makes a page of each as of every other.
+    for name, texts in (('every-kind', KINDS), ('every-mark', MARKED)):
+        paper = pathlib.Path(folder.name) / (name + '.md')
+        paper.write_text('# %s\n\nOne of each.\n\n' % name + '\n'.join('```mermaid\n%s```\n' % t for t in texts.values()))
+        build.build_documents(pathlib.Path(folder.name) / 'beside', [{'source': str(paper), 'target': 'documents/%s.html' % name, 'group': 'Design'}])
+        shutil.copy(pathlib.Path(folder.name) / 'beside/documents' / (name + '.html'), out / 'documents')
+        documents.append({'at': '/site/documents/%s.html' % name, 'first': len(Site.sources), 'count': len(texts)})
+        Site.sources += texts.values()
     chapter = re.search(r'<section[^>]*id="mermaid".*?</section>', (out / 'design-system/index.html').read_text(), re.S)
     PAGE_TEXTS = [html.unescape(t) for t in re.findall(r'<pre class="mermaid"[^>]*>(.*?)</pre>', chapter[0], re.S)] if chapter else []
     # Where each text stands among all that the page with a tree of its own draws.
@@ -524,17 +528,37 @@ class TheChapterDiagram(Diagrams):
             self.assertIn(word, prose)
         self.assertRegex(prose, r'blue\W+green\W+violet\W+olive\W+(and\W+)?pink')
 
-    def test_only_the_tall_form_shows_up_to_600_px(self):
-        pairs = 0
+    def test_the_tall_form_shows_as_soon_as_the_figure_has_less_room_than_760_px(self):
+        seen = set()
         for width, saw in SAW['light']['chapter']['widths'].items():
             for figure in saw['figures']:
                 shown = [form['tall'] for form in figure if form['shown']]
                 if any(form['tall'] for form in figure):
-                    pairs += 1
-                    self.assertEqual(shown, [int(width) <= 600], 'shown at %s px (true is tall)' % width)
+                    seen.add(figure[0]['room'] < WIDE)
+                    self.assertEqual(shown, [figure[0]['room'] < WIDE], 'shown at %s px, where the figure has %s px (true is tall)' % (width, figure[0]['room']))
                 else:
                     self.assertEqual(shown, [False], 'a drawing with one form at %s px' % width)
-        self.assertTrue(pairs, 'no drawing has a tall form')
+        self.assertEqual(seen, {True, False}, 'the figures had less room than %d px (true), and enough' % WIDE)
+
+    def test_no_wide_drawing_is_wider_than_760_px(self):
+        for figure in SAW['light']['chapter']['widths']['1280']['figures']:
+            for form in figure:
+                self.assertLessEqual(form['own'], WIDE, form['names'])
+
+    def test_the_words_do_not_speak_of_600_px_any_more(self):
+        self.assertNotRegex(SAW['light']['chapter']['prose'], r'\b600\b')
+
+    def test_the_two_new_sentences_stand_among_the_rules_word_for_word(self):
+        rules = SAW['light']['chapter']['rules']
+        self.assertTrue([one for one in rules['diagram'] + rules['mermaid'] if 'A diagram stands on a sheet.' in one], 'no rule says "A diagram stands on a sheet."')
+        dashed = [one for one in rules['diagram'] if 'dashed frame' in one]
+        self.assertTrue(dashed, 'no rule on the dashed frame')
+        self.assertTrue([one for one in dashed if 'What is outside stands outside of the group.' in one], 'the rule on the dashed frame says only %s' % dashed)
+
+    def test_the_examples_keep_what_is_outside_out_of_the_group(self):
+        seen = SAW['light']['written']['outside']
+        self.assertEqual({one['by'] for one in seen}, {'hand', 'mermaid'}, 'examples with a box that is outside')
+        self.assertEqual([one for one in seen if one['inside']], [])
 
     def test_a_drawing_wider_than_310_px_has_a_tall_form_with_the_same_boxes(self):
         for figure in SAW['light']['chapter']['widths']['1280']['figures']:
@@ -545,9 +569,9 @@ class TheChapterDiagram(Diagrams):
             for one in tall:
                 self.assertEqual(one['names'], wide[0]['names'])
 
-    def test_all_words_can_be_read_on_a_phone_and_on_a_computer(self):
-        for width in ('390', '1280'):
-            for figure in SAW['light']['chapter']['widths'][width]['figures']:
+    def test_all_words_can_be_read_and_no_drawing_is_made_smaller_at_any_width(self):
+        for width, saw in SAW['light']['chapter']['widths'].items():
+            for figure in saw['figures']:
                 for form in figure:
                     if form['shown']:
                         self.assertEqual(form['outside'], [], 'words that run out of their box or of the drawing at %s px' % width)
@@ -619,9 +643,11 @@ class DrawnByHand(Diagrams):
                     self.assertGreaterEqual(design_system.contrast(colour(word['fill']), colour(shape['fill'])), 4.5, '%s in %s' % (what, where))
                 self.assertEqual([one['faint'] for one in shapes], [1] * len(shapes), '%s in %s lets its ground through' % (what, where))
 
-    def test_the_tall_form_shows_up_to_600_px_and_one_without_it_always(self):
-        self.assertEqual(SAW['light']['hand']['widths'],
-                         {'390': ['alone', 'tall'], '600': ['alone', 'tall'], '601': ['alone', 'wide'], '1280': ['alone', 'wide']})
+    def test_the_room_of_the_figure_decides_which_form_shows_whatever_the_window_is(self):
+        for where, shown in SAW['light']['hand']['rooms'].items():
+            window, room = (int(n) for n in where.split())
+            with self.subTest(window=window, room=room):
+                self.assertEqual(shown, [['alone', 300], ['tall', 310] if room < WIDE else ['wide', 760]], 'what shows, and how wide')
 
 
 class AMapOfCards(Diagrams):
@@ -965,11 +991,24 @@ class WhatATextSays(Diagrams):
                     for theme, mode, names, seen in self.forms('marked', name):
                         box, plain = (next((m for m in of(seen['look'], b) if m['fill']), None) for b in (mark.title(), 'Plain'))
                         self.assertTrue(box and plain, 'the box is not drawn')
-                        ground = {'main': 'act-tint', 'out': None}.get(mark, 'd-%s-fill' % mark)
-                        frame = {'main': 'act', 'out': None}.get(mark, 'd-' + mark)
+                        ground = {'main': 'act-tint', 'out': None, 'you': 'list', 'planned': 'list'}.get(mark, 'd-%s-fill' % mark)
+                        frame = {'main': 'act', 'out': None, 'you': 'you-edge', 'planned': 'line'}.get(mark, 'd-' + mark)
                         self.assertEqual((colour(box['fill']), colour(box['stroke'])),
                                          (names[ground].lower(), names[frame].lower()) if ground else (colour(plain['fill']), colour(plain['stroke'])), '%s, %s' % (theme, mode))
                         self.assertEqual((box['dash'] != 'none', plain['dash'] != 'none'), (mark == 'out', False), 'a dashed frame')
+
+    def test_what_needs_the_person_and_what_is_planned_look_as_they_do_by_hand(self):
+        for name in MARKED:
+            for mark in ('you', 'planned'):
+                with self.subTest(kind=name, mark=mark):
+                    for theme, mode, names, seen in self.forms('marked', name):
+                        shape, word, _ = SAW['light']['hand']['forms']['%s %s' % (theme, mode)][('store ' if name == 'store' else 'box ') + mark]
+                        box = next(m for m in of(seen['look'], mark.title()) if m['fill'])
+                        self.assertEqual((colour(box['fill']), colour(box['stroke']), float(box['width'].removesuffix('px')), box['dash']),
+                                         (colour(shape['fill']), colour(shape['stroke']), shape['width'], shape['dash']), 'ground, frame, its width and dashes in %s, %s' % (theme, mode))
+                        words = [m for m in seen['look'] if m['box'] == mark.title() and m['tag'] == 'text']
+                        self.assertTrue(words, 'no words')
+                        self.assertEqual({colour(m['fill']) for m in words}, {colour(word['fill'])}, 'the words in %s, %s' % (theme, mode))
 
     def test_a_colour_that_the_text_names_shows_as_it_is_written_in_every_theme(self):
         for name, (text, wanted) in OWN.items():
@@ -1018,8 +1057,10 @@ class TheChapterMermaid(Diagrams):
 
     def test_the_words_say_how_to_mark_a_box_and_what_a_text_may_name(self):
         prose = SAW['light']['written']['prose']
+        # In the prose, the end of one rule and the beginning of the next stand together without a space.
+        each = '\n'.join([prose, *SAW['light']['chapter']['rules']['mermaid']])
         for mark in EACH:
-            self.assertRegex(prose, r':::%s\b' % mark)
+            self.assertRegex(each, r':::%s\b' % mark)
         for word in ('init', 'direction'):
             self.assertRegex(prose, r'(?i)\b%s' % word)
 
@@ -1051,7 +1092,7 @@ class WhenItCannotBeDrawn(unittest.TestCase):
 
 
 class ADocument(Diagrams):
-    """The documents of the site, and one with every kind that only these tests see, have the new look: the colours of Forest."""
+    """The documents of the site, and two with every kind and every mark that only these tests see, have the new look: the colours of Forest."""
     def new(self, computer):
         done = [d for d in SAW[computer]['documents'] if any(f['version'] == VERSION for f in d['flows'])]
         self.assertTrue(done, 'no document shows a diagram that Mermaid %s drew' % VERSION)
