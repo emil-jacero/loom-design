@@ -29,7 +29,7 @@ h1{font-size:var(--big);line-height:34px;font-weight:700;letter-spacing:-.01em}
 .of span{font-weight:400}.swatches{display:flex;flex-wrap:wrap;gap:14px}.swatches span{display:grid;gap:6px;width:112px;font-size:var(--small);color:var(--muted)}.swatches i{height:44px;border-radius:var(--round-2);box-shadow:inset 0 0 0 1px var(--line)}
 .size{line-height:1.5}.size code,.corner code{margin-left:8px;font-size:var(--small);color:var(--muted)}.corner{padding:14px 18px;background:var(--quiet);color:var(--quiet-ink)}.corner code{color:inherit}
 .icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:18px 14px}.icons li{display:grid;gap:3px;align-content:start;font-size:var(--small);line-height:17px}.icons li>svg{margin-bottom:4px}.icons b{font-weight:500;color:var(--ink-2);overflow-wrap:anywhere}.icons small{font-size:inherit;color:var(--muted)}
-.shown>label{max-width:444px}.shown .chapters{padding-left:20px}.shown>.composer{width:100%;max-width:600px}
+.graphs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}.shown>label{max-width:444px}.shown .chapters{padding-left:20px}.shown>.composer{width:100%;max-width:600px}
 /* These lie at the edge of the window or over the page. Here they stay in their example. */
 .held{justify-self:start;max-width:100%;border-radius:var(--round);overflow:hidden;box-shadow:0 0 0 1px var(--line)}.held:has(>.threads){width:356px}.held>.panel{position:static;max-width:100%}.held.phone{width:390px}.held>.side{width:216px;height:600px}.shown>.window{position:static;transform:none;width:auto;max-width:680px}.shown .visit{--on:var(--surface)}.shown>.pop{display:grid;justify-items:start;gap:6px}.shown>.pop>.menu{position:static}.shown>.shell{min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--round);background:var(--ground)}.shown>.shell>.side{position:static;height:auto}@media (min-width:821px){.shown>.shell>.side{min-height:380px}}
 </style>
@@ -62,7 +62,7 @@ data-theme is one of great-grey-owl, tawny-owl, blue-green, forest. With data-mo
 A page only places the parts. Its own styles have no colour, no size of letters and no corner that is not a name of loom.css.</pre></details>
 </header>
 
-<nav class="contents" data-ui="contents" aria-label="What this page holds"><a class="link" href="#colours">Colours</a><a class="link" href="#letters">Letters, corners and movement</a><a class="link" href="#icons">Icons</a><a class="link" href="#page">Page</a><a class="link" href="#button">Button</a><a class="link" href="#card">Card</a><a class="link" href="#status">Status</a><a class="link" href="#type">Type</a><a class="link" href="#tag">Tag</a><a class="link" href="#choice">Choice</a><a class="link" href="#way">Way of a thread</a><a class="link" href="#side">Side</a><a class="link" href="#bar">Bar</a><a class="link" href="#tabs">Tabs</a><a class="link" href="#menu">Menu</a><a class="link" href="#threads">List of threads</a><a class="link" href="#needs">What needs you</a><a class="link" href="#opened-card">Opened card</a><a class="link" href="#picker">Picker</a><a class="link" href="#field">Field</a><a class="link" href="#switch">Switch</a><a class="link" href="#list">List</a><a class="link" href="#table">Table</a><a class="link" href="#empty">Empty</a><a class="link" href="#meter">Meter</a><a class="link" href="#window">Window</a><a class="link" href="#chapter">Chapter</a><a class="link" href="#message">Message</a><a class="link" href="#question">Question</a></nav>
+<nav class="contents" data-ui="contents" aria-label="What this page holds"><a class="link" href="#colours">Colours</a><a class="link" href="#letters">Letters, corners and movement</a><a class="link" href="#icons">Icons</a><a class="link" href="#page">Page</a><a class="link" href="#button">Button</a><a class="link" href="#card">Card</a><a class="link" href="#status">Status</a><a class="link" href="#type">Type</a><a class="link" href="#tag">Tag</a><a class="link" href="#choice">Choice</a><a class="link" href="#way">Way of a thread</a><a class="link" href="#side">Side</a><a class="link" href="#bar">Bar</a><a class="link" href="#tabs">Tabs</a><a class="link" href="#menu">Menu</a><a class="link" href="#threads">List of threads</a><a class="link" href="#needs">What needs you</a><a class="link" href="#opened-card">Opened card</a><a class="link" href="#picker">Picker</a><a class="link" href="#field">Field</a><a class="link" href="#switch">Switch</a><a class="link" href="#list">List</a><a class="link" href="#table">Table</a><a class="link" href="#empty">Empty</a><a class="link" href="#meter">Meter</a><a class="link" href="#graph">Graph</a><a class="link" href="#window">Window</a><a class="link" href="#chapter">Chapter</a><a class="link" href="#message">Message</a><a class="link" href="#question">Question</a></nav>
 
 <section class="topic" id="colours" data-ui="basics" data-id="colours">
   <h2>Colours</h2>
@@ -769,14 +769,36 @@ Add the class "opens" when it comes. It slides in then.</pre></details>
 <section class="topic" data-ui="part" data-id="graph" id="graph">
   <h2>Graph</h2>
   <div class="shown" data-ui="part-example">
-    <figure class="sheet graph"><figcaption><h3>Processor</h3></figcaption><p class="is"><b>38%</b>of 16 threads</p><div class="plot"><div class="scale"></div><div class="area" tabindex="0"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div><div class="times"></div></div><details><summary>The figures</summary><div class="sheet table"><table><tbody></tbody></table></div></details></figure>
+    <div class="graphs" id="graphs"></div>
+    <p class="says">Point at a graph, or put a finger on it. With the keyboard, go there with Tab and press the arrows.</p>
   </div>
   <div class="texts">
-    <div data-ui="part-does"><h3>What it does</h3><ul></ul></div>
-    <div data-ui="part-behaves"><h3>How it behaves</h3><ul></ul></div>
-    <div data-ui="part-looks"><h3>How it looks</h3><ul></ul></div>
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows how a figure went over time, such as how busy a processor was in the last hour.</li><li>Its large number says how it is now, so that nobody has to read it from the line.</li><li>It is for one figure. Two of them stand beside each other as two graphs.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>While somebody points at it, the large number says that moment and not now, such as "43% at 16:16". The arrow keys go from one moment to the next. Nothing lies under the finger.</li><li>When the pointer, the finger or the keyboard leaves, the number says now again.</li><li>For a day or a week the moment has its day, such as "at Tue 16:16", and for months only the date, such as "at 3 Dec".</li><li>Where nothing was measured, the line has a gap, and the number says "Not measured".</li><li>The same figures stand in a table that opens below it.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It lies on a sheet. The number has the size "big", and is the largest thing on it.</li><li>The line has the colour that a meter has for what is used, and never one that says something can be pressed.</li><li>A red point is an error. Words below the graph say what happened, and when.</li><li>Three thin lines and three numbers are the scale. It begins at zero.</li></ul></div>
   </div>
-  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre></pre></details>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;figure class="sheet graph"&gt;
+  &lt;figcaption&gt;&lt;h3&gt;Processor&lt;/h3&gt;&lt;/figcaption&gt;
+  &lt;p class="is"&gt;&lt;b&gt;38%&lt;/b&gt;of 16 threads&lt;/p&gt;
+  &lt;div class="plot"&gt;
+    &lt;div class="scale"&gt;&lt;span&gt;100%&lt;/span&gt;&lt;span&gt;50%&lt;/span&gt;&lt;span&gt;0%&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="area" tabindex="0" role="slider" aria-label="Processor, the last hour" aria-valuemin="0" aria-valuemax="59" aria-valuenow="59" aria-valuetext="38% now"&gt;
+      &lt;svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"&gt;
+        &lt;path class="under" d="M0 58L1.7 52L3.4 61L3.4 100L0 100Z"/&gt;
+        &lt;path class="run" d="M0 58L1.7 52L3.4 61"/&gt;
+      &lt;/svg&gt;
+      &lt;i class="hair" style="left:72.9%"&gt;&lt;/i&gt;
+      &lt;i class="dot" style="left:72.9%;top:57%"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+    &lt;div class="times"&gt;&lt;span&gt;15:33&lt;/span&gt;&lt;span&gt;16:03&lt;/span&gt;&lt;span&gt;now&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="marks"&gt;&lt;i&gt;&lt;/i&gt;At 16:10 memory was full, and Linux ended a program&lt;/p&gt;
+  &lt;details&gt;&lt;summary class="link"&gt;As a table&lt;/summary&gt;&lt;div class="table" tabindex="0" role="region" aria-label="Processor as a table"&gt;&lt;table&gt;(a line for each moment)&lt;/table&gt;&lt;/div&gt;&lt;/details&gt;
+&lt;/figure&gt;
+
+The drawing is 100 wide and 100 high, and stretches. A point of the line is at (its place in the time, 100 - its share of the scale). For each stretch without a gap there are two paths: "run" is the line, and "under" is the same closed along the lower edge.
+"dot" stands at now, or at the moment that somebody points at, and then "hair" stands there too. In a gap there is only "hair". A dot with data-by="error" stays, and the paragraph "marks" says what it means.
+loom.css has no script. The product moves dot and hair, and writes the number and aria-valuetext. The script of this page shows one way.</pre></details>
 </section>
 
 <section class="topic" data-ui="part" data-id="window" id="window">
@@ -997,6 +1019,46 @@ $('#all-cards').innerHTML = STATUS.map((s, n) => card(...W[n], [], s)).join('');
 for (const e of all('[data-badges]')) e.innerHTML = STATUS.filter(s => e.dataset.badges === 'rest' ? !s[1] : s[0] === e.dataset.badges).map(status).join('');
 $('#types').innerHTML = Object.keys(TYPES).map(t => `<span class="about">${type(t)}<b>${TYPES[t][0]}</b></span>`).join('');
 for (const e of all('[data-icon]')) { const s = document.createElement('template'); s.innerHTML = ic(e.dataset.icon, e.dataset.size); if (e.dataset.class) s.content.firstChild.setAttribute('class', e.dataset.class); e.replaceWith(s.content); }
+
+/* The graphs. The figures are made up. A product takes its own, and may write this in another way. */
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const wave = (n, middle, high, rough) => Array.from({ length: n }, (_, k) => Math.max(2, Math.min(98, Math.round(middle + high * Math.sin(k / n * 8) + rough * (rnd() - .5)))));
+const two = n => String(n).padStart(2, '0'), DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const back = (n, minutes, say) => Array.from({ length: n }, (_, k) => say(new Date(Date.UTC(2026, 11, 10, 16, 32) - (n - 1 - k) * minutes * 6e4)));
+const clock = d => two(d.getUTCHours()) + ':' + two(d.getUTCMinutes()), GB = v => (v * .64).toFixed(1) + ' GB', PC = v => v + '%';
+const GRAPHS = [
+  { name: 'Processor', time: 'the last hour', of: 'of 16 threads', say: PC, scale: ['100%', '50%', '0%'], at: back(60, 1, clock), share: wave(60, 44, 18, 20) },
+  { name: 'Memory', time: 'the last hour', of: 'of 64 GB', say: GB, scale: ['64', '32', '0'], at: back(60, 1, clock), share: wave(60, 62, 12, 6), mark: [37, 'memory was full, and Linux ended a program'] },
+  { name: 'Processor, the last week', time: 'the last week', of: 'of 16 threads', say: PC, scale: ['100%', '50%', '0%'], at: back(84, 120, d => DAY[d.getUTCDay()] + ' ' + clock(d)), share: wave(84, 36, 20, 26) },
+  { name: 'Disk, the last three months', time: 'the last three months', of: 'of 500 GB', say: PC, scale: ['100%', '50%', '0%'], at: back(90, 1440, d => d.getUTCDate() + ' ' + MONTH[d.getUTCMonth()]), share: Array.from({ length: 90 }, (_, k) => Math.round(31 + k * .21)) }];
+Object.assign(GRAPHS[0].share, { 20: null, 21: null, 22: null, 23: null, 43: 43, 59: 38 }); Object.assign(GRAPHS[1].share, { 36: 90, 37: 97, 38: 55, 59: 72 }); GRAPHS[2].share.fill(null, 50, 56);
+$('#graphs').innerHTML = GRAPHS.map(g => {
+  const last = g.share.length - 1, x = k => +(k / last * 100).toFixed(2), runs = [];
+  g.share.forEach((v, k) => { if (v === null) return; if (!k || g.share[k - 1] === null) runs.push([]); runs.at(-1).push(k); });
+  const line = r => 'M' + r.map(k => x(k) + ' ' + (100 - g.share[k])).join('L');
+  return `<figure class="sheet graph"><figcaption><h3>${g.name}</h3></figcaption><p class="is"></p><div class="plot"><div class="scale">${g.scale.map(s => `<span>${s}</span>`).join('')}</div><div class="area" tabindex="0" role="slider" aria-label="${g.name.split(',')[0]}, ${g.time}" aria-valuemin="0" aria-valuemax="${last}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${runs.map(r => `<path class="under" d="${line(r)}L${x(r.at(-1))} 100L${x(r[0])} 100Z"/><path class="run" d="${line(r)}"/>`).join('')}</svg>${g.mark ? `<i class="dot" data-by="error" style="left:${x(g.mark[0])}%;top:${100 - g.share[g.mark[0]]}%"></i>` : ''}<i class="hair" hidden></i><i class="dot" data-is="moment"></i></div><div class="times"><span>${g.at[0]}</span><span>${g.at[last >> 1]}</span><span>now</span></div></div>${g.mark ? `<p class="marks"><i></i>At ${g.at[g.mark[0]]} ${g.mark[1]}</p>` : ''}<details><summary class="link">As a table</summary><div class="table" tabindex="0" role="region" aria-label="${g.name} as a table"><table><thead><tr><th>When</th><th>How much</th></tr></thead><tbody>${g.share.map((v, k) => `<tr><td>${g.at[k]}</td><td>${v === null ? 'Not measured' : g.say(v)}</td></tr>`).join('')}</tbody></table></div></details></figure>`;
+}).join('');
+all('#graphs .graph').forEach((figure, n) => {
+  const g = GRAPHS[n], last = g.share.length - 1, area = figure.querySelector('.area'), is = figure.querySelector('.is'), hair = figure.querySelector('.hair'), dot = figure.querySelector('[data-is=moment]');
+  let now = last;
+  /* Without a moment it says how it is now. */
+  const show = k => {
+    const points = k !== undefined, v = g.share[now = points ? k : last], words = v === null ? 'Not measured' : g.say(v);
+    is.innerHTML = `<b>${words}</b>${points ? 'at ' + g.at[now] : g.of}`;
+    area.setAttribute('aria-valuenow', now); area.setAttribute('aria-valuetext', words + (points ? ' at ' + g.at[now] : ' now'));
+    hair.hidden = !points; dot.hidden = v === null; hair.style.left = dot.style.left = now / last * 100 + '%'; dot.style.top = 100 - v + '%';
+  };
+  const point = e => { const r = area.getBoundingClientRect(); show(Math.max(0, Math.min(last, Math.round((e.clientX - r.left) / r.width * last)))); };
+  area.onpointerdown = area.onpointermove = point;
+  area.onpointerleave = area.onpointercancel = area.onblur = () => show();
+  area.onpointerup = e => { if (e.pointerType !== 'mouse') show(); };
+  area.onkeydown = e => {
+    const to = { ArrowLeft: now - 1, ArrowDown: now - 1, ArrowRight: now + 1, ArrowUp: now + 1, Home: 0, End: last }[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); show(Math.max(0, Math.min(last, to)));
+  };
+  show();
+});
 
 /* The pickers. */
 const root = document.documentElement;

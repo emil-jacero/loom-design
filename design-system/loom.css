@@ -295,6 +295,33 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 }
 
 /* ---------- graph ---------- */
+/* A figure over time. The large number says it for now, or for the moment that somebody points at. The product places the points and the line of the moment, in percent. */
+.graph{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;min-width:0}
+.graph h3{font-size:var(--body);line-height:20px;font-weight:600}
+.graph .is{font-size:var(--second);line-height:30px;color:var(--muted)}
+.graph .is b{margin-right:6px;font-size:var(--big);font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.plot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;font-size:var(--small);line-height:16px;color:var(--muted);font-variant-numeric:tabular-nums}
+.plot .scale{display:flex;flex-direction:column;justify-content:space-between;margin:-8px 0;text-align:right}
+.plot .times{grid-column:2;display:flex;justify-content:space-between}
+/* A finger that moves sideways reads the graph, and one that moves up or down scrolls the page. */
+.plot .area{position:relative;height:150px;background:linear-gradient(var(--hair) 0 0) 0 0/100% 1px,linear-gradient(var(--hair) 0 0) 0 50%/100% 1px,linear-gradient(var(--line) 0 0) 0 100%/100% 1px;background-repeat:no-repeat;outline-offset:4px;touch-action:pan-y}
+/* The drawing is 100 by 100 and stretches to its room. The line keeps its width. */
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plot .run{fill:none;stroke:var(--ink-2);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.plot .under{fill:var(--ink-2);opacity:.1}
+.plot .dot{position:absolute;width:10px;height:10px;margin:-5px;border-radius:5px;background:var(--ink-2);box-shadow:0 0 0 2px var(--surface);pointer-events:none}
+.plot .dot[data-by=error],.graph .marks i{background:var(--error)}
+.plot .hair{position:absolute;top:0;bottom:0;width:1px;margin-left:-.5px;background:var(--muted);pointer-events:none}
+/* What a red point means stands below the graph. */
+.graph .marks{display:flex;align-items:baseline;gap:8px;font-size:var(--second);line-height:19px;color:var(--ink-2)}
+.graph .marks i{flex:none;width:10px;height:10px;border-radius:5px}
+/* The same figures as a table. */
+.graph summary{width:fit-content;cursor:pointer}
+.graph .table{max-height:260px;margin-top:8px;overflow:auto;border-radius:var(--round-2)}
+.graph .table td{height:32px}
+.graph .table tbody tr{cursor:auto}
+.graph .table tbody tr:hover{background:none}
+
 /* ---------- sheet and table ---------- */
 /* What lies on a page and is no card: a table, a chart, a group of settings. Nothing happens when it is pressed. */
 .sheet{padding:16px;border:1px solid var(--line);border-radius:var(--round);background:var(--surface)}
@@ -560,6 +587,13 @@ header>.heading{margin-bottom:0}
 
 /* The high contrast setting of a computer takes the shadows away and gives every tab the same line. There a line around it says what is picked. */
 @media (forced-colors:active){
+  /* Fills go away there. So the points and the line of a graph take the colour of text, and a bar gets a line around it. */
+  .plot .run{stroke:CanvasText}
+  .plot .under{fill:CanvasText}
+  .plot :is(.dot,.hair),.graph .marks i{forced-color-adjust:none;background:CanvasText;box-shadow:none}
+  .plot .dot[data-by=error],.graph .marks i{border-radius:0}
+  .meter{border:1px solid CanvasText}
+  .meter i{forced-color-adjust:none;background:CanvasText}
   .tabs>*{border-color:Canvas}
   .tabs>:is([aria-current],[aria-selected=true]){border-color:Highlight}
   :is(.button,.mode)[aria-checked=true]:not(:focus-visible){outline:2px solid Highlight;outline-offset:-2px}

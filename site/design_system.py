@@ -29,11 +29,11 @@ READ = {
     'bug-ink': 'bug', 'enhancement-ink': 'enhancement', 'docs-ink': 'docs', 'debt-ink': 'debt',
 }
 # An outline, or the fill of something to press, and what it lies on. Each pair needs 2.5 to 1.
-SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards', 'error': 'cards', 'act': 'ground surface list cards'}
+SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards', 'error': 'cards surface', 'ink-2': 'surface', 'act': 'ground surface list cards'}
 # The pale fill of a quiet button. Its words say what it does, and the fill only says that it can be pressed. Each pair needs 1.07 to 1.
 FILL = {'quiet-tint': 'ground surface'}
 # The sections of loom.css in which each rule with a colour of its own is listed below. A new part goes in here.
-LISTED = ('status',)
+LISTED = ('status', 'graph')
 # Such a rule, by its selector, and the grounds that its text stands on. The colour is read from the rule itself, and needs 4.5 to 1 too.
 TEXTS = {
     '.head span:where(:not(.status,.status *))': 'ground',
@@ -41,6 +41,7 @@ TEXTS = {
     '.status': 'quiet',
     '.status[data-level=need]': 'ground surface strip', '.status[data-level=need][data-by=you]': 'ground surface strip',
     '.status[data-level=blocked]': 'muted', '.status[data-level=blocked][data-by=you]': 'you', '.status[data-level=blocked][data-by=error]': 'error',
+    '.graph .is': 'surface', '.graph .is b': 'surface', '.plot': 'surface', '.graph .marks': 'surface',
 }
 
 
