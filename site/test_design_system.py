@@ -148,7 +148,7 @@ class Browser:
         self.send('Input.dispatchTouchEvent', type=does, touchPoints=[{'x': at[0], 'y': at[1]}] if at else [])
 
     def key(self, name):
-        code = {'ArrowLeft': 37, 'ArrowRight': 39, 'Tab': 9}[name]
+        code = {'ArrowLeft': 37, 'ArrowUp': 38, 'ArrowRight': 39, 'ArrowDown': 40, 'Tab': 9, 'Enter': 13, 'Escape': 27}[name]
         for does in ('rawKeyDown', 'keyUp'):
             self.send('Input.dispatchKeyEvent', type=does, key=name, code=name, windowsVirtualKeyCode=code)
 
@@ -1322,6 +1322,593 @@ class TheFigures(OnThePage):
         """It says that a bar is 8 px high. In the side it is 6."""
         self.browser.open(self.PAGE, 1280)
         self.assertRegex(self.browser.run("return document.querySelector('#meter [data-ui=part-looks]').textContent"), r'\b6 px\b')
+
+
+class TheEdgeOfTheButtonInTheCheck(OnACopy):
+    """The strong button in the side is seen by its edge. The check holds the colour of it against the side."""
+    RULE = r'(?m)^[^{}\n]*\.side ?>? ?\.button\.strong(?![.:\w])[^{}\n]*\{[^{}]*?var\(--([\w-]+)\)[^{}]*\}'
+
+    def edge(self):
+        found = re.search(self.RULE, self.css)
+        self.assertIsNotNone(found, 'loom.css gives the strong button in the side no edge')
+        return found
+
+    def test_an_edge_that_is_hard_to_see(self):
+        """In every form, and in three of the light ones only: there the fill itself has too little against the side."""
+        start, end = self.edge().span(1)
+        for name in ('side', 'act'):
+            with self.subTest(colour=name):
+                self.stops(self.css[:start] + name + self.css[end:], r'button|edge|--side')
+
+    def test_an_edge_that_is_gone(self):
+        found = self.edge()
+        self.stops(self.css[:found.start()] + self.css[found.end():], r'button|edge')
+
+
+class TheFieldThatSearchesInTheCheck(TheGraphInTheCheck):
+    """The same as for the graph: what was typed, and the kind, can be read also on the line that is picked."""
+    SECTION, UNKNOWN = 'field that searches', '.finds .since'
+
+
+class TheTerminalInTheCheck(OnACopy):
+    def test_a_rule_that_the_list_does_not_hold(self):
+        mark = '/* ---------- terminal ---------- */\n'
+        self.assertIn(mark, self.css)
+        self.stops(self.css.replace(mark, mark + '.terminal .since{color:var(--ink)}\n'), r'\.terminal \.since')
+
+
+class SecondUse(OnThePage):
+    """What the parts of today do for Towpath. The examples of Loom stay beside them."""
+
+    def says(self, topic):
+        return self.browser.run("return document.getElementById(given[0]).querySelector('.texts').textContent.replace(/\\s+/g, ' ')", topic)
+
+    def copied(self, find):
+        """The HTML of an example on the page, for a product that loads loom.css alone."""
+        self.browser.open(self.PAGE, 1280)
+        got = self.browser.run("return document.querySelector(given[0])?.outerHTML", find)
+        self.assertTrue(got, 'the page has no such example: ' + find)
+        return got
+
+    def middle(self, find, n=0):
+        """Brings something into the middle of the window, and says where its middle is."""
+        return self.browser.run("""const e = document.querySelectorAll(given[0])[given[1]]; e.scrollIntoView({block: 'center', behavior: 'instant'});
+            const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]""", find, n)
+
+    def press_on(self, find, n=0):
+        self.browser.press(*self.middle(find, n))
+
+    def pixels(self, x, y, width, height):
+        """The colours of a piece of the window, a list for each row."""
+        return self.browser.run("""const i = new Image(); i.src = 'data:image/png;base64,' + given[0]; return i.decode().then(() => {
+            const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0);
+            const d = g.getImageData(0, 0, c.width, c.height).data; return Array.from({length: c.height}, (_, y) => Array.from({length: c.width}, (_, x) =>
+              '#' + [0, 1, 2].map(k => d[(y * c.width + x) * 4 + k].toString(16).padStart(2, '0')).join(''))); })""", base64.b64encode(self.browser.picture(x, y, width, height)).decode())
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheSide(SecondUse):
+    """A strong button at the top, and the pages of Towpath."""
+    SIDE = '#side .shown .side:has(>.button.strong)'
+
+    def open_side(self, width):
+        page = self.product('side', '<div class="shell">%s<div class="main"></div></div>' % self.copied(self.SIDE))
+        self.browser.open(page, width)
+
+    def test_its_button_has_a_thin_edge(self):
+        """Seen from above: the side, one or two pixels with at least 2.5 to 1 against it, then the fill of every strong button."""
+        self.open_side(1280)
+        x, y, w = self.browser.run("const r = document.querySelector('.side>.button.strong').getBoundingClientRect(); return [r.x, r.y, r.width]")
+        for theme, mode in FORMS:
+            with self.subTest(form=(theme, mode)):
+                side, act = self.browser.run(SEEN + "const R = document.documentElement; R.dataset.theme = given[0]; R.dataset.mode = given[1]; return [named('side'), named('act')]", theme, mode)
+                column = [row[0] for row in self.pixels(round(x + w / 2), round(y) - 5, 1, 14)]
+                self.assertEqual((column[0], column[-1]), (side, act))
+                edge = [c for c in column if c not in (side, act)]
+                self.assertIn(len(edge), (1, 2), 'there is no thin edge: %s' % column)
+                self.assertGreaterEqual(max(design_system.contrast(c, side) for c in edge), 2.5)
+
+    def test_its_button_stands_at_the_top(self):
+        """Guard. Below the name of the product and above all pages, as wide as they are."""
+        self.open_side(1280)
+        was = self.browser.run(SEEN + "const s = document.querySelector('.side'); return ['.logo', '.button.strong', '.entry'].map(k => box(s.querySelector(k)))")
+        logo, button, entry = was
+        self.assertLessEqual(logo['bottom'], button['top'])
+        self.assertLessEqual(button['bottom'], entry['top'])
+        self.assertAlmostEqual(button['left'], entry['left'], delta=2)
+        self.assertAlmostEqual(button['right'], entry['right'], delta=2)
+
+    def test_everything_has_its_place(self):
+        """With the button, the pages and the figures: nothing sticks out, is cut, or lies over something else."""
+        for width in (1280, 390, 360):
+            with self.subTest(width=width):
+                self.open_side(width)
+                was = self.browser.run(SEEN + """const s = document.querySelector('.side'); return {bad: bad(s), words: words(s),
+                    parts: [...s.children].filter(there).map(e => ({name: e.className, ...box(e)}))};""")
+                self.assertEqual(was['bad'], [])
+                self.assertEqual({w['text']: w['lines'] for w in was['words'] if w['lines'] != 1}, {})
+                for i, a in enumerate(was['parts']):
+                    for b in was['parts'][i + 1:]:
+                        over = min(a['right'], b['right']) - max(a['left'], b['left']) > .5 and min(a['bottom'], b['bottom']) - max(a['top'], b['top']) > .5
+                        self.assertFalse(over, '%s lies over %s' % (a['name'], b['name']))
+
+    def test_the_page_shows_both_products(self):
+        """Guard. The pages of Loom in their order, and those of Towpath with the figures at the foot."""
+        self.browser.open(self.PAGE, 1280)
+        was = self.browser.run("""return [...document.querySelectorAll('#side .shown .side')].map(s => ({button: !!s.querySelector(':scope>.button.strong'), figures: !!s.querySelector('.figures'),
+            pages: [...s.querySelectorAll('.pages a')].map(a => a.textContent.trim())}))""")
+        self.assertIn({'button': False, 'figures': False, 'pages': ['Home', 'Board', 'Table', 'Timeline', 'Charts', 'Editor', 'Settings']}, was)
+        self.assertIn({'button': True, 'figures': True, 'pages': ['Work', 'Artifacts', 'VM', 'Files', 'Editor']}, was)
+
+    def test_the_text_has_the_rule(self):
+        """Word for word, as the person approved it."""
+        self.browser.open(self.PAGE, 1280)
+        self.assertIn('It is for the one thing that is started from every page.', self.says('side'))
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheBar(SecondUse):
+    """A product with five pages or fewer."""
+    BAR = '#bar .shown .bar:not(:has(button))'
+
+    def test_each_page_has_a_place(self):
+        """Guard. Five places, no "More", all equally wide, and no word is cut."""
+        page = self.product('bar', '<div class="shell"><div class="main"></div>%s</div>' % self.copied(self.BAR))
+        for width in (390, 360):
+            with self.subTest(width=width):
+                self.browser.open(page, width)
+                was = self.browser.run(SEEN + "const b = document.querySelector('.bar'); return {bad: bad(b), said: words(b).map(w => w.text), places: [...b.children].map(e => ({link: e.matches('a[href]'), ...box(e)}))}")
+                self.assertEqual(was['bad'], [])
+                self.assertNotIn('More', was['said'])
+                self.assertEqual(len(was['places']), 5)
+                self.assertTrue(all(p['link'] for p in was['places']))
+                wide = [p['right'] - p['left'] for p in was['places']]
+                self.assertAlmostEqual(min(wide), max(wide), delta=1)
+
+    def test_the_bar_of_loom_is_still_shown(self):
+        """Guard."""
+        self.assertIn('More', self.copied('#bar .shown .bar:has(button)'))
+
+    def test_the_text_has_the_rule(self):
+        """Word for word, as the person approved it."""
+        self.browser.open(self.PAGE, 1280)
+        self.assertIn('A product with five pages or fewer gives each a place, and has no More. Such a bar may also stay inside a thread.', self.says('bar').replace('"', ''))
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheCardThatOpensAPage(SecondUse):
+    CARD = '#card .shown a.card'
+
+    def setUp(self):
+        self.browser.open(self.PAGE, 1280)
+
+    def leads(self):
+        """Gives the card of the example a place to lead to, and says what the page looks like."""
+        self.assertTrue(self.browser.run("const a = document.querySelector(given[0]); if (!a?.hasAttribute('href')) return false; a.href = '#a-page'; return true", self.CARD), 'the page has no card that leads to a page')
+
+    def now(self):
+        return self.browser.run("const a = document.querySelector(given[0]); return {at: location.hash, open: [...document.querySelectorAll('.card[aria-expanded=true]')].map(e => e.textContent), says: a.getAttribute('aria-expanded')}", self.CARD)
+
+    def test_a_press_leads_to_the_page(self):
+        """With the pointer, and with Enter. No details open, and it does not say that it has some."""
+        for way in ('pointer', 'Enter'):
+            with self.subTest(way=way):
+                self.browser.open(self.PAGE, 1280)
+                self.leads()
+                if way == 'pointer':
+                    self.press_on(self.CARD)
+                else:
+                    self.browser.run('document.querySelector(given[0]).focus()', self.CARD)
+                    self.browser.key('Enter')
+                self.assertEqual(self.now(), {'at': '#a-page', 'open': [], 'says': None})
+
+    def test_a_card_of_loom_still_opens_its_details(self):
+        """Guard. A second press or Escape closes them, and the page stays."""
+        find = '#some-cards .card'
+        opened = lambda: self.browser.run("return document.querySelector(given[0]).getAttribute('aria-expanded')", find)
+        self.press_on(find)
+        self.assertEqual(opened(), 'true')
+        self.press_on(find)
+        self.assertEqual(opened(), 'false')
+        self.browser.run('document.querySelector(given[0]).focus()', find)
+        self.browser.key('Enter')
+        self.assertEqual(opened(), 'true')
+        self.browser.key('Escape')
+        self.assertEqual(opened(), 'false')
+        self.assertEqual(self.now()['at'], '')
+
+    def test_an_arrow_stands_beside_its_title(self):
+        """The arrow of the collection, at the right. A card that opens its details has none."""
+        was = self.browser.run("""return [...document.querySelectorAll('#card .shown .card')].map(c => ({leads: c.matches('a[href]'), arrow: c.querySelector('h3 svg')?.innerHTML || null}))""")
+        self.assertTrue([c for c in was if c['leads']] and [c for c in was if not c['leads']], 'the page does not show both kinds of cards')
+        for card in was:
+            with self.subTest(leads=card['leads']):
+                if card['leads']:
+                    self.assertIsNotNone(card['arrow'], 'it has no arrow')
+                    self.assertEqual(lines_of(card['arrow']), lines_of(design_system.shapes('arrow-right')))
+                else:
+                    self.assertIsNone(card['arrow'])
+
+    def test_a_long_title_leaves_the_arrow_its_place(self):
+        """In a narrow window too, also when the title is one long word."""
+        html = self.copied(self.CARD)
+        self.assertRegex(html, '<h3>.*<svg.*</h3>', 'the card has no arrow')
+        for name, title in (('words', 'Tenants get a mail the evening before their hour, and can say in it that they do not come'), ('one word', 'remind' * 20)):
+            page = self.product('card', '<div class="cards">%s</div>' % re.sub(r'(<h3>(?:<span[^>]*>)?)[^<]*', lambda m: m[1] + title, html))
+            for width in (1280, 360, 230):
+                with self.subTest(title=name, width=width):
+                    self.browser.open(page, width)
+                    was = self.browser.run(SEEN + """const c = document.querySelector('.card'), h = c.querySelector('h3'), a = h.querySelector('svg'), r = document.createRange();
+                        r.setStart(h, 0); r.setEndBefore(a); return {bad: bad(c), card: box(c), arrow: box(a), title: box(r), wide: a.getBoundingClientRect().width}""")
+                    self.assertEqual(was['bad'], [])
+                    self.assertGreaterEqual(was['wide'], 14, 'the arrow was pressed together')
+                    self.assertLessEqual(was['title']['right'], was['arrow']['left'] + .5, 'the title runs into the arrow')
+                    self.assertLess(was['card']['right'] - was['arrow']['right'], 24, 'the arrow does not stand at the right')
+                    self.assertGreaterEqual(was['arrow']['top'], was['title']['top'] - 2)
+                    self.assertLessEqual(was['arrow']['bottom'], was['title']['bottom'] + 2)
+
+    def test_the_text_says_which_is_which(self):
+        self.assertRegex(self.says('card'), r'(?i)\barrow\b')
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheWayByPhase(SecondUse):
+    """Points on a line: full is done, a ring with a dot is at work, empty comes later. The time is not estimated."""
+    POINTS = '#way .shown .points'
+    ROW = '<div class="cards" style="width:%dpx"><div class="card"><h3>New calendar</h3><div class="points" role="img" aria-label="x">%s</div></div></div>'
+
+    def row(self, wide, *steps, zoom=1):
+        page = self.product('points', '<div style="zoom:%d">%s</div>' % (zoom, self.ROW % (wide, ''.join('<i data-step="%s"></i>' % s for s in steps))))
+        self.browser.open(page, 1280)
+        return self.browser.run(SEEN + "return {card: box(document.querySelector('.card')), bad: bad(document.querySelector('.card')), points: [...document.querySelectorAll('.points>[data-step]')].map(e => ({there: there(e), ...box(e)}))}")
+
+    def test_the_three_points_in_every_form(self):
+        """Told apart by their shape, not by a colour alone. From the left to the right through the middle of each, four times as large."""
+        want = {'done': 'full', 'now': 'full empty full empty full', 'later': 'full empty full'}
+        was = self.row(200, *want, zoom=4)
+        self.assertTrue(all(p['there'] for p in was['points']), 'the points cannot be seen')
+        for theme, mode in FORMS:
+            ground = self.browser.run(SEEN + "const R = document.documentElement; R.dataset.theme = given[0]; R.dataset.mode = given[1]; return named('surface')", theme, mode)
+            for (step, shape), p in zip(want.items(), was['points'], strict=True):
+                with self.subTest(form=(theme, mode), step=step):
+                    left, wide = round(p['left']), round(p['right'] - p['left'])
+                    row = self.pixels(left + 2, round((p['top'] + p['bottom']) / 2), wide - 4, 1)[0]
+                    seen = ['full' if design_system.contrast(c, ground) >= 2 else 'empty' for c in row]
+                    self.assertEqual(' '.join(s for i, s in enumerate(seen) if not i or s != seen[i - 1]), shape)
+
+    def test_they_stand_equally_far_apart(self):
+        """Four phases, and one point for each part of large work. Nothing sticks out, also in a narrow card."""
+        for wide in (330, 220):
+            for steps in (['done', 'now', 'later', 'later'], ['done'] * 3 + ['now'] * 2 + ['later'] * 3, ['done'] * 5 + ['later'] * 7):
+                with self.subTest(wide=wide, points=len(steps)):
+                    was = self.row(wide, *steps)
+                    self.assertTrue(all(p['there'] for p in was['points']), 'the points cannot be seen')
+                    self.assertEqual(was['bad'], [])
+                    for p in was['points']:
+                        self.assertAlmostEqual(p['right'] - p['left'], p['bottom'] - p['top'], delta=.1, msg='a point is not round')
+                        self.assertAlmostEqual(p['top'], was['points'][0]['top'], delta=.5)
+                    gaps = [b['left'] - a['right'] for a, b in zip(was['points'], was['points'][1:])]
+                    self.assertGreater(min(gaps), 0)
+                    self.assertAlmostEqual(min(gaps), max(gaps), delta=1)
+                    self.assertGreater(was['points'][-1]['right'] - was['points'][0]['left'], (was['card']['right'] - was['card']['left']) * .8, 'the line does not go through the card')
+
+    def test_a_line_goes_through_them(self):
+        was = self.row(330, 'done', 'now', 'later', 'later')
+        self.assertTrue(all(p['there'] for p in was['points']), 'the points cannot be seen')
+        for a, b in zip(was['points'], was['points'][1:]):
+            x, top, high = round((a['right'] + b['left']) / 2), round(a['top']), round(a['bottom'] - a['top'])
+            column = [row[0] for row in self.pixels(x, top, 1, high)]
+            self.assertGreater(len(set(column)), 1, 'there is no line between two points')
+
+    def test_the_page_shows_it_beside_the_way_by_time(self):
+        """Its words are the label, because it has none of its own. Nothing in it is orange or red."""
+        self.browser.open(self.PAGE, 1280)
+        was = self.browser.run(SEEN + """return {time: document.querySelectorAll('#way .shown .way').length, points: [...document.querySelectorAll(given[0])].map(p => ({there: [...p.querySelectorAll('[data-step]')].every(there),
+            role: p.getAttribute('role'), label: p.getAttribute('aria-label') || '', steps: [...p.querySelectorAll('[data-step]')].map(e => e.dataset.step)}))}""", self.POINTS)
+        self.assertGreaterEqual(was['time'], 2)
+        self.assertTrue(was['points'])
+        self.assertLessEqual({'done', 'now', 'later'}, {s for p in was['points'] for s in p['steps']})
+        for p in was['points']:
+            self.assertTrue(p['there'], 'the points cannot be seen')
+            self.assertEqual(p['role'], 'img')
+            self.assertTrue(p['label'])
+        for form, loud in self.browser.run(SEEN + 'return inEveryForm(() => [...document.querySelectorAll(given[0])].flatMap(loud))', self.POINTS).items():
+            with self.subTest(form=form):
+                self.assertEqual(loud, [])
+
+    def test_the_text_has_the_rule(self):
+        self.browser.open(self.PAGE, 1280)
+        self.assertRegex(self.says('way'), r'(?i)by time when .*estimated, by phase when it is not.* never both in one list')
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheChoice(SecondUse):
+    """Where something always has to be picked, and where nothing has to be."""
+    ALWAYS, FREE = '#choice .shown .choices .choice[role=radio]', '#choice .shown .choices .choice:not([role=radio])'
+
+    def setUp(self):
+        self.browser.open(self.PAGE, 1280)
+
+    def picked(self, find=ALWAYS):
+        """The numbers of the picked ones. Each of them has a tick, and no other one has."""
+        was = self.browser.run("""return [...document.querySelectorAll(given[0])].map(e => ({on: (e.getAttribute('aria-checked') ?? e.getAttribute('aria-pressed')) === 'true', ticks: e.querySelectorAll('.tick').length,
+            both: e.hasAttribute('aria-checked') && e.hasAttribute('aria-pressed')}))""", find)
+        self.assertTrue(was)
+        for c in was:
+            self.assertEqual(c['ticks'], int(c['on']), 'the tick does not stand at the picked one')
+            self.assertFalse(c['both'], 'it says twice whether it is picked')
+        return [n for n, c in enumerate(was) if c['on']]
+
+    def test_one_is_picked_from_the_start(self):
+        """Guard."""
+        self.assertEqual(len(self.picked()), 1)
+        self.assertTrue(self.browser.run("return [...document.querySelectorAll(given[0])].every(e => e.closest('[role=radiogroup][aria-label]'))", self.ALWAYS))
+
+    def test_a_second_press_does_not_take_it_back(self):
+        first = self.picked()[0]
+        for n in (first, first, 1 - first, 1 - first, first):
+            self.press_on(self.ALWAYS, n)
+            self.assertEqual(self.picked(), [n])
+
+    def test_the_keys_pick_too(self):
+        self.press_on(self.ALWAYS, 0)
+        for key, n in (('ArrowRight', 1), ('ArrowLeft', 0)):
+            self.browser.key(key)
+            self.assertEqual(self.picked(), [n], key)
+
+    def test_an_answer_can_still_be_taken_back(self):
+        """Guard. The answers to a question, as before."""
+        self.press_on(self.FREE, 1)
+        self.assertEqual(self.picked(self.FREE), [1])
+        self.press_on(self.FREE, 1)
+        self.assertEqual(self.picked(self.FREE), [])
+
+    def test_the_picked_one_looks_like_a_picked_answer(self):
+        """In loom.css alone: the same frame, and the size stays."""
+        body = '<div class="choices">%s</div>' % ''.join('<button class="choice" %s="%s"><b>Claude Code</b></button>' % (a, v) for a in ('aria-pressed', 'aria-checked') for v in ('true', 'false'))
+        self.browser.open(self.product('choice', body), 1280)
+        looks = self.browser.run(SEEN + """return inEveryForm(() => [...document.querySelectorAll('.choice')].map(e => { const s = getComputedStyle(e), r = e.getBoundingClientRect();
+            return [s.borderTopColor, s.borderTopWidth, s.boxShadow, s.backgroundColor, r.width, r.height]; }))""")
+        for form, (pressed, not_pressed, checked, not_checked) in looks.items():
+            with self.subTest(form=form):
+                self.assertNotEqual(pressed, not_pressed)
+                self.assertEqual(checked, pressed)
+                self.assertEqual(not_checked, not_pressed)
+
+    def test_the_text_has_the_rule(self):
+        """Word for word, as the person approved it."""
+        self.assertIn('Where something always has to be picked, one is picked from the start, and a second press does not take it back.', self.says('choice'))
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class ThePickerOfWords(SecondUse):
+    """Two or three short words, in the look of light and dark."""
+    WORDS = '#picker .shown .modes:not(:has(svg))'
+
+    def test_a_press_and_the_keys_pick_one(self):
+        """Guard. A second press does not take it back."""
+        self.browser.open(self.PAGE, 1280)
+        many = self.browser.run('return [...document.querySelectorAll(given[0])].map(e => e.children.length)', self.WORDS)
+        self.assertEqual(set(many), {2, 3}, 'the page does not show two words and three words')
+        for k, count in enumerate(many):
+            on = lambda: self.browser.run("return [...document.querySelectorAll(given[0])[given[1]].children].map(e => e.getAttribute('aria-checked')).join(' ')", self.WORDS, k)
+            only = lambda n: ' '.join('true' if i == n else 'false' for i in range(count))
+            first = sum(many[:k])
+            for n in (count - 1, count - 1, 0):
+                self.press_on(self.WORDS + '>.mode', first + n)
+                self.assertEqual(on(), only(n))
+            self.browser.key('ArrowRight')
+            self.assertEqual(on(), only(1))
+
+    def test_the_words_fill_their_frame(self):
+        """No empty place beside two words, each word in one line, and nothing is cut."""
+        for words in (('Text', 'Source'), ('Computer', 'Phone'), ('Last hour', 'Last day', 'Last week')):
+            page = self.product('words', '<div class="modes" role="radiogroup" aria-label="x">%s</div>' % ''.join('<button class="mode" role="radio" aria-checked="%s">%s</button>' % (str(not n).lower(), w) for n, w in enumerate(words)))
+            for width in (1280, 390, 360):
+                with self.subTest(words=words, width=width):
+                    self.browser.open(page, width)
+                    was = self.browser.run(SEEN + "const m = document.querySelector('.modes'); return {bad: bad(m), frame: box(m), words: words(m), modes: [...m.children].map(box)}")
+                    self.assertEqual(was['bad'], [])
+                    self.assertEqual({w['lines'] for w in was['words']}, {1})
+                    self.assertLessEqual(was['frame']['right'] - was['modes'][-1]['right'], 8, 'there is an empty place at the end')
+                    self.assertEqual({round(m['top']) for m in was['modes']}, {round(was['modes'][0]['top'])}, 'they do not stand in one line')
+
+    def test_the_text_says_when(self):
+        """The old text sends all words to a field with a list, which is no longer true."""
+        self.browser.open(self.PAGE, 1280)
+        says = self.says('picker')
+        self.assertRegex(says, r'(?i)\btwo or three (short )?words\b')
+        self.assertNotIn('or for words only', says)
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheFieldThatSearches(SecondUse):
+    """The example on the page. "lau" finds laundry, laundry/app and archive/old-laundry, as in the picture that the person approved."""
+    LOOK = SEEN + """const f = document.querySelector('.shown .finds'), i = f.querySelector('input'), m = f.querySelector('.menu[role=listbox]'), L = [...f.querySelectorAll('[role=option]')].filter(there);
+        return {value: i.value, focus: document.activeElement === i, says: i.getAttribute('aria-expanded'), open: there(m), field: box(i), menu: box(m),
+          lines: L.map(e => ({name: [...e.childNodes].filter(c => c.localName !== 'small').map(c => c.textContent).join('').replace(/\\s+/g, ' ').trim(), kind: e.querySelector('small')?.textContent || '',
+            typed: [...e.querySelectorAll('b')].map(b => b.textContent), on: e.getAttribute('aria-selected') === 'true', ...box(e)}))};"""
+
+    def setUp(self):
+        self.browser.open(self.PAGE, 1280)
+
+    def look(self):
+        return self.browser.run(self.LOOK)
+
+    def type(self, words):
+        """Puts the keyboard into the field, and writes in place of what stands there."""
+        self.browser.run("const i = document.querySelector('.shown .finds input'); i.scrollIntoView({block: 'center', behavior: 'instant'}); i.focus({preventScroll: true}); i.select()")
+        self.browser.send('Input.insertText', text=words)
+        return self.look()
+
+    def found(self, words='lau'):
+        was = self.type(words)
+        self.assertTrue(was['open'], 'nothing opens below the field')
+        self.assertGreater(len(was['lines']), 1, 'it finds nothing')
+        return was
+
+    def closed(self, was):
+        self.assertFalse(was['open'], 'the menu is still there')
+        self.assertEqual(was['says'], 'false')
+        self.assertTrue(was['focus'], 'the keyboard is no longer in the field')
+
+    @staticmethod
+    def on(was):
+        return [n for n, line in enumerate(was['lines']) if line['on']]
+
+    def test_what_it_finds_opens_below(self):
+        """Each line has the name, with what was typed made strong, and its kind."""
+        was = self.found()
+        self.assertEqual(was['says'], 'true')
+        self.assertGreaterEqual(was['menu']['top'], was['field']['bottom'])
+        self.assertLess(was['menu']['top'] - was['field']['bottom'], 16)
+        self.assertEqual([line['name'] for line in was['lines']], ['laundry', 'laundry/app', 'archive/old-laundry'])
+        for line in was['lines']:
+            self.assertEqual([t.lower() for t in line['typed']], ['lau'], line['name'])
+            self.assertTrue(line['kind'], 'the kind is missing')
+
+    def test_the_arrows_go_through_it(self):
+        """Down goes to the next line, up back, one line at a time. The keyboard stays in the field, and what was typed too."""
+        was = self.found()
+        at = (self.on(was) or [-1])[0]
+        for n in range(at + 1, len(was['lines'])):
+            self.browser.key('ArrowDown')
+            now = self.look()
+            self.assertEqual(self.on(now), [n])
+            self.assertTrue(now['focus'] and now['value'] == 'lau')
+        for n in range(len(was['lines']) - 2, -1, -1):
+            self.browser.key('ArrowUp')
+            self.assertEqual(self.on(self.look()), [n])
+
+    def test_enter_takes_one(self):
+        was = self.found()
+        while self.on(was) != [1]:
+            self.assertLess((self.on(was) or [-1])[0], 1)
+            self.browser.key('ArrowDown')
+            now = self.look()
+            self.assertNotEqual(self.on(now), self.on(was), 'the arrow does nothing')
+            was = now
+        self.browser.key('Enter')
+        now = self.look()
+        self.assertEqual(now['value'], was['lines'][1]['name'])
+        self.closed(now)
+
+    def test_escape_closes_it(self):
+        """What was typed stays. The next letter opens it again."""
+        self.found()
+        self.browser.key('ArrowDown')
+        self.browser.key('Escape')
+        now = self.look()
+        self.assertEqual(now['value'], 'lau')
+        self.closed(now)
+        self.browser.send('Input.insertText', text='n')
+        self.assertTrue(self.look()['open'])
+
+    def test_a_press_takes_one_too(self):
+        was = self.found()
+        line = was['lines'][2]
+        self.browser.press((line['left'] + line['right']) / 2, (line['top'] + line['bottom']) / 2)
+        now = self.look()
+        self.assertEqual(now['value'], line['name'])
+        self.assertFalse(now['open'])
+
+    def test_it_finds_nothing(self):
+        """There is no line of the search before, and Enter changes nothing."""
+        self.found()
+        was = self.type('no folder has this name')
+        self.assertEqual(was['lines'], [])
+        for key in ('ArrowDown', 'Enter'):
+            self.browser.key(key)
+        self.assertEqual(self.look()['value'], 'no folder has this name')
+
+    def test_an_empty_field_finds_nothing_to_mark(self):
+        """After everything was taken out again, no line has strong letters left."""
+        self.found()
+        self.browser.run("document.querySelector('.shown .finds input').select()")
+        self.browser.send('Input.dispatchKeyEvent', type='rawKeyDown', key='Backspace', code='Backspace', windowsVirtualKeyCode=8)
+        self.browser.send('Input.dispatchKeyEvent', type='keyUp', key='Backspace', code='Backspace', windowsVirtualKeyCode=8)
+        now = self.look()
+        self.assertEqual(now['value'], '')
+        self.assertFalse([t for line in now['lines'] for t in line['typed'] if t])
+
+    def in_a_product(self, width, long=False):
+        """The example, open, with loom.css alone and something below it."""
+        self.browser.open(self.PAGE, 1280)
+        self.found()
+        html = self.browser.run("const f = document.querySelector('.shown .finds'); f.querySelector('input').setAttribute('value', 'lau'); return f.outerHTML")
+        if long:
+            html = html.replace('old-', 'the-old-houses-by-the-river/' * 4)
+        page = self.product('finds', '<div style="padding:20px">%s<p id="next">What do you want to have at the end?</p></div>' % html)
+        self.browser.open(page, width)
+
+    def test_it_lies_over_what_follows(self):
+        """As wide as the field. It pushes nothing down, and also a long name leaves its kind in sight."""
+        for width in (1280, 390, 360):
+            for long in (False, True):
+                with self.subTest(width=width, long=long):
+                    self.in_a_product(width, long)
+                    was = self.browser.run(SEEN + """const f = document.querySelector('.finds'), m = f.querySelector('.menu'), n = document.querySelector('#next').getBoundingClientRect();
+                        const kinds = [...m.querySelectorAll('[role=option]')].map(e => { const k = box(e.querySelector('small')), l = box(e); return k.left >= l.left && k.right <= l.right && there(e.querySelector('small')); });
+                        const top = document.elementFromPoint(n.x + 20, n.y + n.height / 2); return {page: document.documentElement.scrollWidth, field: box(f.querySelector('input')), menu: box(m), next: n.top, over: !!top?.closest('.menu'), kinds}""")
+                    self.assertLessEqual(was['page'], width)
+                    self.assertLess(was['next'], was['field']['bottom'] + 8, 'what follows was pushed down')
+                    self.assertTrue(was['over'], 'the menu does not lie over what follows')
+                    self.assertEqual(was['kinds'], [True] * 3, 'the kind was pushed out')
+                    for side in ('left', 'right'):
+                        self.assertAlmostEqual(was['menu'][side], was['field'][side], delta=1)
+
+    def test_the_line_that_is_picked_is_seen_in_every_form(self):
+        """It looks other than the rest, and every word in the menu can be read."""
+        self.in_a_product(1280)
+        looks = self.browser.run(SEEN + """const L = [...document.querySelectorAll('.finds [role=option]')]; L.forEach((e, n) => e.setAttribute('aria-selected', n === 1));
+            return inEveryForm(() => { const menu = getComputedStyle(document.querySelector('.finds .menu')).backgroundColor; return L.map(e => { const own = getComputedStyle(e).backgroundColor;
+              return {ground: paint(menu, own), texts: [e, ...e.querySelectorAll('*')].filter(x => [...x.childNodes].some(c => c.nodeType === 3 && c.data.trim())).map(x => [x.textContent, paint(menu, own, getComputedStyle(x).color)])}; }); })""")
+        for form, lines in looks.items():
+            with self.subTest(form=form):
+                self.assertEqual(lines[0]['ground'], lines[2]['ground'])
+                self.assertNotEqual(lines[1]['ground'], lines[0]['ground'], 'nobody sees where the arrows are')
+                for line in lines:
+                    for text, colour in line['texts']:
+                        self.assertGreaterEqual(design_system.contrast(colour, line['ground']), 4.5, text)
+
+    def test_the_topic_says_how(self):
+        id, title = self.browser.run("const t = document.querySelector('.shown .finds').closest('.topic'); return [t.id, t.querySelector('h2').textContent]")
+        self.says_how(id, title, ('class="finds"', 'class="menu"', 'role="listbox"', 'role="option"', 'aria-expanded', 'aria-selected'))
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheTerminal(SecondUse):
+    TERMINAL = '.shown .framed:has(>.terminal)'
+
+    def test_it_is_black_in_every_theme(self):
+        """Its words can be read on it, and the head keeps the colours of the theme."""
+        self.browser.open(self.product('terminal', self.copied(self.TERMINAL)), 1280)
+        looks = self.browser.run(SEEN + """return inEveryForm(() => { const t = document.querySelector('.terminal'), S = getComputedStyle, sheet = S(document.querySelector('.framed')).backgroundColor;
+            return {ground: paint(sheet, S(t).backgroundColor), words: paint(sheet, S(t).backgroundColor, S(t).color), head: paint(sheet, S(document.querySelector('.framed>header')).backgroundColor), surface: named('surface')}; })""")
+        self.assertEqual(len(looks), 8)
+        for form, was in looks.items():
+            with self.subTest(form=form):
+                self.assertEqual(was['ground'], '#000000')
+                self.assertGreaterEqual(design_system.contrast(was['words'], was['ground']), 4.5)
+                self.assertEqual(was['head'], was['surface'])
+
+    def test_it_fills_the_sheet_below_the_head(self):
+        """Guard. Nothing of the sheet is seen around the black, and what is wide does not make the page wider."""
+        html = self.copied(self.TERMINAL)
+        page = self.product('terminal', re.sub(r'(<div class="terminal"[^>]*>)', r'\1<pre style="margin:0">%s</pre>' % ('x' * 400), html))
+        for width in (1280, 390):
+            with self.subTest(width=width):
+                self.browser.open(page, width)
+                was = self.browser.run(SEEN + "const f = document.querySelector('.framed'); return {page: document.documentElement.scrollWidth, sheet: box(f), head: box(f.querySelector('header')), black: box(f.querySelector('.terminal'))}")
+                self.assertLessEqual(was['page'], width)
+                self.assertAlmostEqual(was['black']['top'], was['head']['bottom'], delta=1)
+                for side in ('left', 'right', 'bottom'):
+                    self.assertAlmostEqual(was['black'][side], was['sheet'][side], delta=1.5, msg=side)
+
+    def test_the_topic_says_how(self):
+        self.browser.open(self.PAGE, 1280)
+        id, title = self.browser.run("const t = document.querySelector('.shown .terminal').closest('.topic'); return [t.id, t.querySelector('h2').textContent]")
+        self.says_how(id, title, ('class="sheet framed"', 'class="terminal"', '<header'))
 
 
 class TheSite(unittest.TestCase):

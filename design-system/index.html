@@ -194,6 +194,7 @@ The rank is one of: strong, clear, quiet, stop, or stop strong. With only an ico
   <div class="shown" data-ui="part-example">
     <div class="cards wide" id="some-cards"></div>
     <p class="says">Press a card, or go there with Tab and press Enter. A second press closes it.</p>
+    <div class="cards wide"><a class="card" href="#card"><span class="about"><b>laundry</b><span class="left">8 min</span></span><h3>Reminder by mail</h3></a></div>
   </div>
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>It stands for one item of work: a bug, an enhancement, a document or a debt.</li><li>It is one button as a whole, and opens the details of the item at the right.</li><li>It is the same card on every screen.</li></ul></div>
@@ -272,6 +273,10 @@ The icon: bug, puzzle (enhancement), file-text (docs), wrench (debt).</pre></det
       <button class="choice" aria-pressed="true"><b>The next free hour</b><small>With a button to book it</small><em>The agent recommends this</em><span class="tick"><i data-icon="check" data-size="14"></i></span></button>
       <button class="choice" aria-pressed="false"><b>Only that the hour is taken</b><small>They look for another hour by themselves</small></button>
     </div>
+    <div class="choices" role="radiogroup" aria-label="Which program?">
+      <button class="choice" role="radio" aria-checked="true"><b>Claude Code</b><span class="tick"><i data-icon="check" data-size="14"></i></span></button>
+      <button class="choice" role="radio" aria-checked="false"><b>Antigravity</b></button>
+    </div>
   </div>
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>It is one of the answers to a question.</li><li>It says the answer in a few words, then what follows from it.</li></ul></div>
@@ -298,6 +303,7 @@ The icon: bug, puzzle (enhancement), file-text (docs), wrench (debt).</pre></det
     </div>
     <div><h3 class="of">The same on a card</h3><div class="way small" role="img" aria-label="Reproduce 18 min, Fix 18 of about 42 min, Test about 45 min, Ship about 15 min" style="max-width:240px;--parts:4;grid-template-columns:18fr 42fr 45fr 15fr"><div><span class="part ahead"><i class="spent" style="width:100%"></i></span></div><div><span class="part ahead"><i class="spent" style="width:42.86%"></i></span></div><div><span class="part ahead"></span></div><div><span class="part ahead"></span></div></div></div>
     <div><h3 class="of">The three marks. A number stands beside the person when there is more than one thing</h3><div class="row"><i class="visit" data-when="now"><i data-icon="user-round" data-size="14"></i><b>2</b></i>needed now <i class="visit" data-when="later"><i data-icon="user-round" data-size="14"></i></i>will be needed <i class="visit" data-when="past"><i data-icon="user-round" data-size="14"></i></i>was needed</div></div>
+    <div><h3 class="of">By phase</h3><div class="points" role="img" aria-label="Idea is done, Build is at work, Verify and Ship come later"><i data-step="done"></i><i data-step="now"></i><i data-step="later"></i><i data-step="later"></i></div></div>
   </div>
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>It says how far a thread is, how long the rest takes, and when it needs the person.</li><li>It has one part for each phase of the workflow. What was used and what is estimated are never mixed up.</li><li>A timeline uses the same fills and the same marks.</li></ul></div>
@@ -339,6 +345,22 @@ For a card: class="way small" with role="img" and an aria-label, and in each par
       <div class="pop you"><button class="entry" aria-label="You" aria-expanded="false"><i class="av">Y</i><span>You</span></button></div>
     </nav>
     </div><!-- held -->
+    <div class="held">
+    <nav class="side" aria-label="Towpath">
+      <a class="logo" href="#side"><i>T</i><span><b>Towpath</b><small>towpath-vm</small></span></a>
+      <button class="button strong"><i data-icon="plus"></i>New agent</button>
+      <a class="entry" href="#side"><i data-icon="inbox"></i><span>Inbox</span><span class="count">2</span></a>
+      <div class="pages">
+        <a class="entry" href="#side" aria-current="page"><i data-icon="square-kanban"></i>Work</a>
+        <a class="entry" href="#side"><i data-icon="image"></i>Artifacts</a>
+        <a class="entry" href="#side"><i data-icon="chart-column"></i>VM</a>
+        <a class="entry" href="#side"><i data-icon="folder-git-2"></i>Files</a>
+        <hr><a class="entry" href="#side"><i data-icon="code-xml"></i>Editor</a>
+      </div>
+      <a class="figures" href="#side"><span class="says-it"><b>VM</b><span>Has room</span></span><span><span class="full">Processor</span><span class="brief">CPU <b>38%</b></span></span><span class="meter"><i style="width:38%"></i></span><b class="full">38%</b><span><span class="full">Memory</span><span class="brief">Mem <b>72%</b></span></span><span class="meter"><i style="width:72%"></i></span><b class="full">72%</b><span><span class="full">Disk</span><span class="brief">Disk <b>50%</b></span></span><span class="meter"><i style="width:50%"></i></span><b class="full">50%</b></a>
+      <div class="pop you"><button class="entry" aria-label="You" aria-expanded="false"><i class="av">E</i><span>You</span></button></div>
+    </nav>
+    </div>
     <h3 class="of">What the Project opens</h3>
     <div class="pop">
       <div class="menu"><button aria-current="true"><span class="sqr">L</span><span class="grow">Laundry booking</span><span class="count">1</span></button><button><span class="sqr">B</span><span class="grow">Bike workshop</span><span class="count">2</span></button><hr><button><span class="sqr e"><i data-icon="plus" data-size="16"></i></span>New Project</button></div>
@@ -431,6 +453,15 @@ Each menu stands in the "pop" of its button, after the button. That of "You" has
     </div>
     <div class="pop">
     <span class="menu rt"><a href="#bar"><i data-icon="table"></i>Table</a><a href="#bar"><i data-icon="chart-column"></i>Charts</a><a href="#bar" aria-current="page"><i data-icon="code-xml"></i>Editor</a><a href="#bar"><i data-icon="sliders-horizontal"></i>Settings</a><hr><button><i data-icon="message-square"></i>Ask a question</button></span>
+    </div>
+    <div class="held phone">
+    <nav class="bar" aria-label="Pages of Towpath">
+      <a class="place" href="#bar"><i data-icon="inbox" data-size="22"></i>Inbox<span class="count">2</span></a>
+      <a class="place" href="#bar" aria-current="page"><i data-icon="square-kanban" data-size="22"></i>Work</a>
+      <a class="place" href="#bar"><i data-icon="image" data-size="22"></i>Artifacts</a>
+      <a class="place" href="#bar"><i data-icon="chart-column" data-size="22"></i>VM</a>
+      <a class="place" href="#bar"><i data-icon="folder-git-2" data-size="22"></i>Files</a>
+    </nav>
     </div>
   </div>
   <div class="texts">
@@ -625,6 +656,8 @@ Add the class "opens" when it comes. It slides in then.</pre></details>
       <button class="mode" role="radio" aria-checked="false"><i data-icon="sun"></i>Light</button>
       <button class="mode" role="radio" aria-checked="false"><i data-icon="moon"></i>Dark</button>
     </div>
+    <div class="modes" role="radiogroup" aria-label="How long"><button class="mode" role="radio" aria-checked="true">Last hour</button><button class="mode" role="radio" aria-checked="false">Last day</button><button class="mode" role="radio" aria-checked="false">Last week</button></div>
+    <div class="modes" role="radiogroup" aria-label="Text or source"><button class="mode" role="radio" aria-checked="true">Text</button><button class="mode" role="radio" aria-checked="false">Source</button></div>
   </div>
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>It lets somebody pick one of a few things that can be shown, such as a theme.</li><li>For one of many, or for words only, there is a field with a list.</li></ul></div>
@@ -659,6 +692,19 @@ Add the class "opens" when it comes. It slides in then.</pre></details>
     &lt;label class="label"&gt;Description&lt;textarea class="field" rows="2" placeholder="What is it for? Agents read this first."&gt;&lt;/textarea&gt;&lt;/label&gt;
     &lt;div class="row"&gt;&lt;label class="select"&gt;&lt;span&gt;Workflow:&lt;/span&gt;&lt;b&gt;bugfix&lt;/b&gt;(icon chevron-down)&lt;select aria-label="Workflow"&gt;&lt;option&gt;bugfix&lt;/option&gt;&lt;option&gt;towpath&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;
     &lt;div class="composer low"&gt;&lt;input aria-label="Write to the thread" value="Take the older one" placeholder="Write to the thread"&gt;&lt;button class="button strong"&gt;(icon send-horizontal)Send&lt;/button&gt;&lt;/div&gt;</pre></details>
+</section>
+
+<section class="topic" data-ui="part" data-id="finds" id="finds">
+  <h2>Field that searches</h2>
+  <div class="shown" data-ui="part-example">
+    <div class="finds"><input class="field" role="combobox" aria-label="Where does it work?" aria-expanded="false" aria-controls="found" autocomplete="off"><div class="menu" role="listbox" id="found" aria-label="Folders" hidden></div></div>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre></pre></details>
 </section>
 
 <section class="topic" data-ui="part" data-id="along" id="along">
@@ -810,6 +856,19 @@ An icon says what a line is: folder, file, file-text (a document), link, lock (i
 "wrap" beside "code" wraps the lines. An empty line holds a space.
 data-word: comment, keyword, text, number. A word without one has the colour of text.
 A paragraph directly after the header says something about what is shown.</pre></details>
+</section>
+
+<section class="topic" data-ui="part" data-id="terminal" id="terminal">
+  <h2>Terminal</h2>
+  <div class="shown" data-ui="part-example">
+    <section class="sheet framed"><header><b class="grow">Terminal</b><button class="button quiet small">Full screen</button></header><div class="terminal">The mail goes out at 18:00</div></section>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre></pre></details>
 </section>
 
 <section class="topic" data-ui="part" data-id="versions" id="versions">

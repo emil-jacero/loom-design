@@ -199,6 +199,7 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 /* The name of a field stands above it. */
 .label{display:grid;gap:4px;font-size:var(--second);color:var(--muted)}
 
+/* ---------- field that searches ---------- */
 /* ---------- files that go along ---------- */
 /* In a composer, above the words: a picture shows itself, and another file its name, its kind and its size. */
 .along{display:flex;flex-wrap:wrap;gap:12px}
@@ -421,6 +422,7 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 .code [data-word=text]{color:var(--code-text)}
 .code [data-word=number]{color:var(--code-number)}
 
+/* ---------- terminal ---------- */
 /* ---------- two versions ---------- */
 /* Two of the same thing beside each other. On a phone one of them shows, and two buttons switch. */
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
