@@ -117,10 +117,10 @@ class Browser:
             raise AssertionError('%s: %s' % (method, got['error']))
         return got['result']
 
-    def open(self, address, width, finger=False):
+    def open(self, address, width, finger=False, height=900):
         if self.down:  # a test that failed did not lift it
             self.finger('touchEnd')
-        self.send('Emulation.setDeviceMetricsOverride', width=width, height=900, deviceScaleFactor=1, mobile=finger)
+        self.send('Emulation.setDeviceMetricsOverride', width=width, height=height, deviceScaleFactor=1, mobile=finger)
         self.send('Emulation.setTouchEmulationEnabled', enabled=finger)
         self.send('Input.dispatchMouseEvent', type='mouseMoved', x=1, y=1)
         self.send('Page.navigate', url=address)
@@ -387,19 +387,20 @@ class ThePage(unittest.TestCase):
 
 class TheGraphInTheCheck(OnACopy):
     """Each text of a graph can be read, and the check stops when one cannot."""
+    SECTION, UNKNOWN = 'graph', '.graph .is .since'
 
     def section(self):
-        """Where the styles of the graph begin and end in loom.css."""
-        found = re.search(r'/\* -{10} graph -{10} \*/(.*?)(?=/\* -{10} |\Z)', self.css, re.S)
-        self.assertIsNotNone(found, 'loom.css has no section "graph"')
+        """Where the styles of the part begin and end in loom.css."""
+        found = re.search(r'/\* -{10} %s -{10} \*/(.*?)(?=/\* -{10} |\Z)' % self.SECTION, self.css, re.S)
+        self.assertIsNotNone(found, 'loom.css has no section "%s"' % self.SECTION)
         return found.span(1)
 
     def rules(self):
         """Each rule in there that gives a text its colour: (where the rule is, where its colour is, its first selector)."""
         start, end = self.section()
-        out = [(m.span(), m.span(2), m[1].split(',')[0].strip()) for m in
-               re.finditer(r'(?m)^([^{}/\n][^{}\n]*)\{(?:[^{}]*;)?color:([^;}]+)[^{}]*\}', self.css[:end]) if m.start() >= start]
-        self.assertTrue(out, 'no rule in the section "graph" gives a text its colour')
+        out = [(m.span(), m.span(2), design_system.apart(m[1])[0]) for m in
+               re.finditer(r'(?m)^([^{}/\n][^{}\n]*)\{(?:[^{}]*;)?color:([^;}]+)[^{}]*\}', self.css[:end]) if m.start() >= start and m[2] != 'inherit']
+        self.assertTrue(out, 'no rule in the section "%s" gives a text its colour' % self.SECTION)
         return out
 
     def test_a_text_that_is_too_pale(self):
@@ -419,7 +420,20 @@ class TheGraphInTheCheck(OnACopy):
 
     def test_a_rule_that_the_list_does_not_hold(self):
         end = self.section()[1]
-        self.stops(self.css[:end] + '.graph .is .since{color:var(--ink)}\n' + self.css[end:], r'\.graph \.is \.since')
+        self.stops(self.css[:end] + self.UNKNOWN + '{color:var(--ink)}\n' + self.css[end:], re.escape(self.UNKNOWN))
+
+
+class TheFiguresInTheCheck(TheGraphInTheCheck):
+    """The same for the figures in the side."""
+    SECTION, UNKNOWN = 'figures', '.figures .says-it .since'
+
+
+class TwoVersionsInTheCheck(OnACopy):
+    def test_a_rule_that_the_list_does_not_hold(self):
+        """The section may have no colour of its own today. The check looks at it all the same."""
+        mark = '/* ---------- two versions ---------- */\n'
+        self.assertIn(mark, self.css)
+        self.stops(self.css.replace(mark, mark + '.pair .since{color:var(--ink)}\n'), r'\.pair \.since')
 
 
 # What a graph says, in the page: the large number, the words beside it, the line of the moment, and its points.
@@ -845,6 +859,394 @@ class TheStylesOfAGraph(unittest.TestCase):
                 there = self.browser.picture(*clip)
                 self.browser.run('document.querySelector(given[0]).style.visibility = "hidden"', what)
                 self.assertNotEqual(there, self.browser.picture(*clip))
+
+
+# What can be seen, in the page. Something that cannot be seen is not there.
+SEEN = """
+    const there = e => { const r = e.getBoundingClientRect(); if (r.width <= 1 || r.height <= 1) return false;
+      for (; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === 'none' || s.visibility !== 'visible' || +s.opacity === 0) return false; } return true; };
+    const box = e => { const r = e.getBoundingClientRect(); return {left: r.left, top: r.top, right: r.right, bottom: r.bottom}; };
+    /* Each piece of text, where it stands, and how many lines it takes. */
+    const words = from => { const out = [], walk = document.createTreeWalker(from, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) { const n = walk.currentNode, e = n.parentElement; if (!n.data.trim() || !there(e)) continue;
+        const range = document.createRange(); range.selectNodeContents(n);
+        out.push({text: n.data.replace(/\\s+/g, ' ').trim(), weight: +getComputedStyle(e).fontWeight, lines: new Set([...range.getClientRects()].map(r => Math.round(r.top))).size, ...box(range)}); }
+      return out; };
+    /* What sticks out of a box, and what is cut in it. */
+    const bad = from => { const b = box(from), out = []; if (document.documentElement.scrollWidth > innerWidth) out.push('the page is wider than the window');
+      for (const w of words(from)) if (w.left < b.left - .5 || w.right > b.right + .5 || w.top < b.top - .5 || w.bottom > b.bottom + .5) out.push('sticks out: ' + w.text);
+      for (const e of from.querySelectorAll('*')) if (!e.closest('svg') && there(e)) { const r = box(e), name = e.className || e.localName;
+        if (r.left < b.left - .5 || r.right > b.right + .5) out.push('sticks out: ' + name);
+        if (e.clientWidth && e.scrollWidth > e.clientWidth + 1) out.push('is cut: ' + name); }
+      return out; };
+    /* A colour as numbers, on what lies below it. */
+    const paint = (...L) => { const c = document.createElement('canvas').getContext('2d', {willReadFrequently: true}); for (const x of L) { c.fillStyle = x; c.fillRect(0, 0, 1, 1); }
+      return '#' + [...c.getImageData(0, 0, 1, 1).data].slice(0, 3).map(x => x.toString(16).padStart(2, '0')).join(''); };
+    const named = n => { const e = document.body.appendChild(document.createElement('u')); e.style.color = `var(--${n})`; const c = getComputedStyle(e).color; e.remove(); return paint(c); };
+    /* Everything in a part that has the orange of what needs the person, or the red of an error. */
+    const loud = from => { const not = new Map(['you', 'you-text', 'you-line', 'you-edge', 'error', 'error-tint'].map(n => [named(n), n])), out = [];
+      for (const e of [from, ...from.querySelectorAll('*')]) { const s = getComputedStyle(e);
+        for (const k of ['color', 'backgroundColor', 'borderTopColor', 'borderLeftColor', 'fill', 'stroke']) { const c = s[k]; if (c === 'none' || /, 0\\)$/.test(c)) continue;
+          if (not.has(paint(c))) out.push(`${e.className || e.localName}: ${k} is --${not.get(paint(c))}`); } }
+      return out; };
+    const inEveryForm = look => { const R = document.documentElement, out = {}; for (const theme of ['great-grey-owl', 'tawny-owl', 'blue-green', 'forest'])
+      for (const mode of ['light', 'dark']) { R.dataset.theme = theme; R.dataset.mode = mode; out[theme + ' ' + mode] = look(); } return out; };
+"""
+
+
+class OnThePage(unittest.TestCase):
+    """A topic of the page in a real browser, and its examples alone, on the page of another product."""
+    PAGE = (ROOT / 'design-system/index.html').as_uri()
+    # Nothing moves while it is measured.
+    PRODUCT = ('<!DOCTYPE html><html data-theme="forest" data-mode="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+               '<link rel="stylesheet" href="%s"><style>*{transition:none!important}</style></head><body>%s</body></html>')
+
+    @classmethod
+    def setUpClass(cls):
+        cls.browser = Browser()
+        cls.addClassCleanup(cls.browser.close)
+        held = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(held.cleanup)
+        cls.folder = pathlib.Path(held.name)
+
+    def product(self, name, body):
+        """A page that loads loom.css alone: no style and no script of the page of the Design System. Gives back its address."""
+        page = self.folder / (name + '.html')
+        page.write_text(self.PRODUCT % ((ROOT / 'design-system/loom.css').as_uri(), body))
+        return page.as_uri()
+
+    def says_how(self, id, title, holds):
+        self.browser.open(self.PAGE, 1280)
+        was = self.browser.run("""const t = document.getElementById(given[0]); return {title: t.querySelector('h2').textContent, linked: !!document.querySelector(`.contents a[href="#${given[0]}"]`),
+            texts: ['does', 'behaves', 'looks'].map(k => t.querySelectorAll(`[data-ui=part-${k}] li`).length), html: t.querySelector('.how pre').textContent}""", id)
+        self.assertEqual(was['title'], title)
+        self.assertTrue(was['linked'], 'the list at the top of the page does not name it')
+        self.assertNotIn(0, was['texts'], 'one of the three texts is empty: does, behaves, looks')
+        for part in holds:
+            self.assertRegex(was['html'], part)
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TwoVersions(OnThePage):
+    """Beside each other on a computer, and on a phone one at a time with a switch above them."""
+    LOOK = SEEN + """
+        const pair = [...document.querySelectorAll(given[0])][given[1] || 0], either = pair.previousElementSibling;
+        if (!either?.matches('.either')) throw 'no switch stands above the two versions';
+        return {sheets: [...pair.querySelectorAll(':scope>.sheet.framed')].map(e => ({head: e.querySelector('header').textContent.replace(/\\\\s+/g, ' ').trim(), there: there(e), ...box(e)})), pair: box(pair),
+          either: {there: there(either), ...box(either)}, picks: [...either.querySelectorAll('[role=radio]')].map(e => ({says: e.textContent.trim(), on: e.getAttribute('aria-checked') === 'true', ...box(e)})),
+          bad: [...bad(pair), ...(there(either) ? bad(either) : [])]};"""
+    ON_PAGE = '#versions .shown .pair'
+
+    def look(self, where=ON_PAGE):
+        return self.browser.run(self.LOOK, where)
+
+    def one(self, was):
+        """On a phone: exactly one version, and it is the one that the switch says. Gives back its words."""
+        shown = [s for s in was['sheets'] if s['there']]
+        self.assertEqual(len(shown), 1, 'so many versions are shown on a phone')
+        self.assertTrue(was['either']['there'], 'the switch cannot be seen')
+        self.assertLessEqual(was['either']['bottom'], shown[0]['top'], 'the switch does not stand above the version')
+        on = [p['says'] for p in was['picks'] if p['on']]
+        self.assertEqual(len(on), 1, 'so many are picked')
+        self.assertIn(on[0], shown[0]['head'], 'the switch says another version than the one that is shown')
+        return on[0]
+
+    def both(self, was):
+        """On a computer: both, beside each other and equally wide, and nothing to switch."""
+        one, two = was['sheets']
+        self.assertTrue(one['there'] and two['there'], 'one of the versions is hidden')
+        self.assertAlmostEqual(one['top'], two['top'], delta=1, msg='they do not begin at the same height')
+        self.assertLess(one['right'], two['left'], 'they do not stand beside each other')
+        self.assertAlmostEqual(one['right'] - one['left'], two['right'] - two['left'], delta=1)
+        self.assertFalse(was['either']['there'], 'there is a switch, and nothing to switch')
+
+    def press(self, n, finger=False):
+        x, y = self.browser.run("""const e = document.querySelectorAll('#versions .shown .either [role=radio]')[given[0]]; e.scrollIntoView({block: 'center', behavior: 'instant'});
+            const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]""", n)
+        if finger:
+            self.browser.finger('touchStart', x, y)
+            self.browser.finger('touchEnd')
+            time.sleep(.6)
+        else:
+            self.browser.press(x, y)
+
+    def test_a_computer_shows_both(self):
+        self.browser.open(self.PAGE, 1280)
+        self.both(self.look())
+
+    def test_a_phone_shows_one(self):
+        self.browser.open(self.PAGE, 390)
+        self.one(self.look())
+
+    def test_the_switch_shows_the_other_one(self):
+        """With the pointer and with a finger: each of the two, there and back. A second press on the same one changes nothing."""
+        for finger in (False, True):
+            with self.subTest(finger=finger):
+                self.browser.open(self.PAGE, 390, finger)
+                picks = [p['says'] for p in self.look()['picks']]
+                self.assertEqual(len(set(picks)), 2)
+                for n in (0, 0, 1, 1, 0):
+                    self.press(n, finger)
+                    self.assertEqual(self.one(self.look()), picks[n])
+
+    def test_the_keys_switch_too(self):
+        self.browser.open(self.PAGE, 390)
+        picks = [p['says'] for p in self.look()['picks']]
+        self.press(0)
+        for key, n in (('ArrowRight', 1), ('ArrowLeft', 0)):
+            self.browser.key(key)
+            self.assertEqual(self.one(self.look()), picks[n], key)
+
+    def test_the_pick_does_not_matter_on_a_computer(self):
+        """Somebody who turns the tablet sees both, and then again the one that was picked."""
+        self.browser.open(self.PAGE, 390)
+        self.press(0)
+        picked = self.one(self.look())
+        for width in (1280, 390):
+            self.browser.send('Emulation.setDeviceMetricsOverride', width=width, height=900, deviceScaleFactor=1, mobile=False)
+            if width == 1280:
+                self.both(self.look())
+        self.assertEqual(self.one(self.look()), picked)
+
+    def test_it_needs_loom_css_alone(self):
+        """The HTML of the example, copied into a product. "data-off" stands on the one that a phone hides."""
+        self.browser.open(self.PAGE, 1280)
+        copied = self.browser.run("const p = document.querySelector('#versions .shown .pair'); return p.previousElementSibling.outerHTML + p.outerHTML")
+        self.assertEqual(copied.count('data-off'), 1)
+        address = self.product('versions', copied)
+        for width, holds in ((1280, self.both), (390, self.one)):
+            with self.subTest(width=width):
+                self.browser.open(address, width)
+                was = self.look('.pair')
+                holds(was)
+                self.assertEqual(was['bad'], [])
+
+    def test_everything_has_its_place(self):
+        """Guard, on the page: nothing sticks out, and nothing is cut. On a phone for each of the two."""
+        for width, picks in ((1280, (None,)), (390, (0, 1))):
+            for n in picks:
+                with self.subTest(width=width, version=n):
+                    self.browser.open(self.PAGE, width)
+                    if n is not None:
+                        self.press(n)
+                    self.assertEqual(self.look()['bad'], [])
+
+    def test_nothing_is_orange_or_red(self):
+        """Guard."""
+        self.browser.open(self.PAGE, 1280)
+        for form, was in self.browser.run(SEEN + "return inEveryForm(() => [...document.querySelectorAll('#versions .shown :is(.either,.pair)')].flatMap(loud))").items():
+            with self.subTest(form=form):
+                self.assertEqual(was, [])
+
+    def test_the_topic_says_how(self):
+        self.says_how('versions', 'Two versions', ('class="either"', 'class="pair"', 'class="sheet framed"', 'data-off', 'role="radiogroup"', 'aria-checked'))
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheFigures(OnThePage):
+    """Processor, memory and disk: at the foot of the side, and on a phone in the row at the top. The HTML of the examples
+    on the page is put into the side of a product, once for each state, and is the same for every width."""
+    STATES = ('room', 'tight', 'none')
+    BODY = ('<div class="shell"><nav class="side" aria-label="Towpath"><a class="logo" href="#"><i>T</i><span><b>Towpath</b><small>towpath-vm</small></span></a>'
+            '<a class="entry" href="#"><span>Inbox</span><span class="count">2</span></a><div class="pages">%s</div>%s'
+            '<div class="pop you"><button class="entry" aria-label="You"><i class="av">Y</i><span>You</span></button></div></nav>'
+            '<div class="main"><div class="head"><h1>Work</h1><span>6 threads</span></div></div><nav class="bar" aria-label="Pages"><a class="place" href="#">Work</a></nav></div>')
+    LOOK = SEEN + """
+        const side = document.querySelector('.side'), f = side.querySelector('.figures');
+        return {side: box(side), figures: {there: there(f), ...box(f)}, logo: box(side.querySelector('.logo i')), you: box(side.querySelector('.you')), av: box(side.querySelector('.av')),
+          pages: box(side.querySelector('.pages')), words: words(side), said: words(f), bad: bad(side), window: innerHeight,
+          meters: [...f.querySelectorAll('.meter')].filter(there).map(e => { const i = e.querySelector('i').getBoundingClientRect(), r = box(e); return {...r, used: i.width / (r.right - r.left) * 100}; })};"""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.browser.open(cls.PAGE, 1280)
+        cls.found = cls.browser.run("return [...document.querySelectorAll('#figures .shown .side .figures')].map(e => ({html: e.outerHTML, full: e.hasAttribute('data-full'), measured: /\\d%/.test(e.textContent)}))")
+
+    def example(self, state):
+        """The HTML of a state, from the page. "data-full" says that its word matters."""
+        want = {'room': (False, True), 'tight': (True, True), 'none': (True, False)}[state]
+        got = [f['html'] for f in self.found if (f['full'], f['measured']) == want]
+        self.assertTrue(got, 'the page does not show this state: ' + state)
+        return got[0]
+
+    def open(self, state, width, html=None, height=900):
+        pages = ''.join('<a class="entry" href="#">%s</a>' % n for n in ('Work', 'Artifacts', 'VM', 'Files', 'Editor'))
+        self.browser.open(self.product(state, self.BODY % (pages, html or self.example(state))), width, height=height)
+        return self.browser.run(self.LOOK)
+
+    def each(self, *widths):
+        for state in self.STATES:
+            for width in widths:
+                yield state, width, self.subTest(state=state, width=width)
+
+    def holds(self, was):
+        """Nothing sticks out of the side or is cut, no words lie over others, and each stands in one line."""
+        self.assertTrue(was['figures']['there'], 'the figures cannot be seen')
+        self.assertEqual(was['bad'], [])
+        for i, a in enumerate(was['words']):
+            self.assertEqual(a['lines'], 1, '"%s" is broken into lines' % a['text'])
+            for b in was['words'][i + 1:]:
+                over = min(a['right'], b['right']) - max(a['left'], b['left']) > .5 and min(a['bottom'], b['bottom']) - max(a['top'], b['top']) > 1
+                self.assertFalse(over, '"%s" lies over "%s"' % (a['text'], b['text']))
+
+    @staticmethod
+    def middle(one):
+        return (one['top'] + one['bottom']) / 2
+
+    def lines(self, said):
+        """The words as they stand: a list for each line, from the left."""
+        out = []
+        for w in sorted(said, key=self.middle):
+            if out and self.middle(w) - self.middle(out[-1][0]) < 6:
+                out[-1].append(w)
+            else:
+                out.append([w])
+        return [sorted(line, key=lambda w: w['left']) for line in out]
+
+    # On a computer
+
+    def test_the_side_says_them_in_full(self):
+        """First how the VM is, then a line for each: its name, a bar as long as its number says, and the number."""
+        for state, width, on in self.each(1280, 821):
+            with on:
+                was = self.open(state, width)
+                lines = self.lines(was['said'])
+                word = {'room': 'Has room', 'tight': '(Tight|Busy)', 'none': 'Not measured'}[state]
+                self.assertRegex(' '.join(w['text'] for w in lines[0]), r'^\w+ %s$' % word)
+                if state == 'none':
+                    self.assertEqual((len(lines), was['meters']), (1, []), 'there are figures, and nothing was measured')
+                    continue
+                self.assertEqual([line[0]['text'] for line in lines[1:]], ['Processor', 'Memory', 'Disk'])
+                self.assertEqual(len(was['meters']), 3)
+                for line, meter in zip(lines[1:], was['meters'], strict=True):
+                    self.assertEqual(len(line), 2, 'not only a name and a number: %s' % [w['text'] for w in line])
+                    name, number = line
+                    self.assertRegex(number['text'], r'^\d+%$')
+                    self.assertAlmostEqual(self.middle(meter), self.middle(name), delta=3, msg='the bar does not stand in the line of its name')
+                    self.assertTrue(name['right'] < meter['left'] < meter['right'] < number['left'], 'the bar does not stand between the name and the number')
+                    self.assertAlmostEqual(meter['used'], int(number['text'][:-1]), delta=1.5)
+                    self.assertAlmostEqual(meter['bottom'] - meter['top'], 6, delta=.1, msg='the bars in the side are 6 px high')
+
+    def test_they_stand_at_the_foot_of_the_side(self):
+        for state, width, on in self.each(1280):
+            with on:
+                was = self.open(state, width)
+                self.assertLess(was['pages']['bottom'], was['figures']['top'], 'they stand below the pages')
+                self.assertLessEqual(was['figures']['bottom'], was['you']['top'], '"You" stands below them')
+                self.assertLess(was['you']['top'] - was['figures']['bottom'], 24, 'there is a hole between them and "You"')
+                self.assertLess(was['side']['bottom'] - was['you']['bottom'], 24, '"You" is no longer at the foot')
+
+    def test_a_low_window_keeps_them_in_sight(self):
+        """Guard. Only the pages scroll, as before."""
+        for state in self.STATES:
+            with self.subTest(state=state):
+                was = self.open(state, 1280, height=400)
+                for name in ('figures', 'you'):
+                    self.assertGreaterEqual(was[name]['top'], 0)
+                    self.assertLessEqual(was[name]['bottom'], was['window'], '%s is out of sight' % name)
+                self.assertLessEqual(was['pages']['bottom'], was['figures']['top'] + .5)
+
+    # On a phone
+
+    def test_a_phone_says_them_briefly(self):
+        """In the row at the top: short names and numbers, no bars, and the word only when it matters."""
+        for state, width, on in self.each(820, 390, 360):
+            with on:
+                was = self.open(state, width)
+                says = ' '.join(w['text'] for w in sorted(was['said'], key=lambda w: w['left']))
+                self.assertRegex(says, {'room': r'^CPU \d+% Mem \d+% Disk \d+%$', 'tight': r'^CPU \d+% Mem \d+% Disk \d+% (Tight|Busy)$', 'none': r'^Not measured$'}[state])
+                self.assertEqual(was['meters'], [], 'a bar has no room there')
+                self.assertGreater(was['figures']['left'], was['logo']['right'], 'they do not stand behind the sign')
+                self.assertLess(was['figures']['right'], was['av']['left'], 'they do not stand before "You"')
+                for w in was['said']:
+                    self.assertAlmostEqual(self.middle(w), self.middle(was['logo']), delta=3, msg='"%s" does not stand in the row' % w['text'])
+
+    # At every width
+
+    def test_everything_has_its_place(self):
+        """Guard."""
+        for state, width, on in self.each(1280, 390, 360):
+            with on:
+                was = self.open(state, width)
+                self.holds(was)
+
+    def test_the_longest_numbers_have_their_place(self):
+        """Guard. Everything is full."""
+        html = re.sub(r'(?<=>)\d+%(?=<)', '100%', self.example('tight'))
+        self.assertGreaterEqual(html.count('100%'), 3)
+        for width in (1280, 390, 360):
+            with self.subTest(width=width):
+                self.holds(self.open('full', width, html))
+
+    def test_the_word_is_strong_when_it_matters(self):
+        """The side and the row of a phone. With room it is as quiet as the names."""
+        for state, width, on in self.each(1280, 390):
+            with on:
+                was = self.open(state, width)
+                word = [w for w in was['said'] if re.fullmatch('Has room|Tight|Busy|Not measured', w['text'])]
+                if state == 'room':
+                    self.assertLess(max([w['weight'] for w in word], default=400), 600)
+                else:
+                    self.assertEqual(len(word), 1)
+                    self.assertGreaterEqual(word[0]['weight'], 600)
+
+    def test_their_colours_in_every_form(self):
+        """Every word can be read on the side, and every bar can be seen. Nothing is orange or red, also when the VM is full, and the bars look as they do with room."""
+        look = SEEN + """return inEveryForm(() => { const f = document.querySelector('.figures'), S = getComputedStyle, side = S(document.querySelector('.side')).backgroundColor, own = S(f).backgroundColor;
+            return {ground: paint(side, own), loud: loud(f), texts: [...f.querySelectorAll('*')].filter(e => there(e) && [...e.childNodes].some(c => c.nodeType === 3 && c.data.trim())).map(e => [e.textContent, paint(side, own, S(e).color)]),
+              bars: [...f.querySelectorAll('.meter')].filter(there).map(e => [paint(side, own, S(e).backgroundColor, S(e.firstElementChild).backgroundColor), paint(side, own, S(e).backgroundColor)])}; })"""
+        bars = {}
+        for state, width, on in self.each(1280, 390):
+            with on:
+                self.open(state, width)
+                looks = self.browser.run(look)
+                self.assertEqual(len(looks), 8)
+                for form, was in looks.items():
+                    with self.subTest(state=state, width=width, form=form):
+                        self.assertEqual(was['loud'], [])
+                        self.assertTrue(was['texts'], 'it says nothing')
+                        for text, colour in was['texts']:
+                            self.assertGreaterEqual(design_system.contrast(colour, was['ground']), 4.5, text)
+                        for used, rest in was['bars']:
+                            self.assertGreaterEqual(design_system.contrast(used, was['ground']), 2.5, 'what is used is hard to see')
+                            self.assertNotEqual(used, rest, 'what is used cannot be told from what is left')
+                            self.assertEqual(bars.setdefault(form, (used, rest)), (used, rest), 'the bars change their colour')
+
+    def test_the_bars_are_seen_with_high_contrast(self):
+        """Guard. The setting of a computer that takes the colours away. The bars of the side have colours of their own, which must not stay there."""
+        address = self.product('tight', self.BODY % ('', self.example('tight')))
+        self.browser.send('Emulation.setEmulatedMedia', features=[{'name': 'forced-colors', 'value': 'active'}])
+        self.addCleanup(self.browser.send, 'Emulation.setEmulatedMedia', features=[])
+        self.browser.open(address, 1280)
+        self.assertTrue(self.browser.run('return matchMedia("(forced-colors: active)").matches'))
+        for form, bars in self.browser.run(SEEN + """return inEveryForm(() => { const e = document.body.appendChild(document.createElement('u')); e.style.cssText = 'forced-color-adjust:none;background:Canvas';
+                const ground = getComputedStyle(e).backgroundColor; e.remove(); return [...document.querySelectorAll('.figures .meter')].filter(there).map(m => [paint(ground), paint(ground, getComputedStyle(m.firstElementChild).backgroundColor)]); })""").items():
+            with self.subTest(form=form):
+                self.assertEqual(len(bars), 3)
+                for ground, used in bars:
+                    self.assertGreaterEqual(design_system.contrast(ground, used), 2.5, 'what is used cannot be seen')
+
+    # The page of the Design System
+
+    def test_the_page_shows_each_state(self):
+        """Guard. With room, tight, and not measured. Nothing sticks out of the side there either."""
+        for state in self.STATES:
+            self.example(state)
+        for width in (1280, 390):
+            self.browser.open(self.PAGE, width)
+            for n, was in enumerate(self.browser.run(SEEN + "return [...document.querySelectorAll('#figures .shown .side')].map(e => ({there: there(e.querySelector('.figures')), bad: bad(e)}))")):
+                with self.subTest(width=width, example=n):
+                    self.assertTrue(was['there'])
+                    self.assertEqual(was['bad'], [])
+
+    def test_the_topic_says_how(self):
+        self.says_how('figures', 'Figures', ('class="side"', 'class="figures"', 'class="says-it"', 'class="full"', 'class="brief"', 'class="meter"', 'data-full'))
+
+    def test_the_text_on_the_meter_stays_true(self):
+        """It says that a bar is 8 px high. In the side it is 6."""
+        self.browser.open(self.PAGE, 1280)
+        self.assertRegex(self.browser.run("return document.querySelector('#meter [data-ui=part-looks]').textContent"), r'\b6 px\b')
 
 
 class TheSite(unittest.TestCase):

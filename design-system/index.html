@@ -407,6 +407,42 @@ For a card: class="way small" with role="img" and an aria-label, and in each par
 Each menu stands in the "pop" of its button, after the button. That of "You" has the class "own": it opens upwards beside the foot of the side, and on a phone over the lower edge.</pre></details>
 </section>
 
+<section class="topic" data-ui="part" data-id="figures" id="figures">
+  <h2>Figures</h2>
+  <div class="shown" data-ui="part-example">
+    <div class="shell">
+      <nav class="side" aria-label="Towpath, has room">
+        <a class="logo" href="#figures"><i>T</i><span><b>Towpath</b><small>towpath-vm</small></span></a>
+        <a class="figures" href="#figures"><span class="says-it"><b>VM</b><span>Has room</span></span><span><span class="full">Processor</span><span class="brief">CPU</span> <b class="brief">38%</b></span><span class="meter"><i style="width:38%"></i></span><b class="full">38%</b><span><span class="full">Memory</span><span class="brief">Mem</span> <b class="brief">72%</b></span><span class="meter"><i style="width:72%"></i></span><b class="full">72%</b><span><span class="full">Disk</span><span class="brief">Disk</span> <b class="brief">50%</b></span><span class="meter"><i style="width:50%"></i></span><b class="full">50%</b></a>
+        <div class="pop you"><button class="entry" aria-label="You"><i class="av">Y</i><span>You</span></button></div>
+      </nav>
+      <div class="main"></div>
+    </div>
+    <div class="shell">
+      <nav class="side" aria-label="Towpath, tight">
+        <a class="logo" href="#figures"><i>T</i><span><b>Towpath</b><small>towpath-vm</small></span></a>
+        <a class="figures" href="#figures" data-full><span class="says-it"><b>VM</b><span>Tight</span></span><span><span class="full">Processor</span><span class="brief">CPU</span> <b class="brief">71%</b></span><span class="meter"><i style="width:71%"></i></span><b class="full">71%</b><span><span class="full">Memory</span><span class="brief">Mem</span> <b class="brief">93%</b></span><span class="meter"><i style="width:93%"></i></span><b class="full">93%</b><span><span class="full">Disk</span><span class="brief">Disk</span> <b class="brief">50%</b></span><span class="meter"><i style="width:50%"></i></span><b class="full">50%</b></a>
+        <div class="pop you"><button class="entry" aria-label="You"><i class="av">Y</i><span>You</span></button></div>
+      </nav>
+      <div class="main"></div>
+    </div>
+    <div class="shell">
+      <nav class="side" aria-label="Towpath, not measured">
+        <a class="logo" href="#figures"><i>T</i><span><b>Towpath</b><small>towpath-vm</small></span></a>
+        <a class="figures" href="#figures" data-full><span class="says-it"><b>VM</b><span>Not measured</span></span></a>
+        <div class="pop you"><button class="entry" aria-label="You"><i class="av">Y</i><span>You</span></button></div>
+      </nav>
+      <div class="main"></div>
+    </div>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre></pre></details>
+</section>
+
 <section class="topic" data-ui="part" data-id="bar" id="bar">
   <h2>Bar</h2>
   <div class="shown" data-ui="part-example">
@@ -787,6 +823,20 @@ An icon says what a line is: folder, file, file-text (a document), link, lock (i
 "wrap" beside "code" wraps the lines. An empty line holds a space.
 data-word: comment, keyword, text, number. A word without one has the colour of text.
 A paragraph directly after the header says something about what is shown.</pre></details>
+</section>
+
+<section class="topic" data-ui="part" data-id="versions" id="versions">
+  <h2>Two versions</h2>
+  <div class="shown" data-ui="part-example">
+    <div class="either" role="radiogroup" aria-label="Which version"><button class="button quiet" role="radio" aria-checked="false">Revision 3</button><button class="button quiet" role="radio" aria-checked="true">Revision 4</button></div>
+    <div class="pair"><section class="sheet framed" data-off><header><b class="grow">Revision 3</b><a class="button quiet small" href="#versions"><i data-icon="external-link" data-size="16"></i>Open full</a></header><p>The calendar begins on Monday.</p></section><section class="sheet framed"><header><b class="grow">Revision 4</b><a class="button quiet small" href="#versions"><i data-icon="external-link" data-size="16"></i>Open full</a></header><p>The calendar begins on Sunday, and the free hours are wider.</p></section></div>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre></pre></details>
 </section>
 
 <section class="topic" data-ui="part" data-id="empty" id="empty">

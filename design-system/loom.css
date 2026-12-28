@@ -405,6 +405,7 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 .code [data-word=text]{color:var(--code-text)}
 .code [data-word=number]{color:var(--code-number)}
 
+/* ---------- two versions ---------- */
 /* ---------- empty ---------- */
 /* What stands where nothing is. It says why, and what comes next. */
 .empty{padding:40px 16px;border:1px dashed var(--line);border-radius:var(--round);background:var(--list);text-align:center;color:var(--muted)}
@@ -569,6 +570,7 @@ header>.heading{margin-bottom:0}
   :root:has(.shell>.bar){scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
 
+/* ---------- figures ---------- */
 /* ---------- bar ---------- */
 /* The lower edge of a page on a phone: the places that a person goes to most, and "More" with the rest. */
 .bar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--side-line);background:var(--side);color:var(--nav)}
