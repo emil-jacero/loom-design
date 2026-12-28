@@ -68,6 +68,8 @@ KINDS = {
   [*] --> asked
   state asked {
     one --> two : a day later
+    --
+    three --> four
   }
   state if <<choice>>
   asked --> if
@@ -716,7 +718,10 @@ class TheChapterDiagram(Diagrams):
         for chapter, sentence in (('diagram', 'What follows an order, such as a flow, a sequence or states, is for Mermaid.'),
                                   ('diagram', 'A box with an orange frame needs the person.'),
                                   ('mermaid', 'When Mermaid does not load, or the text has a mistake, the text shows.'),
-                                  ('mermaid', 'Write it as a number such as #ff6347, because Mermaid does not know every colour word.')):
+                                  ('mermaid', 'Write it as a number such as #ff6347, because Mermaid does not know every colour word.'),
+                                  ('mermaid', 'A mark works in a flowchart, and in a state, a class and an er diagram.'),
+                                  ('mermaid', 'The set has five colours, and the sixth thing gets the first one again.'),
+                                  ('mermaid', 'Only the ten kinds on this page have the look of Loom.')):
             with self.subTest(sentence=sentence):
                 self.assertTrue([one for one in rules[chapter] if sentence in one], 'not among the rules of the chapter "%s"' % chapter)
 
@@ -1259,6 +1264,28 @@ class EachKind(Diagrams):
             self.assertEqual(self.order(names, who), ['blue', 'green', 'violet'], '%s, %s' % (theme, mode))
             others = [m['is_a'] or m['tag'] for m in seen['look'] if m not in who and (self.in_the_set(names, m['fill']) or self.in_the_set(names, m['stroke']))]
             self.assertEqual(others, [], '%s, %s' % (theme, mode))
+
+    def test_a_frame_or_a_guide_line_that_means_nothing_is_thin_and_not_dashed(self):
+        # A dashed line is an answer, or something that happens only sometimes. Mermaid also draws these dashed, or thick and black.
+        for name, which, colour_of, count in (('sequence', 'loopLine', 'quiet-line', 9), ('state', 'divider', 'quiet-line', 1), ('journey', 'task-line', 'line', 4),
+                                              ('journey', 'activity-line', 'muted', 1), ('git', 'branch', 'line', 3)):
+            with self.subTest(kind=name, line=which):
+                for theme, mode, names, seen in self.forms('kind', name):
+                    lines = [m for m in seen['look'] if m['tag'] == 'line' and which in m['is_a'].split()]
+                    self.assertEqual(len(lines), count, 'lines that were found')
+                    self.assertEqual({(m['dash'], m['width'], colour(m['stroke'])) for m in lines}, {('none', '1.5px', names[colour_of].lower())}, '%s, %s' % (theme, mode))
+
+    def test_the_head_of_the_arrow_of_time_is_as_grey_as_its_line(self):
+        for theme, mode, names, seen in self.forms('kind', 'journey'):
+            heads = [colour(m['fill']) for m in seen['look'] if 'arrowhead' in m['is_a'].split()]
+            self.assertEqual(heads, [names['muted'].lower()], '%s, %s' % (theme, mode))
+
+    def test_an_answer_and_what_happens_only_sometimes_stay_dashed(self):
+        for theme, mode, names, seen in self.forms('kind', 'sequence'):
+            answers = [m for m in seen['look'] if 'messageLine1' in m['is_a'].split()]
+            self.assertTrue(answers and all(m['dash'] != 'none' for m in answers), '%s, %s' % (theme, mode))
+        for theme, mode, names, seen in self.forms('kind', 'flowchart'):
+            self.assertTrue([m for m in seen['look'] if m['tag'] == 'path' and m['stroke'] and m['dash'] != 'none'], '%s, %s' % (theme, mode))
 
     def test_the_branches_of_git_have_the_set_in_its_order_and_a_commit_that_of_its_branch(self):
         for theme, mode, names, seen in self.forms('kind', 'git'):

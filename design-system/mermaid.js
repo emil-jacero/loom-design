@@ -66,7 +66,11 @@
     '.mermaid .cluster-label' + usual('fill') + '{fill:var(--muted)}',
     '.mermaid .edgeLabel>rect{stroke:none}',
     '.mermaid .edgeLabel text{font-size:var(--second)}',
-    '.mermaid .actor-line{stroke-width:1.5px}',
+    /* A dashed line is an answer, or something that happens only sometimes. So the frame of a loop, the line between two halves of a
+       state and the guide lines of a journey and of git are not dashed, and the arrow of time is as thin and grey as every arrow. */
+    '.mermaid :is(.actor-line,.loopLine,.task-line,.activity-line,line.branch,.statediagram-cluster>.divider){stroke-width:1.5px;stroke-dasharray:none}',
+    '.mermaid :is(.task-line,line.branch){stroke:var(--line)}',
+    '.mermaid .activity-line{stroke:var(--muted)}','.mermaid .activity>.arrowhead{fill:var(--muted)}',
     /* pie: Mermaid lets the sheet through its slices */
     '.mermaid .pieCircle{opacity:1}',
     /* er: a table has a square frame of its own above the round one, so its corners are cut off */
