@@ -19,7 +19,7 @@ h1{font-size:var(--big);line-height:34px;font-weight:700;letter-spacing:-.01em}
 .ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}.ranks>div{display:grid;gap:10px;justify-items:start;align-content:start}
 .cards.wide{grid-template-columns:repeat(auto-fill,minmax(224px,1fr))}
 .texts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.texts h3{font-size:var(--second);line-height:20px;font-weight:600;color:var(--muted);margin-bottom:6px}
-.texts ul{display:grid;gap:8px}.texts li{line-height:21px}
+:is(.texts,.advice) ul{display:grid;gap:8px}:is(.texts,.advice) li{line-height:21px}.advice h3{font-size:var(--second);line-height:20px;font-weight:600;color:var(--muted);margin-bottom:6px}
 .how summary{width:fit-content;padding:4px 0;color:var(--muted);font-size:var(--second);line-height:20px;cursor:pointer}.how summary:hover{color:var(--ink)}
 .how pre{margin:8px 0 0;padding:14px 16px;border-radius:var(--round-2);background:var(--list);color:var(--ink-2);font-size:var(--small);line-height:20px;white-space:pre-wrap;overflow-wrap:anywhere}
 @media (max-width:820px){.texts{grid-template-columns:minmax(0,1fr);gap:20px}.page{padding:24px 16px 64px;gap:44px}.shown{padding:16px}}
@@ -959,12 +959,29 @@ The icon at the left of a line has the class "margin".</pre></details>
       </svg>
       <ul class="key"><li data-colour="blue">the board</li><li data-colour="green">the caretaker</li><li data-colour="violet">the office</li><li data-colour="olive">the accountant</li><li data-colour="pink">the locksmith</li></ul>
     </figure>
+    <h3 class="of">Where the parts of a large work are. A map of cards</h3>
+    <figure class="diagram">
+      <div class="map">
+        <svg aria-hidden="true"><defs><marker id="map-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs></svg>
+        <div>
+          <a class="box" href="#diagram" id="part-1" data-done><b class="name">1 · Bookings</b><span class="more">✓ Out</span><span class="more">3 of 3 pieces</span></a>
+        </div>
+        <div>
+          <a class="box" href="#diagram" id="part-2" data-after="part-1" data-is="you"><b class="name">2 · Calendar</b><span class="more">Needs you</span><span class="more">Two open questions</span><span class="more">1 of 4 pieces</span></a>
+          <a class="box" href="#diagram" id="part-3" data-after="part-1" data-is="work"><b class="name">3 · Mail</b><span class="more">Builds</span><span class="more">An agent is on it</span><span class="more">2 of 5 pieces</span></a>
+        </div>
+        <div>
+          <div class="box" id="part-4" data-after="part-2 part-3" data-is="planned"><b class="name">4 · Fees</b><span class="more">Planned</span></div>
+        </div>
+      </div>
+    </figure>
   </div>
   <div class="texts">
-    <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows what has a place: an overview, layers, a before and after. It is drawn by hand.</li><li>What follows an order, such as a flow, a sequence or states, is for <a class="link" href="#mermaid">Mermaid</a>.</li><li>A box is a thing, with its name and what it does. A store is a thing that keeps something. A group is what belongs together.</li></ul></div>
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows what has a place: an overview, layers, a before and after. It is drawn by hand.</li><li>A map of cards is for what changes by itself, such as the parts of a large work. Its cards hold more lines than a box, and can be pressed.</li><li>What follows an order, such as a flow, a sequence or states, is for <a class="link" href="#mermaid">Mermaid</a>.</li><li>A box is a thing, with its name and what it does. A store is a thing that keeps something. A group is what belongs together.</li></ul></div>
     <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It follows the theme by itself.</li><li>One that is wider than a phone is drawn a second time, tall. Up to 600 px only that one shows.</li><li>It is quiet, until at least two kinds of things have to be told apart, and place, groups and words do not do it. Then it takes the set of colours: blue, green, violet, olive and pink, in this order. Each means one thing, and a key or a name says what. Nothing in that diagram has the colour of the theme.</li></ul></div>
     <div data-ui="part-looks"><h3>How it looks</h3><ul><li>A box in the colour of the theme is what the diagram is about, or a part that is at work.</li><li>A box with an orange frame needs the person.</li><li>A pale box with grey words is planned.</li><li>A box with a dashed frame is outside of what the diagram is about.</li><li>Arrows are grey, and straight with round corners. One in the colour of the theme says that what it comes from is finished, so the next one can go on.</li><li>A dashed line is an answer that comes back, or something that happens only sometimes.</li></ul></div>
   </div>
+  <div data-ui="part-advice" class="advice"><h3>Advice</h3><ul><li>Words smaller than 12.5 px are hard to read, on a phone above all.</li><li>A drawing by hand that is at most 310 px wide needs no second one for a phone.</li></ul></div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;figure class="diagram"&gt;
       &lt;svg class="drawing" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="A neighbour asks on the page of the house. The bookings swap both hours in the calendar, and the caretaker gets a note."&gt;
         &lt;defs&gt;&lt;marker id="swap-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;
@@ -1043,14 +1060,96 @@ The icon at the left of a line has the class "margin".</pre></details>
         &lt;path class="wire" marker-end="url(#who-tall-tip)" d="M138 334H170"/&gt;
       &lt;/svg&gt;
       &lt;ul class="key"&gt;&lt;li data-colour="blue"&gt;the board&lt;/li&gt;&lt;li data-colour="green"&gt;the caretaker&lt;/li&gt;&lt;li data-colour="violet"&gt;the office&lt;/li&gt;&lt;li data-colour="olive"&gt;the accountant&lt;/li&gt;&lt;li data-colour="pink"&gt;the locksmith&lt;/li&gt;&lt;/ul&gt;
-    &lt;/figure&gt;</pre><pre>A mark stands on the box or the store: data-is="main", "work", "you", "planned" or "out", or data-colour="blue", "green", "violet", "olive" or "pink".
+    &lt;/figure&gt;</pre><pre>    &lt;figure class="diagram"&gt;
+      &lt;div class="map"&gt;
+        &lt;svg aria-hidden="true"&gt;&lt;defs&gt;&lt;marker id="map-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;&lt;/svg&gt;
+        &lt;div&gt;
+          &lt;a class="box" href="#diagram" id="part-1" data-done&gt;&lt;b class="name"&gt;1 · Bookings&lt;/b&gt;&lt;span class="more"&gt;✓ Out&lt;/span&gt;&lt;span class="more"&gt;3 of 3 pieces&lt;/span&gt;&lt;/a&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;a class="box" href="#diagram" id="part-2" data-after="part-1" data-is="you"&gt;&lt;b class="name"&gt;2 · Calendar&lt;/b&gt;&lt;span class="more"&gt;Needs you&lt;/span&gt;&lt;span class="more"&gt;Two open questions&lt;/span&gt;&lt;span class="more"&gt;1 of 4 pieces&lt;/span&gt;&lt;/a&gt;
+          &lt;a class="box" href="#diagram" id="part-3" data-after="part-1" data-is="work"&gt;&lt;b class="name"&gt;3 · Mail&lt;/b&gt;&lt;span class="more"&gt;Builds&lt;/span&gt;&lt;span class="more"&gt;An agent is on it&lt;/span&gt;&lt;span class="more"&gt;2 of 5 pieces&lt;/span&gt;&lt;/a&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;div class="box" id="part-4" data-after="part-2 part-3" data-is="planned"&gt;&lt;b class="name"&gt;4 · Fees&lt;/b&gt;&lt;span class="more"&gt;Planned&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/figure&gt;
+&lt;script&gt;
+/* The arrows of each map of cards. They are drawn again when a card changes its size, its place or its marks. */
+for (const map of document.querySelectorAll('.map')) {
+  const svg = map.querySelector('svg');
+  const draw = () =&gt; {
+    const at = svg.getBoundingClientRect();
+    const paths = [];
+    for (const card of map.querySelectorAll('[data-after]')) for (const id of card.dataset.after.split(' ')) {
+      const before = document.getElementById(id);
+      if (!before || !map.contains(before)) continue;
+      const a = before.getBoundingClientRect(), b = card.getBoundingClientRect();
+      /* Down to the next row, up to one above, or to the side in the same row. */
+      const down = b.top &gt;= a.bottom, up = a.top &gt;= b.bottom, right = b.left &gt;= a.right;
+      const lies = down || up, way = down || (!up &amp;&amp; right) ? 1 : -1;
+      const from = lies ? [a.left + a.width / 2 - at.left, (down ? a.bottom : a.top) - at.top] : [a.top + a.height / 2 - at.top, (right ? a.right : a.left) - at.left];
+      const to = lies ? [b.left + b.width / 2 - at.left, (down ? b.top : b.bottom) - at.top] : [b.top + b.height / 2 - at.top, (right ? b.left : b.right) - at.left];
+      const start = from[1], end = to[1] - 2 * way, middle = (start + end) / 2, aside = Math.sign(to[0] - from[0]);
+      const r = Math.min(10, Math.abs(to[0] - from[0]) / 2, Math.abs(end - start) / 2);
+      const p = (across, along) =&gt; (lies ? [across, along] : [along, across]).map(n =&gt; n.toFixed(1)).join(' ');
+      const d = r &lt; 1 ? `M${p(to[0], start)}L${p(to[0], end)}` :
+        `M${p(from[0], start)}L${p(from[0], middle - r * way)}Q${p(from[0], middle)} ${p(from[0] + r * aside, middle)}` +
+        `L${p(to[0] - r * aside, middle)}Q${p(to[0], middle)} ${p(to[0], middle + r * way)}L${p(to[0], end)}`;
+      paths.push(`&lt;path class="wire"${'done' in before.dataset ? ' data-is="on"' : ''} marker-end="url(#${svg.querySelector('marker').id})" d="${d}"/&gt;`);
+    }
+    for (const old of svg.querySelectorAll('.wire')) old.remove();
+    svg.insertAdjacentHTML('beforeend', paths.join(''));
+  };
+  const size = new ResizeObserver(draw), watch = () =&gt; { for (const e of [map, ...map.querySelectorAll('.box')]) size.observe(e); };
+  /* What the script draws itself is no change. */
+  new MutationObserver(L =&gt; { if (L.every(c =&gt; svg.contains(c.target))) return; if (L.some(c =&gt; c.type === 'childList')) watch(); draw(); }).observe(map, { subtree: true, childList: true, attributes: true });
+  watch();
+}
+&lt;/script&gt;</pre><pre>A mark stands on the box or the store: data-is="main", "work", "you", "planned" or "out", or data-colour="blue", "green", "violet", "olive" or "pink".
 On an arrow stands data-is="on", for the colour of the theme, or "later", for a dashed line. Words that lie on a group have data-on="group".
-The id of the marker is another one in each drawing of a page.</pre></details>
+The id of the marker is another one in each drawing of a page.
+In a map each row is a div. A card is a div, a link or a button, with the same marks. data-after names the cards it comes after, with a space between them, and data-done stands on one that is finished.</pre></details>
+<script>
+/* The arrows of each map of cards. They are drawn again when a card changes its size, its place or its marks. */
+for (const map of document.querySelectorAll('.map')) {
+  const svg = map.querySelector('svg');
+  const draw = () => {
+    const at = svg.getBoundingClientRect();
+    const paths = [];
+    for (const card of map.querySelectorAll('[data-after]')) for (const id of card.dataset.after.split(' ')) {
+      const before = document.getElementById(id);
+      if (!before || !map.contains(before)) continue;
+      const a = before.getBoundingClientRect(), b = card.getBoundingClientRect();
+      /* Down to the next row, up to one above, or to the side in the same row. */
+      const down = b.top >= a.bottom, up = a.top >= b.bottom, right = b.left >= a.right;
+      const lies = down || up, way = down || (!up && right) ? 1 : -1;
+      const from = lies ? [a.left + a.width / 2 - at.left, (down ? a.bottom : a.top) - at.top] : [a.top + a.height / 2 - at.top, (right ? a.right : a.left) - at.left];
+      const to = lies ? [b.left + b.width / 2 - at.left, (down ? b.top : b.bottom) - at.top] : [b.top + b.height / 2 - at.top, (right ? b.left : b.right) - at.left];
+      const start = from[1], end = to[1] - 2 * way, middle = (start + end) / 2, aside = Math.sign(to[0] - from[0]);
+      const r = Math.min(10, Math.abs(to[0] - from[0]) / 2, Math.abs(end - start) / 2);
+      const p = (across, along) => (lies ? [across, along] : [along, across]).map(n => n.toFixed(1)).join(' ');
+      const d = r < 1 ? `M${p(to[0], start)}L${p(to[0], end)}` :
+        `M${p(from[0], start)}L${p(from[0], middle - r * way)}Q${p(from[0], middle)} ${p(from[0] + r * aside, middle)}` +
+        `L${p(to[0] - r * aside, middle)}Q${p(to[0], middle)} ${p(to[0], middle + r * way)}L${p(to[0], end)}`;
+      paths.push(`<path class="wire"${'done' in before.dataset ? ' data-is="on"' : ''} marker-end="url(#${svg.querySelector('marker').id})" d="${d}"/>`);
+    }
+    for (const old of svg.querySelectorAll('.wire')) old.remove();
+    svg.insertAdjacentHTML('beforeend', paths.join(''));
+  };
+  const size = new ResizeObserver(draw), watch = () => { for (const e of [map, ...map.querySelectorAll('.box')]) size.observe(e); };
+  /* What the script draws itself is no change. */
+  new MutationObserver(L => { if (L.every(c => svg.contains(c.target))) return; if (L.some(c => c.type === 'childList')) watch(); draw(); }).observe(map, { subtree: true, childList: true, attributes: true });
+  watch();
+}
+</script>
 </section>
 
 <section class="topic" data-ui="part" data-id="mermaid" id="mermaid">
   <h2>Mermaid</h2>
   <div class="shown" data-ui="part-example">
+    <h3 class="of">A flow</h3>
     <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="flowchart">flowchart TB
   N["Neighbour"]:::out --&gt;|"asks to swap"| P
   subgraph H["The house"]
@@ -1058,21 +1157,164 @@ The id of the marker is another one in each drawing of a page.</pre></details>
     B --&gt;|"both agree"| C[("Calendar")]
   end
   C -.-&gt;|"a note"| K["Caretaker"]:::out</pre></div>
+    <h3 class="of">A sequence, of who says what to whom</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="sequence">sequenceDiagram
+  participant A as Anna
+  participant B as Bookings
+  participant E as Erik
+  A-&gt;&gt;B: wants the hour of Erik
+  B-&gt;&gt;+E: asks
+  E--&gt;&gt;-B: agrees
+  B--&gt;&gt;A: the hours are swapped
+  Note over A,E: Both see the new hours</pre></div>
+    <h3 class="of">The states of one thing</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="state">stateDiagram-v2
+  [*] --&gt; asked
+  asked --&gt; swapped : the neighbour agrees
+  asked --&gt; kept : no answer in a day
+  swapped --&gt; [*]
+  kept --&gt; [*]</pre></div>
+    <h3 class="of">When what is done. A bar at work has the colour of the theme</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="gantt">gantt
+  dateFormat YYYY-MM-DD
+  tickInterval 2day
+  section Build
+  Bookings :done, a, 2026-03-02, 4d
+  Calendar :active, b, after a, 5d
+  section Ship
+  Try it in one house :c, after b, 4d
+  All houses :milestone, d, after c, 0d</pre></div>
+    <h3 class="of">The parts of a program</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="class">classDiagram
+  class Booking {
+    +hour
+    +swap(other)
+  }
+  class Person {
+    +name
+  }
+  Booking --&gt; Person : belongs to
+  Laundry --|&gt; Room
+  Booking --&gt; Room : is for</pre></div>
+    <h3 class="of">What is kept, and how it hangs together</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="er">erDiagram
+  PERSON ||--o{ BOOKING : has
+  ROOM ||--o{ BOOKING : "is booked by"
+  BOOKING {
+    date day
+    int hour
+  }</pre></div>
+    <h3 class="of">Shares of a whole</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="pie">pie title Hours booked in a week
+  "Laundry" : 40
+  "Bikes" : 25
+  "Sauna" : 20
+  "Guest room" : 15</pre></div>
+    <h3 class="of">What belongs to a subject</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="mindmap">mindmap
+  root((The house))
+    Laundry
+      Two machines
+      Drying room
+    Bikes
+      Repair stand
+    Sauna
+    Guest room</pre></div>
+    <h3 class="of">How somebody gets on with a task</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="journey">journey
+  title A swap
+  section Ask
+    Open the page: 5: Anna
+    Pick an hour: 3: Anna
+  section Answer
+    Read the note: 4: Erik
+    Agree: 5: Erik, Anna</pre></div>
+    <h3 class="of">Branches and commits</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="git">gitGraph
+  commit id: "calendar"
+  branch swap
+  commit id: "ask"
+  commit id: "agree"
+  checkout main
+  commit id: "fix"
+  merge swap tag: "v1.1"</pre></div>
   </div>
   <div class="texts">
-    <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows what follows an order: a flow, a sequence, states. Its text is written, and Mermaid places the boxes.</li><li>What has a place is <a class="link" href="#diagram">drawn by hand</a>.</li></ul></div>
-    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It follows the theme by itself, without a new drawing.</li><li>When Mermaid does not load, or the text has a mistake, the text shows.</li></ul></div>
-    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It has the boxes, lines and letters of a diagram that is drawn by hand.</li><li><code>:::main</code> behind a box says that the diagram is about it, and <code>:::out</code> that it is outside.</li></ul></div>
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows what follows an order, and what a text says well: a flow, a sequence, states, a plan, shares, branches. Mermaid places the boxes.</li><li>What has a place is <a class="link" href="#diagram">drawn by hand</a>.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It follows the theme by itself, without a new drawing.</li><li>One that is wider than its page is made smaller.</li><li>When Mermaid does not load, or the text has a mistake, the text shows.</li><li>A flowchart runs in the direction that its writer picks.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It has the boxes, lines and letters of a diagram that is drawn by hand, and is as quiet.</li><li>A mark stands behind a box. <code>:::main</code> says that the diagram is about it, and <code>:::out</code> that it is outside. <code>:::blue</code>, <code>:::green</code>, <code>:::violet</code>, <code>:::olive</code> and <code>:::pink</code> are the set of colours, for telling things apart.</li><li>A pie, a mindmap, a journey and a git graph take the set by themselves.</li><li>The text may name a colour of its own for a box, a line or a section, and it shows as it is written. Colours for the whole diagram, in its <code>init</code> line, do not show.</li></ul></div>
   </div>
-  <details class="how"><summary>The text of it, and how a page draws it</summary><pre>flowchart TB
+  <div data-ui="part-advice" class="advice"><h3>Advice</h3><ul><li>A flowchart from top to bottom fits a phone better than one from left to right.</li><li>A colour of your own does not follow the theme. Look at it in light and in dark, or take a mark such as <code>:::main</code> instead.</li></ul></div>
+  <details class="how"><summary>The text of each, and how a page draws it</summary><pre>flowchart TB
   N["Neighbour"]:::out --&gt;|"asks to swap"| P
   subgraph H["The house"]
     P["Page of the house"] --&gt; B["Bookings"]:::main
     B --&gt;|"both agree"| C[("Calendar")]
   end
-  C -.-&gt;|"a note"| K["Caretaker"]:::out
-
-&lt;script defer src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"&gt;&lt;/script&gt;
+  C -.-&gt;|"a note"| K["Caretaker"]:::out</pre><pre>sequenceDiagram
+  participant A as Anna
+  participant B as Bookings
+  participant E as Erik
+  A-&gt;&gt;B: wants the hour of Erik
+  B-&gt;&gt;+E: asks
+  E--&gt;&gt;-B: agrees
+  B--&gt;&gt;A: the hours are swapped
+  Note over A,E: Both see the new hours</pre><pre>stateDiagram-v2
+  [*] --&gt; asked
+  asked --&gt; swapped : the neighbour agrees
+  asked --&gt; kept : no answer in a day
+  swapped --&gt; [*]
+  kept --&gt; [*]</pre><pre>gantt
+  dateFormat YYYY-MM-DD
+  tickInterval 2day
+  section Build
+  Bookings :done, a, 2026-03-02, 4d
+  Calendar :active, b, after a, 5d
+  section Ship
+  Try it in one house :c, after b, 4d
+  All houses :milestone, d, after c, 0d</pre><pre>classDiagram
+  class Booking {
+    +hour
+    +swap(other)
+  }
+  class Person {
+    +name
+  }
+  Booking --&gt; Person : belongs to
+  Laundry --|&gt; Room
+  Booking --&gt; Room : is for</pre><pre>erDiagram
+  PERSON ||--o{ BOOKING : has
+  ROOM ||--o{ BOOKING : "is booked by"
+  BOOKING {
+    date day
+    int hour
+  }</pre><pre>pie title Hours booked in a week
+  "Laundry" : 40
+  "Bikes" : 25
+  "Sauna" : 20
+  "Guest room" : 15</pre><pre>mindmap
+  root((The house))
+    Laundry
+      Two machines
+      Drying room
+    Bikes
+      Repair stand
+    Sauna
+    Guest room</pre><pre>journey
+  title A swap
+  section Ask
+    Open the page: 5: Anna
+    Pick an hour: 3: Anna
+  section Answer
+    Read the note: 4: Erik
+    Agree: 5: Erik, Anna</pre><pre>gitGraph
+  commit id: "calendar"
+  branch swap
+  commit id: "ask"
+  commit id: "agree"
+  checkout main
+  commit id: "fix"
+  merge swap tag: "v1.1"</pre><pre>&lt;script defer src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"&gt;&lt;/script&gt;
 &lt;script defer src="mermaid.js"&gt;&lt;/script&gt;
 
 The page calls mermaid.initialize(loomMermaid.settings), and puts loomMermaid.look into a style element. It draws when the letters are there, because Mermaid measures the words.
@@ -1217,7 +1459,8 @@ document.addEventListener('keydown', e => {
 
 /* Diagrams that are written as Mermaid text. Until one is drawn, and when it cannot be, its text shows. */
 addEventListener('DOMContentLoaded', async () => {
-  if (!window.mermaid || !window.loomMermaid) return;
+  /* window.mermaid is the chapter with that id when Mermaid did not load. */
+  if (!window.mermaid?.render || !window.loomMermaid) return;
   const look = document.createElement('style'); look.textContent = loomMermaid.look; document.head.append(look);
   mermaid.initialize(loomMermaid.settings);
   await Promise.all([400, 600].map(w => document.fonts.load(w + ' 14px "IBM Plex Sans"')));

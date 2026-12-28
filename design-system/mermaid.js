@@ -13,24 +13,39 @@
   'use strict';
   var names = {
     /* boxes */
-    'list': 'mainBkg primaryColor secondaryColor tertiaryColor actorBkg stateBkg labelBoxBkgColor',
-    'quiet-line': 'nodeBorder primaryBorderColor actorBorder stateBorder labelBoxBorderColor activationBorderColor',
-    'ink': 'nodeTextColor textColor titleColor primaryTextColor actorTextColor stateLabelColor noteTextColor compositeTitleColor',
+    'list': 'mainBkg primaryColor secondaryColor tertiaryColor actorBkg stateBkg labelBoxBkgColor '
+      + 'taskBkgColor critBkgColor faceColor fillType0 fillType1 fillType2 fillType3 fillType4 fillType5 fillType6 fillType7',
+    'quiet-line': 'nodeBorder primaryBorderColor actorBorder stateBorder labelBoxBorderColor activationBorderColor '
+      + 'taskBorderColor doneTaskBorderColor',
+    'ink': 'nodeTextColor textColor titleColor primaryTextColor actorTextColor stateLabelColor noteTextColor compositeTitleColor '
+      + 'classText erRowOddTextColor erRowEvenTextColor taskTextColor taskTextDarkColor critTextColor critBorderColor pieTitleTextColor pieSectionTextColor',
     /* lines, and the words on them */
     'muted': 'lineColor arrowheadColor signalColor transitionColor',
-    'ink-2': 'signalTextColor transitionLabelColor flowchartEdgeLabelColor loopTextColor labelTextColor',
-    'surface': 'background edgeLabelBackground flowchartEdgeLabelBackground stateEdgeLabelBackground',
+    'ink-2': 'signalTextColor transitionLabelColor flowchartEdgeLabelColor loopTextColor labelTextColor '
+      + 'erEdgeLabelColor classEdgeLabelColor pieLegendTextColor commitLabelColor',
+    'surface': 'background edgeLabelBackground flowchartEdgeLabelBackground stateEdgeLabelBackground '
+      + 'sequenceNumberColor rowOdd erMarkerFill pieStrokeColor pieOuterStrokeColor altSectionBkgColor',
     /* groups, notes and what is active */
-    'strip': 'clusterBkg compositeBackground compositeTitleBackground altBackground',
-    'line': 'clusterBorder actorLineColor noteBorderColor',
+    'strip': 'clusterBkg compositeBackground compositeTitleBackground altBackground rowEven sectionBkgColor sectionBkgColor2 commitLabelBackground',
+    'line': 'clusterBorder actorLineColor noteBorderColor gridColor guideLineColor',
     'quiet-tint': 'noteBkgColor',
-    'quiet': 'activationBkgColor',
+    'quiet': 'activationBkgColor doneTaskBkgColor',
+    /* a gantt: what is at work */
+    'act-tint': 'activeTaskBkgColor',
+    'act': 'activeTaskBorderColor',
     'letters': 'fontFamily'
   };
+  /* The set of colours in its order, each for a line and for a ground. They stand here as whole names, so that a program finds them. */
+  var set = [
+    ['blue', 'var(--d-blue)', 'var(--d-blue-fill)'], ['green', 'var(--d-green)', 'var(--d-green-fill)'],
+    ['violet', 'var(--d-violet)', 'var(--d-violet-fill)'], ['olive', 'var(--d-olive)', 'var(--d-olive-fill)'],
+    ['pink', 'var(--d-pink)', 'var(--d-pink-fill)']
+  ];
   var tied = '--mermaid-strokeWidth:1.5px;';
   Object.keys(names).forEach(function (name) {
     names[name].split(' ').forEach(function (its) { tied += '--mermaid-' + its + ':var(--' + name + ');'; });
   });
+  for (var slice = 0; slice < 12; slice++) tied += '--mermaid-pie' + (slice + 1) + ':' + set[slice % 5][2] + ';';
   /* What has no name in Mermaid: corners, the weight of words, and the marks that a text gives to a box with ":::". */
   var rules = [
     'svg.mermaid{' + tied + '}',
@@ -42,15 +57,58 @@
     '.mermaid .edgeLabel text{font-size:var(--second)}',
     '.mermaid .actor-line{stroke-width:1.5px}',
     '.mermaid .main>:not(text){fill:var(--act-tint);stroke:var(--act);stroke-width:2px}',
-    '.mermaid .out>:not(text){stroke-dasharray:5 4}'
+    '.mermaid .out>:not(text){stroke-dasharray:5 4}',
+    /* pie: Mermaid lets the sheet through its slices */
+    '.mermaid .pieCircle{opacity:1}',
+    /* er: a table has a square frame of its own above the round one, so its corners are cut off */
+    '.mermaid[aria-roledescription=er] .node:has(.divider){clip-path:inset(0 round var(--round-2))}',
+    '.mermaid[aria-roledescription=er] .node>rect:last-of-type:not(.outer-path){clip-path:inset(1px round 0 0 var(--round-2) var(--round-2))}',
+    /* gantt */
+    '.mermaid .grid text,.mermaid .tick text{font-size:var(--small)}',
+    /* mindmap: the middle is neutral, and each branch has a colour */
+    '.mermaid .mindmap-edges path{stroke-width:3px}',
+    '.mermaid .mindmap-node-label{fill:var(--ink)}'
   ];
+  set.forEach(function (c) { rules.push('.mermaid .' + c[0] + '>:not(text){fill:' + c[2] + ';stroke:' + c[1] + '}'); });
+  /* Mermaid numbers the branches of a mindmap and of git, and who takes part in a journey. After the fifth the set begins again. */
+  for (var n = 0; n < 12; n++) {
+    var line = set[n % 5][1], ground = set[n % 5][2];
+    rules.push(
+      '.mermaid .section-edge-' + n + ',.mermaid .arrow' + n + '{stroke:' + line + '}',
+      '.mermaid .section-' + n + ' .node-bkg{fill:' + ground + ';stroke:' + line + ';stroke-width:1.5px}',
+      '.mermaid .section-' + n + ' line{stroke:none}',
+      '.mermaid .commit' + n + ',.mermaid .commit-highlight' + n + '{fill:' + line + ';stroke:' + line + '}',
+      '.mermaid .label' + n + '{fill:' + ground + ';stroke:' + line + '}'
+    );
+  }
+  for (var who = 0; who < 24; who++) rules.push('.mermaid .actor-' + who + '{fill:' + set[who % 5][1] + ';stroke:none}');
+  rules.push(
+    '.mermaid .section-root .node-bkg{fill:var(--list);stroke:var(--quiet-line);stroke-width:1.5px}',
+    /* git: what tells a merge, a reverse and a highlight apart lies in the circle, in the colour of the sheet */
+    '.mermaid :is(.commit-merge,.commit-highlight-inner){fill:var(--surface);stroke:var(--surface)}',
+    '.mermaid .commit-reverse{stroke:var(--surface)}',
+    '.mermaid .commit-cherry-pick{fill:var(--surface);stroke:var(--surface)}',
+    '.mermaid .commit-cherry-pick:first-child{fill:var(--muted);stroke:var(--muted)}',
+    '.mermaid .commit-arrows path{stroke-width:3px}',
+    '.mermaid .branchLabel text{fill:var(--ink);font-size:var(--body)}',
+    '.mermaid .tag-label-bkg{fill:var(--quiet-tint);stroke:var(--line)}',
+    '.mermaid .tag-hole{fill:var(--muted)}',
+    '.mermaid .tag-label{fill:var(--ink)}',
+    /* journey */
+    '.mermaid .face,.mermaid .journey-section rect,.mermaid .task rect{stroke:var(--quiet-line)}',
+    '.mermaid :is(.eye,.mouth,.mouth-smile,.mouth-sad){stroke:var(--muted)}',
+    '.mermaid :is(.eye,.mouth-smile,.mouth-sad){fill:var(--muted)}',
+    '.mermaid .legend{font-size:var(--small)}'
+  );
   window.loomMermaid = {
     settings: {
       startOnLoad: false, securityLevel: 'strict', suppressErrorRendering: true, theme: 'base',
       /* Mermaid measures the words with these, so they are the letters of loom.css once more. */
-      themeVariables: { fontFamily: '"IBM Plex Sans",system-ui,sans-serif', fontSize: '14.5px' },
+      themeVariables: { fontFamily: '"IBM Plex Sans",system-ui,sans-serif', fontSize: '14.5px', commitLabelFontSize: '12.5px', tagLabelFontSize: '12.5px' },
       flowchart: { nodeSpacing: 32, rankSpacing: 48, wrappingWidth: 180 },
-      sequence: { mirrorActors: false, height: 44, actorMargin: 56, messageFontSize: 13.5, noteFontSize: 13.5 }
+      sequence: { mirrorActors: false, height: 44, actorMargin: 56, messageFontSize: 13.5, noteFontSize: 13.5 },
+      /* A gantt is made as wide as useWidth and then fitted to the page, so a smaller number gives larger words. */
+      gantt: { useWidth: 700, fontSize: 13, sectionFontSize: 13, barHeight: 26, barGap: 6, leftPadding: 90, axisFormat: '%d %b' }
     },
     look: rules.join('\n')
   };

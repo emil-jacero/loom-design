@@ -912,6 +912,12 @@ class EachKind(Diagrams):
             bar = next(m for m in seen['look'] if m['id'] == 'b' and m['tag'] == 'rect')
             self.assertEqual((colour(bar['stroke']), colour(bar['fill'])), (names['act'].lower(), names['act-tint'].lower()), '%s, %s' % (theme, mode))
 
+    def test_the_sections_of_a_gantt_lie_on_the_sheet_and_on_a_strip(self):
+        # Mermaid's own white is also the value of a name of loom.css, so test_every_colour does not find it.
+        for theme, mode, names, seen in self.forms('kind', 'gantt'):
+            bands = [colour(m['fill']) for m in seen['look'] if 'section' in m['is_a'].split() and m['tag'] == 'rect']
+            self.assertEqual(set(bands), {names['strip'].lower(), names['surface'].lower()}, '%s, %s' % (theme, mode))
+
     def test_a_gantt_has_the_larger_words(self):
         for saw in SAW.values():
             place = saw['tree']['places'][AT['kind', 'gantt']]

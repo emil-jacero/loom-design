@@ -304,7 +304,7 @@ MERMAID = '''<script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/merma
 // A diagram written as mermaid text in the document is drawn here, with the look of the Design System. It follows light and dark
 // by itself. Until it is drawn, and when it cannot be, its text shows.
 (async function () {
-  if (!window.mermaid || !window.loomMermaid) return;
+  if (!window.mermaid || !mermaid.render || !window.loomMermaid) return;
   var look = document.createElement('style');
   look.textContent = loomMermaid.look;
   document.head.appendChild(look);
