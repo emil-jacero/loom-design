@@ -39,6 +39,9 @@
   --docs:light-dark(#dcebef,#234552); --docs-ink:light-dark(#1d5a6d,#a9d5e3);
   --debt:light-dark(#eeddc8,#523a22); --debt-ink:light-dark(#7a4e24,#ecc99c);
 
+  /* The words in code. A comment is muted, and everything else has the colour of text. */
+  --code-keyword:light-dark(#3a4fc0,#8fa8ff); --code-text:light-dark(#3a6a1e,#8fc46a); --code-number:light-dark(#a32a74,#ef8abf);
+
   /* The shadow of what lies above, and what covers the page behind a window. */
   --shade:light-dark(#1c1b1917,#0000004d); --veil:light-dark(#1c1b1959,#0000008c);
 
@@ -354,6 +357,54 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 .facts dt{color:var(--muted)}
 .facts dd{margin:0}
 
+/* ---------- files ---------- */
+/* Where something stands: each part leads there, and the last one is what is open. */
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:0 7px;line-height:32px;color:var(--muted)}
+.path>*{min-width:0;overflow-wrap:anywhere}
+.path b{color:var(--ink)}
+/* What a folder holds. A press on a line opens it. One that cannot be opened is no link. */
+.folder{padding:6px;border:1px solid var(--line);border-radius:var(--round);background:var(--surface)}
+.folder :is(a,.no){display:grid;grid-template-columns:18px minmax(0,1fr) auto 88px;align-items:center;gap:12px;min-height:40px;padding:6px 10px;border-radius:var(--round-2)}
+.folder svg{color:var(--muted)}
+.folder a:hover{background:var(--quiet-tint)}
+.folder .name{min-width:0;overflow-wrap:anywhere}
+.folder :is(small,time){font-size:var(--second);line-height:18px;color:var(--muted);text-align:right;white-space:nowrap}
+/* Below a name: where a link leads, or the folder of a file that a search found. */
+.folder .name small{display:block;text-align:left;white-space:normal}
+.folder [aria-current]{background:var(--act-tint);color:var(--act-text);font-weight:600}
+.folder [aria-current] svg{color:inherit}
+/* Beside an open file there is room only for the names. */
+.folder.narrow :is(a,.no){grid-template-columns:18px minmax(0,1fr)}
+.folder.narrow :is(a,.no)>:is(small,time){display:none}
+@media (max-width:820px){
+  .folder :is(a,.no){grid-template-columns:18px minmax(0,1fr) auto;min-height:44px}
+  .folder :is(a,.no)>time{display:none}
+}
+
+/* ---------- code ---------- */
+/* A sheet with a head for the name and the buttons. Code stands in it, a version, or a terminal. */
+.framed{padding:0;overflow:hidden}
+.framed>header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-height:52px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.framed>header small{font-size:var(--second);color:var(--muted)}
+.framed>p{padding:10px 16px;border-bottom:1px solid var(--hair);font-size:var(--second);line-height:20px;color:var(--ink-2)}
+@media (max-width:820px){.framed>header>.grow:has(b){flex:1 0 100%}}
+/* Each line is an element with its number. The number stays in sight while a long line slides, and is not copied along. */
+.code{padding:10px 0;overflow:auto;font:400 var(--second)/21px var(--code);tab-size:4}
+.code [data-n]{display:grid;grid-template-columns:58px minmax(0,1fr);width:max-content;min-width:100%;white-space:pre}
+.code [data-n]::before{content:attr(data-n);position:sticky;left:0;padding-right:16px;background:var(--surface);color:var(--muted);text-align:right}
+.code [data-n]>span{padding-right:16px}
+.code.wrap [data-n]{width:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:820px){
+  .code [data-n]{grid-template-columns:44px minmax(0,1fr)}
+  .code [data-n]::before{padding-right:10px}
+}
+/* What a word is, where the product knows it. Everything else has no mark, such as the name of a function. */
+.code i{font-style:normal}
+.code [data-word=comment]{color:var(--muted);font-style:italic}
+.code [data-word=keyword]{color:var(--code-keyword)}
+.code [data-word=text]{color:var(--code-text)}
+.code [data-word=number]{color:var(--code-number)}
+
 /* ---------- empty ---------- */
 /* What stands where nothing is. It says why, and what comes next. */
 .empty{padding:40px 16px;border:1px dashed var(--line);border-radius:var(--round);background:var(--list);text-align:center;color:var(--muted)}
@@ -592,6 +643,7 @@ header>.heading{margin-bottom:0}
   .plot .under{fill:CanvasText}
   .plot :is(.dot,.hair),.graph .marks i{forced-color-adjust:none;background:CanvasText;box-shadow:none}
   .plot .dot[data-by=error],.graph .marks i{border-radius:0}
+  .folder [aria-current]{outline:2px solid Highlight;outline-offset:-2px}
   .meter{border:1px solid CanvasText}
   .meter i{forced-color-adjust:none;background:CanvasText}
   .tabs>*{border-color:Canvas}
