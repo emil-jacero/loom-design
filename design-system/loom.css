@@ -459,11 +459,13 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 /* ---------- document ---------- */
 /* A long text, such as a plan. It is plain HTML, as Markdown gives it. */
 .document{max-width:700px;line-height:23px;overflow-wrap:anywhere}
-.document>*+*{margin-top:12px}
+/* A long text may be cut into sections. The gaps stay the same. */
+.document>*,.document>section>*{margin-block:12px 0}
+.document>section{margin-top:0}
 .document h1{font-size:var(--big);line-height:34px;font-weight:700;letter-spacing:-.01em}
 .document h2{margin-top:28px;font-size:var(--title);line-height:26px;font-weight:700}
 .document h3{margin-top:20px;font-size:var(--lead);line-height:24px;font-weight:600}
-.document>:first-child{margin-top:0}
+.document>:first-child,.document>section:first-child>:first-child{margin-top:0}
 .document :is(h1,h2,h3)+*{margin-top:8px}
 .document ul{padding-left:20px;list-style:disc}
 .document ol{padding-left:24px;list-style:decimal}

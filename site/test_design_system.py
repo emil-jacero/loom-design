@@ -992,6 +992,21 @@ class WhatIsReadOnly(OnThePage):
                     self.assertGreater(frame['slid'], 0)
                     self.assertLessEqual(frame['end'], .5, 'its end cannot be reached')
 
+    def test_a_text_in_sections_has_the_same_gaps(self):
+        """A product may cut a long text into sections, so that it stays quick. Nobody sees where it was cut."""
+        text = ['<h1>T</h1>', '<p>a</p>', '<p>b</p>', '<h2>H</h2>', '<p>c</p>', '<ul><li>x</li></ul>', '<h3>K</h3>', '<p>d</p>', '<pre><code>e</code></pre>', '<p>f</p>']
+        def gaps(cut, style):
+            parts = [''.join(text[i:i + cut]) for i in range(0, len(text), cut)]
+            body = parts[0] if cut >= len(text) else ''.join('<section%s>%s</section>' % (style, p) for p in parts)
+            self.browser.open(self.product('sections', '<div class="document">%s</div>' % body), 1280)
+            return self.browser.run("const r = [...document.querySelectorAll('.document>:not(section),.document>section>*')].map(e => e.getBoundingClientRect()), top = document.querySelector('.document').getBoundingClientRect().top; return r.map((x, n) => Math.round(x.top - (n ? r[n - 1].bottom : top)))")
+        whole = gaps(99, '')
+        self.assertEqual(whole[:4], [0, 8, 12, 28])
+        for cut in (3, 5):
+            for style in ('', ' style="content-visibility:auto"'):
+                with self.subTest(blocks=cut, style=style):
+                    self.assertEqual(gaps(cut, style), whole)
+
     def test_a_long_name_leaves_the_kind_in_sight(self):
         page = self.product('along', '<div class="composer"><ul class="along">%s</ul><textarea></textarea></div>' % ('<li><span class="name">%s.pdf</span><small>PDF · 240 KB</small><button class="button" aria-label="Take it away">x</button></li>' % ('rules' * 40) * 6))
         self.browser.open(page, 390)
