@@ -1345,6 +1345,16 @@ class TwoVersions(OnThePage):
         was = self.browser.run("""const s = document.querySelector('#versions .shown .select'), l = s.querySelector('select'); l.selectedIndex = 2; l.dispatchEvent(new Event('change', {bubbles: true})); return [s.querySelector('b').textContent, l.value]""")
         self.assertEqual(was[0], was[1])
 
+    def test_the_switch_has_the_name_of_what_it_shows(self):
+        """On a phone, also after another version was picked in the one that is open."""
+        names = """const p = document.querySelector('#versions .shown .pair'), x = [...p.children].find(e => e.offsetWidth), s = x.querySelector('select'); if (given[0]) { s.selectedIndex = 2; s.dispatchEvent(new Event('change', {bubbles: true})); }
+            return [x.querySelector('header b').textContent.trim(), p.previousElementSibling.querySelector('[aria-checked=true]').textContent.trim()]"""
+        self.browser.open(self.PAGE, 390)
+        for pick in (False, True):
+            shown, switch = self.browser.run(names, pick)
+            self.assertEqual(shown, switch)
+        self.assertEqual(shown, 'Revision 2')
+
     def test_the_pick_does_not_matter_on_a_computer(self):
         """Somebody who turns the tablet sees both, and then again the one that was picked."""
         self.browser.open(self.PAGE, 390)

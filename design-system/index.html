@@ -1431,8 +1431,12 @@ document.addEventListener('click', e => {
   else { const on = c.getAttribute('aria-checked') !== 'true'; c.setAttribute('aria-checked', on); const k = c.querySelector('.check'); if (k) k.innerHTML = on ? ic('check', 16) : ''; }
 });
 
-/* A list says what was picked in it. */
-document.addEventListener('change', e => { const says = e.target.matches('.shown .select>select') && e.target.parentElement.querySelector('b'); if (says) says.textContent = e.target.selectedOptions[0].textContent; });
+/* A list says what was picked in it, and so does the button of the switch that shows this version on a phone. */
+document.addEventListener('change', e => {
+  const list = e.target.closest('.shown .select'); if (!list) return;
+  const name = e.target.selectedOptions[0].textContent, one = list.closest('.pair>*'); list.querySelector('b').textContent = name;
+  if (one) one.parentElement.previousElementSibling.children[[...one.parentElement.children].indexOf(one)].textContent = name;
+});
 
 /* The arrows go through what one can pick. */
 document.addEventListener('keydown', e => {
