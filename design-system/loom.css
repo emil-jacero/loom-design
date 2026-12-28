@@ -150,8 +150,8 @@ small{font-size:var(--small)}
 .card.drag{opacity:.45}
 
 /* One that opens a page, and not its details, has an arrow beside its title. */
-a.card h3{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;overflow-wrap:anywhere}
-a.card h3 svg{margin-top:2px;color:var(--muted)}
+a.card h3{position:relative;padding-right:24px;overflow-wrap:anywhere}
+a.card h3 svg{position:absolute;top:2px;right:0;color:var(--muted)}
 
 /* A long name of a project ends in dots, and the time stays in sight. */
 a.card .about b{min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -398,9 +398,10 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 .folder{padding:6px;border:1px solid var(--line);border-radius:var(--round);background:var(--surface)}
 .folder :is(a,.no){display:grid;grid-template-columns:18px minmax(0,1fr) auto 88px;align-items:center;gap:12px;min-height:40px;padding:6px 10px;border-radius:var(--round-2)}
 .folder svg{color:var(--muted)}
-.folder a:hover{background:var(--quiet-tint)}
+.folder a:not([aria-current]):hover{background:var(--quiet-tint)}
 .folder .name{min-width:0;overflow-wrap:anywhere}
 .folder :is(small,time){font-size:var(--second);line-height:18px;color:var(--muted);text-align:right;white-space:nowrap}
+.folder time{white-space:normal}
 /* Below a name: where a link leads, or the folder of a file that a search found. */
 .folder .name small{display:block;text-align:left;white-space:normal}
 .folder [aria-current]{background:var(--act-tint);color:var(--act-text);font-weight:600}
@@ -662,7 +663,7 @@ header>.heading{margin-bottom:0}
   .shell>.main{padding:16px 16px 32px}
   .shell>.side{position:static;z-index:21;height:auto;flex-direction:row;align-items:center;padding:8px 12px;border-right:0;border-bottom:1px solid var(--side-line)}
   .shell>.side>.logo{margin:0 4px 0 0}
-  .shell>.side>:is(a.entry,.pages,.button),.shell>.side>.logo span,.shell>.side .you .entry span{display:none}
+  .shell>.side>:is(a.entry,.pages),.shell>.side>.button.strong,.shell>.side>.logo span,.shell>.side .you .entry span{display:none}
   .shell>.side .entry{width:auto;min-width:0}
   .shell>.side>.pop:not(.you){flex:0 1 auto;min-width:0}
   .shell>.side .you{margin:0 0 0 auto}

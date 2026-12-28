@@ -50,7 +50,7 @@ TEXTS = {
     '.code [data-word=keyword]': 'surface', '.code [data-word=text]': 'surface', '.code [data-word=number]': 'surface',
     '.figures': 'side', '.figures b': 'side', '.figures[data-full] .says-it span': 'side',
     '.along small': 'surface', '.along .button': 'surface', '.drop>.here': 'surface',
-    '.document li::marker': 'surface', '.document a': 'surface', '.document blockquote': 'surface',
+    '.document li::marker': 'surface', '.document a': 'surface quiet-tint', '.document blockquote': 'surface',
     '.steps svg': 'surface', '.steps small': 'surface', '.steps [data-step=now]>svg': 'surface',
     '.steps li:is([data-step=later],[data-step=dropped])': 'surface', '.steps [data-step=asks]>:is(svg,span)': 'surface',
     '.notice': 'quiet-tint', '.notice[data-by=error]': 'error-tint',

@@ -464,7 +464,7 @@ MOMENT = {'hour': r'\d\d:\d\d', 'day': r'(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d\d:\d
 @unittest.skipUnless(chromium(), 'there is no Chromium')
 class TheGraph(unittest.TestCase):
     """The examples on the page, with a real pointer, a finger and keys. What a graph has to say comes from its own table."""
-    PAGE = (ROOT / 'design-system/index.html').as_uri()
+    PAGE, PAGE_TEXT = (ROOT / 'design-system/index.html').as_uri(), (ROOT / 'design-system/index.html').read_text()
 
     @classmethod
     def setUpClass(cls):
@@ -632,6 +632,20 @@ class TheGraph(unittest.TestCase):
         least = min(far)[0]
         return {x[1:] for x in far if x[0] < least + .5}
 
+    def test_a_figure_alone_between_two_gaps_is_seen(self):
+        """The same page, with one figure more in the middle of the first gap."""
+        self.assertEqual(self.PAGE_TEXT.count(', 22: null, 23: null,'), 1, 'the example has another gap now')
+        with tempfile.TemporaryDirectory() as folder:
+            page = pathlib.Path(folder) / 'page.html'
+            page.write_text(self.PAGE_TEXT.replace(', 22: null, 23: null,', ', 22: 56, 23: null,').replace('<head>', '<head><base href="%s/">' % (ROOT / 'design-system').as_uri(), 1))
+            self.browser.open(page.as_uri(), 1280)
+            self.assertEqual(self.rows(0)[22][1], '56%')
+            piece = []
+            for k in (22, 23):  # the figure alone, and the gap beside it
+                x, y = self.spot(0, k / 59 * 100, .44)
+                piece.append(self.browser.picture(round(x) - 3, round(y + self.browser.run('return scrollY')) - 3, 6, 6))
+        self.assertNotEqual(*piece, 'nothing is drawn where the figure stands')
+
     def test_the_pointer_reads_it(self):
         for width in (1280, 390):
             self.open(width)
@@ -670,10 +684,17 @@ class TheGraph(unittest.TestCase):
                 self.assertEqual(self.read(n), now)
 
     def test_a_finger_reads_it(self):
+        """Under the finger stands what the table has for this place, and nothing stays when it has gone."""
         self.open(390, finger=True)
         for n, on in self.every():
             with on:
-                now = self.read(n)
+                now, rows = self.read(n), self.rows(n)
+                under = lambda share: rows[round(share / 100 * (len(rows) - 1))]
+                for share in (8, 37, 62, 91):
+                    self.browser.finger('touchStart', *self.spot(n, share))
+                    says = self.read(n)
+                    self.assertEqual((self.moment(says), says['number']), under(share), 'a finger at %d%%' % share)
+                    self.browser.finger('touchEnd')
                 x, y = self.spot(n, 20)
                 self.browser.finger('touchStart', x, y)
                 first = self.read(n)
@@ -965,8 +986,22 @@ class EveryText(OnThePage):
 
     def test_it_can_be_read_where_it_stands(self):
         """In every form, on a computer and on a phone, also when it is made pale with opacity."""
+        self.look()
+
+    def test_it_can_be_read_under_the_pointer(self):
+        """The same page, where each rule for the pointer holds all the time."""
+        text = (ROOT / 'design-system/index.html').read_text()
+        self.assertEqual(text.count('<link rel="stylesheet" href="loom.css">'), 1)
+        css = (ROOT / 'design-system/loom.css').read_text()
+        self.assertIn(':hover', css)
+        page = self.folder / 'hovered.html'
+        page.write_text(text.replace('<link rel="stylesheet" href="loom.css">', '<style>%s</style>' % css.replace(':hover', ':not(.never)')))
+        self.look(page.as_uri())
+
+    def look(self, page=OnThePage.PAGE):
         for width in (1280, 390):
-            self.browser.open(self.PAGE, width)
+            self.browser.open(page, width)
+            self.browser.run("document.head.insertAdjacentHTML('beforeend', '<style>*{transition:none!important}</style>')")
             for topic in self.TOPICS:
                 looks = self.browser.run(SEEN + """const S = getComputedStyle, from = document.querySelector(`#${given[0]} .shown`), kept = {}, mixed = (...L) => kept[L] ??= paint(...L); for (const d of from.querySelectorAll('details')) d.open = true;
                     const over = e => { const L = []; for (; e; e = e.parentElement) L.unshift(e); return L; };
@@ -980,6 +1015,26 @@ class EveryText(OnThePage):
                         self.assertTrue(texts, 'it says nothing')
                         pale = sorted({'%s: %s on %s, %.2f' % (name[:40], colour, ground, design_system.contrast(colour, ground)) for name, colour, ground in texts if design_system.contrast(colour, ground) < 4.5})
                         self.assertEqual(pale, [])
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheSizes(OnThePage):
+    """What the page says in words about sizes and letters, measured in its own examples. The rest of the look is not held by a test."""
+
+    def test_they_are_as_the_page_says(self):
+        read = SEEN + """const e = [...document.querySelectorAll(given[0])].find(there); if (!e) return null; const s = getComputedStyle(e), of = n => { const u = document.body.appendChild(document.createElement('u')); u.style.font = `400 var(--${n})/1 var(--code)`; const v = getComputedStyle(u); const out = [v.fontSize, v.fontFamily]; u.remove(); return out; };
+            return {size: ['small', 'second', 'body', 'lead', 'title', 'big'].filter(n => of(n)[0] === s.fontSize)[0], code: s.fontFamily === of('body')[1], strong: +s.fontWeight >= 600, height: Math.round(e.getBoundingClientRect().height), width: Math.round(e.getBoundingClientRect().width), round: s.borderTopLeftRadius};"""
+        holds = {1280: {'#document .document h1': {'size': 'big', 'strong': True}, '#document .document h2': {'size': 'title', 'strong': True}, '#document .document h3': {'size': 'lead', 'strong': True},
+                        '#document .document h4': {'size': 'body', 'strong': True}, '#document .document': {'width': 700}, '#graph .graph .is b': {'size': 'big', 'strong': True}, '#code .code': {'code': True}, '#terminal .terminal': {'code': True},
+                        '#document .document pre': {'code': True}, '#files .folder a': {'height': 40}, '#along .along .button': {'width': 26}, '#notice .notice': {'round': '10px'}, '#side .figures .meter': {'height': 6}, '#meter .meter': {'height': 8}},
+                 390: {'#files .folder a': {'height': 44}, '#document .document h1': {'size': 'big'}}}
+        for width, parts in holds.items():
+            self.browser.open(self.PAGE, width)
+            for find, says in parts.items():
+                with self.subTest(width=width, part=find):
+                    was = self.browser.run(read, find)
+                    self.assertIsNotNone(was, 'the page has no such part')
+                    self.assertEqual({k: was[k] for k in says}, says)
 
 
 @unittest.skipUnless(chromium(), 'there is no Chromium')
@@ -1068,6 +1123,23 @@ class TheFiles(OnThePage):
         self.addCleanup(self.browser.send, 'Emulation.setEmulatedMedia', features=[])
         self.look(True, 1280)
         self.assertEqual(self.browser.run("return [...document.querySelectorAll('.folder li>*')].map(e => getComputedStyle(e).outlineStyle)"), ['none', 'solid', 'none'], 'with high contrast nobody sees which one is open')
+
+    def test_the_open_file_keeps_its_mark_under_the_pointer(self):
+        fill = "return getComputedStyle(document.querySelector('.folder [aria-current]')).backgroundColor"
+        self.look(False, 1280)
+        was = self.browser.run(fill)
+        self.browser.pointer(*self.browser.run("const r = document.querySelector('.folder [aria-current]').getBoundingClientRect(); return [r.x + 40, r.y + 10]"))
+        self.assertTrue(self.browser.run("return document.querySelector('.folder [aria-current]').matches(':hover')"))
+        self.assertEqual(self.browser.run(fill), was)
+
+    def test_a_long_time_stays_in_the_sheet(self):
+        for time_ in ('2025-12-28 16:02', 'a few seconds ago'):
+            for width in (1280, 821):
+                with self.subTest(time=time_, width=width):
+                    self.browser.open(self.product('times', '<ul class="folder">%s</ul>' % self.ROWS.replace('2 h ago', time_)), width)
+                    self.assertEqual(self.browser.run(SEEN + "return bad(document.querySelector('.folder'))"), [])
+                    sizes = self.browser.run(SEEN + "return [...document.querySelectorAll('.folder :is(a,.no)>small')].map(e => box(e).right)")
+                    self.assertEqual(len(set(sizes)), 1, 'the sizes do not stand below each other any more')
 
     def test_a_locked_file_is_no_link(self):
         self.browser.open(self.PAGE, 1280)
@@ -1267,6 +1339,11 @@ class TwoVersions(OnThePage):
                 self.assertEqual((now['shown'], now['at']), ([True, False], 1500), 'it does not switch at the same place')
                 self.browser.open(page, 1280)
                 self.assertFalse(self.browser.run(SEEN + "return there(document.querySelector('.either'))"))
+
+    def test_the_list_shows_the_version_that_was_picked(self):
+        self.browser.open(self.PAGE, 1280)
+        was = self.browser.run("""const s = document.querySelector('#versions .shown .select'), l = s.querySelector('select'); l.selectedIndex = 2; l.dispatchEvent(new Event('change', {bubbles: true})); return [s.querySelector('b').textContent, l.value]""")
+        self.assertEqual(was[0], was[1])
 
     def test_the_pick_does_not_matter_on_a_computer(self):
         """Somebody who turns the tablet sees both, and then again the one that was picked."""
@@ -1741,6 +1818,21 @@ class TheCardThatOpensAPage(SecondUse):
         self.assertEqual(opened(), 'false')
         self.assertEqual(self.now()['at'], '')
 
+    def test_it_never_says_that_it_is_shut(self):
+        """Also when somebody opens and closes a card of Loom beside it."""
+        self.press_on('#some-cards .card')
+        self.assertIsNone(self.now()['says'])
+        self.browser.key('Escape')
+        self.assertIsNone(self.now()['says'])
+
+    def test_a_title_with_code_in_it_stays_one_line_of_words(self):
+        html = re.sub(r'<h3>[^<]*', '<h3>The rules in <code>docs/rules.md</code> are <b>not</b> read', self.copied(self.CARD))
+        self.browser.open(self.product('parts', '<div class="cards wide">%s</div>' % html), 1280)
+        was = self.browser.run(SEEN + "const c = document.querySelector('.card'); return {bad: bad(c), lines: new Set(words(c.querySelector('h3')).map(w => Math.round((w.top + w.bottom) / 2 / 6))).size, arrow: box(c.querySelector('h3 svg')), title: box(c.querySelector('h3')), card: box(c)}")
+        self.assertEqual((was['bad'], was['lines']), ([], 1))
+        self.assertLess(was['arrow']['bottom'], was['title']['top'] + 24)
+        self.assertLess(was['card']['right'] - was['arrow']['right'], 24)
+
     def test_an_arrow_stands_beside_its_title(self):
         """The arrow of the collection, at the right. A card that opens its details has none."""
         was = self.browser.run("""return [...document.querySelectorAll('#card .shown .card')].map(c => ({leads: c.matches('a[href]'), arrow: c.querySelector('h3 svg')?.innerHTML || null}))""")
@@ -1900,6 +1992,13 @@ class TheChoice(SecondUse):
     def test_the_keys_pick_too(self):
         self.press_on(self.ALWAYS, 0)
         for key, n in (('ArrowRight', 1), ('ArrowLeft', 0)):
+            self.browser.key(key)
+            self.assertEqual(self.picked(), [n], key)
+
+    def test_the_keys_pass_over_one_that_cannot_be_picked(self):
+        self.browser.run("const L = document.querySelectorAll(given[0]), x = L[0].cloneNode(true); x.disabled = true; x.setAttribute('aria-checked', false); x.querySelector('.tick')?.remove(); L[0].after(x)", self.ALWAYS)
+        self.press_on(self.ALWAYS, 0)
+        for key, n in (('ArrowRight', 2), ('ArrowLeft', 0), ('ArrowLeft', 2)):
             self.browser.key(key)
             self.assertEqual(self.picked(), [n], key)
 

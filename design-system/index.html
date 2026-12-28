@@ -454,7 +454,8 @@ By phase. data-step is done, now or later:
 Each menu stands in the "pop" of its button, after the button. That of "You" has the class "own": it opens upwards beside the foot of the side, and on a phone over the lower edge.
 
 With a button at the top, it stands after the logo:
-      &lt;a class="button strong" href="#side"&gt;(icon plus)New agent&lt;/a&gt;</pre></details>
+      &lt;a class="button strong" href="#side"&gt;(icon plus)New agent&lt;/a&gt;
+Up to 820 px loom.css hides this button, and nothing takes its place. The product puts one into the head of a page there.</pre></details>
 </section>
 
 <section class="topic" data-ui="part" data-id="bar" id="bar">
@@ -1025,7 +1026,7 @@ $ &lt;/div&gt;
   &lt;details&gt;&lt;summary class="link"&gt;As a table&lt;/summary&gt;&lt;div class="table" tabindex="0" role="region" aria-label="Processor as a table"&gt;&lt;table&gt;(a line for each moment)&lt;/table&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;/figure&gt;
 
-The drawing is 100 wide and 100 high, and stretches. A point of the line is at (its place in the time, 100 - its share of the scale). For each stretch without a gap there are two paths: "run" is the line, and "under" is the same closed along the lower edge.
+The drawing is 100 wide and 100 high, and stretches. A point of the line is at (its place in the time, 100 - its share of the scale). For each stretch without a gap there are two paths: "run" is the line, and "under" is the same closed along the lower edge. Write a figure that stands alone between two gaps twice (M35 44L35 44), else nothing is drawn for it.
 "dot" stands at now, or at the moment that somebody points at, and then "hair" stands there too. In a gap there is only "hair". A dot with data-by="error" stays, and the paragraph "marks" says what it means.
 loom.css has no script. The product moves dot and hair, and writes the number and aria-valuetext. The script of this page shows one way.</pre></details>
 </section>
@@ -1351,7 +1352,8 @@ Object.assign(GRAPHS[0].share, { 20: null, 21: null, 22: null, 23: null, 43: 43,
 $('#graphs').innerHTML = GRAPHS.map(g => {
   const last = g.share.length - 1, x = k => +(k / last * 100).toFixed(2), runs = [];
   g.share.forEach((v, k) => { if (v === null) return; if (!k || g.share[k - 1] === null) runs.push([]); runs.at(-1).push(k); });
-  const line = r => 'M' + r.map(k => x(k) + ' ' + (100 - g.share[k])).join('L');
+  /* A figure alone between two gaps is written twice, because a browser draws nothing for one point. */
+  const line = r => 'M' + (r.length > 1 ? r : [r[0], r[0]]).map(k => x(k) + ' ' + (100 - g.share[k])).join('L');
   return `<figure class="sheet graph"><figcaption><h3>${g.name}</h3></figcaption><p class="is"></p><div class="plot"><div class="scale">${g.scale.map(s => `<span>${s}</span>`).join('')}</div><div class="area" tabindex="0" role="slider" aria-label="${g.name.split(',')[0]}, ${g.time}" aria-valuemin="0" aria-valuemax="${last}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${runs.map(r => `<path class="under" d="${line(r)}L${x(r.at(-1))} 100L${x(r[0])} 100Z"/><path class="run" d="${line(r)}"/>`).join('')}</svg>${g.mark ? `<i class="dot" data-by="error" style="left:${x(g.mark[0])}%;top:${100 - g.share[g.mark[0]]}%"></i>` : ''}<i class="hair" hidden></i><i class="dot" data-is="moment"></i></div><div class="times"><span>${g.at[0]}</span><span>${g.at[last >> 1]}</span><span>now</span></div></div>${g.mark ? `<p class="marks"><i></i>At ${g.at[g.mark[0]]} ${g.mark[1]}</p>` : ''}<details><summary class="link">As a table</summary><div class="table" tabindex="0" role="region" aria-label="${g.name} as a table"><table><thead><tr><th>When</th><th>How much</th></tr></thead><tbody>${g.share.map((v, k) => `<tr><td>${g.at[k]}</td><td>${v === null ? 'Not measured' : g.say(v)}</td></tr>`).join('')}</tbody></table></div></details></figure>`;
 }).join('');
 all('#graphs .graph').forEach((figure, n) => {
@@ -1429,18 +1431,21 @@ document.addEventListener('click', e => {
   else { const on = c.getAttribute('aria-checked') !== 'true'; c.setAttribute('aria-checked', on); const k = c.querySelector('.check'); if (k) k.innerHTML = on ? ic('check', 16) : ''; }
 });
 
+/* A list says what was picked in it. */
+document.addEventListener('change', e => { const says = e.target.matches('.shown .select>select') && e.target.parentElement.querySelector('b'); if (says) says.textContent = e.target.selectedOptions[0].textContent; });
+
 /* The arrows go through what one can pick. */
 document.addEventListener('keydown', e => {
   if (!/^Arrow/.test(e.key) || !e.target.matches('[role=radio]')) return;
-  const L = [...e.target.parentNode.children], to = L[(L.indexOf(e.target) + (/Down|Right/.test(e.key) ? 1 : -1) + L.length) % L.length];
+  const L = [...e.target.parentNode.children].filter(x => !x.disabled), to = L[(L.indexOf(e.target) + (/Down|Right/.test(e.key) ? 1 : -1) + L.length) % L.length];
   e.preventDefault(); to.click(); to.focus();
 });
 
 /* A card is one button, by pointer and by keyboard. One at a time is open. */
-const press = c => { const open = c.getAttribute('aria-expanded') !== 'true'; for (const x of all('.card')) x.setAttribute('aria-expanded', open && x === c); };
+const press = c => { const open = c.getAttribute('aria-expanded') !== 'true'; for (const x of all('.card:not(a)')) x.setAttribute('aria-expanded', open && x === c); };
 document.addEventListener('click', e => { const c = e.target.closest('.card:not(a)'); if (c) press(c); });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') return all('.card').forEach(x => x.setAttribute('aria-expanded', false));
+  if (e.key === 'Escape') return all('.card:not(a)').forEach(x => x.setAttribute('aria-expanded', false));
   if (!e.target.matches('.card:not(a)') || (e.key !== 'Enter' && e.key !== ' ')) return;
   e.preventDefault(); if (e.repeat) return; press(e.target); e.target.classList.add('press'); setTimeout(() => e.target.classList.remove('press'), 90);
 });
