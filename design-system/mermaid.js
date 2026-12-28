@@ -62,7 +62,7 @@
     '.mermaid .pieCircle{opacity:1}',
     /* er: a table has a square frame of its own above the round one, so its corners are cut off */
     '.mermaid[aria-roledescription=er] .node:has(.divider){clip-path:inset(0 round var(--round-2))}',
-    '.mermaid[aria-roledescription=er] .node>rect:last-of-type:not(.outer-path){clip-path:inset(1px round 0 0 var(--round-2) var(--round-2))}',
+    '.mermaid[aria-roledescription=er] .node>g:has(+.divider)>rect{clip-path:inset(1px round 0 0 var(--round-2) var(--round-2))}',
     /* gantt */
     '.mermaid .grid text,.mermaid .tick text{font-size:var(--small)}',
     /* mindmap: the middle is neutral, and each branch has a colour */
@@ -105,7 +105,9 @@
       startOnLoad: false, securityLevel: 'strict', suppressErrorRendering: true, theme: 'base',
       /* Mermaid measures the words with these, so they are the letters of loom.css once more. */
       themeVariables: { fontFamily: '"IBM Plex Sans",system-ui,sans-serif', fontSize: '14.5px', commitLabelFontSize: '12.5px', tagLabelFontSize: '12.5px' },
-      flowchart: { nodeSpacing: 32, rankSpacing: 48, wrappingWidth: 180 },
+      /* A wide flowchart is made smaller to fit, and its words with it, so the boxes are only as wide as their words. Mermaid itself
+         makes none narrower than 120 px. */
+      flowchart: { nodeSpacing: 32, rankSpacing: 28, wrappingWidth: 130, minNodeWidth: 40, padding: 12 },
       sequence: { mirrorActors: false, height: 44, actorMargin: 56, messageFontSize: 13.5, noteFontSize: 13.5 },
       /* A gantt is made as wide as useWidth and then fitted to the page, so a smaller number gives larger words. */
       gantt: { useWidth: 700, fontSize: 13, sectionFontSize: 13, barHeight: 26, barGap: 6, leftPadding: 90, axisFormat: '%d %b' }
