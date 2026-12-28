@@ -32,6 +32,27 @@ FLOWCHART = '''flowchart TB
   end
   C -.->|"a note"| K["Caretaker"]:::out
 '''
+MARKS = ('main', 'work', 'you', 'planned', 'out')
+COLOURS = ('blue', 'green', 'violet', 'olive', 'pink')
+
+
+def by_hand():
+    """Drawings that use only the names of the plan: each box and store with each mark and each colour, and each arrow."""
+    shapes = {'box': '<rect class="box" width="140" height="56"%s/>',
+              'store': '<path class="store" d="M0 8a70 8 0 0 1 140 0v46a70 8 0 0 1-140 0zM0 8a70 8 0 0 0 140 0"%s/>'}
+    words = '<text class="name" x="70" y="25">Name</text><text class="more" x="70" y="42">more</text>'
+    out = []
+    for kind, shape in shapes.items():
+        for mark in ['', *(' data-is="%s"' % m for m in MARKS), *(' data-colour="%s"' % c for c in COLOURS)]:
+            name = (kind + ' ' + mark.partition('"')[2].rstrip('"')).strip()
+            out.append('<g data-test="%s">%s%s</g>' % (name, shape % mark, words))
+    for mark in ('', 'on', 'later'):
+        out.append('<g data-test="%s"><path class="wire" d="M0 0H90"%s/></g>' % (('wire ' + mark).strip(), ' data-is="%s"' % mark if mark else ''))
+    drawing = '<svg class="drawing%s" id="%s" width="%d" height="60" viewBox="0 0 %d 60">%s</svg>'
+    return ('<figure class="diagram">%s</figure>' % drawing % ('', 'alone', 300, 300, ''.join(out))
+            + '<figure class="diagram">%s%s</figure>' % (drawing % ('', 'wide', 760, 760, ''), drawing % (' tall', 'tall', 310, 310, '')))
+
+
 PAGE = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Test</title>%s</head><body>%s</body></html>'
 
 
@@ -59,6 +80,8 @@ class Site(http.server.SimpleHTTPRequestHandler):
             self.give(PAGE % ('<link rel="stylesheet" href="/site/design-system/loom.css">',
                               body + script('/mermaid.min.js') + script('/site/design-system/mermaid.js') + script('/test_diagrams.js')),
                       'text/html', {'Content-Security-Policy': POLICY})
+        elif path == '/hand.html':
+            self.give(PAGE % ('<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/site/design-system/loom.css">', by_hand()), 'text/html')
         elif path == '/test_diagrams.js':
             self.give((HERE / 'test_diagrams.js').read_text(), 'text/javascript')
         elif path == '/mermaid.min.js':
@@ -88,7 +111,7 @@ class Site(http.server.SimpleHTTPRequestHandler):
 def look(port, computer):
     """What test_diagrams.js saw in a new browser, on a computer that is set to light or to dark."""
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
-        run = subprocess.Popen([browser(), '--headless', '--no-sandbox', '--disable-gpu', '--no-first-run', '--user-data-dir=' + profile, '--window-size=1400,1000',
+        run = subprocess.Popen([browser(), '--headless', '--no-sandbox', '--disable-gpu', '--no-first-run', '--hide-scrollbars', '--user-data-dir=' + profile, '--window-size=1400,1000',
                                 '--blink-settings=preferredColorScheme=%d' % (computer == 'light'), 'http://127.0.0.1:%d/look.html' % port],
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
@@ -144,7 +167,7 @@ class Diagrams(unittest.TestCase):
         self.assertTrue(drawing, '%s: nothing is drawn' % what)
         known = {v.lower() for v in [*NAMES[theme, mode].values(), *re.findall(r'#[\da-fA-F]{6}\b', text)]}
         foreign = sorted({'%s %s %s' % (m['tag'], part, colour(m[part])) for m in drawing for part in ('fill', 'stroke')
-                          if m[part] and colour(m[part]) not in known})
+                          if m[part] not in ('', 'context-stroke') and colour(m[part]) not in known})
         self.assertEqual(foreign, [], '%s: colours that no name of loom.css has in %s, %s' % (what, theme, mode))
 
     def lettered(self, drawing, what):
@@ -200,6 +223,171 @@ class PageOfTheDesignSystem(Diagrams):
             self.assertGreaterEqual(made['.name'], 2, 'names of boxes')
             self.assertGreaterEqual(made['.wire'], 1, 'arrows')
             self.assertGreaterEqual(made['.tip'], 1, 'heads of arrows')
+
+
+class TheChapterDiagram(Diagrams):
+    """What the page of the Design System shows of drawing by hand. The map of cards is not looked at here."""
+    def forms(self):
+        """(theme, mode, colours of the names, figure) for each figure with a drawing by hand."""
+        for saw in SAW.values():
+            for theme in THEMES:
+                for mode in ('light', 'dark'):
+                    for figure in saw['chapter']['forms']['%s %s' % (theme, mode)]:
+                        yield theme, mode, NAMES[theme, mode], figure
+
+    def test_every_part_mark_and_colour_stands_there_live(self):
+        self.assertEqual([what for what, there in SAW['light']['chapter']['has'].items() if not there], [], 'no drawing by hand shows these')
+
+    def test_the_html_to_copy_is_that_of_every_figure(self):
+        copied = SAW['light']['chapter']['copied']
+        self.assertTrue(copied)
+        self.assertEqual([i for i, there in enumerate(copied) if not there], [], 'figures (from 0) whose HTML differs from the one to copy, or is not there')
+
+    def test_every_figure_has_the_colours_of_each_theme_in_light_and_dark(self):
+        for theme, mode, names, figure in self.forms():
+            self.from_names(figure['look'], theme, mode, 'a drawing by hand')
+            self.lettered(figure['look'], 'a drawing by hand')
+
+    def test_a_diagram_is_about_one_box_at_most(self):
+        for theme, mode, names, figure in self.forms():
+            self.assertLessEqual(figure['about'], 1)
+
+    def test_the_colour_of_the_theme_stands_only_on_what_is_marked(self):
+        for theme, mode, names, figure in self.forms():
+            act = {names['act'].lower(), names['act-tint'].lower()}
+            others = {m['is'] or m['tag'] for m in figure['look'] if {colour(m['fill']), colour(m['stroke'])} & act} - {'main', 'work', 'on', 'tip'}
+            self.assertEqual(others, set(), 'in the colour of the theme, %s, %s' % (theme, mode))
+
+    def test_a_drawing_with_the_set_has_two_colours_or_more_and_nothing_in_the_colour_of_the_theme(self):
+        found = 0
+        for theme, mode, names, figure in self.forms():
+            if not figure['used']:
+                continue
+            found += 1
+            self.assertGreaterEqual(len(set(figure['used'])), 2, 'the set is for telling at least two kinds of things apart')
+            act = {names['act'].lower(), names['act-tint'].lower()}
+            self.assertEqual([m for m in figure['look'] if {colour(m['fill']), colour(m['stroke'])} & act], [], '%s, %s' % (theme, mode))
+        self.assertTrue(found, 'no drawing uses the set of colours')
+
+    def test_a_key_says_once_what_each_colour_of_its_drawing_means_in_the_order_of_the_set(self):
+        found = 0
+        for theme, mode, names, figure in self.forms():
+            if not figure['key']:
+                continue
+            found += 1
+            says = []
+            for line in figure['key']:
+                self.assertTrue(line['words'], 'a line of a key without words')
+                of_line = [c for c in COLOURS if names.get('d-' + c, '?').lower() in {colour(v) for v in line['colours']}]
+                self.assertEqual(len(of_line), 1, 'the colours of the set beside "%s" in %s, %s' % (line['words'], theme, mode))
+                says += of_line
+            self.assertEqual(says, [c for c in COLOURS if c in figure['used']], '%s, %s' % (theme, mode))
+        self.assertTrue(found, 'no drawing has a key')
+
+    def test_the_words_name_every_mark_and_the_colours_in_their_order(self):
+        prose = SAW['light']['chapter']['prose'].lower()
+        for word in ('colour of the theme', 'at work', 'orange', 'planned', 'dashed frame', 'finished', 'dashed line'):
+            self.assertIn(word, prose)
+        self.assertRegex(prose, r'blue\W+green\W+violet\W+olive\W+(and\W+)?pink')
+
+    def test_only_the_tall_form_shows_up_to_600_px(self):
+        pairs = 0
+        for width, saw in SAW['light']['chapter']['widths'].items():
+            for figure in saw['figures']:
+                shown = [form['tall'] for form in figure if form['shown']]
+                if any(form['tall'] for form in figure):
+                    pairs += 1
+                    self.assertEqual(shown, [int(width) <= 600], 'shown at %s px (true is tall)' % width)
+                else:
+                    self.assertEqual(shown, [False], 'a drawing with one form at %s px' % width)
+        self.assertTrue(pairs, 'no drawing has a tall form')
+
+    def test_a_drawing_wider_than_310_px_has_a_tall_form_with_the_same_boxes(self):
+        for figure in SAW['light']['chapter']['widths']['1280']['figures']:
+            wide, tall = ([f for f in figure if f['tall'] == is_tall] for is_tall in (False, True))
+            self.assertEqual(len(wide), 1)
+            if wide[0]['own'] > 310:
+                self.assertEqual(len(tall), 1, 'no tall form for %s' % wide[0]['names'])
+            for one in tall:
+                self.assertEqual(one['names'], wide[0]['names'])
+
+    def test_all_words_can_be_read_on_a_phone_and_on_a_computer(self):
+        for width in ('390', '1280'):
+            for figure in SAW['light']['chapter']['widths'][width]['figures']:
+                for form in figure:
+                    if form['shown']:
+                        self.assertEqual(form['outside'], [], 'words that run out of their box or of the drawing at %s px' % width)
+                        self.assertGreaterEqual(form['width'], form['own'] - .5, 'a drawing is made smaller at %s px: %s' % (width, form['names']))
+
+    def test_the_page_is_never_wider_than_the_screen(self):
+        for width, saw in SAW['light']['chapter']['widths'].items():
+            self.assertLessEqual(saw['page'], saw['screen'], 'at %s px' % width)
+
+
+class DrawnByHand(Diagrams):
+    """The classes and marks of loom.css, on a page that uses only the names of the plan."""
+    def parts(self):
+        """(what, theme and mode, colours of the names, what was seen) for each form of the page."""
+        for theme in THEMES:
+            for mode in ('light', 'dark'):
+                yield '%s, %s' % (theme, mode), NAMES[theme, mode], SAW['light']['hand']['forms']['%s %s' % (theme, mode)]
+
+    def test_the_box_that_it_is_about_and_a_part_at_work_have_the_colour_of_the_theme(self):
+        for where, names, seen in self.parts():
+            for kind in ('box', 'store'):
+                for mark in ('main', 'work'):
+                    shape = seen[kind + ' ' + mark][0]
+                    self.assertEqual((colour(shape['stroke']), colour(shape['fill'])), (names['act'].lower(), names['act-tint'].lower()), '%s %s in %s' % (kind, mark, where))
+
+    def test_what_needs_the_person_is_orange(self):
+        for where, names, seen in self.parts():
+            for kind in ('box', 'store'):
+                self.assertIn(colour(seen[kind + ' you'][0]['stroke']), {names[n].lower() for n in ('you', 'you-line', 'you-edge')}, '%s in %s' % (kind, where))
+
+    def test_what_is_planned_is_pale_with_a_thin_frame_and_grey_words(self):
+        for where, names, seen in self.parts():
+            for kind in ('box', 'store'):
+                (plain, *_), (shape, name, more) = seen[kind], seen[kind + ' planned']
+                self.assertLess(shape['width'], plain['width'], '%s in %s: the frame' % (kind, where))
+                self.assertLess(design_system.contrast(colour(shape['stroke']), names['surface']), design_system.contrast(colour(plain['stroke']), names['surface']),
+                                '%s in %s: the frame is as strong as that of a plain box' % (kind, where))
+                self.assertEqual({colour(name['fill']), colour(more['fill'])}, {names['muted'].lower()}, '%s in %s: the words' % (kind, where))
+
+    def test_only_what_is_outside_has_a_dashed_frame(self):
+        for where, names, seen in self.parts():
+            dashed = {what for what, shapes in seen.items() if not what.startswith('wire') and shapes[0]['dash'] != 'none'}
+            self.assertEqual(dashed, {'box out', 'store out'}, where)
+
+    def test_an_arrow_is_grey_but_for_the_one_from_what_is_finished(self):
+        for where, names, seen in self.parts():
+            self.assertEqual({what: colour(seen[what][0]['stroke']) for what in ('wire', 'wire on', 'wire later')},
+                             {'wire': names['muted'].lower(), 'wire on': names['act'].lower(), 'wire later': names['muted'].lower()}, where)
+
+    def test_only_an_answer_or_what_happens_sometimes_has_a_dashed_line(self):
+        for where, names, seen in self.parts():
+            self.assertEqual({what for what in ('wire', 'wire on', 'wire later') if seen[what][0]['dash'] != 'none'}, {'wire later'}, where)
+
+    def test_a_colour_of_the_set_colours_the_frame_and_the_ground(self):
+        for where, names, seen in self.parts():
+            for kind in ('box', 'store'):
+                for c in COLOURS:
+                    shape = seen['%s %s' % (kind, c)][0]
+                    self.assertEqual((colour(shape['stroke']), colour(shape['fill'])), (names.get('d-' + c, 'no --d-' + c), names.get('d-%s-fill' % c, 'no --d-%s-fill' % c)),
+                                     '%s %s in %s' % (kind, c, where))
+
+    def test_the_words_of_every_box_can_be_read(self):
+        for where, names, seen in self.parts():
+            for what, shapes in seen.items():
+                if what.startswith('wire'):
+                    continue
+                shape, *words = shapes
+                for word in words:
+                    self.assertGreaterEqual(design_system.contrast(colour(word['fill']), colour(shape['fill'])), 4.5, '%s in %s' % (what, where))
+                self.assertEqual([one['faint'] for one in shapes], [1] * len(shapes), '%s in %s lets its ground through' % (what, where))
+
+    def test_the_tall_form_shows_up_to_600_px_and_one_without_it_always(self):
+        self.assertEqual(SAW['light']['hand']['widths'],
+                         {'390': ['alone', 'tall'], '600': ['alone', 'tall'], '601': ['alone', 'wide'], '1280': ['alone', 'wide']})
 
 
 class InATreeOfItsOwn(Diagrams):

@@ -29,7 +29,7 @@
     }).map(function (e) {
       var s = css(e), box = e.closest('.node'), text = e.tagName === 'text';
       return {
-        tag: e.tagName, box: box ? box.dataset.id || '' : '', words: text ? e.textContent.trim() : '',
+        tag: e.tagName, is: e.dataset.is || (e.matches('.tip') ? 'tip' : ''), box: box ? box.dataset.id || '' : '', words: text ? e.textContent.trim() : '',
         fill: seen(s.fill), stroke: seen(s.stroke), width: seen(s.stroke) && s.strokeWidth, dash: s.strokeDasharray, corner: parseFloat(s.rx) || 0,
         size: text ? parseFloat(s.fontSize) : 0, weight: text ? s.fontWeight : '', letters: text ? s.fontFamily.split(',')[0].replace(/"/g, '') : ''
       };
@@ -71,6 +71,103 @@
       for (var k in parts) if (parts[k]) (out[k] = out[k] || {})[theme + ' ' + mode] = parts[k]();
     }
     close(f);
+    return out;
+  }
+
+  // What the chapter "Diagram" shows: each figure with a drawing by hand, and its key. The map of cards is no such figure.
+  function figures(d) {
+    return [].slice.call(d.querySelectorAll('#diagram figure.diagram')).filter(function (f) { return f.querySelector('svg.drawing'); });
+  }
+  function visible(e) { return e.getClientRects().length > 0; }
+  // Every colour that an element of a key or something in it has, also before and after its words.
+  function colours(li) {
+    var out = [];
+    [li].concat([].slice.call(li.querySelectorAll('*'))).forEach(function (e) {
+      [null, '::before', '::after'].forEach(function (part) {
+        var s = getComputedStyle(e, part);
+        if (part && s.content === 'none') return;
+        out.push(s.backgroundColor, s.fill, s.stroke);
+        if (parseFloat(s.borderTopWidth)) out.push(s.borderTopColor);
+      });
+    });
+    return out;
+  }
+  function flat(e) { return e.outerHTML.replace(/\s+/g, ' ').replace(/> /g, '>').replace(/ </g, '<'); }
+
+  async function chapter() {
+    var f = await open('/site/design-system/index.html'), d = f.contentDocument, figs = figures(d), out = { forms: {}, widths: {} };
+    var has = function (c) { return figs.some(function (x) { return x.querySelector(c); }); };
+    out.has = {};
+    ['svg.drawing .box', 'svg.drawing .store', 'svg.drawing .group', 'svg.drawing .wire[marker-end]', 'svg.drawing .word', 'ul.key > li',
+      '[data-is=main]', '[data-is=work]', '[data-is=you]', '[data-is=planned]', '[data-is=out]', '.wire[data-is=on]', '.wire[data-is=later]',
+      '[data-colour=blue]', '[data-colour=green]', '[data-colour=violet]', '[data-colour=olive]', '[data-colour=pink]'
+    ].forEach(function (c) { out.has[c] = has(c); });
+    var copies = [];
+    d.querySelectorAll('#diagram details pre').forEach(function (pre) {
+      new DOMParser().parseFromString(pre.textContent, 'text/html').querySelectorAll('figure.diagram').forEach(function (x) { copies.push(flat(x)); });
+    });
+    out.copied = figs.map(function (x) { return copies.indexOf(flat(x)) >= 0; });
+    var prose = d.querySelector('#diagram').cloneNode(true);
+    prose.querySelectorAll('pre,svg,.key').forEach(function (e) { e.remove(); });
+    out.prose = prose.textContent.replace(/\s+/g, ' ');
+    await d.fonts.ready;
+    for (var theme of THEMES) for (var mode of ['light', 'dark']) {
+      d.querySelector('#themes [data-id="' + theme + '"]').click();
+      d.querySelector('#modes [data-id="' + mode + '"]').click();
+      await wait(100);
+      out.forms[theme + ' ' + mode] = figs.map(function (x) {
+        return {
+          look: [].concat.apply([], [].slice.call(x.querySelectorAll('svg.drawing')).filter(visible).map(look)),
+          about: x.querySelectorAll('svg.drawing:not(.tall) [data-is=main]').length,
+          used: [].slice.call(x.querySelectorAll('svg.drawing [data-colour]')).map(function (e) { return e.dataset.colour; }),
+          key: [].slice.call(x.querySelectorAll('ul.key > li')).map(function (li) { return { words: li.textContent.trim(), colours: colours(li) }; })
+        };
+      });
+    }
+    for (var width of [390, 600, 601, 1280]) {
+      f.style.width = width + 'px';
+      await wait(300);
+      out.widths[width] = { page: d.documentElement.scrollWidth, screen: f.clientWidth, figures: figs.map(function (x) {
+        return [].slice.call(x.querySelectorAll('svg.drawing')).map(function (svg) {
+          var shown = visible(svg), v = svg.viewBox.baseVal;
+          return {
+            tall: svg.classList.contains('tall'), shown: shown, own: v.width, width: svg.getBoundingClientRect().width,
+            names: [].slice.call(svg.querySelectorAll('.name')).map(function (e) { return e.textContent.trim(); }).sort(),
+            outside: shown ? [].slice.call(svg.querySelectorAll('text')).filter(function (t) {
+              var b = t.getBBox(), shape = t.matches('.name,.more') && t.parentNode.querySelector('.box,.store'), s = shape && shape.getBBox();
+              return b.x < v.x || b.y < v.y || b.x + b.width > v.x + v.width || b.y + b.height > v.y + v.height || s && (b.x < s.x || b.x + b.width > s.x + s.width);
+            }).map(function (t) { return t.textContent.trim(); }) : []
+          };
+        });
+      }) };
+    }
+    close(f);
+    return out;
+  }
+
+  // A page that uses nothing but the names of the plan, as an agent would that copies a part.
+  async function hand() {
+    var f = await open('/hand.html'), d = f.contentDocument, root = d.documentElement, out = { forms: {}, widths: {} };
+    await d.fonts.ready;
+    for (var theme of THEMES) for (var mode of ['light', 'dark']) {
+      root.dataset.theme = theme; root.dataset.mode = mode;
+      await wait(100);
+      var seen = out.forms[theme + ' ' + mode] = {};
+      d.querySelectorAll('[data-test]').forEach(function (g) {
+        var faint, up;
+        seen[g.dataset.test] = [].slice.call(g.children).map(function (e) {
+          for (faint = 1, up = e; up && up !== d.body; up = up.parentElement) faint *= getComputedStyle(up).opacity;
+          var s = getComputedStyle(e);
+          return { tag: e.tagName, fill: s.fill, stroke: s.stroke, width: parseFloat(s.strokeWidth), dash: s.strokeDasharray, faint: faint * s.fillOpacity * s.strokeOpacity };
+        });
+      });
+    }
+    for (var width of [390, 600, 601, 1280]) {
+      f.style.width = width + 'px';
+      await wait(100);
+      out.widths[width] = [].slice.call(d.querySelectorAll('.drawing')).filter(visible).map(function (e) { return e.id; });
+    }
+    f.remove();
     return out;
   }
 
@@ -144,6 +241,8 @@
     var saw = { documents: [] };
     localStorage.clear();
     saw.system = await system();
+    saw.chapter = await chapter();
+    saw.hand = await hand();
     saw.tree = await tree();
     saw.plain = await plain();
     for (var is of await (await fetch('/site/test-documents.json')).json()) saw.documents.push(await paper(is));
