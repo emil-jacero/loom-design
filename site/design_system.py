@@ -30,11 +30,11 @@ READ = {
     'bug-ink': 'bug', 'enhancement-ink': 'enhancement', 'docs-ink': 'docs', 'debt-ink': 'debt',
 }
 # An outline, or the fill of something to press, and what it lies on. Each pair needs 2.5 to 1.
-SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards', 'error': 'cards surface', 'ink-2': 'surface', 'act': 'ground surface list cards'}
+SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards surface', 'error': 'cards surface', 'ink-2': 'surface', 'act': 'ground surface list cards'}
 # The pale fill of a quiet button. Its words say what it does, and the fill only says that it can be pressed. Each pair needs 1.07 to 1.
 FILL = {'quiet-tint': 'ground surface'}
 # The sections of loom.css in which each rule with a colour of its own is listed below. A new part goes in here.
-LISTED = ('status', 'graph', 'files', 'code', 'two versions', 'figures', 'files that go along', 'document', 'steps', 'notice')
+LISTED = ('status', 'graph', 'files', 'code', 'two versions', 'figures', 'files that go along', 'document', 'steps', 'notice', 'field that searches', 'terminal')
 # Such a rule, by its selector, and the grounds that its text stands on. The colour is read from the rule itself, and needs 4.5 to 1 too.
 TEXTS = {
     '.head span:where(:not(.status,.status *))': 'ground',
@@ -53,7 +53,11 @@ TEXTS = {
     '.steps svg': 'surface', '.steps small': 'surface', '.steps [data-step=now]>svg': 'surface',
     '.steps li:is([data-step=later],[data-step=dropped])': 'surface', '.steps [data-step=asks]>:is(svg,span)': 'surface',
     '.notice': 'quiet-tint', '.notice[data-by=error]': 'error-tint',
+    'a.card h3 svg': 'surface', '.finds [role=option] b': 'surface quiet-tint', '.terminal': 'terminal',
 }
+
+# The thin edge of something to press, by its selector, and what it lies on. The colour is read from its box-shadow, and needs 2.5 to 1.
+EDGES = {'.side>.button.strong': 'side'}
 
 
 def forms(css):
@@ -157,6 +161,24 @@ def faint(css):
     return out
 
 
+def edges(css):
+    """A line for each listed edge that is hard to see, or gone."""
+    out, bare = [], re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    for one, ground in EDGES.items():
+        rules = [rule for chosen, rule in re.findall(r'([^{}]+)\{([^{}]*)\}', bare) if one in apart(chosen)]
+        names = re.findall(r'box-shadow:[^;]*var\(--([\w-]+)\)', ';'.join(rules))
+        if not names:
+            out.append('loom.css: the button %s has no edge any more' % one)
+        for name in names:
+            for (theme, mode), value in forms(css).items():
+                if name not in value or ground not in value:
+                    out.append('loom.css: the edge of the button %s, --%s, has no colour in %s, %s' % (one, name, theme, mode))
+                elif contrast(value[name], value[ground]) < 2.5:
+                    out.append('loom.css: the edge of the button %s is hard to see: --%s %s on --%s %s in %s, %s: %.2f to 1, and it needs 2.5'
+                               % (one, name, value[name], ground, value[ground], theme, mode, contrast(value[name], value[ground])))
+    return out
+
+
 def pointed(css):
     """A line for each button whose words are too pale while the pointer is on it. Its fill is then a mix of two colours."""
     css, out = re.sub(r'/\*.*?\*/', '', css, flags=re.S), []
@@ -238,7 +260,7 @@ def copies(write=False):
 def wrong():
     """Everything that is wrong with the Design System and its copies, a line each."""
     css = (HOME / 'loom.css').read_text()
-    return pale(css) + faint(css) + pointed(css) + copies()
+    return pale(css) + faint(css) + edges(css) + pointed(css) + copies()
 
 
 if __name__ == '__main__':

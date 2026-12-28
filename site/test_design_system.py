@@ -1591,6 +1591,19 @@ class TheWayByPhase(SecondUse):
                     seen = ['full' if design_system.contrast(c, ground) >= 2 else 'empty' for c in row]
                     self.assertEqual(' '.join(s for i, s in enumerate(seen) if not i or s != seen[i - 1]), shape)
 
+    def test_high_contrast_tells_them_apart(self):
+        """The setting of a computer that takes the fills away. Then full, ring with a dot, and empty still differ."""
+        self.browser.send('Emulation.setEmulatedMedia', features=[{'name': 'forced-colors', 'value': 'active'}])
+        self.addCleanup(self.browser.send, 'Emulation.setEmulatedMedia', features=[])
+        points = self.row(200, 'done', 'now', 'later', zoom=4)['points']
+        self.assertTrue(self.browser.run('return matchMedia("(forced-colors: active)").matches'))
+        for p, shape in zip(points, ('full', 'full empty full empty full', 'full empty full'), strict=True):
+            left, wide = round(p['left']), round(p['right'] - p['left'])
+            row = self.pixels(left + 2, round((p['top'] + p['bottom']) / 2), wide - 4, 1)[0]
+            seen = ['full' if design_system.contrast(c, '#ffffff') >= 4.5 else 'empty' for c in row]
+            with self.subTest(shape=shape):
+                self.assertEqual(' '.join(s for i, s in enumerate(seen) if not i or s != seen[i - 1]), shape)
+
     def test_they_stand_equally_far_apart(self):
         """Four phases, and one point for each part of large work. Nothing sticks out, also in a narrow card."""
         for wide in (330, 220):

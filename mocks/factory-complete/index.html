@@ -50,6 +50,9 @@
   /* The words in code. A comment is muted, and everything else has the colour of text. */
   --code-keyword:light-dark(#3a4fc0,#8fa8ff); --code-text:light-dark(#3a6a1e,#8fc46a); --code-number:light-dark(#a32a74,#ef8abf);
 
+  /* A terminal is black in every theme. */
+  --terminal:#000; --terminal-ink:#ddd;
+
   /* The shadow of what lies above, and what covers the page behind a window. */
   --shade:light-dark(#1c1b1917,#0000004d); --veil:light-dark(#1c1b1959,#0000008c);
 
@@ -154,6 +157,10 @@ small{font-size:var(--small)}
 .card:active,.card.press{transform:scale(.98);transition-duration:var(--press)}
 .card.drag{opacity:.45}
 
+/* One that opens a page, and not its details, has an arrow beside its title. */
+a.card h3{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;overflow-wrap:anywhere}
+a.card h3 svg{margin-top:2px;color:var(--muted)}
+
 /* The first line of a card and of an opened one: the type of the work, where it comes from, the time that is left. */
 .about{display:flex;align-items:center;gap:8px;min-width:0;font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowrap}
 .about b{color:var(--ink-2)}
@@ -180,7 +187,7 @@ small{font-size:var(--small)}
 .choice em{margin-top:4px;font-size:var(--small);line-height:18px;font-style:normal;font-weight:500;color:var(--act-text)}
 .choice:hover{border-color:var(--muted)}
 /* The strong frame is drawn inside, so that picking changes no size: a scaled screen rounds the width of a border. */
-.choice[aria-pressed=true]{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
+.choice:is([aria-pressed=true],[aria-checked=true]){border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
 .tick{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:10px;background:var(--act);color:var(--act-ink)}
 .choice .tick{position:absolute;right:11px;top:10px}
 
@@ -207,7 +214,6 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 /* The name of a field stands above it. */
 .label{display:grid;gap:4px;font-size:var(--second);color:var(--muted)}
 
-/* ---------- field that searches ---------- */
 /* ---------- files that go along ---------- */
 /* In a composer, above the words: a picture shows itself, and another file its name, its kind and its size. */
 .along{display:flex;flex-wrap:wrap;gap:12px}
@@ -309,6 +315,11 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 /* In a card: only the bar. */
 .way.small{--least:6px}
 .way.small .part{height:6px}
+/* By phase, where no time is estimated: a point for each phase, or for each part of a large work. Full is done, a ring with a dot is at work, and empty comes later. */
+.points{display:flex;align-items:center;justify-content:space-between;height:14px;background:linear-gradient(var(--quiet-line) 0 0) 50% 50%/calc(100% - 12px) 2px no-repeat}
+.points i{flex:none;width:12px;height:12px;border:2px solid var(--quiet-line);border-radius:6px;background:var(--surface)}
+.points [data-step=done]{border-color:var(--ink-2);background:var(--ink-2)}
+.points [data-step=now]{border-color:var(--ink-2);background:radial-gradient(var(--ink-2) 0 2px,var(--surface) 2.6px)}
 /* The words below it: how long it still takes, and when the person is needed. */
 .way-words{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-top:16px;font-size:var(--second);line-height:20px;color:var(--muted)}
 .way-words p{text-wrap:pretty}
@@ -430,7 +441,6 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 .code [data-word=text]{color:var(--code-text)}
 .code [data-word=number]{color:var(--code-number)}
 
-/* ---------- terminal ---------- */
 /* ---------- two versions ---------- */
 /* Two of the same thing beside each other. On a phone one of them shows, and two buttons switch. */
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -441,6 +451,10 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
   .pair>[data-off]{display:none}
   .either{display:flex}
 }
+
+/* ---------- terminal ---------- */
+/* Black in every theme. The product puts its own terminal in it. */
+.terminal{min-height:200px;padding:12px 14px;overflow:auto;background:var(--terminal);font:400 var(--second)/19px var(--code);white-space:pre;color:var(--terminal-ink)}
 
 /* ---------- empty ---------- */
 /* What stands where nothing is. It says why, and what comes next. */
@@ -607,6 +621,8 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .entry[aria-current]{background:var(--nav-ground);border-color:var(--nav-line);color:var(--nav-on)}
 .entry .count{margin-left:auto}
 .side :focus-visible{outline-color:var(--nav-on)}
+/* The one thing that is started from every page. The thin edge parts it from a dark side. */
+.side>.button.strong{margin-bottom:8px;box-shadow:0 0 0 1px var(--nav)}
 /* Somebody, by a letter. */
 .av{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:10px;background:var(--nav);color:var(--side);font-size:var(--small);font-style:normal;font-weight:700}
 /* A number of things. It is never in the colour of a status. */
@@ -645,7 +661,7 @@ header>.heading{margin-bottom:0}
   .shell>.main{padding:16px 16px 32px}
   .shell>.side{position:static;z-index:21;height:auto;flex-direction:row;align-items:center;padding:8px 12px;border-right:0;border-bottom:1px solid var(--side-line)}
   .shell>.side>.logo{margin:0 4px 0 0}
-  .shell>.side>:is(a.entry,.pages),.shell>.side>.logo span,.shell>.side .you .entry span{display:none}
+  .shell>.side>:is(a.entry,.pages,.button),.shell>.side>.logo span,.shell>.side .you .entry span{display:none}
   .shell>.side .entry{width:auto;min-width:0}
   .shell>.side>.pop:not(.you){flex:0 1 auto;min-width:0}
   .shell>.side .you{margin:0 0 0 auto}
@@ -728,6 +744,16 @@ header>.heading{margin-bottom:0}
 .menu.own hr{margin:2px 0}
 @media (max-width:820px){.menu.own{position:fixed;left:12px;right:12px;bottom:12px;width:auto;max-height:calc(100vh - 24px);overflow:auto}}
 
+/* ---------- field that searches ---------- */
+/* What it finds opens below it as a menu, as wide as the field. The line that Enter takes has a fill. */
+.finds{position:relative;display:block}
+.finds>.menu{right:0;width:auto;max-width:none;max-height:300px;overflow:auto}
+.finds [role=option]{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;padding:6px 10px;border-radius:var(--round-2);cursor:pointer}
+.finds [role=option]>span{min-width:0;overflow-wrap:anywhere}
+.finds [role=option] small{flex:none}
+.finds [role=option] b{color:var(--act-text)}
+.finds [role=option]:is(:hover,[aria-selected=true]){background:var(--quiet-tint)}
+
 /* ---------- picker ---------- */
 /* One of a few. The picked one has a strong frame and a tick, and no fill. */
 .themes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -742,6 +768,9 @@ header>.heading{margin-bottom:0}
 .menu .mode,.mode{display:flex;align-items:center;justify-content:center;gap:8px;height:36px;min-height:0;padding:0 12px;border-radius:var(--round-2);color:var(--muted);font-weight:500;white-space:nowrap}
 .menu .mode[aria-checked=true],.mode[aria-checked=true]{color:var(--act-text);box-shadow:inset 0 0 0 2px var(--act)}
 @media (max-width:480px){.menu .mode,.mode{gap:5px;padding:0 4px}}
+/* Two or three short words, without an icon, are as wide as they need. */
+.modes:not(:has(svg)){display:inline-grid;grid-template-columns:none;grid-auto-flow:column}
+.modes:not(:has(svg))>.mode{padding:0 12px}
 
 /* The high contrast setting of a computer takes the shadows away and gives every tab the same line. There a line around it says what is picked. */
 @media (forced-colors:active){
@@ -751,6 +780,10 @@ header>.heading{margin-bottom:0}
   .plot :is(.dot,.hair),.graph .marks i{forced-color-adjust:none;background:CanvasText;box-shadow:none}
   .plot .dot[data-by=error],.graph .marks i{border-radius:0}
   .folder [aria-current]{outline:2px solid Highlight;outline-offset:-2px}
+  .points i{forced-color-adjust:none;border-color:CanvasText;background:Canvas}
+  .points [data-step=done]{background:CanvasText}
+  .points [data-step=now]{background:radial-gradient(CanvasText 0 2px,Canvas 2.6px)}
+  .finds [aria-selected=true]{outline:2px solid Highlight;outline-offset:-2px}
   .meter{border:1px solid CanvasText}
   :is(.meter,.figures .meter) i{forced-color-adjust:none;background:CanvasText}
   .tabs>*{border-color:Canvas}
