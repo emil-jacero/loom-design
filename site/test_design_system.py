@@ -959,6 +959,30 @@ class OnThePage(unittest.TestCase):
 
 
 @unittest.skipUnless(chromium(), 'there is no Chromium')
+class EveryText(OnThePage):
+    """The check reads loom.css, and somebody wrote down there on which ground a text stands. This looks at the ground that it has."""
+    TOPICS = ('card', 'status', 'choice', 'way', 'side', 'bar', 'picker', 'finds', 'along', 'files', 'code', 'versions', 'terminal', 'notice', 'graph', 'figures', 'document', 'steps')
+
+    def test_it_can_be_read_where_it_stands(self):
+        """In every form, on a computer and on a phone, also when it is made pale with opacity."""
+        for width in (1280, 390):
+            self.browser.open(self.PAGE, width)
+            for topic in self.TOPICS:
+                looks = self.browser.run(SEEN + """const S = getComputedStyle, from = document.querySelector(`#${given[0]} .shown`), kept = {}, mixed = (...L) => kept[L] ??= paint(...L); for (const d of from.querySelectorAll('details')) d.open = true;
+                    const over = e => { const L = []; for (; e; e = e.parentElement) L.unshift(e); return L; };
+                    const seen = (e, name, last = []) => { const L = [...over(e).map(x => S(x)), ...last], ground = L.map(s => s.backgroundColor), pale = L.reduce((p, s) => p * s.opacity, 1);
+                      return [name, mixed(...ground, `color-mix(in srgb, ${L.at(-1).color} ${pale * 100}%, transparent)`), mixed(...ground)]; };
+                    return inEveryForm(() => [...from.querySelectorAll('*')].filter(there).flatMap(e => {
+                      const own = [...e.childNodes].filter(c => c.nodeType === 3 && c.data.trim()).map(c => c.data.trim()).join(' '), number = S(e, '::before');
+                      return [...(own ? [seen(e, own)] : []), ...(/[a-z0-9]/i.test(number.content.replace(/^(none|normal)$/, '')) ? [seen(e, 'number ' + number.content, [number])] : [])]; }))""", topic)
+                for form, texts in looks.items():
+                    with self.subTest(topic=topic, width=width, form=form):
+                        self.assertTrue(texts, 'it says nothing')
+                        pale = sorted({'%s: %s on %s, %.2f' % (name[:40], colour, ground, design_system.contrast(colour, ground)) for name, colour, ground in texts if design_system.contrast(colour, ground) < 4.5})
+                        self.assertEqual(pale, [])
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
 class TheCode(OnThePage):
     """The numbers of the lines, when a product shows a long file and somebody slides it."""
 
@@ -1610,6 +1634,13 @@ class TheSide(SecondUse):
         self.assertLessEqual(button['bottom'], entry['top'])
         self.assertAlmostEqual(button['left'], entry['left'], delta=2)
         self.assertAlmostEqual(button['right'], entry['right'], delta=2)
+
+    def test_its_button_is_not_in_the_row_of_a_phone(self):
+        """There the product puts it into the head of a page, as the topic says."""
+        for width, there in ((1280, True), (821, True), (820, False), (390, False)):
+            with self.subTest(width=width):
+                self.open_side(width)
+                self.assertEqual(self.browser.run(SEEN + "return there(document.querySelector('.side>.button.strong'))"), there)
 
     def test_everything_has_its_place(self):
         """With the button, the pages and the figures: nothing sticks out, is cut, or lies over something else."""
