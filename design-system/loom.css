@@ -580,7 +580,7 @@ header>.heading{margin-bottom:0}
   --d-pink:light-dark(#af609a,#d778be); --d-pink-fill:light-dark(#f1e2ed,#5c3a50);
 }
 /* Drawn by hand: one SVG with these classes, on a sheet. What Mermaid draws gets the same look from mermaid.js. */
-.diagram{display:grid;gap:14px;justify-items:center}
+.diagram{display:grid;gap:14px;justify-items:center;width:100%;container-type:inline-size}
 .drawing{display:block;max-width:100%;height:auto;font:400 var(--second)/18px var(--letters)}
 .drawing text{fill:var(--ink-2);text-anchor:middle}
 .drawing .name{fill:var(--ink);font-size:var(--body);font-weight:600}
@@ -618,9 +618,9 @@ header>.heading{margin-bottom:0}
 .drawn{width:100%}
 .drawn>svg{display:block;margin:0 auto}
 pre.mermaid{white-space:pre-wrap;font-size:var(--small);line-height:20px;color:var(--ink-2)}
-/* A wide drawing has a second, tall one, for a phone. */
+/* A wide drawing is at most 760 px wide. It has a second, tall one, which shows as soon as the figure has less room than that. */
 .drawing.tall{display:none}
-@media (max-width:600px){
+@container (max-width:759.98px){
   .drawing.tall{display:block}
   .diagram:has(.drawing.tall)>.drawing:not(.tall){display:none}
 }

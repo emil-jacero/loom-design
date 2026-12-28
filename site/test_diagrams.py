@@ -1010,6 +1010,13 @@ class WhatATextSays(Diagrams):
                         self.assertTrue(words, 'no words')
                         self.assertEqual({colour(m['fill']) for m in words}, {colour(word['fill'])}, 'the words in %s, %s' % (theme, mode))
 
+    def test_a_mark_draws_no_line_around_the_words(self):
+        # The rows of an er table stand in a group that has the frame of the mark, and words take a line from what they stand in.
+        for name in MARKED:
+            with self.subTest(kind=name):
+                for theme, mode, names, seen in self.forms('marked', name):
+                    self.assertEqual([m['words'] for m in seen['look'] if m['tag'] == 'text' and m['stroke']], [], 'words with a line around them in %s, %s' % (theme, mode))
+
     def test_a_colour_that_the_text_names_shows_as_it_is_written_in_every_theme(self):
         for name, (text, wanted) in OWN.items():
             with self.subTest(kind=name):

@@ -57,7 +57,12 @@
     '.mermaid .edgeLabel text{font-size:var(--second)}',
     '.mermaid .actor-line{stroke-width:1.5px}',
     '.mermaid .main>:not(text){fill:var(--act-tint);stroke:var(--act);stroke-width:2px}',
+    '.mermaid .you>:not(text){stroke:var(--you-edge);stroke-width:2px}',
+    '.mermaid .planned>:not(text){stroke:var(--line);stroke-width:1px}',
+    '.mermaid .planned text{fill:var(--muted);font-weight:500}',
     '.mermaid .out>:not(text){stroke-dasharray:5 4}',
+    /* The rows of an er table stand in the box too, and their words would take its frame as a line around each letter. */
+    '.mermaid .node text{stroke:none}',
     /* pie: Mermaid lets the sheet through its slices */
     '.mermaid .pieCircle{opacity:1}',
     /* er: a table has a square frame of its own above the round one, so its corners are cut off */
