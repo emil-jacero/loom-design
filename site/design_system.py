@@ -34,7 +34,7 @@ SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards', 
 # The pale fill of a quiet button. Its words say what it does, and the fill only says that it can be pressed. Each pair needs 1.07 to 1.
 FILL = {'quiet-tint': 'ground surface'}
 # The sections of loom.css in which each rule with a colour of its own is listed below. A new part goes in here.
-LISTED = ('status', 'graph', 'files', 'code')
+LISTED = ('status', 'graph', 'files', 'code', 'two versions', 'figures')
 # Such a rule, by its selector, and the grounds that its text stands on. The colour is read from the rule itself, and needs 4.5 to 1 too.
 TEXTS = {
     '.head span:where(:not(.status,.status *))': 'ground',
@@ -47,6 +47,7 @@ TEXTS = {
     '.folder svg': 'surface quiet-tint', '.folder :is(small,time)': 'surface quiet-tint', '.folder [aria-current]': 'act-tint',
     '.framed>header small': 'surface', '.framed>p': 'surface', '.code [data-n]::before': 'surface', '.code [data-word=comment]': 'surface',
     '.code [data-word=keyword]': 'surface', '.code [data-word=text]': 'surface', '.code [data-word=number]': 'surface',
+    '.figures': 'side', '.figures b': 'side', '.figures[data-full] .says-it span': 'side',
 }
 
 
