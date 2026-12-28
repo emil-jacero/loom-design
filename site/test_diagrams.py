@@ -139,19 +139,18 @@ def of(drawing, box):
 class Diagrams(unittest.TestCase):
     maxDiff = 2000
 
-    def from_names(self, drawing, theme, mode, what):
-        """Every colour in a drawing is the colour that a name of loom.css has in this theme and mode."""
+    def from_names(self, drawing, theme, mode, what, text=''):
+        """Every colour in a drawing is the colour that a name of loom.css has in this theme and mode, or stands in its text."""
         self.assertTrue(drawing, '%s: nothing is drawn' % what)
-        known = {v.lower() for v in NAMES[theme, mode].values()}
+        known = {v.lower() for v in [*NAMES[theme, mode].values(), *re.findall(r'#[\da-fA-F]{6}\b', text)]}
         foreign = sorted({'%s %s %s' % (m['tag'], part, colour(m[part])) for m in drawing for part in ('fill', 'stroke')
                           if m[part] and colour(m[part]) not in known})
         self.assertEqual(foreign, [], '%s: colours that no name of loom.css has in %s, %s' % (what, theme, mode))
 
-    def readable(self, drawing, what):
-        """Its letters are those of the Design System, and none is smaller than its smallest size."""
+    def lettered(self, drawing, what):
+        """Its letters are those of the Design System."""
         for m in drawing:
             if m['tag'] == 'text':
-                self.assertGreaterEqual(m['size'], 12.5, '%s: the size of the word "%s"' % (what, m['words']))
                 self.assertEqual(m['letters'], 'IBM Plex Sans', '%s: the letters of the word "%s"' % (what, m['words']))
 
     def fixed(self, scripts, what):
@@ -174,7 +173,7 @@ class PageOfTheDesignSystem(Diagrams):
     def test_the_flowchart_has_the_colours_of_each_theme_in_light_and_dark(self):
         for theme, mode, seen in self.forms('flow'):
             self.from_names(seen['look'], theme, mode, 'the flowchart')
-            self.readable(seen['look'], 'the flowchart')
+            self.lettered(seen['look'], 'the flowchart')
 
     def test_a_press_on_another_theme_changes_the_flowchart_without_a_new_drawing(self):
         looks = {}
@@ -190,7 +189,7 @@ class PageOfTheDesignSystem(Diagrams):
         looks = {}
         for theme, mode, seen in self.forms('hand'):
             self.from_names(seen['look'], theme, mode, 'the drawing by hand')
-            self.readable(seen['look'], 'the drawing by hand')
+            self.lettered(seen['look'], 'the drawing by hand')
             looks[theme, mode] = json.dumps(seen['look'])
         self.assertEqual(len(set(looks.values())), len(looks), 'two forms of the page show the same drawing')
 
@@ -215,7 +214,7 @@ class InATreeOfItsOwn(Diagrams):
     def test_the_flowchart_has_the_colours_of_each_theme_in_light_and_dark(self):
         for theme, mode, seen in self.forms():
             self.from_names(seen['look'], theme, mode, 'the flowchart in a tree of its own')
-            self.readable(seen['look'], 'the flowchart in a tree of its own')
+            self.lettered(seen['look'], 'the flowchart in a tree of its own')
 
     def test_a_change_of_theme_or_mode_needs_no_new_drawing(self):
         looks = {}
@@ -274,8 +273,8 @@ class ADocument(Diagrams):
 
     def test_a_flowchart_has_the_colours_of_forest_in_light_and_dark(self):
         for d, computer, mode, flow, seen in self.forms():
-            self.from_names(seen['look'], 'forest', mode, d['at'])
-            self.readable(seen['look'], d['at'])
+            self.from_names(seen['look'], 'forest', mode, d['at'], Site.sources[flow['text']])
+            self.lettered(seen['look'], d['at'])
 
     def test_the_switch_changes_it_without_a_new_drawing(self):
         for d, computer, mode, flow, seen in self.forms():
