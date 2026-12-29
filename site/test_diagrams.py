@@ -39,6 +39,9 @@ COLOURS = ('blue', 'green', 'violet', 'olive', 'pink')
 # How wide a wide drawing by hand is at most, in px. Where a figure has less room, its tall form shows.
 WIDE = 760
 
+# Parents that are as wide as what stands in them.
+SHRINKS = ('display:inline-block', 'float:left', 'width:fit-content', 'position:absolute', 'display:inline-flex', 'display:inline-grid')
+
 # One text of each kind that Mermaid draws in the look of Loom. No box has a mark. Every commit has a name, because Mermaid
 # makes up another one each time.
 KINDS = {
@@ -288,12 +291,18 @@ DAY = lambda n: (datetime.date.today() + datetime.timedelta(n)).isoformat()
 OTHER = {
     # Mermaid draws a line where today is.
     'today': 'gantt\n  dateFormat YYYY-MM-DD\n  section Build\n  Finished :done, a, %s, 5d\n  Later : b, %s, 8d\n' % (DAY(-9), DAY(-4)),
-    # Two kinds that nobody promises a look for. Mermaid has a class "main" of its own there.
+    # Kinds that nobody promises a look for. Mermaid has a class "main" of its own in the first two.
     'quadrant': 'quadrantChart\n  title Reach\n  x-axis Low --> High\n  y-axis Few --> Many\n  quadrant-1 First\n  quadrant-2 Second\n  Laundry: [0.3, 0.6]\n  Bikes: [0.7, 0.2]\n',
     'xychart': 'xychart-beta\n  title "Hours"\n  x-axis [jan, feb, mar]\n  y-axis "Hours" 0 --> 10\n  bar [5, 6, 7]\n  line [5, 6, 7]\n',
+    'timeline': 'timeline\n  title A year\n  section Spring\n  2024 : Laundry : Bikes\n  2025 : Sauna\n  section Autumn\n  2026 : Guests : Mail\n  2027 : Doors\n',
+    'timeline without sections': 'timeline\n  title Years\n' + ''.join('  %d : Hours\n' % y for y in range(2020, 2027)),
+    'kanban': 'kanban\n' + ''.join('  c%d[%s]\n    t%d[Card %d]\n' % (i, name, i, i) for i, name in enumerate(('To do', 'At work', 'Done', 'Later', 'Fifth', 'Sixth', 'Seventh'))),
+    'packet': 'packet-beta\n  title A packet\n  0-15: "From"\n  16-31: "To"\n  32-63: "Number"\n',
+    'treemap': 'treemap-beta\n' + ''.join('"%s"\n  "%s a": 30\n  "%s b": 20\n' % (n, n, n) for n in ('House', 'Garden', 'Street', 'Roof', 'Cellar', 'Yard')),
     'short boxes': 'flowchart TB\n  A["Yes"] --> B["No"]\n',
     'short states': 'stateDiagram-v2\n  on --> off\n',
 }
+WITHOUT_A_LOOK = ('quadrant', 'xychart', 'timeline', 'timeline without sections', 'kanban', 'packet', 'treemap')
 # What nobody can draw.
 WITH_A_MISTAKE = 'flowchart TB\n  A["One" --> --> B]]'
 
@@ -315,10 +324,11 @@ def by_hand():
     drawing = '<svg class="drawing%s" id="%s" width="%d" height="60" viewBox="0 0 %d 60">%s</svg>'
     return ('<svg class="drawing" width="300" height="100" viewBox="0 0 300 100"><defs><marker id="one-tip"><path data-part="tip" class="tip" d="M0 0 8 4 0 8z"/></marker></defs>'.join(['<figure class="diagram">', ''])
             + '<rect data-part="group" class="group" width="200" height="90"/><rect data-part="box" class="box" width="90" height="40"/><path data-part="wire" class="wire" marker-end="url(#one-tip)" d="M0 50H90"/>'
-              '<text data-part="word" class="word" x="250" y="50">asks</text><text data-part="word on a group" class="word" data-on="group" x="100" y="60">agrees</text></svg></figure>'
+              '<text data-part="group-name" class="group-name" x="10" y="80">Group</text><text data-part="word" class="word" x="250" y="50">asks</text><text data-part="word on a group" class="word" data-on="group" x="100" y="60">agrees</text></svg></figure>'
             + '<div id="room"><figure class="diagram">%s</figure>' % drawing % ('', 'alone', 300, 300, ''.join(out))
             + '<figure class="diagram">%s%s</figure>' % (drawing % ('', 'wide', 760, 760, ''), drawing % (' tall', 'tall', 310, 310, '')) + '</div>'
-            + '<figure class="diagram"><div class="map">%s<svg></svg></div></figure>' % cards)
+            + '<figure class="diagram"><div class="map">%s<svg></svg></div></figure>' % cards
+            + ''.join('<div style="%s" data-parent="%s"><figure class="diagram">%s%s</figure></div>' % (style, style, drawing % ('', '', 760, 760, ''), drawing % (' tall', '', 310, 310, '')) for style in SHRINKS))
 
 
 PAGE = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Test</title>%s</head><body>%s</body></html>'
@@ -352,6 +362,8 @@ def of_other_people():
     maps['a row that wraps is skipped'] = [[card('wa', 'Bookings', extra=' data-done')], [card('w%d' % i, names[i + 1], 'wa') for i in range(4)], [card('wc', 'Year', 'wa w0 w3')]]
     maps['a row is skipped beside others'] = [[card('ba', 'Bookings', extra=' data-done'), card('bb', 'Calendar')], [card('b%d' % i, names[i + 2], 'ba bb'[3 * (i % 2):][:2]) for i in range(3)],
                                               [card('bc', 'Year', 'ba b1'), card('bd', 'Sum', 'b2 bb')]]
+    maps['arrows in a row, and on from there'] = [[card('na', 'Bookings', extra=' data-done'), card('nb', 'Calendar', 'na'), card('nc', 'Mail', 'nb')], [card('nd', 'Fees', 'nb nc'), card('ne', 'Year', 'na')]]
+    maps['an arrow in a row past another card'] = [[card('oc', 'Mail', 'oa'), card('ob', 'Calendar'), card('oa', 'Bookings', extra=' data-done')], [card('od', 'Fees', 'oc ob')]]
     return ''.join('<div class="sheet"><figure class="diagram"><div class="map" data-test="%s">%s%s</div></figure></div>'
                    % (html.escape(name), re.sub(r'(\bid="|url\(#)([\w-]+)', r'\g<1>\g<2>-%d' % i, tips[0]), ''.join('<div>%s</div>' % ''.join(row) for row in rows))
                    for i, (name, rows) in enumerate(maps.items())) + ''.join(script)
@@ -436,15 +448,22 @@ class Site(http.server.SimpleHTTPRequestHandler):
         elif path.startswith('/site/'):
             self.path = self.path[len('/site'):]
             super().do_GET()
-        elif path.startswith(('/blocked/', '/broken/')) and path.endswith('.html'):
+        elif path.startswith('/silent/') and path.endswith('.woff2'):
+            threading.Event().wait(60)
+        elif path.startswith('/refused/') and path.endswith('.woff2'):
+            self.send_error(404)
+        elif path.startswith(('/blocked/', '/broken/', '/silent/', '/refused/')) and path.endswith('.html'):
             which, _, rest = path[1:].partition('/')
             text = (pathlib.Path(self.directory) / rest).read_text()
             if which == 'blocked':
                 text = re.sub(r'src="https://[^"]*/mermaid@[^"]*"', 'src="/nothing.js"', text)
+            elif which in ('silent', 'refused'):
+                # The server of the letters does not answer, or says no. The page of the Design System has its letters beside it, and a document has them from Google.
+                text = re.sub(r'<link[^>]*fonts\.googleapis\.com/css[^>]*>', '<style>@font-face{font-family:"IBM Plex Sans";font-weight:100 900;src:url(/%s/letters.woff2)}</style>' % which, text)
             else:
                 text = re.sub(r'(<pre class="mermaid"[^>]*>).*?(?=</pre>)', lambda m: m[1] + html.escape(WITH_A_MISTAKE), text, count=1, flags=re.S)
             self.give(text, 'text/html')
-        elif path.startswith(('/blocked/', '/broken/')):
+        elif path.startswith(('/blocked/', '/broken/', '/silent/', '/refused/')):
             self.path = '/' + path[1:].partition('/')[2]
             super().do_GET()
         else:
@@ -519,7 +538,8 @@ def setUpModule():
     (out / 'test-documents.json').write_text(json.dumps(documents))
     (out / 'test-failures.json').write_text(json.dumps([
         {'at': '/blocked/design-system/index.html', 'drawn': 0}, {'at': '/broken/design-system/index.html', 'drawn': len(PAGE_TEXTS) - 1},
-        {'at': '/blocked/documents/every-kind.html', 'drawn': 0}, {'at': '/broken/documents/every-kind.html', 'drawn': len(KINDS) - 1}]))
+        {'at': '/blocked/documents/every-kind.html', 'drawn': 0}, {'at': '/broken/documents/every-kind.html', 'drawn': len(KINDS) - 1},
+        *({'at': '/%s/%s' % (which, page), 'drawn': many} for which in ('silent', 'refused') for page, many in (('design-system/index.html', len(PAGE_TEXTS)), ('documents/every-kind.html', len(KINDS))))]))
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Site, directory=str(out)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     unittest.addModuleCleanup(server.server_close)
@@ -716,7 +736,14 @@ class TheChapterDiagram(Diagrams):
     def test_these_rules_stand_there_word_for_word(self):
         rules = SAW['light']['chapter']['rules']
         for chapter, sentence in (('diagram', 'What follows an order, such as a flow, a sequence or states, is for Mermaid.'),
+                                  ('diagram', 'A box in the colour of the theme is what the diagram is about, or a part that is at work.'),
                                   ('diagram', 'A box with an orange frame needs the person.'),
+                                  ('diagram', 'A pale box with grey words is planned.'),
+                                  ('diagram', 'A box with a dashed frame is outside of what the diagram is about.'),
+                                  ('diagram', 'One in the colour of the theme says that what it comes from is finished, so the next one can go on.'),
+                                  ('diagram', 'A dashed line is an answer that comes back, or something that happens only sometimes.'),
+                                  ('diagram', 'It is quiet, until at least two kinds of things have to be told apart, and place, groups and words do not do it.'),
+                                  ('diagram', 'Nothing in that diagram has the colour of the theme.'),
                                   ('mermaid', 'When Mermaid does not load, or the text has a mistake, the text shows.'),
                                   ('mermaid', 'Write it as a number such as #ff6347, because Mermaid does not know every colour word.'),
                                   ('mermaid', 'A mark works in a flowchart, and in a state, a class and an er diagram.'),
@@ -739,6 +766,16 @@ class TheChapterDiagram(Diagrams):
                 self.assertEqual(len(tall), 1, 'no tall form for %s' % wide[0]['names'])
             for one in tall:
                 self.assertEqual(one['names'], wide[0]['names'])
+
+    def test_the_wide_and_the_tall_form_say_the_same(self):
+        widths, compared = SAW['light']['chapter']['widths'], 0
+        for wide, tall in zip(widths['1280']['figures'], widths['390']['figures'], strict=True):
+            wide, tall = ([form['says'] for form in figure if form['shown']] for figure in (wide, tall))
+            self.assertEqual((len(wide), len(tall)), (1, 1))
+            for what in ('boxes', 'groups', 'words', 'arrows'):
+                self.assertEqual(wide[0][what], tall[0][what], 'the %s of the wide form, and of the tall one' % what)
+            compared += len(wide[0]['arrows'])
+        self.assertGreater(compared, 8, 'arrows, so nothing was seen here')
 
     def test_all_words_can_be_read_and_no_drawing_is_made_smaller_at_any_width(self):
         for width, saw in SAW['light']['chapter']['widths'].items():
@@ -817,6 +854,8 @@ class DrawnByHand(Diagrams):
                         self.assertEqual(colour(seen[word]['stroke']), names[ground].lower(), 'the ground behind a ' + word)
                         self.assertGreaterEqual(seen[word]['width'], 4, 'how far it reaches')
                         self.assertTrue(seen[word]['order'].startswith('stroke'), 'it lies over the letters')
+                        self.assertGreaterEqual(design_system.contrast(colour(seen[word]['fill']), names[ground]), 4.5, 'a %s can be read' % word)
+                    self.assertGreaterEqual(design_system.contrast(colour(seen['group-name']['fill']), colour(seen['group']['fill'])), 4.5, 'the name of a group can be read')
 
     def test_no_rule_for_diagrams_reaches_what_stands_outside_of_one(self):
         for computer, saw in SAW.items():
@@ -838,6 +877,15 @@ class DrawnByHand(Diagrams):
             window, room = (int(n) for n in where.split())
             with self.subTest(window=window, room=room):
                 self.assertEqual(shown, [['alone', 300], ['tall', 310] if room < WIDE else ['wide', 760]], 'what shows, and how wide')
+
+    def test_a_diagram_shows_in_a_parent_that_is_as_wide_as_its_content(self):
+        for width, parents in SAW['light']['hand']['parents'].items():
+            self.assertEqual(sorted(parents), sorted(SHRINKS))
+            for style, seen in parents.items():
+                with self.subTest(parent=style, window=width):
+                    self.assertEqual(len(seen['shown']), 1, 'forms that show')
+                    self.assertGreaterEqual(seen['shown'][0], 250, 'how wide it is')
+                    self.assertLessEqual(seen['right'], int(width), 'it is wider than the screen')
 
 
 class AMapOfCards(Diagrams):
@@ -979,6 +1027,19 @@ class AMapOfCards(Diagrams):
                             found += 1
                             self.assertGreaterEqual(math.dist(a, b), 6, 'px between the heads of two arrows at the card "%s"' % card['id'])
         self.assertGreater(found, 10, 'cards with both arrows, so nothing was seen here')
+
+    def test_no_arrow_begins_where_another_one_ends(self):
+        for what, seen in self.maps():
+            with self.subTest(map=what):
+                for a in seen['wires']:
+                    for b in seen['wires']:
+                        self.assertGreaterEqual(math.dist(a['from'], b['to']), 6, 'px between the beginning of one arrow and the head of another')
+
+    def test_the_script_on_the_page_is_the_one_to_copy(self):
+        chapter = re.search(r'<section[^>]*id="diagram".*?</section>', (design_system.HOME / 'index.html').read_text(), re.S)[0]
+        runs = re.findall(r'<script>(.*?)</script>', chapter, re.S)
+        self.assertEqual(len(runs), 1)
+        self.assertEqual(re.findall(r'<script>(.*?)</script>', the_map(), re.S), runs)
 
     def test_a_colour_of_the_set_colours_a_card(self):
         for where, names, seen in self.cards():
@@ -1148,18 +1209,24 @@ class EachKind(Diagrams):
 
     def test_all_words_can_be_read_on_what_they_lie_on(self):
         for which, name in AT:
-            if which not in ('kind', 'many', 'marked', 'groups'):
-                continue
-            with self.subTest(kind=name, text=which):
-                for theme, mode, names, seen in self.forms(which, name):
-                    self.assertTrue(seen['read'], 'no words')
-                    for sheet in ('surface', 'ground'):
-                        for word in seen['read']:
-                            under = names[sheet]
-                            for ground, solid in word['on']:
-                                under = mixed(colour(ground), solid, under)
-                            ink = mixed(colour(word['colour']), word['solid'], under)
-                            self.assertGreaterEqual(design_system.contrast(ink, under), 4.5, '"%s", %s on %s, on --%s in %s, %s' % (word['words'], ink, under, sheet, theme, mode))
+            if which in ('kind', 'many', 'marked', 'groups'):
+                self.can_be_read(which, name)
+
+    def test_the_words_of_a_kind_without_a_look_can_be_read_too(self):
+        for name in WITHOUT_A_LOOK:
+            self.can_be_read('other', name)
+
+    def can_be_read(self, which, name):
+        with self.subTest(kind=name, text=which):
+            for theme, mode, names, seen in self.forms(which, name):
+                self.assertTrue(seen['read'], 'no words')
+                for sheet in ('surface', 'ground'):
+                    for word in seen['read']:
+                        under = names[sheet]
+                        for ground, solid in word['on']:
+                            under = mixed(colour(ground), solid, under)
+                        ink = mixed(colour(word['colour']), word['solid'], under)
+                        self.assertGreaterEqual(design_system.contrast(ink, under), 4.5, '"%s", %s on %s, on --%s in %s, %s' % (word['words'], ink, under, sheet, theme, mode))
 
     def test_it_is_quiet_where_nothing_has_to_be_told_apart(self):
         for name in [k for k in KINDS if k not in WITH_THE_SET]:
@@ -1204,7 +1271,7 @@ class EachKind(Diagrams):
             self.assertEqual(red, [], 'in the red of an error, %s, %s' % (theme, mode))
 
     def test_a_kind_without_a_look_is_not_hit_by_the_mark_for_what_it_is_about(self):
-        for name in ('quadrant', 'xychart'):
+        for name in WITHOUT_A_LOOK:
             with self.subTest(kind=name):
                 for theme, mode, names, seen in self.forms('other', name):
                     self.assertTrue(seen['look'], 'nothing is drawn')
@@ -1462,6 +1529,12 @@ class WhenItCannotBeDrawn(unittest.TestCase):
     def test_only_the_text_with_a_mistake_shows_and_the_others_are_drawn(self):
         for page, texts, seen in self.pages('broken'):
             self.assertEqual((seen['drawn'], seen['texts'], seen['left']), (len(texts) - 1, [WITH_A_MISTAKE], 0), page)
+
+    def test_all_are_drawn_soon_when_the_letters_do_not_come(self):
+        for which in ('silent', 'refused'):
+            for page, texts, seen in self.pages(which):
+                with self.subTest(server=which, page=page):
+                    self.assertEqual((seen['drawn'], seen['texts'], seen['left']), (len(texts), [], 0))
 
 
 class ADocument(Diagrams):

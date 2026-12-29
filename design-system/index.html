@@ -1254,7 +1254,7 @@ The icon says how the step stands, for somebody who cannot see it: role="img" an
         <path class="wire" marker-end="url(#swap-tall-tip)" d="M155 64V138"/><text class="word" x="155" y="90">asks</text>
         <path class="wire" marker-end="url(#swap-tall-tip)" d="M155 196V234"/><text class="word" data-on="group" x="155" y="220">both agree</text>
         <path class="wire" marker-end="url(#swap-tall-tip)" d="M155 292V330"/>
-        <path class="wire" marker-end="url(#swap-tall-tip)" d="M227 364H256Q266 364 266 354V178Q266 168 256 168H229"/>
+        <path class="wire" marker-end="url(#swap-tall-tip)" d="M227 364H240Q250 364 250 354V178Q250 168 240 168H229"/><text class="word" data-on="group" x="250" y="316">the new hours</text>
         <path class="wire" data-is="later" marker-end="url(#swap-tall-tip)" d="M155 392V454"/><text class="word" x="155" y="434">a note</text>
       </svg>
     </figure>
@@ -1360,7 +1360,7 @@ The icon says how the step stands, for somebody who cannot see it: role="img" an
         &lt;path class="wire" marker-end="url(#swap-tall-tip)" d="M155 64V138"/&gt;&lt;text class="word" x="155" y="90"&gt;asks&lt;/text&gt;
         &lt;path class="wire" marker-end="url(#swap-tall-tip)" d="M155 196V234"/&gt;&lt;text class="word" data-on="group" x="155" y="220"&gt;both agree&lt;/text&gt;
         &lt;path class="wire" marker-end="url(#swap-tall-tip)" d="M155 292V330"/&gt;
-        &lt;path class="wire" marker-end="url(#swap-tall-tip)" d="M227 364H256Q266 364 266 354V178Q266 168 256 168H229"/&gt;
+        &lt;path class="wire" marker-end="url(#swap-tall-tip)" d="M227 364H240Q250 364 250 354V178Q250 168 240 168H229"/&gt;&lt;text class="word" data-on="group" x="250" y="316"&gt;the new hours&lt;/text&gt;
         &lt;path class="wire" data-is="later" marker-end="url(#swap-tall-tip)" d="M155 392V454"/&gt;&lt;text class="word" x="155" y="434"&gt;a note&lt;/text&gt;
       &lt;/svg&gt;
     &lt;/figure&gt;</pre><pre>    &lt;figure class="diagram"&gt;
@@ -1450,11 +1450,14 @@ for (const map of document.querySelectorAll('.diagram .map')) {
       /* Arrows of one colour meet at the card. Those of two colours end beside each other, each on the side that it comes from. */
       const into = arrows.filter(o =&gt; o.card === card &amp;&amp; o.up === up), side = L =&gt; L.reduce((sum, o) =&gt; sum + (o.between.length ? o.lane : o.a.middle), 0) / L.length;
       const one = into.filter(o =&gt; o.on === on), other = into.filter(o =&gt; o.on !== on);
-      const end = b.middle + (other.length ? 9 * (side(one) &lt; side(other) || (side(one) === side(other) &amp;&amp; on) ? -1 : 1) : 0);
+      /* An arrow also ends beside the middle where another one of that card begins, because those begin in the middle. */
+      const row = a.bottom &gt; b.top &amp;&amp; a.top &lt; b.bottom, begins = arrows.some(o =&gt; o.a === b &amp;&amp; o.up !== (up || row));
+      const left = other.length ? side(one) &lt; side(other) || (side(one) === side(other) &amp;&amp; on) : a.middle &lt; b.middle;
+      const end = b.middle + (left ? -1 : 1) * (begins ? 12 : other.length ? 9 : 0);
       const start = up ? a.top : a.bottom, stop = up ? b.bottom + 2 : b.top - 2, way = up ? -1 : 1;
       const points = [[a.middle, start]];
       const step = (x, y) =&gt; points.push([points.at(-1)[0], y], [x, y]);
-      if (a.bottom &gt; b.top &amp;&amp; a.top &lt; b.bottom) {
+      if (row) {
         /* In the same row: below both. */
         points[0][1] = a.bottom; step(end, Math.max(a.bottom, b.bottom) + 14); points.push([end, b.bottom + 2]);
       } else if (between.length) {
@@ -1507,11 +1510,14 @@ for (const map of document.querySelectorAll('.diagram .map')) {
       /* Arrows of one colour meet at the card. Those of two colours end beside each other, each on the side that it comes from. */
       const into = arrows.filter(o => o.card === card && o.up === up), side = L => L.reduce((sum, o) => sum + (o.between.length ? o.lane : o.a.middle), 0) / L.length;
       const one = into.filter(o => o.on === on), other = into.filter(o => o.on !== on);
-      const end = b.middle + (other.length ? 9 * (side(one) < side(other) || (side(one) === side(other) && on) ? -1 : 1) : 0);
+      /* An arrow also ends beside the middle where another one of that card begins, because those begin in the middle. */
+      const row = a.bottom > b.top && a.top < b.bottom, begins = arrows.some(o => o.a === b && o.up !== (up || row));
+      const left = other.length ? side(one) < side(other) || (side(one) === side(other) && on) : a.middle < b.middle;
+      const end = b.middle + (left ? -1 : 1) * (begins ? 12 : other.length ? 9 : 0);
       const start = up ? a.top : a.bottom, stop = up ? b.bottom + 2 : b.top - 2, way = up ? -1 : 1;
       const points = [[a.middle, start]];
       const step = (x, y) => points.push([points.at(-1)[0], y], [x, y]);
-      if (a.bottom > b.top && a.top < b.bottom) {
+      if (row) {
         /* In the same row: below both. */
         points[0][1] = a.bottom; step(end, Math.max(a.bottom, b.bottom) + 14); points.push([end, b.bottom + 2]);
       } else if (between.length) {
@@ -1716,18 +1722,20 @@ addEventListener('DOMContentLoaded', async () =&gt; {
   if (!window.mermaid?.render || !window.loomMermaid) return;
   const look = document.createElement('style'); look.textContent = loomMermaid.look; document.head.append(look);
   mermaid.initialize(loomMermaid.settings);
-  await Promise.all([400, 600].map(w =&gt; document.fonts.load(w + ' 14px "IBM Plex Sans"')));
-  let n = 0;
-  for (const text of document.querySelectorAll('pre.mermaid')) try {
-    const drawn = document.createElement('div');
-    drawn.className = 'drawn';
-    drawn.innerHTML = (await mermaid.render('mermaid-' + ++n, text.textContent)).svg;
-    text.replaceWith(drawn);
-  } catch { /* the text stays */ }
+  await loomMermaid.letters();
+  /* All at once, because Mermaid itself waits for letters that do not come, for each drawing anew. */
+  document.querySelectorAll('pre.mermaid').forEach(async (text, n) =&gt; {
+    try {
+      const drawn = document.createElement('div');
+      drawn.className = 'drawn';
+      drawn.innerHTML = (await mermaid.render('mermaid-' + n, text.textContent)).svg;
+      text.replaceWith(drawn);
+    } catch { /* the text stays */ }
+  });
 });
 &lt;/script&gt;
 
-Each text stands in a &lt;pre class="mermaid"&gt; in a &lt;div class="diagram"&gt;. It is drawn when the letters are there, because Mermaid measures the words.
+Each text stands in a &lt;pre class="mermaid"&gt; in a &lt;div class="diagram"&gt;. It is drawn when the letters are there, because Mermaid measures the words. When they do not come, it is drawn without them after some seconds.
 mermaid.js goes with this version of Mermaid. Look at this page before you take another one.</pre></details>
 </section>
 </main>
@@ -1967,9 +1975,9 @@ addEventListener('DOMContentLoaded', async () => {
   if (!window.mermaid?.render || !window.loomMermaid) return;
   const look = document.createElement('style'); look.textContent = loomMermaid.look; document.head.append(look);
   mermaid.initialize(loomMermaid.settings);
-  await Promise.all([400, 600].map(w => document.fonts.load(w + ' 14px "IBM Plex Sans"')));
-  let n = 0;
-  for (const e of all('pre.mermaid')) try { const drawn = await mermaid.render('mermaid-' + ++n, e.textContent); const d = document.createElement('div'); d.className = 'drawn'; for (const k in e.dataset) d.dataset[k] = e.dataset[k]; d.innerHTML = drawn.svg; e.replaceWith(d); } catch { }
+  await loomMermaid.letters();
+  /* All at once, because Mermaid itself waits for letters that do not come, for each drawing anew. */
+  all('pre.mermaid').forEach(async (e, n) => { try { const drawn = await mermaid.render('mermaid-' + n, e.textContent); const d = document.createElement('div'); d.className = 'drawn'; for (const k in e.dataset) d.dataset[k] = e.dataset[k]; d.innerHTML = drawn.svg; e.replaceWith(d); } catch { } });
 });
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"></script>

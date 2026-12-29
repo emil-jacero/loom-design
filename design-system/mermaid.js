@@ -5,6 +5,8 @@
      loomMermaid.settings   for mermaid.initialize
      loomMermaid.look       the styles of a drawing. They stand once in the page, or beside the drawing when it has a tree of its
                             own (shadow root)
+     loomMermaid.letters()  to wait for before the first drawing, because Mermaid measures the words. It ends after 3 seconds at
+                            the latest, and never fails, so that a server of letters that does not answer hides no diagram
 
    Nothing here is a colour. Mermaid 13 reads its colours from names such as --mermaid-mainBkg, and each of them is tied to a name
    of loom.css below. So a drawing follows the theme, and light or dark, by itself. Do not write colours into themeVariables instead:
@@ -14,15 +16,16 @@
   var names = {
     /* boxes */
     'list': 'mainBkg primaryColor secondaryColor tertiaryColor actorBkg stateBkg labelBoxBkgColor '
-      + 'taskBkgColor critBkgColor faceColor fillType0 fillType1 fillType2 fillType3 fillType4 fillType5 fillType6 fillType7',
+      + 'taskBkgColor critBkgColor faceColor fillType0 fillType1 fillType2 fillType3 fillType4 fillType5 fillType6 fillType7 packetBlockFillColor',
     'quiet-line': 'nodeBorder primaryBorderColor actorBorder stateBorder labelBoxBorderColor activationBorderColor '
-      + 'taskBorderColor doneTaskBorderColor',
+      + 'taskBorderColor doneTaskBorderColor packetBlockStrokeColor',
     'ink': 'nodeTextColor textColor titleColor primaryTextColor actorTextColor stateLabelColor noteTextColor compositeTitleColor '
-      + 'classText erRowOddTextColor erRowEvenTextColor taskTextColor taskTextDarkColor critTextColor critBorderColor pieTitleTextColor pieSectionTextColor',
+      + 'classText erRowOddTextColor erRowEvenTextColor taskTextColor taskTextDarkColor critTextColor critBorderColor pieTitleTextColor pieSectionTextColor '
+      + 'packetLabelColor packetTitleColor treemapLeafLabelColor',
     /* lines, and the words on them */
     'muted': 'lineColor arrowheadColor signalColor transitionColor',
     'ink-2': 'signalTextColor transitionLabelColor flowchartEdgeLabelColor loopTextColor labelTextColor '
-      + 'erEdgeLabelColor classEdgeLabelColor pieLegendTextColor commitLabelColor todayLineColor',
+      + 'erEdgeLabelColor classEdgeLabelColor pieLegendTextColor commitLabelColor todayLineColor packetStartByteColor packetEndByteColor',
     'surface': 'background edgeLabelBackground flowchartEdgeLabelBackground stateEdgeLabelBackground '
       + 'sequenceNumberColor rowOdd erMarkerFill pieStrokeColor pieOuterStrokeColor altSectionBkgColor',
     /* groups, notes and what is active */
@@ -62,8 +65,9 @@
     '.mermaid .node>rect,.mermaid rect.actor,.mermaid rect.note{rx:var(--round-2);ry:var(--round-2)}',
     '.mermaid .cluster>rect{rx:var(--round);ry:var(--round)}',
     '.mermaid .node text,.mermaid text.actor{font-weight:600}',
-    '.mermaid .cluster-label{font-size:var(--small);font-weight:600}',
-    '.mermaid .cluster-label' + usual('fill') + '{fill:var(--muted)}',
+    /* The heads of a kanban have the class of the name of a group, on colours of their own. */
+    '.mermaid:not([aria-roledescription=kanban]) .cluster-label{font-size:var(--small);font-weight:600}',
+    '.mermaid:not([aria-roledescription=kanban]) .cluster-label' + usual('fill') + '{fill:var(--muted)}',
     '.mermaid .edgeLabel>rect{stroke:none}',
     '.mermaid .edgeLabel text{font-size:var(--second)}',
     /* A dashed line is an answer, or something that happens only sometimes. So the frame of a loop and the guide lines of a
@@ -88,20 +92,22 @@
   rules.push(planned + ' text{font-weight:500}', planned + ' text:is(:not([fill]),' + usual('fill') + '){fill:var(--muted)}');
   rules.push(mark('out') + '>[stroke]{stroke-dasharray:5 4}');
   set.forEach(function (c) { mark(c[0], c[2], c[1]); });
-  /* Mermaid numbers the branches of a mindmap and of git, and who takes part in a journey. After the fifth the set begins again. */
+  /* Mermaid numbers the branches of a mindmap and of git, and who takes part in a journey. After the fifth the set begins again.
+     It numbers the sections of a timeline with the same classes, and their words are dark in dark, too. */
+  var MINDMAP = '.mermaid[aria-roledescription=mindmap]', TIMELINE = '.mermaid[aria-roledescription=timeline]', TREEMAP = '.mermaid[aria-roledescription=treemap]';
   for (var n = 0; n < 12; n++) {
     var line = set[n % 5][1], ground = set[n % 5][2];
     rules.push(
       '.mermaid .section-edge-' + n + ',.mermaid .arrow' + n + '{stroke:' + line + '}',
-      '.mermaid .section-' + n + ' .node-bkg{fill:' + ground + ';stroke:' + line + ';stroke-width:1.5px}',
-      '.mermaid .section-' + n + ' line{stroke:none}',
+      MINDMAP + ' .section-' + n + ' .node-bkg{fill:' + ground + ';stroke:' + line + ';stroke-width:1.5px}',
+      MINDMAP + ' .section-' + n + ' line{stroke:none}',
       '.mermaid .commit' + n + ',.mermaid .commit-highlight' + n + '{fill:' + line + ';stroke:' + line + '}',
       '.mermaid .label' + n + '{fill:' + ground + ';stroke:' + line + '}'
     );
   }
   for (var who = 0; who < 24; who++) rules.push('.mermaid .actor-' + who + '{fill:' + set[who % 5][1] + ';stroke:none}');
   rules.push(
-    '.mermaid .section-root .node-bkg{fill:var(--list);stroke:var(--quiet-line);stroke-width:1.5px}',
+    MINDMAP + ' .section-root .node-bkg{fill:var(--list);stroke:var(--quiet-line);stroke-width:1.5px}',
     /* git: what tells a merge, a reverse and a highlight apart lies in the circle, in the colour of the sheet */
     '.mermaid :is(.commit-merge,.commit-highlight-inner){fill:var(--surface);stroke:var(--surface)}',
     '.mermaid .commit-reverse{stroke:var(--surface)}',
@@ -116,7 +122,13 @@
     '.mermaid .face,.mermaid .journey-section rect,.mermaid .task rect{stroke:var(--quiet-line)}',
     '.mermaid :is(.eye,.mouth,.mouth-smile,.mouth-sad){stroke:var(--muted)}',
     '.mermaid :is(.eye,.mouth-smile,.mouth-sad){fill:var(--muted)}',
-    '.mermaid .legend{font-size:var(--small)}'
+    '.mermaid .legend{font-size:var(--small)}',
+    /* Kinds without the look of Loom. This only makes their words readable, because Mermaid writes them dark in dark, too. */
+    TIMELINE + ' .node-bkg{fill:var(--list);stroke:var(--quiet-line);stroke-width:1.5px}',
+    TIMELINE + ' text{fill:var(--ink)}', TIMELINE + ' line{stroke:var(--muted)}', TIMELINE + ' .arrowhead{fill:var(--muted)}',
+    TIMELINE + ' .timeline-node line{stroke:none}',
+    TREEMAP + ' rect.treemapSection{fill:var(--strip);fill-opacity:1;stroke:var(--line);stroke-opacity:1}',
+    TREEMAP + ' :is(.treemapSectionLabel,.treemapSectionValue){fill:var(--ink)}'
   );
   window.loomMermaid = {
     settings: {
@@ -134,6 +146,12 @@
       /* A gantt is made as wide as useWidth and then fitted to the page, so a smaller number gives larger words. */
       gantt: { useWidth: 700, fontSize: 13, sectionFontSize: 13, barHeight: 26, barGap: 6, leftPadding: 90, axisFormat: '%d %b' }
     },
-    look: rules.join('\n')
+    look: rules.join('\n'),
+    letters: function () {
+      return Promise.race([
+        Promise.all([400, 600].map(function (weight) { return document.fonts.load(weight + ' 14px "IBM Plex Sans"'); })),
+        new Promise(function (enough) { setTimeout(enough, 3000); })
+      ]).catch(function () {});
+    }
   };
 })();

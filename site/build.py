@@ -309,12 +309,12 @@ MERMAID = '''<script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/merma
   look.textContent = loomMermaid.look;
   document.head.appendChild(look);
   mermaid.initialize(loomMermaid.settings);
-  // Mermaid measures the words, so the letters have to be there first.
-  try { await Promise.all([400, 600].map(function (w) { return document.fonts.load(w + ' 14px "IBM Plex Sans"'); })); } catch (e) {}
-  var n = 0;
-  for (var block of document.querySelectorAll('pre.mermaid')) {
-    try { block.innerHTML = (await mermaid.render('mermaid-' + ++n, block.textContent)).svg; } catch (e) {}
-  }
+  // Mermaid measures the words, so the letters have to be there first. Without them it is drawn after some seconds, and all at once,
+  // because Mermaid itself waits for them too, for each drawing anew.
+  await loomMermaid.letters();
+  document.querySelectorAll('pre.mermaid').forEach(async function (block, n) {
+    try { block.innerHTML = (await mermaid.render('mermaid-' + n, block.textContent)).svg; } catch (e) {}
+  });
 })();
 </script>'''
 

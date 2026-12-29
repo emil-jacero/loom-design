@@ -813,7 +813,8 @@ header>.heading{margin-bottom:0}
   --d-pink:light-dark(#af609a,#d778be); --d-pink-fill:light-dark(#f1e2ed,#5c3a50);
 }
 /* Drawn by hand: one SVG with these classes, on a sheet. What Mermaid draws gets the same look from mermaid.js. */
-.diagram{display:grid;gap:14px;justify-items:center;width:100%;container-type:inline-size}
+/* It has the width of its parent. Where the parent asks how wide it wants to be, it says 280 px, for else it would be 0 px wide there. */
+.diagram{display:grid;gap:14px;justify-items:center;width:100%;container-type:inline-size;contain-intrinsic-inline-size:280px}
 .diagram .drawing{display:block;max-width:100%;height:auto;font:400 var(--second)/18px var(--letters)}
 .diagram .drawing text{fill:var(--ink-2);text-anchor:middle}
 .diagram .drawing .name{fill:var(--ink);font-size:var(--body);font-weight:600}

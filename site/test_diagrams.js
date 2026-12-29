@@ -277,6 +277,24 @@
     return e.parentElement.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
   }
 
+  // What a drawing by hand says, wherever its parts lie: its boxes, its groups, the words on its arrows, and which box each arrow goes from and to.
+  function says(svg) {
+    var words = function (e, c) { return [].slice.call(e.querySelectorAll(c)).map(function (t) { return t.textContent.trim(); }).join(' / '); };
+    var boxes = [].slice.call(svg.querySelectorAll('.box,.store')).map(function (e) {
+      return { at: e.getBBox(), says: words(e.parentNode, '.name'), all: [e.matches('.store') ? 'store' : 'box', words(e.parentNode, '.name'), words(e.parentNode, '.more'), e.dataset.is || '', e.dataset.colour || ''].join(' | ') };
+    });
+    var near = function (p) {
+      var far = function (b) { return Math.hypot(Math.max(b.at.x - p.x, 0, p.x - b.at.x - b.at.width), Math.max(b.at.y - p.y, 0, p.y - b.at.y - b.at.height)); };
+      var one = boxes.slice().sort(function (a, b) { return far(a) - far(b); })[0];
+      return one && far(one) < 12 ? one.says : 'nothing';
+    };
+    return {
+      boxes: boxes.map(function (b) { return b.all; }).sort(), groups: [].slice.call(svg.querySelectorAll('.group-name')).map(function (t) { return t.textContent.trim(); }).sort(),
+      words: [].slice.call(svg.querySelectorAll('.word')).map(function (t) { return t.textContent.trim(); }).sort(),
+      arrows: [].slice.call(svg.querySelectorAll('.wire')).map(function (w) { return near(w.getPointAtLength(0)) + ' > ' + near(w.getPointAtLength(w.getTotalLength())) + ' ' + (w.dataset.is || ''); }).sort()
+    };
+  }
+
   async function chapter() {
     var f = await open('/site/design-system/index.html'), d = f.contentDocument, figs = figures(d), out = { forms: {}, widths: {} };
     var has = function (c) { return figs.some(function (x) { return x.querySelector(c); }); };
@@ -321,7 +339,7 @@
           var shown = visible(svg), v = svg.viewBox.baseVal;
           return {
             tall: svg.classList.contains('tall'), shown: shown, room: room, own: v.width, width: svg.getBoundingClientRect().width,
-            names: [].slice.call(svg.querySelectorAll('.name')).map(function (e) { return e.textContent.trim(); }).sort(),
+            says: shown ? says(svg) : null, names: [].slice.call(svg.querySelectorAll('.name')).map(function (e) { return e.textContent.trim(); }).sort(),
             outside: shown ? [].slice.call(svg.querySelectorAll('text')).filter(function (t) {
               var b = t.getBBox(), shape = t.matches('.name,.more') && t.parentNode.querySelector('.box,.store'), s = shape && shape.getBBox();
               return b.x < v.x || b.y < v.y || b.x + b.width > v.x + v.width || b.y + b.height > v.y + v.height || s && (b.x < s.x || b.x + b.width > s.x + s.width);
@@ -369,6 +387,16 @@
       d.getElementById('room').style.width = room + 'px';
       await wait(100);
       out.rooms[width + ' ' + room] = [].slice.call(d.querySelectorAll('#room .drawing')).filter(visible).map(function (e) { return [e.id, Math.round(e.getBoundingClientRect().width)]; });
+    }
+    out.parents = {};
+    for (width of [340, 1280]) {
+      f.style.width = width + 'px';
+      await wait(100);
+      out.parents[width] = {};
+      d.querySelectorAll('[data-parent]').forEach(function (e) {
+        var forms = [].slice.call(e.querySelectorAll('.drawing')).filter(visible).map(function (x) { return x.getBoundingClientRect(); });
+        out.parents[width][e.dataset.parent] = { shown: forms.map(function (b) { return b.width; }), right: Math.max.apply(null, forms.map(function (b) { return b.width; })) };
+      });
     }
     f.remove();
     return out;
@@ -424,7 +452,10 @@
 
   // A page that cannot draw all of its diagrams. It waits for as many drawings as there should be, and then a little longer.
   async function failed(at, count) {
-    var f = await open(at), d = f.contentDocument;
+    // With letters that never come, a page never says that it is loaded. So there the drawings are waited for, and not the page.
+    var silent = at.indexOf('/silent/') === 0, f = silent ? document.createElement('iframe') : await open(at);
+    if (silent) { f.style.cssText = 'width:1280px;height:900px;border:0'; f.src = at; document.body.append(f); await until(function () { return f.contentDocument.URL.indexOf(at) > 0 && f.contentDocument.readyState !== 'loading'; }, 10000); }
+    var d = f.contentDocument;
     var drawings = function () { return all(d, DRAWN).filter(function (e) { return e.getAttribute('aria-roledescription') !== 'error'; }); };
     await until(function () { return drawings().length >= count; }, 15000);
     await wait(1500);
