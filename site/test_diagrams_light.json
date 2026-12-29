@@ -156,7 +156,7 @@
     {"tag": "text", "words": "Laundry 15", "fill": {"great-grey-owl": "#1d2430", "tawny-owl": "#2a1c13", "blue-green": "#132424", "forest": "#2a231b"}, "solid": 1, "size": 14, "weight": "400"},
     {"tag": "text", "words": "Guests 10", "fill": {"great-grey-owl": "#1d2430", "tawny-owl": "#2a1c13", "blue-green": "#132424", "forest": "#2a231b"}, "solid": 1, "size": 14, "weight": "400"},
     {"tag": "text", "words": "Garden 5", "fill": {"great-grey-owl": "#1d2430", "tawny-owl": "#2a1c13", "blue-green": "#132424", "forest": "#2a231b"}, "solid": 1, "size": 14, "weight": "400"},
-    {"tag": "path", "stroke": "from #4e79a7 to #f28e2c", "width": "248.67px", "line": 0.5, "solid": 1},
-    {"tag": "path", "stroke": "from #4e79a7 to #e15759", "width": "124.33px", "line": 0.5, "solid": 1}
+    {"tag": "path", "stroke": "from #4e79a7 to #f28e2c", "width": "248.67px", "line": 0.5, "solid": 1, "blend": "multiply"},
+    {"tag": "path", "stroke": "from #4e79a7 to #e15759", "width": "124.33px", "line": 0.5, "solid": 1, "blend": "multiply"}
   ]
 }
