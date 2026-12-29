@@ -774,6 +774,7 @@ class TheChapterDiagram(Diagrams):
             self.assertEqual((len(wide), len(tall)), (1, 1))
             for what in ('boxes', 'groups', 'words', 'arrows'):
                 self.assertEqual(wide[0][what], tall[0][what], 'the %s of the wide form, and of the tall one' % what)
+            self.assertEqual([a for a in wide[0]['arrows'] + tall[0]['arrows'] if 'without a head' in a or 'nothing' in a], [], 'arrows without a head, or that touch no box')
             compared += len(wide[0]['arrows'])
         self.assertGreater(compared, 8, 'arrows, so nothing was seen here')
 

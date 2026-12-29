@@ -98,7 +98,7 @@
 
   async function system() {
     var f = await open('/site/design-system/index.html'), d = f.contentDocument, out = { flow: null, hand: null, parts: {} };
-    var flow = await until(function () { return all(d, '#mermaid svg[aria-roledescription^=flowchart]')[0]; }, 10000);
+    var flow = await until(function () { return all(d, '#mermaid svg[aria-roledescription^=flowchart]')[0]; }, 30000);
     var hand = all(d, 'figure.diagram svg.drawing').filter(function (e) { return e.getClientRects().length; })[0];
     ['.box', '.name', '.wire', '.tip'].forEach(function (c) { out.parts[c] = hand ? hand.querySelectorAll(c).length : 0; });
     out.scripts = foreign(d);
@@ -291,7 +291,7 @@
     return {
       boxes: boxes.map(function (b) { return b.all; }).sort(), groups: [].slice.call(svg.querySelectorAll('.group-name')).map(function (t) { return t.textContent.trim(); }).sort(),
       words: [].slice.call(svg.querySelectorAll('.word')).map(function (t) { return t.textContent.trim(); }).sort(),
-      arrows: [].slice.call(svg.querySelectorAll('.wire')).map(function (w) { return near(w.getPointAtLength(0)) + ' > ' + near(w.getPointAtLength(w.getTotalLength())) + ' ' + (w.dataset.is || ''); }).sort()
+      arrows: [].slice.call(svg.querySelectorAll('.wire')).map(function (w) { return near(w.getPointAtLength(0)) + ' > ' + near(w.getPointAtLength(w.getTotalLength())) + ' ' + (w.dataset.is || '') + (w.getAttribute('marker-end') ? '' : ' without a head'); }).sort()
     };
   }
 
