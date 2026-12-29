@@ -1092,6 +1092,8 @@ class InATreeOfItsOwn(Diagrams):
         for saw in SAW.values():
             self.assertEqual(saw['tree']['refused'], [], 'what the policy of the page refused')
             self.assertEqual(saw['tree']['settings'].get('securityLevel'), 'strict')
+            # The first line of a text (init) cannot take that back.
+            self.assertLessEqual({'secure', 'securityLevel'}, set(saw['tree']['settings'].get('secure', ())))
 
     def test_the_file_names_no_colour_and_only_names_that_loom_css_has(self):
         own = re.sub(r'/\*.*?\*/', '', (design_system.HOME / 'mermaid.js').read_text(), flags=re.S)
