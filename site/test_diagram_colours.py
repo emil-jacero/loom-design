@@ -73,6 +73,13 @@ class TheFiveColours(unittest.TestCase):
             for c, other in itertools.product(FIVE, ('you', 'you-line', 'you-edge', 'error')):
                 self.assertGreaterEqual(apart(names['d-' + c], names[other]), 11, '%s and --%s in %s, %s' % (c, other, theme, mode))
 
+    def test_the_topic_colours_shows_them_in_their_order_with_the_words_that_were_approved(self):
+        page = (design_system.HOME / 'index.html').read_text()
+        row = re.search(r'<h3 class="of">Diagrams <span>(.*?)</span></h3><div class="swatches">(.*?)</div>', page)
+        self.assertTrue(row, 'the topic has no row for them')
+        self.assertEqual(row[1], 'To tell things apart, in this order. Each has a line and a ground. The same in every theme.')
+        self.assertEqual(re.findall(r'data-id="([\w-]+)"', row[2]), [n for c in FIVE for n in ('d-' + c, 'd-%s-fill' % c)])
+
     def test_their_frames_can_be_seen_and_words_can_be_read_on_their_grounds(self):
         for theme, mode, i, names in self.each():
             for c in FIVE:
