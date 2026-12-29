@@ -1,6 +1,7 @@
 /* mermaid.js: how Mermaid looks in every product of Loom.
 
-   It goes with Mermaid 13.0.0. The page of the Design System shows each kind, so look there before a product takes another version.
+   It goes with Mermaid 13.0.0. Before a product takes another version, look at the page of the Design System, which shows the ten kinds
+   with the look of Loom, and run site/test_diagrams.py, which draws the others, too.
 
      loomMermaid.settings   for mermaid.initialize
      loomMermaid.draw(text, call)
