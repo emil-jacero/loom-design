@@ -39,8 +39,8 @@ COLOURS = ('blue', 'green', 'violet', 'olive', 'pink')
 # How wide a wide drawing by hand is at most, in px. Where a figure has less room, its tall form shows.
 WIDE = 760
 
-# Parents that are as wide as what stands in them.
-SHRINKS = ('display:inline-block', 'float:left', 'width:fit-content', 'position:absolute', 'display:inline-flex', 'display:inline-grid')
+# Parents that put two diagrams beside each other, with an element around each and without.
+BESIDE = ('grid of two', 'grid of two, wrapped', 'row')
 
 # One text of each kind that Mermaid draws in the look of Loom. No box has a mark. Every commit has a name, because Mermaid
 # makes up another one each time.
@@ -299,10 +299,16 @@ OTHER = {
     'kanban': 'kanban\n' + ''.join('  c%d[%s]\n    t%d[Card %d]\n' % (i, name, i, i) for i, name in enumerate(('To do', 'At work', 'Done', 'Later', 'Fifth', 'Sixth', 'Seventh'))),
     'packet': 'packet-beta\n  title A packet\n  0-15: "From"\n  16-31: "To"\n  32-63: "Number"\n',
     'treemap': 'treemap-beta\n' + ''.join('"%s"\n  "%s a": 30\n  "%s b": 20\n' % (n, n, n) for n in ('House', 'Garden', 'Street', 'Roof', 'Cellar', 'Yard')),
+    'tree': 'treeView-beta\n  "src"\n    "a.py"\n    "b.py"\n',
+    'events': 'eventmodeling\n\ntf 01 ui CartUI\ntf 02 cmd AddItem\ntf 03 evt ItemAdded\n',
+    'json': 'json\n{"a": 1, "b": ["x", true], "c": {"d": null}}\n',
+    'railroad': 'railroad-ebnf\nrule = "a", ["b"], { digit };\ndigit = "0" | "1";\n',
+    'cynefin': 'cynefin-beta\n  title Field\n  clear\n    "Known"\n  complex\n    "Unknown"\n',
+    'c4': 'C4Context\n  title House\n  Enterprise_Boundary(e, "House") {\n    Person(a, "Anna", "asks")\n    System(b, "Bookings", "keeps")\n  }\n  Rel(a, b, "uses", "web")\n',
     'short boxes': 'flowchart TB\n  A["Yes"] --> B["No"]\n',
     'short states': 'stateDiagram-v2\n  on --> off\n',
 }
-WITHOUT_A_LOOK = ('quadrant', 'xychart', 'timeline', 'timeline without sections', 'kanban', 'packet', 'treemap')
+WITHOUT_A_LOOK = ('quadrant', 'xychart', 'timeline', 'timeline without sections', 'kanban', 'packet', 'treemap', 'tree', 'events', 'json', 'railroad', 'cynefin', 'c4')
 # What nobody can draw.
 WITH_A_MISTAKE = 'flowchart TB\n  A["One" --> --> B]]'
 
@@ -328,7 +334,8 @@ def by_hand():
             + '<div id="room"><figure class="diagram">%s</figure>' % drawing % ('', 'alone', 300, 300, ''.join(out))
             + '<figure class="diagram">%s%s</figure>' % (drawing % ('', 'wide', 760, 760, ''), drawing % (' tall', 'tall', 310, 310, '')) + '</div>'
             + '<figure class="diagram"><div class="map">%s<svg></svg></div></figure>' % cards
-            + ''.join('<div style="%s" data-parent="%s"><figure class="diagram">%s%s</figure></div>' % (style, style, drawing % ('', '', 760, 760, ''), drawing % (' tall', '', 310, 310, '')) for style in SHRINKS))
+            + ''.join('<div style="%s;gap:16px" data-parent="%s">%s</div>' % ('display:flex' if name == 'row' else 'display:grid;grid-template-columns:1fr 1fr', name, 2 * (
+                ('<div>%s</div>' if 'wrapped' in name else '%s') % '<figure class="diagram">%s%s</figure>' % (drawing % ('', '', 760, 760, ''), drawing % (' tall', '', 310, 310, '')))) for name in BESIDE))
 
 
 PAGE = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Test</title>%s</head><body>%s</body></html>'
@@ -742,6 +749,10 @@ class TheChapterDiagram(Diagrams):
                                   ('diagram', 'A box with a dashed frame is outside of what the diagram is about.'),
                                   ('diagram', 'One in the colour of the theme says that what it comes from is finished, so the next one can go on.'),
                                   ('diagram', 'A dashed line is an answer that comes back, or something that happens only sometimes.'),
+                                  ('diagram', 'A box is a thing, with its name and what it does. A store is a thing that keeps something. A group is what belongs together.'),
+                                  ('mermaid', ':::main says that the diagram is about it, :::out that it is outside, :::you that it needs the person, and :::planned that it is planned.'),
+                                  ('mermaid', ':::blue, :::green, :::violet, :::olive and :::pink are the set of colours, for telling things apart.'),
+                                  ('mermaid', 'Colours for the whole diagram, in its init line, do not show.'),
                                   ('diagram', 'It is quiet, until at least two kinds of things have to be told apart, and place, groups and words do not do it.'),
                                   ('diagram', 'Nothing in that diagram has the colour of the theme.'),
                                   ('mermaid', 'When Mermaid does not load, or the text has a mistake, the text shows.'),
@@ -879,14 +890,14 @@ class DrawnByHand(Diagrams):
             with self.subTest(window=window, room=room):
                 self.assertEqual(shown, [['alone', 300], ['tall', 310] if room < WIDE else ['wide', 760]], 'what shows, and how wide')
 
-    def test_a_diagram_shows_in_a_parent_that_is_as_wide_as_its_content(self):
+    def test_two_diagrams_beside_each_other_make_the_page_no_wider_than_the_screen(self):
         for width, parents in SAW['light']['hand']['parents'].items():
-            self.assertEqual(sorted(parents), sorted(SHRINKS))
-            for style, seen in parents.items():
-                with self.subTest(parent=style, window=width):
-                    self.assertEqual(len(seen['shown']), 1, 'forms that show')
-                    self.assertGreaterEqual(seen['shown'][0], 250, 'how wide it is')
-                    self.assertLessEqual(seen['right'], int(width), 'it is wider than the screen')
+            self.assertEqual(sorted(parents), sorted(BESIDE))
+            for name, seen in parents.items():
+                with self.subTest(parent=name, window=width):
+                    self.assertEqual(len(seen['shown']), 2, 'forms that show')
+                    self.assertGreater(min(seen['shown']), 100, 'how wide they are')
+                    self.assertLessEqual(seen['right'], int(width), 'where the last one ends')
 
 
 class AMapOfCards(Diagrams):

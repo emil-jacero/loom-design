@@ -43,8 +43,10 @@
   // The colour of each word, and what it lies on: [colour, how much of it comes through], the lowest first.
   function read(svg, under) {
     return under.map(function (u) {
+      // A drawing can have a sheet of its own.
+      var sheet = getComputedStyle(svg).backgroundColor;
       return { words: u.text.textContent.trim(), colour: getComputedStyle(u.text).fill, solid: solid(u.text, svg),
-        on: u.on.map(function (s) { return [getComputedStyle(s).fill, solid(s, svg)]; }).filter(function (c) { return c[0] !== 'none' && c[0] !== 'rgba(0, 0, 0, 0)' && c[1]; }) };
+        on: [[sheet, 1]].concat(u.on.map(function (s) { return [getComputedStyle(s).fill, solid(s, svg)]; })).filter(function (c) { return c[0] !== 'none' && c[0] !== 'rgba(0, 0, 0, 0)' && c[1]; }) };
     });
   }
 
@@ -289,7 +291,12 @@
       return one && far(one) < 12 ? one.says : 'nothing';
     };
     return {
-      boxes: boxes.map(function (b) { return b.all; }).sort(), groups: [].slice.call(svg.querySelectorAll('.group-name')).map(function (t) { return t.textContent.trim(); }).sort(),
+      boxes: boxes.map(function (b) { return b.all; }).sort(), // A group with its name and the boxes that lie in it.
+      groups: [].slice.call(svg.querySelectorAll('.group')).map(function (g) {
+        var r = g.getBBox(), inside = function (b) { var x = b.x + b.width / 2, y = b.y + b.height / 2; return x > r.x && x < r.x + r.width && y > r.y && y < r.y + r.height; };
+        return [].slice.call(svg.querySelectorAll('.group-name')).filter(function (t) { return inside(t.getBBox()); }).map(function (t) { return t.textContent.trim(); }).join(' / ')
+          + ': ' + boxes.filter(function (b) { return inside(b.at); }).map(function (b) { return b.says; }).sort().join(', ');
+      }).sort(),
       words: [].slice.call(svg.querySelectorAll('.word')).map(function (t) { return t.textContent.trim(); }).sort(),
       arrows: [].slice.call(svg.querySelectorAll('.wire')).map(function (w) { return near(w.getPointAtLength(0)) + ' > ' + near(w.getPointAtLength(w.getTotalLength())) + ' ' + (w.dataset.is || '') + (w.getAttribute('marker-end') ? '' : ' without a head'); }).sort()
     };
@@ -395,7 +402,7 @@
       out.parents[width] = {};
       d.querySelectorAll('[data-parent]').forEach(function (e) {
         var forms = [].slice.call(e.querySelectorAll('.drawing')).filter(visible).map(function (x) { return x.getBoundingClientRect(); });
-        out.parents[width][e.dataset.parent] = { shown: forms.map(function (b) { return b.width; }), right: Math.max.apply(null, forms.map(function (b) { return b.width; })) };
+        out.parents[width][e.dataset.parent] = { shown: forms.map(function (b) { return b.width; }), right: Math.max.apply(null, forms.map(function (b) { return b.right; })) };
       });
     }
     f.remove();

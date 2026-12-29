@@ -59,9 +59,14 @@
     if (stroke) rules.push(its + '>' + usual('stroke') + '{stroke:' + stroke + (width ? ';stroke-width:' + width : '') + '}');
     return its;
   }
+  /* Every kind that was looked at in dark: first the ten with the look of Loom, then those whose words can be read. Any other one stands
+     on a light sheet, also in dark, because Mermaid writes some of its colours for light only. */
+  var dark = ['flowchart', 'sequence', 'state', 'class', 'er', 'gantt', 'pie', 'mindmap', 'journey', 'gitGraph',
+    'timeline', 'kanban', 'packet', 'treemap', 'quadrantChart', 'xychart', 'sankey', 'block', 'architecture', 'requirement', 'radar', 'ishikawa', 'wardley', 'zenuml', 'agentflow'];
   /* What has no name in Mermaid: corners, the weight of words, and the marks that a text gives to a box with ":::". */
   var rules = [
     'svg.mermaid{' + tied + '}',
+    'svg.mermaid:not(' + dark.map(function (kind) { return '[aria-roledescription^=' + kind + ']'; }).join() + '){color-scheme:light;background:var(--surface);border-radius:var(--round-2);box-shadow:0 0 0 8px var(--surface)}',
     '.mermaid .node>rect,.mermaid rect.actor,.mermaid rect.note{rx:var(--round-2);ry:var(--round-2)}',
     '.mermaid .cluster>rect{rx:var(--round);ry:var(--round)}',
     '.mermaid .node text,.mermaid text.actor{font-weight:600}',
@@ -123,7 +128,7 @@
     '.mermaid :is(.eye,.mouth,.mouth-smile,.mouth-sad){stroke:var(--muted)}',
     '.mermaid :is(.eye,.mouth-smile,.mouth-sad){fill:var(--muted)}',
     '.mermaid .legend{font-size:var(--small)}',
-    /* Kinds without the look of Loom. This only makes their words readable, because Mermaid writes them dark in dark, too. */
+    /* Kinds without the look of Loom. This only makes their words readable in dark, where Mermaid writes them dark, too. */
     TIMELINE + ' .node-bkg{fill:var(--list);stroke:var(--quiet-line);stroke-width:1.5px}',
     TIMELINE + ' text{fill:var(--ink)}', TIMELINE + ' line{stroke:var(--muted)}', TIMELINE + ' .arrowhead{fill:var(--muted)}',
     TIMELINE + ' .timeline-node line{stroke:none}',
