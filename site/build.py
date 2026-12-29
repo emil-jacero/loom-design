@@ -302,7 +302,7 @@ MERMAID = '''<script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/merma
 <script src="%sdesign-system/mermaid.js"></script>
 <script>
 // A diagram written as mermaid text in the document is drawn here, with the look of the Design System. It follows light and dark
-// by itself. Until it is drawn, and when it cannot be, its text shows.
+// by itself, and the kinds that cannot are drawn again. Until it is drawn, and when it cannot be, its text shows.
 (async function () {
   if (!window.mermaid || !mermaid.render || !window.loomMermaid) return;
   var look = document.createElement('style');
@@ -313,7 +313,10 @@ MERMAID = '''<script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/merma
   // because Mermaid itself waits for them too, for each drawing anew.
   await loomMermaid.letters();
   document.querySelectorAll('pre.mermaid').forEach(async function (block, n) {
-    try { block.innerHTML = (await mermaid.render('mermaid-' + n, block.textContent)).svg; } catch (e) {}
+    var text = block.textContent;
+    try {
+      await loomMermaid.draw(text, async function (how) { block.innerHTML = (await mermaid.render('mermaid-' + n, text, how)).svg; });
+    } catch (e) {}
   });
 })();
 </script>'''

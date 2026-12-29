@@ -3,6 +3,12 @@
    It goes with Mermaid 13.0.0. The page of the Design System shows each kind, so look there before a product takes another version.
 
      loomMermaid.settings   for mermaid.initialize
+     loomMermaid.draw(text, call)
+                            draws a diagram: it calls call(how), and again when light and dark change, for the kinds that need it.
+                            how is the third argument of mermaid.render. It holds on to each diagram, so a page where they come
+                            and go takes how() instead
+     loomMermaid.how(text)  only this third argument, for light or dark as the page is now. Draw a diagram again when it has become
+                            another one than at its last drawing
      loomMermaid.look       the styles of a drawing. They stand once in the page, or beside the drawing when it has a tree of its
                             own (shadow root)
      loomMermaid.letters()  to wait for before the first drawing, because Mermaid measures the words. It ends after 3 seconds at
@@ -59,20 +65,18 @@
     if (stroke) rules.push(its + '>' + usual('stroke') + '{stroke:' + stroke + (width ? ';stroke-width:' + width : '') + '}');
     return its;
   }
-  /* Every kind that was looked at in dark: first the ten with the look of Loom, then those whose words can be read. Any other one stands
-     on a light sheet, also in dark, because Mermaid writes some of its colours for light only. */
-  var dark = ['flowchart', 'sequence', 'state', 'class', 'er', 'gantt', 'pie', 'mindmap', 'journey', 'gitGraph',
-    'timeline', 'kanban', 'packet', 'treemap', 'quadrantChart', 'xychart', 'sankey', 'block', 'architecture', 'requirement', 'radar', 'ishikawa', 'wardley', 'zenuml', 'agentflow'];
   /* What has no name in Mermaid: corners, the weight of words, and the marks that a text gives to a box with ":::". */
   var rules = [
     'svg.mermaid{' + tied + '}',
-    'svg.mermaid:not(' + dark.map(function (kind) { return '[aria-roledescription^=' + kind + ']'; }).join() + '){color-scheme:light;background:var(--surface);border-radius:var(--round-2);box-shadow:0 0 0 8px var(--surface)}',
+    /* Mermaid has a class "label" of its own, and in a page the one of loom.css reaches it. This takes that away again. */
+    '.mermaid .label{display:revert-layer;font-size:revert-layer;color:revert-layer}',
     '.mermaid .node>rect,.mermaid rect.actor,.mermaid rect.note{rx:var(--round-2);ry:var(--round-2)}',
     '.mermaid .cluster>rect{rx:var(--round);ry:var(--round)}',
     '.mermaid .node text,.mermaid text.actor{font-weight:600}',
-    /* The heads of a kanban have the class of the name of a group, on colours of their own. */
-    '.mermaid:not([aria-roledescription=kanban]) .cluster-label{font-size:var(--small);font-weight:600}',
-    '.mermaid:not([aria-roledescription=kanban]) .cluster-label' + usual('fill') + '{fill:var(--muted)}',
+    /* The heads of a kanban have the class of the name of a group, on colours of their own. The text of a diagram in a document has the
+       class "mermaid", too, so this names the drawing. */
+    'svg.mermaid:not([aria-roledescription=kanban]) .cluster-label{font-size:var(--small);font-weight:600}',
+    'svg.mermaid:not([aria-roledescription=kanban]) .cluster-label' + usual('fill') + '{fill:var(--muted)}',
     '.mermaid .edgeLabel>rect{stroke:none}',
     '.mermaid .edgeLabel text{font-size:var(--second)}',
     /* A dashed line is an answer, or something that happens only sometimes. So the frame of a loop and the guide lines of a
@@ -99,7 +103,8 @@
   set.forEach(function (c) { mark(c[0], c[2], c[1]); });
   /* Mermaid numbers the branches of a mindmap and of git, and who takes part in a journey. After the fifth the set begins again.
      It numbers the sections of a timeline with the same classes, and their words are dark in dark, too. */
-  var MINDMAP = '.mermaid[aria-roledescription=mindmap]', TIMELINE = '.mermaid[aria-roledescription=timeline]', TREEMAP = '.mermaid[aria-roledescription=treemap]';
+  var named = '[style*="--mermaid-"]'; /* has the names of loom.css, so not the dark colours of Mermaid */
+  var MINDMAP = '.mermaid[aria-roledescription=mindmap]', TIMELINE = '.mermaid[aria-roledescription=timeline]', TREEMAP = '.mermaid[aria-roledescription=treemap]' + named;
   for (var n = 0; n < 12; n++) {
     var line = set[n % 5][1], ground = set[n % 5][2];
     rules.push(
@@ -133,8 +138,39 @@
     TIMELINE + ' text{fill:var(--ink)}', TIMELINE + ' line{stroke:var(--muted)}', TIMELINE + ' .arrowhead{fill:var(--muted)}',
     TIMELINE + ' .timeline-node line{stroke:none}',
     TREEMAP + ' rect.treemapSection{fill:var(--strip);fill-opacity:1;stroke:var(--line);stroke-opacity:1}',
-    TREEMAP + ' :is(.treemapSectionLabel,.treemapSectionValue){fill:var(--ink)}'
+    TREEMAP + ' :is(.treemapSectionLabel,.treemapSectionValue){fill:var(--ink)}',
+    /* The flows of a sankey darken what lies below them, so on dark nobody sees them. There they light it up. */
+    '.mermaid[aria-roledescription=sankey]:not(' + named + ') .link{mix-blend-mode:screen!important}',
+    '.mermaid[aria-roledescription=sankey]:not(' + named + ') .links{stroke-opacity:.4}'
   );
+  /* The kinds that follow light and dark by themselves. Every other one has colours that Mermaid writes for light only. So in dark it has
+     others, and they are fixed when it is drawn. */
+  var follow = ['flowchart-v2', 'flowchart-elk', 'swimlane', 'sequence', 'stateDiagram', 'classDiagram', 'er', 'gantt', 'pie', 'mindmap', 'journey',
+    'gitGraph', 'timeline', 'packet', 'quadrantChart', 'block', 'architecture', 'requirement', 'ishikawa', 'wardley', 'zenuml', 'agentflow', 'info'];
+  var ownDark = { config: { theme: 'dark', output: { cssVariables: false } } };
+  var computer = matchMedia('(prefers-color-scheme: dark)');
+  function follows(text) {
+    try { return follow.indexOf(mermaid.detectType(text)) >= 0; } catch (e) { return true; /* no diagram: mermaid.render says what is wrong */ }
+  }
+  function how(text) {
+    var page = getComputedStyle(document.documentElement).colorScheme, dark = /dark/.test(page) && (computer.matches || !/light/.test(page));
+    return dark && !follows(text) ? ownDark : undefined;
+  }
+  var again = [];
+  function draw(text, call) {
+    var last = how(text), busy = new Promise(function (done) { done(call(last)); });
+    function turn() {
+      var next = how(text);
+      if (next !== last) return call(last = next);
+    }
+    /* One drawing after the other, also after one that failed. The page hears of the first one only. When a later one fails, the drawing
+       before it stays. */
+    if (!follows(text)) again.push(function () { busy = busy.then(turn, turn).catch(function () {}); });
+    return busy;
+  }
+  function turned() { again.forEach(function (one) { one(); }); }
+  computer.addEventListener('change', turned);
+  new MutationObserver(turned).observe(document.documentElement, { attributes: true });
   window.loomMermaid = {
     settings: {
       startOnLoad: false, securityLevel: 'strict', suppressErrorRendering: true, theme: 'base',
@@ -152,9 +188,8 @@
       gantt: { useWidth: 700, fontSize: 13, sectionFontSize: 13, barHeight: 26, barGap: 6, leftPadding: 90, axisFormat: '%d %b' }
     },
     look: rules.join('\n'),
-    /* Not built yet: "how" is what mermaid.render needs for one text in light or in dark, and "draw" calls again when that changes. */
-    how: function () {},
-    draw: function (text, call) { return call(); },
+    how: how,
+    draw: draw,
     letters: function () {
       return Promise.race([
         Promise.all([400, 600].map(function (weight) { return document.fonts.load(weight + ' 14px "IBM Plex Sans"'); })),

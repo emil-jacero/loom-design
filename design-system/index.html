@@ -1641,7 +1641,7 @@ for (const map of document.querySelectorAll('.diagram .map')) {
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows what follows an order, and what a text says well: a flow, a sequence, states, a plan, shares, branches. Mermaid places the boxes.</li><li>What has a place is <a class="link" href="#diagram">drawn by hand</a>.</li></ul></div>
     <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It follows the theme by itself, without a new drawing.</li><li>One that is wider than its page is made smaller.</li><li>When Mermaid does not load, or the text has a mistake, the text shows.</li><li>A flowchart runs in the direction that its writer picks.</li></ul></div>
-    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It has the boxes, lines and letters of a diagram that is drawn by hand, and is as quiet.</li><li>A mark stands behind a box. <code>:::main</code> says that the diagram is about it, <code>:::out</code> that it is outside, <code>:::you</code> that it needs the person, and <code>:::planned</code> that it is planned. <code>:::blue</code>, <code>:::green</code>, <code>:::violet</code>, <code>:::olive</code> and <code>:::pink</code> are the set of colours, for telling things apart. A mark works in a flowchart, and in a state, a class and an er diagram.</li><li>A pie, a mindmap, a journey and a git graph take the set by themselves. The set has five colours, and the sixth thing gets the first one again.</li><li>The text may name a colour of its own for a box, a line or a section, and it shows as it is written. Write it as a number such as <code>#ff6347</code>, because Mermaid does not know every colour word. Colours for the whole diagram, in its <code>init</code> line, do not show.</li><li>Mermaid also draws other lines dashed: the one from a note, the one between two halves of a state, and some in a class and an er diagram.</li><li>Only the ten kinds on this page have the look of Loom.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It has the boxes, lines and letters of a diagram that is drawn by hand, and is as quiet.</li><li>A mark stands behind a box. <code>:::main</code> says that the diagram is about it, <code>:::out</code> that it is outside, <code>:::you</code> that it needs the person, and <code>:::planned</code> that it is planned. <code>:::blue</code>, <code>:::green</code>, <code>:::violet</code>, <code>:::olive</code> and <code>:::pink</code> are the set of colours, for telling things apart. A mark works in a flowchart, and in a state, a class and an er diagram.</li><li>A pie, a mindmap, a journey and a git graph take the set by themselves. The set has five colours, and the sixth thing gets the first one again.</li><li>The text may name a colour of its own for a box, a line or a section, and it shows as it is written. Write it as a number such as <code>#ff6347</code>, because Mermaid does not know every colour word. Colours for the whole diagram, in its <code>init</code> line, do not show.</li><li>Mermaid also draws other lines dashed: the one from a note, the one between two halves of a state, and some in a class and an er diagram.</li><li>Only the ten kinds on this page have the look of Loom. Fourteen others, such as JSON and a tree map, have other colours in dark, and a page draws them again when light and dark change.</li></ul></div>
   </div>
   <div data-ui="part-advice" class="advice"><h3>Advice</h3><ul><li>A flowchart from top to bottom fits a phone better than one from left to right.</li><li>A colour of your own does not follow the theme. Look at it in light and in dark, or take a mark such as <code>:::main</code> instead.</li></ul></div>
   <details class="how"><summary>The text of each, and how a page draws it</summary><pre>flowchart TB
@@ -1725,10 +1725,11 @@ addEventListener('DOMContentLoaded', async () =&gt; {
   await loomMermaid.letters();
   /* All at once, because Mermaid itself waits for letters that do not come, for each drawing anew. */
   document.querySelectorAll('pre.mermaid').forEach(async (text, n) =&gt; {
+    const source = text.textContent, drawn = document.createElement('div');
+    drawn.className = 'drawn';
     try {
-      const drawn = document.createElement('div');
-      drawn.className = 'drawn';
-      drawn.innerHTML = (await mermaid.render('mermaid-' + n, text.textContent)).svg;
+      /* Some kinds are drawn again when light and dark change. */
+      await loomMermaid.draw(source, async how =&gt; { drawn.innerHTML = (await mermaid.render('mermaid-' + n, source, how)).svg; });
       text.replaceWith(drawn);
     } catch { /* the text stays */ }
   });
@@ -1977,7 +1978,7 @@ addEventListener('DOMContentLoaded', async () => {
   mermaid.initialize(loomMermaid.settings);
   await loomMermaid.letters();
   /* All at once, because Mermaid itself waits for letters that do not come, for each drawing anew. */
-  all('pre.mermaid').forEach(async (e, n) => { try { const drawn = await mermaid.render('mermaid-' + n, e.textContent); const d = document.createElement('div'); d.className = 'drawn'; for (const k in e.dataset) d.dataset[k] = e.dataset[k]; d.innerHTML = drawn.svg; e.replaceWith(d); } catch { } });
+  all('pre.mermaid').forEach(async (e, n) => { const source = e.textContent, d = document.createElement('div'); d.className = 'drawn'; for (const k in e.dataset) d.dataset[k] = e.dataset[k]; try { await loomMermaid.draw(source, async how => { d.innerHTML = (await mermaid.render('mermaid-' + n, source, how)).svg; }); e.replaceWith(d); } catch { } });
 });
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"></script>
