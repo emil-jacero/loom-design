@@ -1227,6 +1227,8 @@ class EachKind(Diagrams):
                 for theme, mode, names, seen in self.forms('many', name):
                     shapes = [m for m in seen['look'] if re.search(r'(?:^|\s)%s(?:\s|$)' % thing, m['is_a']) and m['id'] != 'n:root']
                     self.assertEqual([self.in_the_set(names, m['fill']) for m in shapes[:8]], [*COLOURS, *COLOURS[:3]], '%s, %s' % (theme, mode))
+                    if name in ('mindmap', 'git'):
+                        self.assertEqual([self.in_the_set(names, m['stroke']) for m in shapes[:8]], [*COLOURS, *COLOURS[:3]], 'the frames in %s, %s' % (theme, mode))
 
     def test_a_group_has_the_ground_of_a_group_and_round_corners(self):
         for name, group in {'flowchart': 'H', 'state': 'asked'}.items():
@@ -1289,6 +1291,11 @@ class EachKind(Diagrams):
             self.assertTrue(answers and all(m['dash'] != 'none' for m in answers), '%s, %s' % (theme, mode))
         for theme, mode, names, seen in self.forms('kind', 'flowchart'):
             self.assertTrue([m for m in seen['look'] if m['tag'] == 'path' and m['stroke'] and m['dash'] != 'none'], '%s, %s' % (theme, mode))
+
+    def test_who_takes_part_in_a_sequence_is_named_once(self):
+        # Mermaid would write the names below once more.
+        for theme, mode, names, seen in self.forms('kind', 'sequence'):
+            self.assertEqual([m['words'] for m in seen['look'] if m['words'] in ('Anna', 'Erik')], ['Anna', 'Erik'], '%s, %s' % (theme, mode))
 
     def test_the_branches_of_git_have_the_set_in_its_order_and_a_commit_that_of_its_branch(self):
         for theme, mode, names, seen in self.forms('kind', 'git'):
