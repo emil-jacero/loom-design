@@ -9,7 +9,7 @@
 /* This page only places things. How they look stands in loom.css. */
 .page{max-width:1120px;margin:0 auto;padding:40px 24px 96px;display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
 .page>header{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.page>header p{max-width:680px;font-size:var(--lead);line-height:25px;color:var(--ink-2)}
-h1{font-size:var(--big);line-height:34px;font-weight:700;letter-spacing:-.01em}
+.page>header h1{font-size:var(--big);line-height:34px;font-weight:700;letter-spacing:-.01em}
 .pickers{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:8px}.pickers div{display:flex;flex-wrap:wrap;gap:4px}
 .topic{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;scroll-margin-top:24px}.topic>h2{font-size:var(--title);line-height:26px;font-weight:700}
 /* What an example puts above the rest of its screen, such as a menu or a window, stays inside the example and never lies over the bar of the site. */
@@ -29,7 +29,7 @@ h1{font-size:var(--big);line-height:34px;font-weight:700;letter-spacing:-.01em}
 .of span{font-weight:400}.swatches{display:flex;flex-wrap:wrap;gap:14px}.swatches span{display:grid;gap:6px;width:112px;font-size:var(--small);color:var(--muted)}.swatches i{height:44px;border-radius:var(--round-2);box-shadow:inset 0 0 0 1px var(--line)}
 .size{line-height:1.5}.size code,.corner code{margin-left:8px;font-size:var(--small);color:var(--muted)}.corner{padding:14px 18px;background:var(--quiet);color:var(--quiet-ink)}.corner code{color:inherit}
 .icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:18px 14px}.icons li{display:grid;gap:3px;align-content:start;font-size:var(--small);line-height:17px}.icons li>svg{margin-bottom:4px}.icons b{font-weight:500;color:var(--ink-2);overflow-wrap:anywhere}.icons small{font-size:inherit;color:var(--muted)}
-.shown>label{max-width:444px}.shown .chapters{padding-left:20px}.shown>.composer{width:100%;max-width:600px}
+.graphs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}.beside{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}@media (max-width:820px){.beside{grid-template-columns:minmax(0,1fr)}}.made{display:grid;gap:8px;align-content:start;height:260px;padding:20px;background:var(--list)}.made i{border-radius:6px;background:var(--quiet)}.sides{display:flex;flex-wrap:wrap;align-items:start;gap:16px}.sides>.side{width:216px;padding:8px 12px;border-radius:var(--round-2)}.shown>.steps{max-width:360px}.searches{display:grid;align-content:start;gap:6px;max-width:444px;min-height:200px}.shown .modes:not(:has(svg)){justify-self:start}.shown>label{max-width:444px}.shown .chapters{padding-left:20px}.shown>.composer{width:100%;max-width:600px}
 /* These lie at the edge of the window or over the page. Here they stay in their example. */
 .held{justify-self:start;max-width:100%;border-radius:var(--round);overflow:hidden;box-shadow:0 0 0 1px var(--line)}.held:has(>.threads){width:356px}.held>.panel{position:static;max-width:100%}.held.phone{width:390px}.held>.side{width:216px;height:600px}.shown>.window{position:static;transform:none;width:auto;max-width:680px}.shown .visit{--on:var(--surface)}.shown>.pop{display:grid;justify-items:start;gap:6px}.shown>.pop>.menu{position:static}.shown>.shell{min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--round);background:var(--ground)}.shown>.shell>.side{position:static;height:auto}@media (min-width:821px){.shown>.shell>.side{min-height:380px}}
 </style>
@@ -62,11 +62,11 @@ data-theme is one of great-grey-owl, tawny-owl, blue-green, forest. With data-mo
 A page only places the parts. Its own styles have no colour, no size of letters and no corner that is not a name of loom.css.</pre></details>
 </header>
 
-<nav class="contents" data-ui="contents" aria-label="What this page holds"><a class="link" href="#colours">Colours</a><a class="link" href="#letters">Letters, corners and movement</a><a class="link" href="#icons">Icons</a><a class="link" href="#page">Page</a><a class="link" href="#button">Button</a><a class="link" href="#card">Card</a><a class="link" href="#status">Status</a><a class="link" href="#type">Type</a><a class="link" href="#tag">Tag</a><a class="link" href="#choice">Choice</a><a class="link" href="#way">Way of a thread</a><a class="link" href="#side">Side</a><a class="link" href="#bar">Bar</a><a class="link" href="#tabs">Tabs</a><a class="link" href="#menu">Menu</a><a class="link" href="#threads">List of threads</a><a class="link" href="#needs">What needs you</a><a class="link" href="#opened-card">Opened card</a><a class="link" href="#picker">Picker</a><a class="link" href="#field">Field</a><a class="link" href="#switch">Switch</a><a class="link" href="#list">List</a><a class="link" href="#table">Table</a><a class="link" href="#empty">Empty</a><a class="link" href="#meter">Meter</a><a class="link" href="#window">Window</a><a class="link" href="#chapter">Chapter</a><a class="link" href="#message">Message</a><a class="link" href="#question">Question</a><a class="link" href="#diagram">Diagram</a><a class="link" href="#mermaid">Mermaid</a></nav>
+<nav class="contents" data-ui="contents" aria-label="What this page holds"><a class="link" href="#colours">Colours</a><a class="link" href="#letters">Letters, corners and movement</a><a class="link" href="#icons">Icons</a><a class="link" href="#page">Page</a><a class="link" href="#button">Button</a><a class="link" href="#card">Card</a><a class="link" href="#status">Status</a><a class="link" href="#type">Type</a><a class="link" href="#tag">Tag</a><a class="link" href="#choice">Choice</a><a class="link" href="#way">Way of a thread</a><a class="link" href="#side">Side</a><a class="link" href="#bar">Bar</a><a class="link" href="#tabs">Tabs</a><a class="link" href="#menu">Menu</a><a class="link" href="#threads">List of threads</a><a class="link" href="#needs">What needs you</a><a class="link" href="#opened-card">Opened card</a><a class="link" href="#picker">Picker</a><a class="link" href="#field">Field</a><a class="link" href="#finds">Field that searches</a><a class="link" href="#along">Files that go along</a><a class="link" href="#switch">Switch</a><a class="link" href="#list">List</a><a class="link" href="#table">Table</a><a class="link" href="#files">Files</a><a class="link" href="#code">Code</a><a class="link" href="#versions">Two versions</a><a class="link" href="#terminal">Terminal</a><a class="link" href="#empty">Empty</a><a class="link" href="#notice">Notice</a><a class="link" href="#meter">Meter</a><a class="link" href="#graph">Graph</a><a class="link" href="#figures">Figures</a><a class="link" href="#window">Window</a><a class="link" href="#chapter">Chapter</a><a class="link" href="#document">Document</a><a class="link" href="#steps">Steps</a><a class="link" href="#message">Message</a><a class="link" href="#question">Question</a><a class="link" href="#diagram">Diagram</a><a class="link" href="#mermaid">Mermaid</a></nav>
 
 <section class="topic" id="colours" data-ui="basics" data-id="colours">
   <h2>Colours</h2>
-  <p class="says">Every colour has a name that says what it is for, and a page uses only the names. Each has a value for light and one for dark, in every theme. Pick a theme above, and look at them again.</p>
+  <p class="says">Every colour has a name that says what it is for, and a page uses only the names. Each has a value for light and one for dark, in every theme. Only the terminal has one for both. Pick a theme above, and look at them again.</p>
   <div class="shown">
     <div><h3 class="of">The page <span>What lies behind everything, from the back to the front.</span></h3><div class="swatches"><span data-ui="colour" data-id="ground"><i style="background:var(--ground)"></i><code>--ground</code></span><span data-ui="colour" data-id="list"><i style="background:var(--list)"></i><code>--list</code></span><span data-ui="colour" data-id="cards"><i style="background:var(--cards)"></i><code>--cards</code></span><span data-ui="colour" data-id="surface"><i style="background:var(--surface)"></i><code>--surface</code></span><span data-ui="colour" data-id="line"><i style="background:var(--line)"></i><code>--line</code></span><span data-ui="colour" data-id="hair"><i style="background:var(--hair)"></i><code>--hair</code></span></div></div>
     <div><h3 class="of">Over the page <span>The shadow below what lies above it, and what makes the page darker behind a window.</span></h3><div class="swatches"><span data-ui="colour" data-id="shade"><i style="background:var(--shade)"></i><code>--shade</code></span><span data-ui="colour" data-id="veil"><i style="background:var(--veil)"></i><code>--veil</code></span></div></div>
@@ -75,6 +75,7 @@ A page only places the parts. Its own styles have no colour, no size of letters 
     <div><h3 class="of">What needs the person <span>Orange, and only for this. The same in every theme.</span></h3><div class="swatches"><span data-ui="colour" data-id="you"><i style="background:var(--you)"></i><code>--you</code></span><span data-ui="colour" data-id="you-ink"><i style="background:var(--you-ink)"></i><code>--you-ink</code></span><span data-ui="colour" data-id="you-line"><i style="background:var(--you-line)"></i><code>--you-line</code></span><span data-ui="colour" data-id="you-edge"><i style="background:var(--you-edge)"></i><code>--you-edge</code></span><span data-ui="colour" data-id="you-text"><i style="background:var(--you-text)"></i><code>--you-text</code></span></div></div>
     <div><h3 class="of">An error, or the end of something <span>Red, and only for this.</span></h3><div class="swatches"><span data-ui="colour" data-id="error"><i style="background:var(--error)"></i><code>--error</code></span><span data-ui="colour" data-id="error-ink"><i style="background:var(--error-ink)"></i><code>--error-ink</code></span><span data-ui="colour" data-id="error-tint"><i style="background:var(--error-tint)"></i><code>--error-tint</code></span></div></div>
     <div><h3 class="of">Nothing is needed <span>The pale badge, the stripes of estimated time, and where somebody was needed.</span></h3><div class="swatches"><span data-ui="colour" data-id="quiet"><i style="background:var(--quiet)"></i><code>--quiet</code></span><span data-ui="colour" data-id="quiet-ink"><i style="background:var(--quiet-ink)"></i><code>--quiet-ink</code></span><span data-ui="colour" data-id="quiet-line"><i style="background:var(--quiet-line)"></i><code>--quiet-line</code></span><span data-ui="colour" data-id="strip"><i style="background:var(--strip)"></i><code>--strip</code></span></div></div>
+    <div><h3 class="of">Code, and the terminal <span>Words of the language, text, numbers. The terminal is black. The same in every theme.</span></h3><div class="swatches"><span data-ui="colour" data-id="code-keyword"><i style="background:var(--code-keyword)"></i><code>--code-keyword</code></span><span data-ui="colour" data-id="code-text"><i style="background:var(--code-text)"></i><code>--code-text</code></span><span data-ui="colour" data-id="code-number"><i style="background:var(--code-number)"></i><code>--code-number</code></span><span data-ui="colour" data-id="terminal"><i style="background:var(--terminal)"></i><code>--terminal</code></span><span data-ui="colour" data-id="terminal-ink"><i style="background:var(--terminal-ink)"></i><code>--terminal-ink</code></span></div></div>
     <div><h3 class="of">The types of work <span>Always softer than a status. The same in every theme.</span></h3><div class="swatches"><span data-ui="colour" data-id="bug"><i style="background:var(--bug)"></i><code>--bug</code></span><span data-ui="colour" data-id="bug-ink"><i style="background:var(--bug-ink)"></i><code>--bug-ink</code></span><span data-ui="colour" data-id="enhancement"><i style="background:var(--enhancement)"></i><code>--enhancement</code></span><span data-ui="colour" data-id="enhancement-ink"><i style="background:var(--enhancement-ink)"></i><code>--enhancement-ink</code></span><span data-ui="colour" data-id="docs"><i style="background:var(--docs)"></i><code>--docs</code></span><span data-ui="colour" data-id="docs-ink"><i style="background:var(--docs-ink)"></i><code>--docs-ink</code></span><span data-ui="colour" data-id="debt"><i style="background:var(--debt)"></i><code>--debt</code></span><span data-ui="colour" data-id="debt-ink"><i style="background:var(--debt-ink)"></i><code>--debt-ink</code></span></div></div>
     <div><h3 class="of">The side <span>It has colours of its own.</span></h3><div class="swatches"><span data-ui="colour" data-id="side"><i style="background:var(--side)"></i><code>--side</code></span><span data-ui="colour" data-id="nav"><i style="background:var(--nav)"></i><code>--nav</code></span><span data-ui="colour" data-id="nav-on"><i style="background:var(--nav-on)"></i><code>--nav-on</code></span><span data-ui="colour" data-id="nav-ground"><i style="background:var(--nav-ground)"></i><code>--nav-ground</code></span><span data-ui="colour" data-id="nav-line"><i style="background:var(--nav-line)"></i><code>--nav-line</code></span><span data-ui="colour" data-id="side-line"><i style="background:var(--side-line)"></i><code>--side-line</code></span><span data-ui="colour" data-id="logo"><i style="background:var(--logo)"></i><code>--logo</code></span><span data-ui="colour" data-id="logo-ink"><i style="background:var(--logo-ink)"></i><code>--logo-ink</code></span><span data-ui="colour" data-id="count"><i style="background:var(--count)"></i><code>--count</code></span><span data-ui="colour" data-id="count-ink"><i style="background:var(--count-ink)"></i><code>--count-ink</code></span></div></div>
     <div><h3 class="of">The logo of GitHub <span>Its owner wants it black or white.</span></h3><div class="swatches"><span data-ui="colour" data-id="github"><i style="background:var(--github)"></i><code>--github</code></span></div></div>
@@ -88,16 +89,16 @@ A page only places the parts. Its own styles have no colour, no size of letters 
     <div><h3 class="of">Six sizes of IBM Plex Sans</h3><p class="size" style="font-size:var(--big)">The one thing that the page is about <code>--big</code></p><p class="size" style="font-size:var(--title)">The title of a page or of a thread <code>--title</code></p><p class="size" style="font-size:var(--lead)">The heading of a group <code>--lead</code></p><p class="size" style="font-size:var(--body)">Text, buttons, and the title of a card <code>--body</code></p><p class="size" style="font-size:var(--second)">What explains the text above it <code>--second</code></p><p class="size" style="font-size:var(--small)">Badges, times, and the first line of a card <code>--small</code></p></div>
     <div><h3 class="of">Two corners</h3><div class="row"><span class="corner" style="border-radius:var(--round)">16 px <code>--round</code></span><span class="corner" style="border-radius:var(--round-2)">10 px <code>--round-2</code></span></div></div>
   </div>
-  <ul class="rules"><li>What lies on a page, such as a card or a sheet, has corners of 16 px. What is pressed or filled in has 10 px. Badges, numbers, marks and switches have round ends.</li><li>A frame around things with round corners is a little rounder than they are: 20 px for the field of cards, 14 px for the picker of light and dark. Signs of up to 30 px have 5 to 9 px, and bars 7 px or less.</li><li>Between things that belong together there are 8 to 12 px, and between groups 20 to 24 px. The spaces inside a part come with <code>loom.css</code>.</li><li>A press answers within 70 ms. The details of a card slide in within 200 ms, and a menu is there at once. Nothing moves by itself.</li><li>With "less movement" on the computer nothing moves, and only lines and fills change.</li><li>Code, the names of files and the filter stand in the letters that the computer has for code: <code>--code</code>.</li></ul>
+  <ul class="rules"><li>What lies on a page, such as a card or a sheet, has corners of 16 px. What is pressed or filled in has 10 px. Badges, numbers, marks and switches have round ends.</li><li>A frame around things with round corners is a little rounder than they are: 20 px for the field of cards, 14 px for the picker of light and dark. Signs of up to 30 px have 5 to 9 px, and bars 7 px or less.</li><li>Between things that belong together there are 8 to 12 px, and between groups 20 to 24 px. The spaces inside a part come with <code>loom.css</code>.</li><li>A press answers within 70 ms. The details of a card slide in within 200 ms, and a menu is there at once. Nothing moves by itself.</li><li>With "less movement" on the computer nothing moves, and only lines and fills change.</li><li>Code, the name of a file inside a sentence, and the filter stand in the letters that the computer has for code: <code>--code</code>. In a list of files, and in the head above a file, a name stands in the letters of every other text.</li></ul>
 </section>
 
 <section class="topic" id="icons" data-ui="basics" data-id="icons">
   <h2>Icons</h2>
   <p class="says">They come from Lucide and stand in the folder <code>icons</code>. Those with "own-" were drawn for Loom. The logo of GitHub belongs to GitHub: it is filled, has no line, and is only black or white. The same thing has the same icon everywhere.</p>
   <div class="shown">
-    <div><h3 class="of">Each has one meaning</h3><ul class="icons"><li data-ui="icon" data-id="arrow-left"><i data-icon="arrow-left" data-size="20"></i><b>arrow-left</b><small>back</small></li><li data-ui="icon" data-id="arrow-right"><i data-icon="arrow-right" data-size="20"></i><b>arrow-right</b><small>open, go on</small></li><li data-ui="icon" data-id="bug"><i data-icon="bug" data-size="20"></i><b>bug</b><small>type: a bug</small></li><li data-ui="icon" data-id="cable"><i data-icon="cable" data-size="20"></i><b>cable</b><small>waits for something outside</small></li><li data-ui="icon" data-id="calendar-clock"><i data-icon="calendar-clock" data-size="20"></i><b>calendar-clock</b><small>Timeline</small></li><li data-ui="icon" data-id="chart-column"><i data-icon="chart-column" data-size="20"></i><b>chart-column</b><small>Charts</small></li><li data-ui="icon" data-id="check"><i data-icon="check" data-size="20"></i><b>check</b><small>approve, done, picked</small></li><li data-ui="icon" data-id="chevron-down"><i data-icon="chevron-down" data-size="20"></i><b>chevron-down</b><small>opens a list, is open</small></li><li data-ui="icon" data-id="chevron-right"><i data-icon="chevron-right" data-size="20"></i><b>chevron-right</b><small>is folded in</small></li><li data-ui="icon" data-id="circle-pause"><i data-icon="circle-pause" data-size="20"></i><b>circle-pause</b><small>paused</small></li><li data-ui="icon" data-id="circle-slash"><i data-icon="circle-slash" data-size="20"></i><b>circle-slash</b><small>drop, dropped</small></li><li data-ui="icon" data-id="code-xml"><i data-icon="code-xml" data-size="20"></i><b>code-xml</b><small>Editor</small></li><li data-ui="icon" data-id="ellipsis"><i data-icon="ellipsis" data-size="20"></i><b>ellipsis</b><small>more</small></li><li data-ui="icon" data-id="eye"><i data-icon="eye" data-size="20"></i><b>eye</b><small>open the review</small></li><li data-ui="icon" data-id="file-text"><i data-icon="file-text" data-size="20"></i><b>file-text</b><small>a document, type: docs</small></li><li data-ui="icon" data-id="folder-git-2"><i data-icon="folder-git-2" data-size="20"></i><b>folder-git-2</b><small>a repo or an item</small></li><li data-ui="icon" data-id="git-commit-horizontal"><i data-icon="git-commit-horizontal" data-size="20"></i><b>git-commit-horizontal</b><small>commit</small></li><li data-ui="icon" data-id="git-merge"><i data-icon="git-merge" data-size="20"></i><b>git-merge</b><small>merge, merged</small></li><li data-ui="icon" data-id="github"><i data-icon="github" data-size="20" data-class="github"></i><b>github</b><small>is on GitHub, such as a pull request</small></li><li data-ui="icon" data-id="hand"><i data-icon="hand" data-size="20"></i><b>hand</b><small>blocked by you</small></li><li data-ui="icon" data-id="hourglass"><i data-icon="hourglass" data-size="20"></i><b>hourglass</b><small>waits for an agent</small></li><li data-ui="icon" data-id="house"><i data-icon="house" data-size="20"></i><b>house</b><small>Home</small></li><li data-ui="icon" data-id="image"><i data-icon="image" data-size="20"></i><b>image</b><small>a picture</small></li><li data-ui="icon" data-id="inbox"><i data-icon="inbox" data-size="20"></i><b>inbox</b><small>Inbox</small></li><li data-ui="icon" data-id="loader"><i data-icon="loader" data-size="20"></i><b>loader</b><small>works</small></li><li data-ui="icon" data-id="lock"><i data-icon="lock" data-size="20"></i><b>lock</b><small>nobody can change it</small></li><li data-ui="icon" data-id="message-circle-question"><i data-icon="message-circle-question" data-size="20"></i><b>message-circle-question</b><small>needs you, a question</small></li><li data-ui="icon" data-id="message-square"><i data-icon="message-square" data-size="20"></i><b>message-square</b><small>ask a question</small></li><li data-ui="icon" data-id="message-square-reply"><i data-icon="message-square-reply" data-size="20"></i><b>message-square-reply</b><small>answer</small></li><li data-ui="icon" data-id="monitor"><i data-icon="monitor" data-size="20"></i><b>monitor</b><small>as the computer</small></li><li data-ui="icon" data-id="moon"><i data-icon="moon" data-size="20"></i><b>moon</b><small>dark</small></li><li data-ui="icon" data-id="own-quorum"><i data-icon="own-quorum" data-size="20"></i><b>own-quorum</b><small>several agents decide</small></li><li data-ui="icon" data-id="pause"><i data-icon="pause" data-size="20"></i><b>pause</b><small>pause</small></li><li data-ui="icon" data-id="play"><i data-icon="play" data-size="20"></i><b>play</b><small>start, go on</small></li><li data-ui="icon" data-id="plus"><i data-icon="plus" data-size="20"></i><b>plus</b><small>add</small></li><li data-ui="icon" data-id="puzzle"><i data-icon="puzzle" data-size="20"></i><b>puzzle</b><small>type: an enhancement</small></li><li data-ui="icon" data-id="scale"><i data-icon="scale" data-size="20"></i><b>scale</b><small>the agent decided</small></li><li data-ui="icon" data-id="send-horizontal"><i data-icon="send-horizontal" data-size="20"></i><b>send-horizontal</b><small>send</small></li><li data-ui="icon" data-id="sliders-horizontal"><i data-icon="sliders-horizontal" data-size="20"></i><b>sliders-horizontal</b><small>Settings</small></li><li data-ui="icon" data-id="square-kanban"><i data-icon="square-kanban" data-size="20"></i><b>square-kanban</b><small>Board</small></li><li data-ui="icon" data-id="stamp"><i data-icon="stamp" data-size="20"></i><b>stamp</b><small>you decided</small></li><li data-ui="icon" data-id="sun"><i data-icon="sun" data-size="20"></i><b>sun</b><small>light</small></li><li data-ui="icon" data-id="swords"><i data-icon="swords" data-size="20"></i><b>swords</b><small>one agent argues against another</small></li><li data-ui="icon" data-id="table"><i data-icon="table" data-size="20"></i><b>table</b><small>Table</small></li><li data-ui="icon" data-id="triangle-alert"><i data-icon="triangle-alert" data-size="20"></i><b>triangle-alert</b><small>an error</small></li><li data-ui="icon" data-id="user-round"><i data-icon="user-round" data-size="20"></i><b>user-round</b><small>the person is needed</small></li><li data-ui="icon" data-id="wrench"><i data-icon="wrench" data-size="20"></i><b>wrench</b><small>type: debt</small></li><li data-ui="icon" data-id="x"><i data-icon="x" data-size="20"></i><b>x</b><small>close, cancel</small></li></ul></div>
+    <div><h3 class="of">Each has one meaning</h3><ul class="icons"><li data-ui="icon" data-id="arrow-left"><i data-icon="arrow-left" data-size="20"></i><b>arrow-left</b><small>back</small></li><li data-ui="icon" data-id="arrow-right"><i data-icon="arrow-right" data-size="20"></i><b>arrow-right</b><small>open, go on</small></li><li data-ui="icon" data-id="bug"><i data-icon="bug" data-size="20"></i><b>bug</b><small>type: a bug</small></li><li data-ui="icon" data-id="cable"><i data-icon="cable" data-size="20"></i><b>cable</b><small>waits for something outside</small></li><li data-ui="icon" data-id="calendar-clock"><i data-icon="calendar-clock" data-size="20"></i><b>calendar-clock</b><small>Timeline</small></li><li data-ui="icon" data-id="chart-column"><i data-icon="chart-column" data-size="20"></i><b>chart-column</b><small>Charts, VM</small></li><li data-ui="icon" data-id="check"><i data-icon="check" data-size="20"></i><b>check</b><small>approve, done, picked</small></li><li data-ui="icon" data-id="chevron-down"><i data-icon="chevron-down" data-size="20"></i><b>chevron-down</b><small>opens a list, is open</small></li><li data-ui="icon" data-id="chevron-right"><i data-icon="chevron-right" data-size="20"></i><b>chevron-right</b><small>is folded in</small></li><li data-ui="icon" data-id="circle"><i data-icon="circle" data-size="20"></i><b>circle</b><small>a step that comes later</small></li><li data-ui="icon" data-id="circle-check"><i data-icon="circle-check" data-size="20"></i><b>circle-check</b><small>a step that is done</small></li><li data-ui="icon" data-id="circle-pause"><i data-icon="circle-pause" data-size="20"></i><b>circle-pause</b><small>paused</small></li><li data-ui="icon" data-id="circle-slash"><i data-icon="circle-slash" data-size="20"></i><b>circle-slash</b><small>drop, dropped</small></li><li data-ui="icon" data-id="code-xml"><i data-icon="code-xml" data-size="20"></i><b>code-xml</b><small>Editor</small></li><li data-ui="icon" data-id="copy"><i data-icon="copy" data-size="20"></i><b>copy</b><small>copy</small></li><li data-ui="icon" data-id="download"><i data-icon="download" data-size="20"></i><b>download</b><small>download</small></li><li data-ui="icon" data-id="ellipsis"><i data-icon="ellipsis" data-size="20"></i><b>ellipsis</b><small>more</small></li><li data-ui="icon" data-id="external-link"><i data-icon="external-link" data-size="20"></i><b>external-link</b><small>opens the whole page by itself</small></li><li data-ui="icon" data-id="eye"><i data-icon="eye" data-size="20"></i><b>eye</b><small>open the review</small></li><li data-ui="icon" data-id="file"><i data-icon="file" data-size="20"></i><b>file</b><small>a file, also code</small></li><li data-ui="icon" data-id="file-text"><i data-icon="file-text" data-size="20"></i><b>file-text</b><small>a document, type: docs</small></li><li data-ui="icon" data-id="folder"><i data-icon="folder" data-size="20"></i><b>folder</b><small>a folder</small></li><li data-ui="icon" data-id="folder-git-2"><i data-icon="folder-git-2" data-size="20"></i><b>folder-git-2</b><small>a repo or an item, Files</small></li><li data-ui="icon" data-id="git-commit-horizontal"><i data-icon="git-commit-horizontal" data-size="20"></i><b>git-commit-horizontal</b><small>commit</small></li><li data-ui="icon" data-id="git-merge"><i data-icon="git-merge" data-size="20"></i><b>git-merge</b><small>merge, merged</small></li><li data-ui="icon" data-id="github"><i data-icon="github" data-size="20" data-class="github"></i><b>github</b><small>is on GitHub, such as a pull request</small></li><li data-ui="icon" data-id="hand"><i data-icon="hand" data-size="20"></i><b>hand</b><small>blocked by you</small></li><li data-ui="icon" data-id="hourglass"><i data-icon="hourglass" data-size="20"></i><b>hourglass</b><small>waits for an agent</small></li><li data-ui="icon" data-id="house"><i data-icon="house" data-size="20"></i><b>house</b><small>Home</small></li><li data-ui="icon" data-id="image"><i data-icon="image" data-size="20"></i><b>image</b><small>a picture, Artifacts</small></li><li data-ui="icon" data-id="inbox"><i data-icon="inbox" data-size="20"></i><b>inbox</b><small>Inbox</small></li><li data-ui="icon" data-id="link"><i data-icon="link" data-size="20"></i><b>link</b><small>leads to another place</small></li><li data-ui="icon" data-id="loader"><i data-icon="loader" data-size="20"></i><b>loader</b><small>works</small></li><li data-ui="icon" data-id="lock"><i data-icon="lock" data-size="20"></i><b>lock</b><small>nobody can change it, or open it</small></li><li data-ui="icon" data-id="maximize"><i data-icon="maximize" data-size="20"></i><b>maximize</b><small>full screen</small></li><li data-ui="icon" data-id="message-circle-question"><i data-icon="message-circle-question" data-size="20"></i><b>message-circle-question</b><small>needs you, a question</small></li><li data-ui="icon" data-id="message-square"><i data-icon="message-square" data-size="20"></i><b>message-square</b><small>ask a question</small></li><li data-ui="icon" data-id="message-square-reply"><i data-icon="message-square-reply" data-size="20"></i><b>message-square-reply</b><small>answer</small></li><li data-ui="icon" data-id="minus"><i data-icon="minus" data-size="20"></i><b>minus</b><small>smaller</small></li><li data-ui="icon" data-id="monitor"><i data-icon="monitor" data-size="20"></i><b>monitor</b><small>as the computer</small></li><li data-ui="icon" data-id="moon"><i data-icon="moon" data-size="20"></i><b>moon</b><small>dark</small></li><li data-ui="icon" data-id="own-agent-asleep"><i data-icon="own-agent-asleep" data-size="20"></i><b>own-agent-asleep</b><small>at rest</small></li><li data-ui="icon" data-id="own-quorum"><i data-icon="own-quorum" data-size="20"></i><b>own-quorum</b><small>several agents decide</small></li><li data-ui="icon" data-id="pause"><i data-icon="pause" data-size="20"></i><b>pause</b><small>pause</small></li><li data-ui="icon" data-id="play"><i data-icon="play" data-size="20"></i><b>play</b><small>start, go on</small></li><li data-ui="icon" data-id="plus"><i data-icon="plus" data-size="20"></i><b>plus</b><small>add</small></li><li data-ui="icon" data-id="puzzle"><i data-icon="puzzle" data-size="20"></i><b>puzzle</b><small>type: an enhancement</small></li><li data-ui="icon" data-id="refresh-cw"><i data-icon="refresh-cw" data-size="20"></i><b>refresh-cw</b><small>brings itself up to date</small></li><li data-ui="icon" data-id="scale"><i data-icon="scale" data-size="20"></i><b>scale</b><small>the agent decided</small></li><li data-ui="icon" data-id="send-horizontal"><i data-icon="send-horizontal" data-size="20"></i><b>send-horizontal</b><small>send</small></li><li data-ui="icon" data-id="sliders-horizontal"><i data-icon="sliders-horizontal" data-size="20"></i><b>sliders-horizontal</b><small>Settings</small></li><li data-ui="icon" data-id="square-kanban"><i data-icon="square-kanban" data-size="20"></i><b>square-kanban</b><small>Board, Work</small></li><li data-ui="icon" data-id="stamp"><i data-icon="stamp" data-size="20"></i><b>stamp</b><small>you decided</small></li><li data-ui="icon" data-id="sun"><i data-icon="sun" data-size="20"></i><b>sun</b><small>light</small></li><li data-ui="icon" data-id="swords"><i data-icon="swords" data-size="20"></i><b>swords</b><small>one agent argues against another</small></li><li data-ui="icon" data-id="table"><i data-icon="table" data-size="20"></i><b>table</b><small>Table</small></li><li data-ui="icon" data-id="terminal"><i data-icon="terminal" data-size="20"></i><b>terminal</b><small>the terminal</small></li><li data-ui="icon" data-id="triangle-alert"><i data-icon="triangle-alert" data-size="20"></i><b>triangle-alert</b><small>an error</small></li><li data-ui="icon" data-id="user-round"><i data-icon="user-round" data-size="20"></i><b>user-round</b><small>the person is needed</small></li><li data-ui="icon" data-id="wrench"><i data-icon="wrench" data-size="20"></i><b>wrench</b><small>type: debt</small></li><li data-ui="icon" data-id="x"><i data-icon="x" data-size="20"></i><b>x</b><small>close, cancel, take a file away</small></li></ul></div>
     <div><h3 class="of">Their meaning is settled, and no screen shows them yet</h3><ul class="icons"><li data-ui="icon" data-id="bot"><i data-icon="bot" data-size="20"></i><b>bot</b><small>the agent</small></li><li data-ui="icon" data-id="clock"><i data-icon="clock" data-size="20"></i><b>clock</b><small>the time</small></li><li data-ui="icon" data-id="git-branch"><i data-icon="git-branch" data-size="20"></i><b>git-branch</b><small>a branch</small></li><li data-ui="icon" data-id="git-compare"><i data-icon="git-compare" data-size="20"></i><b>git-compare</b><small>compare</small></li><li data-ui="icon" data-id="git-merge-conflict"><i data-icon="git-merge-conflict" data-size="20"></i><b>git-merge-conflict</b><small>a conflict</small></li><li data-ui="icon" data-id="git-pull-request"><i data-icon="git-pull-request" data-size="20"></i><b>git-pull-request</b><small>a pull request</small></li><li data-ui="icon" data-id="git-pull-request-closed"><i data-icon="git-pull-request-closed" data-size="20"></i><b>git-pull-request-closed</b><small>a pull request closed without a merge</small></li><li data-ui="icon" data-id="git-pull-request-draft"><i data-icon="git-pull-request-draft" data-size="20"></i><b>git-pull-request-draft</b><small>a draft pull request</small></li><li data-ui="icon" data-id="key-round"><i data-icon="key-round" data-size="20"></i><b>key-round</b><small>a secret</small></li><li data-ui="icon" data-id="repeat"><i data-icon="repeat" data-size="20"></i><b>repeat</b><small>handed over</small></li><li data-ui="icon" data-id="tag"><i data-icon="tag" data-size="20"></i><b>tag</b><small>a release</small></li></ul></div>
-    <div><h3 class="of">Free. Whoever uses one writes its meaning here</h3><ul class="icons"><li data-ui="icon" data-id="calendar-range"><i data-icon="calendar-range" data-size="20"></i><b>calendar-range</b></li><li data-ui="icon" data-id="chart-gantt"><i data-icon="chart-gantt" data-size="20"></i><b>chart-gantt</b></li><li data-ui="icon" data-id="chart-no-axes-column"><i data-icon="chart-no-axes-column" data-size="20"></i><b>chart-no-axes-column</b></li><li data-ui="icon" data-id="chart-no-axes-gantt"><i data-icon="chart-no-axes-gantt" data-size="20"></i><b>chart-no-axes-gantt</b></li><li data-ui="icon" data-id="circle-check"><i data-icon="circle-check" data-size="20"></i><b>circle-check</b></li><li data-ui="icon" data-id="circle-user"><i data-icon="circle-user" data-size="20"></i><b>circle-user</b></li><li data-ui="icon" data-id="external-link"><i data-icon="external-link" data-size="20"></i><b>external-link</b></li><li data-ui="icon" data-id="flag"><i data-icon="flag" data-size="20"></i><b>flag</b></li><li data-ui="icon" data-id="globe"><i data-icon="globe" data-size="20"></i><b>globe</b></li><li data-ui="icon" data-id="octagon-pause"><i data-icon="octagon-pause" data-size="20"></i><b>octagon-pause</b></li><li data-ui="icon" data-id="pencil-line"><i data-icon="pencil-line" data-size="20"></i><b>pencil-line</b></li><li data-ui="icon" data-id="route"><i data-icon="route" data-size="20"></i><b>route</b></li><li data-ui="icon" data-id="search"><i data-icon="search" data-size="20"></i><b>search</b></li><li data-ui="icon" data-id="sparkles"><i data-icon="sparkles" data-size="20"></i><b>sparkles</b></li><li data-ui="icon" data-id="square-chart-gantt"><i data-icon="square-chart-gantt" data-size="20"></i><b>square-chart-gantt</b></li><li data-ui="icon" data-id="undo-2"><i data-icon="undo-2" data-size="20"></i><b>undo-2</b></li><li data-ui="icon" data-id="user"><i data-icon="user" data-size="20"></i><b>user</b></li><li data-ui="icon" data-id="vote"><i data-icon="vote" data-size="20"></i><b>vote</b></li><li data-ui="icon" data-id="waypoints"><i data-icon="waypoints" data-size="20"></i><b>waypoints</b></li></ul></div>
+    <div><h3 class="of">Free. Whoever uses one writes its meaning here</h3><ul class="icons"><li data-ui="icon" data-id="calendar-range"><i data-icon="calendar-range" data-size="20"></i><b>calendar-range</b></li><li data-ui="icon" data-id="chart-gantt"><i data-icon="chart-gantt" data-size="20"></i><b>chart-gantt</b></li><li data-ui="icon" data-id="chart-no-axes-column"><i data-icon="chart-no-axes-column" data-size="20"></i><b>chart-no-axes-column</b></li><li data-ui="icon" data-id="chart-no-axes-gantt"><i data-icon="chart-no-axes-gantt" data-size="20"></i><b>chart-no-axes-gantt</b></li><li data-ui="icon" data-id="circle-user"><i data-icon="circle-user" data-size="20"></i><b>circle-user</b></li><li data-ui="icon" data-id="flag"><i data-icon="flag" data-size="20"></i><b>flag</b></li><li data-ui="icon" data-id="globe"><i data-icon="globe" data-size="20"></i><b>globe</b></li><li data-ui="icon" data-id="octagon-pause"><i data-icon="octagon-pause" data-size="20"></i><b>octagon-pause</b></li><li data-ui="icon" data-id="pencil-line"><i data-icon="pencil-line" data-size="20"></i><b>pencil-line</b></li><li data-ui="icon" data-id="route"><i data-icon="route" data-size="20"></i><b>route</b></li><li data-ui="icon" data-id="search"><i data-icon="search" data-size="20"></i><b>search</b></li><li data-ui="icon" data-id="sparkles"><i data-icon="sparkles" data-size="20"></i><b>sparkles</b></li><li data-ui="icon" data-id="square-chart-gantt"><i data-icon="square-chart-gantt" data-size="20"></i><b>square-chart-gantt</b></li><li data-ui="icon" data-id="undo-2"><i data-icon="undo-2" data-size="20"></i><b>undo-2</b></li><li data-ui="icon" data-id="user"><i data-icon="user" data-size="20"></i><b>user</b></li><li data-ui="icon" data-id="vote"><i data-icon="vote" data-size="20"></i><b>vote</b></li><li data-ui="icon" data-id="waypoints"><i data-icon="waypoints" data-size="20"></i><b>waypoints</b></li></ul></div>
   </div>
   <ul class="rules"><li>An icon is 18 px, 16 px in a badge or in small text, and 14 px in a mark or a tick. Its line is 1.75 wide.</li><li>It has the colour of the words beside it, or is muted. It is orange or red only where the words say that the person is needed, or that something failed.</li><li>When two fit, the one wins that says what became of the item: a thread that you dropped is "dropped", and not "you decided".</li><li>One without a word beside it has a label for somebody who cannot see it.</li></ul>
 </section>
@@ -133,7 +134,7 @@ A page only places the parts. Its own styles have no colour, no size of letters 
   </div>
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>It is the frame of every screen: the side at the left, and beside it the page with its title.</li><li>Its title is the name of what it shows. A few muted words beside it say how much there is, or since when.</li></ul></div>
-    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>The side stays, and the page scrolls.</li><li>What needs the person stands first. Further down it does not stand again, except in a list that has to be complete.</li><li>A page that was opened from another one has a way back, which says where it leads. It stands above the title. In the review and the editor, which fill the window, it stands in the line of the title.</li><li>Up to 820 px the side is a thin row at the top with the Project and "You", and the bar at the lower edge leads to the pages. Both stand in the HTML of every page, and the width of the window says which one shows. A page is never wider than the screen. Only the board, a table, a timeline and code slide sideways inside themselves.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>The side stays, and the page scrolls.</li><li>What needs the person stands first. Further down it does not stand again, except in a list that has to be complete.</li><li>A page that was opened from another one has a way back, which says where it leads. It stands above the title. In the review and the editor, which fill the window, it stands in the line of the title.</li><li>Up to 820 px the side is a thin row at the top with the Project, "You", and the figures of the VM where a product has them, and the bar at the lower edge leads to the pages. Both stand in the HTML of every page, and the width of the window says which one shows. A page is never wider than the screen. Only the board, a table, a timeline, code and a terminal slide sideways inside themselves.</li></ul></div>
     <div data-ui="part-looks"><h3>How it looks</h3><ul><li>There are 24 px around the page, and 16 px on a phone.</li><li>The title has the size "title". There is one title, and no line below it. The heading of a group has the size "lead", and a few muted words may stand beside it.</li><li>On a very wide screen cards and charts end at 1200 px, and what somebody reads at about 700 px. The board, the table and the timeline take all the room.</li><li>A page has one strong button at most in each of its places.</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;div class="shell"&gt;
@@ -194,10 +195,12 @@ The rank is one of: strong, clear, quiet, stop, or stop strong. With only an ico
   <div class="shown" data-ui="part-example">
     <div class="cards wide" id="some-cards"></div>
     <p class="says">Press a card, or go there with Tab and press Enter. A second press closes it.</p>
+    <h3 class="of">Cards that open a page. They have an arrow</h3>
+    <div class="cards wide"><a class="card" href="#card"><span class="about"><b>laundry</b><span class="left">8 min</span></span><h3>Reminder by mail<i data-icon="arrow-right" data-size="16"></i></h3><span class="tags">2 of 5 steps of Build</span><div class="points" role="img" aria-label="Idea done, Build at work, Verify and Ship later"><i data-step="done"></i><i data-step="now"></i><i data-step="later"></i><i data-step="later"></i></div><span class="status" data-level="working"><i data-icon="loader" data-size="16"></i><span class="phase">Build</span> <span class="cut">Working</span></span></a><a class="card" href="#card"><span class="about"><b>laundry</b><span class="left">34 min</span></span><h3>A new calendar that shows the free hours of every machine<i data-icon="arrow-right" data-size="16"></i></h3><span class="tags">3 of 8 parts are out</span><div class="points" role="img" aria-label="3 of 8 parts are out, 2 are at work"><i data-step="done"></i><i data-step="done"></i><i data-step="done"></i><i data-step="now"></i><i data-step="now"></i><i data-step="later"></i><i data-step="later"></i><i data-step="later"></i></div><span class="status" data-level="working"><i data-icon="loader" data-size="16"></i><span class="phase">Parts</span> <span class="cut">Working</span></span></a></div>
   </div>
   <div class="texts">
-    <div data-ui="part-does"><h3>What it does</h3><ul><li>It stands for one item of work: a bug, an enhancement, a document or a debt.</li><li>It is one button as a whole, and opens the details of the item at the right.</li><li>It is the same card on every screen.</li></ul></div>
-    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>Under the pointer it lifts by 2 px and gets a soft shadow.</li><li>While it is pressed it gives way to 98 %, in 70 ms. A press with Enter or Space shows the same.</li><li>While its details are open, a strong line stands around it. A second press or Escape closes them.</li><li>With "less movement" on the computer, only that line shows.</li><li>Where cards can be moved, it can still be dragged.</li></ul></div>
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It stands for one item of work: a bug, an enhancement, a document or a debt.</li><li>It is one button as a whole, and opens the details of the item at the right.</li><li>One with an arrow beside its title opens a page instead, and is a link. Towpath has these. It stands for a thread or an agent, and begins with the name of its project.</li><li>It is the same card on every screen. A product has only one of the two kinds.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>Under the pointer it lifts by 2 px and gets a soft shadow.</li><li>While it is pressed it gives way to 98 %, in 70 ms. A press with Enter or Space shows the same.</li><li>While its details are open, a strong line stands around it. A second press or Escape closes them.</li><li>From the page that a card with an arrow opened, a way back leads to the cards.</li><li>With "less movement" on the computer, only that line shows.</li><li>Where cards can be moved, it can still be dragged.</li></ul></div>
     <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It has round corners of 16 px, and always lies on a field.</li><li>From the top: the type and where the item comes from, the title, the priority and the version as plain words, the way of its thread, the status. The time that is left stands at the end of the first line.</li><li>The status is a strip along the lower edge. One thin line in its colour goes around the whole card and parts the strip from the rest. The corners are round outside and straight inside.</li><li>A card without a status has no line.</li><li>Nothing in a card looks like a button.</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;div class="cards"&gt;
@@ -215,7 +218,10 @@ The rank is one of: strong, clear, quiet, stop, or stop strong. With only an ico
   &lt;/div&gt;
 &lt;/div&gt;
 
-The card is the element with the class "card". It lies in "cards", the field. While its details are open, aria-expanded is "true". One without a thread has no way and no status.</pre></details>
+The card is the element with the class "card". It lies in "cards", the field. While its details are open, aria-expanded is "true". One without a thread has no way and no status.
+
+One that opens a page is a link, with an arrow in its title:
+&lt;a class="card" href="#card"&gt;&lt;span class="about"&gt;&lt;b&gt;laundry&lt;/b&gt;&lt;span class="left"&gt;8 min&lt;/span&gt;&lt;/span&gt;&lt;h3&gt;Reminder by mail(icon arrow-right)&lt;/h3&gt;&lt;span class="tags"&gt;2 of 5 steps of Build&lt;/span&gt;&lt;div class="points" role="img" aria-label="Idea done, Build at work, Verify and Ship later"&gt;&lt;i data-step="done"&gt;&lt;/i&gt;&lt;i data-step="now"&gt;&lt;/i&gt;&lt;i data-step="later"&gt;&lt;/i&gt;&lt;i data-step="later"&gt;&lt;/i&gt;&lt;/div&gt;&lt;span class="status" data-level="working"&gt;(icon loader)&lt;span class="phase"&gt;Build&lt;/span&gt; &lt;span class="cut"&gt;Working&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;</pre></details>
 </section>
 
 <section class="topic" data-ui="part" data-id="status" id="status">
@@ -229,13 +235,13 @@ The card is the element with the class "card". It lies in "cards", the field. Wh
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>It says in which phase a thread is, whether it goes on, and who or what it waits for.</li><li>It is only read. Nothing happens when it is pressed by itself.</li></ul></div>
     <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>On a card it is the strip along the lower edge. Everywhere else it is a badge.</li><li>It says the same words with the same icon in both forms, and in every theme it has the same colours.</li><li>It changes only when the thread does. An answer that is picked and not sent yet does not change it.</li></ul></div>
-    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>The badge has round ends, and is 26 px high. First comes the phase. A line from edge to edge parts it from how the thread stands.</li><li>A strong fill means that the work stands still. An outline without a fill means that it goes on, and needs something. A pale fill means that nothing is needed, also when the person paused the thread.</li><li>Orange is only for what needs the person. Red is only for an error.</li><li>An icon and words always say what the colour says.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>The badge has round ends, and is 26 px high. First comes the phase. A line from edge to edge parts it from how the thread stands.</li><li>A strong fill means that the work stands still. An outline without a fill means that it goes on, and needs something. A pale fill means that nothing is needed. "Paused" says that the person stopped the thread. "At rest" says that the agent is idle and asks nothing.</li><li>Orange is only for what needs the person. Red is only for an error.</li><li>An icon and words always say what the colour says.</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;span class="status" data-level="blocked" data-by="you"&gt;(icon hand)&lt;span class="phase"&gt;Fix&lt;/span&gt; &lt;span class="cut"&gt;Blocked by you&lt;/span&gt;&lt;/span&gt;
 
 Directly in a card it is the strip. Everywhere else it is a badge.
-data-level: working, need, blocked, paused, done, dropped. data-by, with need and blocked: you, agent, outside, and error with blocked.
-The icon: hand (blocked by you), triangle-alert (an error), hourglass (an agent), cable (something outside), message-circle-question (needs you), loader (working), circle-pause (paused), git-merge (merged), circle-slash (dropped).</pre></details>
+data-level: working, need, blocked, paused, rest, done, dropped. data-by, with need and blocked: you, agent, outside, and error with blocked.
+The icon: hand (blocked by you), triangle-alert (an error), hourglass (an agent), cable (something outside), message-circle-question (needs you), loader (working), circle-pause (paused), own-agent-asleep (at rest), git-merge (merged), circle-slash (dropped).</pre></details>
 </section>
 
 <section class="topic" data-ui="part" data-id="type" id="type">
@@ -272,15 +278,35 @@ The icon: bug, puzzle (enhancement), file-text (docs), wrench (debt).</pre></det
       <button class="choice" aria-pressed="true"><b>The next free hour</b><small>With a button to book it</small><em>The agent recommends this</em><span class="tick"><i data-icon="check" data-size="14"></i></span></button>
       <button class="choice" aria-pressed="false"><b>Only that the hour is taken</b><small>They look for another hour by themselves</small></button>
     </div>
+    <h3 class="of">Where something always has to be picked</h3>
+    <div class="choices" role="radiogroup" aria-label="Which program?">
+      <button class="choice" role="radio" aria-checked="true"><b>Claude Code</b><span class="tick"><i data-icon="check" data-size="14"></i></span></button>
+      <button class="choice" role="radio" aria-checked="false"><b>Antigravity</b></button>
+    </div>
+    <h3 class="of">One that cannot be picked now</h3>
+    <div class="choices">
+      <button class="choice" disabled><b>Antigravity</b><small>It is not installed on this computer</small></button>
+    </div>
   </div>
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>It is one of the answers to a question.</li><li>It says the answer in a few words, then what follows from it.</li></ul></div>
-    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A press picks it, and a press on another one picks that one. A second press takes it back.</li><li>It keeps its size when it is picked, so nothing on the page moves.</li><li>Nothing is sent by it. The strong button of the place sends.</li><li>The one that the agent recommends says so. It keeps its place among the others.</li></ul></div>
-    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It has a thin frame, no fill, and corners of 10 px.</li><li>The picked one has a strong frame of 2 px and a round tick. It gets no fill, so that it never looks like a button.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A press picks it, and a press on another one picks that one. A second press takes it back.</li><li>Where something always has to be picked, one is picked from the start, and a second press does not take it back.</li><li>One that cannot be picked now keeps its place, and says below its name why. A press on it does nothing.</li><li>It keeps its size when it is picked, so nothing on the page moves.</li><li>Nothing is sent by it. The strong button of the place sends.</li><li>The one that the agent recommends says so. It keeps its place among the others.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It has a thin frame, no fill, and corners of 10 px.</li><li>The picked one has a strong frame of 2 px and a round tick. It gets no fill, so that it never looks like a button.</li><li>One that cannot be picked has muted words and a dashed frame, as a button that cannot be pressed.</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;div class="choices"&gt;
       &lt;button class="choice" aria-pressed="true"&gt;&lt;b&gt;The next free hour&lt;/b&gt;&lt;small&gt;With a button to book it&lt;/small&gt;&lt;em&gt;The agent recommends this&lt;/em&gt;&lt;span class="tick"&gt;(icon check)&lt;/span&gt;&lt;/button&gt;
       &lt;button class="choice" aria-pressed="false"&gt;&lt;b&gt;Only that the hour is taken&lt;/b&gt;&lt;small&gt;They look for another hour by themselves&lt;/small&gt;&lt;/button&gt;
+    &lt;/div&gt;
+
+Where something always has to be picked. The arrow keys pick too:
+&lt;div class="choices" role="radiogroup" aria-label="Which program?"&gt;
+      &lt;button class="choice" role="radio" aria-checked="true"&gt;&lt;b&gt;Claude Code&lt;/b&gt;&lt;span class="tick"&gt;(icon check)&lt;/span&gt;&lt;/button&gt;
+      &lt;button class="choice" role="radio" aria-checked="false"&gt;&lt;b&gt;Antigravity&lt;/b&gt;&lt;/button&gt;
+    &lt;/div&gt;
+
+One that cannot be picked now:
+&lt;div class="choices"&gt;
+      &lt;button class="choice" disabled&gt;&lt;b&gt;Antigravity&lt;/b&gt;&lt;small&gt;It is not installed on this computer&lt;/small&gt;&lt;/button&gt;
     &lt;/div&gt;</pre></details>
 </section>
 
@@ -298,11 +324,12 @@ The icon: bug, puzzle (enhancement), file-text (docs), wrench (debt).</pre></det
     </div>
     <div><h3 class="of">The same on a card</h3><div class="way small" role="img" aria-label="Reproduce 18 min, Fix 18 of about 42 min, Test about 45 min, Ship about 15 min" style="max-width:240px;--parts:4;grid-template-columns:18fr 42fr 45fr 15fr"><div><span class="part ahead"><i class="spent" style="width:100%"></i></span></div><div><span class="part ahead"><i class="spent" style="width:42.86%"></i></span></div><div><span class="part ahead"></span></div><div><span class="part ahead"></span></div></div></div>
     <div><h3 class="of">The three marks. A number stands beside the person when there is more than one thing</h3><div class="row"><i class="visit" data-when="now"><i data-icon="user-round" data-size="14"></i><b>2</b></i>needed now <i class="visit" data-when="later"><i data-icon="user-round" data-size="14"></i></i>will be needed <i class="visit" data-when="past"><i data-icon="user-round" data-size="14"></i></i>was needed</div></div>
+    <div><h3 class="of">By phase, where no time is estimated. On a card, for four phases and for eight parts</h3><div style="display:grid;gap:14px;max-width:240px"><div class="points" role="img" aria-label="Idea done, Build at work, Verify and Ship later"><i data-step="done"></i><i data-step="now"></i><i data-step="later"></i><i data-step="later"></i></div><div class="points" role="img" aria-label="3 of 8 parts are out, 2 are at work"><i data-step="done"></i><i data-step="done"></i><i data-step="done"></i><i data-step="now"></i><i data-step="now"></i><i data-step="later"></i><i data-step="later"></i><i data-step="later"></i></div></div></div>
   </div>
   <div class="texts">
-    <div data-ui="part-does"><h3>What it does</h3><ul><li>It says how far a thread is, how long the rest takes, and when it needs the person.</li><li>It has one part for each phase of the workflow. What was used and what is estimated are never mixed up.</li><li>A timeline uses the same fills and the same marks.</li></ul></div>
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It says how far a thread is, how long the rest takes, and when it needs the person.</li><li>It has one part for each phase of the workflow. What was used and what is estimated are never mixed up.</li><li>A timeline uses the same fills and the same marks.</li><li>There are two ways to draw it: by time when the time of each phase is estimated, by phase when it is not, and never both in one list.</li></ul></div>
     <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>The filled part grows while the agent works.</li><li>As soon as something waits for the person, the filled mark stands where the work has come to.</li><li>On a screen of up to 600 px the names and the minutes stand below the bar, a line for each phase.</li><li>On a card it is only the bar. Its words are the label for somebody who cannot see it.</li></ul></div>
-    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>Each part is as wide as its time, and never narrower than its words.</li><li>Used time is filled in one strong colour. Estimated time has stripes. The word "about" or "estimated" stands with an estimate. Only the short form on a card and on the timeline, such as "3 h 30 min left", goes without it.</li><li>The mark is filled for now, has a dashed edge for later, and is pale for where the person was needed. It is never orange, because the badge above it already is.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>Each part is as wide as its time, and never narrower than its words.</li><li>Used time is filled in one strong colour. Estimated time has stripes. The word "about" or "estimated" stands with an estimate. Only the short form on a card and on the timeline, such as "3 h 30 min left", goes without it.</li><li>The mark is filled for now, has a dashed edge for later, and is pale for where the person was needed. It is never orange, because the badge above it already is.</li><li>By phase it is a line of points, one for each phase, or for each part of a large work. Full is done, a ring with a dot is at work, and empty comes later. How far a phase is stands in words, such as "2 of 5 steps".</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;div&gt;
       &lt;div class="way" style="--parts:4;grid-template-columns:minmax(var(--least),18fr) minmax(var(--least),42fr) minmax(var(--least),45fr) minmax(var(--least),15fr)"&gt;
@@ -315,7 +342,10 @@ The icon: bug, puzzle (enhancement), file-text (docs), wrench (debt).</pre></det
     &lt;/div&gt;
 
 For a card: class="way small" with role="img" and an aria-label, and in each part only the span "part".
---parts is the number of phases, --part the number of this one, from 0. Both place the names on a phone.</pre></details>
+--parts is the number of phases, --part the number of this one, from 0. Both place the names on a phone.
+
+By phase. data-step is done, now or later:
+&lt;div class="points" role="img" aria-label="Idea done, Build at work, Verify and Ship later"&gt;&lt;i data-step="done"&gt;&lt;/i&gt;&lt;i data-step="now"&gt;&lt;/i&gt;&lt;i data-step="later"&gt;&lt;/i&gt;&lt;i data-step="later"&gt;&lt;/i&gt;&lt;/div&gt;</pre></details>
 </section>
 
 <section class="topic" data-ui="part" data-id="side" id="side">
@@ -360,11 +390,28 @@ For a card: class="way small" with role="img" and an aria-label, and in each par
         </div>
         <hr><button role="menuitemcheckbox" aria-checked="true"><span class="check"><i data-icon="check" data-size="16"></i></span><span class="grow">A review goes out at once</span></button><p>It reaches the agent when you press Approve or Send feedback.</p></div>
     </div>
+    <h3 class="of">The side of Towpath: other pages, a button at the top, and the figures at the foot</h3>
+    <div class="held">
+    <nav class="side" aria-label="Towpath">
+      <a class="logo" href="#side"><i>T</i><span><b>Towpath</b><small>towpath-vm</small></span></a>
+      <a class="button strong" href="#side"><i data-icon="plus"></i>New agent</a>
+      <a class="entry" href="#side"><i data-icon="inbox"></i><span>Inbox</span><span class="count">2</span></a>
+      <div class="pages">
+        <a class="entry" href="#side" aria-current="page"><i data-icon="square-kanban"></i>Work</a>
+        <a class="entry" href="#side"><i data-icon="image"></i>Artifacts</a>
+        <a class="entry" href="#side"><i data-icon="chart-column"></i>VM</a>
+        <a class="entry" href="#side"><i data-icon="folder-git-2"></i>Files</a>
+        <hr><a class="entry" href="#side"><i data-icon="code-xml"></i>Editor</a>
+      </div>
+      <a class="figures" href="#figures"><span class="says-it"><b>VM</b><span>Has room</span></span><span><span class="full">Processor</span><span class="brief">CPU <b>38%</b></span></span><span class="meter"><i style="width:38%"></i></span><b class="full">38%</b><span><span class="full">Memory</span><span class="brief">Mem <b>72%</b></span></span><span class="meter"><i style="width:72%"></i></span><b class="full">72%</b><span><span class="full">Disk</span><span class="brief">Disk <b>50%</b></span></span><span class="meter"><i style="width:50%"></i></span><b class="full">50%</b></a>
+      <div class="pop you"><button class="entry" aria-label="You" aria-expanded="false"><i class="av">Y</i><span>You</span></button></div>
+    </nav>
+    </div>
   </div>
   <div class="texts">
-    <div data-ui="part-does"><h3>What it does</h3><ul><li>It is the left edge of every page on a wide screen, and leads to every page.</li><li>It says which product of Loom this is, and which Project is open.</li><li>The Project opens a list of all Projects, each with the number of things that wait in it, and "New Project", which is a page of its own.</li><li>"You", at its foot, holds what belongs to the person in every Project: the theme, light or dark, and whether a review goes out at once.</li></ul></div>
-    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It stays while the page scrolls. In a low window only its pages scroll, and the Inbox, the Project and "You" stay in sight.</li><li>The pages of the Project stand in this order in every product that has them: Home, Board, Table, Timeline, Charts, Editor, Settings. Below a line stands "Ask a question", which opens a window. The entry of the open page is filled.</li><li>The number beside Inbox says how many things wait for the person, in all Projects. Without any there is no number.</li><li>Up to 820 px it is a thin row at the top, with the sign, the Project and "You". The bar at the lower edge leads to the pages.</li></ul></div>
-    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It is 216 px wide and has a colour of its own in every theme.</li><li>The name of the product stands under the name Loom, beside the sign. A long name of a Project ends in dots. A person is a letter in a circle, and a Project a letter in a square.</li><li>The number is never orange. It counts, and says nothing about one thread.</li></ul></div>
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It is the left edge of every page on a wide screen, and leads to every page.</li><li>It says which product of Loom this is, and which Project is open.</li><li>The Project opens a list of all Projects, each with the number of things that wait in it, and "New Project", which is a page of its own.</li><li>"You", at its foot, holds what belongs to the person in every Project: the theme, light or dark, and whether a review goes out at once.</li><li>A strong button may stand at its top. It is for the one thing that is started from every page.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It stays while the page scrolls. In a low window only its pages scroll, and the Inbox, the Project and "You" stay in sight.</li><li>The pages of the Project stand in this order in every product that has them: Home, Board, Table, Timeline, Charts, Editor, Settings. Below a line stands "Ask a question", which opens a window. The entry of the open page is filled.</li><li>Towpath has pages of its own, in this order: Work, Artifacts, VM, Files. Below a line stands Editor.</li><li>On a phone the button of Towpath stands in the head of Work, and on the other pages in the menu "You".</li><li>The number beside Inbox says how many things wait for the person, in all Projects. Without any there is no number.</li><li>Up to 820 px it is a thin row at the top, with the sign, the Project and "You", and the figures of the VM where a product has them. The bar at the lower edge leads to the pages.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It is 216 px wide and has a colour of its own in every theme.</li><li>In Loom the name of the product stands under the name Loom, beside the sign. A long name of a Project ends in dots. A person is a letter in a circle, and a Project a letter in a square.</li><li>The button at the top has a thin edge, so that it can be seen on a dark side.</li><li>The number is never orange. It counts, and says nothing about one thread.</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;nav class="side" aria-label="Loom"&gt;
       &lt;a class="logo" href="#side"&gt;&lt;i&gt;L&lt;/i&gt;&lt;span&gt;&lt;b&gt;Loom&lt;/b&gt;&lt;small&gt;Software Factory&lt;/small&gt;&lt;/span&gt;&lt;/a&gt;
@@ -404,7 +451,11 @@ For a card: class="way small" with role="img" and an aria-label, and in each par
         &lt;hr&gt;&lt;button role="menuitemcheckbox" aria-checked="true"&gt;&lt;span class="check"&gt;(icon check)&lt;/span&gt;&lt;span class="grow"&gt;A review goes out at once&lt;/span&gt;&lt;/button&gt;&lt;p&gt;It reaches the agent when you press Approve or Send feedback.&lt;/p&gt;&lt;/div&gt;
     &lt;/div&gt;
 
-Each menu stands in the "pop" of its button, after the button. That of "You" has the class "own": it opens upwards beside the foot of the side, and on a phone over the lower edge.</pre></details>
+Each menu stands in the "pop" of its button, after the button. That of "You" has the class "own": it opens upwards beside the foot of the side, and on a phone over the lower edge.
+
+With a button at the top, it stands after the logo:
+      &lt;a class="button strong" href="#side"&gt;(icon plus)New agent&lt;/a&gt;
+Up to 820 px loom.css hides this button, and nothing takes its place. The product puts one into the head of a page there.</pre></details>
 </section>
 
 <section class="topic" data-ui="part" data-id="bar" id="bar">
@@ -432,10 +483,20 @@ Each menu stands in the "pop" of its button, after the button. That of "You" has
     <div class="pop">
     <span class="menu rt"><a href="#bar"><i data-icon="table"></i>Table</a><a href="#bar"><i data-icon="chart-column"></i>Charts</a><a href="#bar" aria-current="page"><i data-icon="code-xml"></i>Editor</a><a href="#bar"><i data-icon="sliders-horizontal"></i>Settings</a><hr><button><i data-icon="message-square"></i>Ask a question</button></span>
     </div>
+    <h3 class="of">The bar of Towpath: five pages, and no "More"</h3>
+    <div class="held phone">
+    <nav class="bar" aria-label="Pages of Towpath">
+      <a class="place" href="#bar"><i data-icon="inbox" data-size="22"></i>Inbox<span class="count">2</span></a>
+      <a class="place" href="#bar" aria-current="page"><i data-icon="square-kanban" data-size="22"></i>Work</a>
+      <a class="place" href="#bar"><i data-icon="image" data-size="22"></i>Artifacts</a>
+      <a class="place" href="#bar"><i data-icon="chart-column" data-size="22"></i>VM</a>
+      <a class="place" href="#bar"><i data-icon="folder-git-2" data-size="22"></i>Files</a>
+    </nav>
+    </div>
   </div>
   <div class="texts">
-    <div data-ui="part-does"><h3>What it does</h3><ul><li>On a phone this bar leads to every page, because there the side has no room.</li><li>Four places are one press away: Inbox, Home, Board and Timeline. The other pages stand under "More", and "Ask a question" too.</li><li>The Project and "You" stand in the thin row at the top.</li></ul></div>
-    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It stays at the lower edge while the page scrolls.</li><li>"More" opens a list above it. While a page from this list is open, "More" bears its name.</li><li>It is there up to 820 px. On a wider screen the side takes its place.</li><li>Inside a thread, a handoff and a review it is not there, because what the person writes or presses stands at the lower edge. A way back stands at the top.</li></ul></div>
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>On a phone this bar leads to every page, because there the side has no room.</li><li>Four places are one press away: Inbox, Home, Board and Timeline. The other pages stand under "More", and "Ask a question" too.</li><li>A product with five pages or fewer gives each a place, and has no More. Such a bar may also stay inside a thread.</li><li>In Towpath the Editor has no place in it, and stands under "You" on a phone.</li><li>The Project and "You" stand in the thin row at the top.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It stays at the lower edge while the page scrolls.</li><li>"More" opens a list above it. While a page from this list is open, "More" bears its name.</li><li>It is there up to 820 px. On a wider screen the side takes its place.</li><li>A bar with "More" is not there inside a thread, a handoff and a review, because what the person writes or presses stands at the lower edge. A way back stands at the top.</li></ul></div>
     <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It has the colours of the side. All five places are equally wide, with an icon of 22 px above one word.</li><li>The place that is open has a fill behind its icon, and stronger letters.</li><li>The number of the Inbox stands at the upper right of its icon. Like the one in the side it is never orange.</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;nav class="bar" aria-label="Pages"&gt;
@@ -625,9 +686,11 @@ Add the class "opens" when it comes. It slides in then.</pre></details>
       <button class="mode" role="radio" aria-checked="false"><i data-icon="sun"></i>Light</button>
       <button class="mode" role="radio" aria-checked="false"><i data-icon="moon"></i>Dark</button>
     </div>
+    <h3 class="of">Two or three short words</h3>
+    <div class="row"><div class="modes" role="radiogroup" aria-label="Which time"><button class="mode" role="radio" aria-checked="true">Last hour</button><button class="mode" role="radio" aria-checked="false">Last day</button><button class="mode" role="radio" aria-checked="false">Last week</button></div><div class="modes" role="radiogroup" aria-label="How it is shown"><button class="mode" role="radio" aria-checked="true">Text</button><button class="mode" role="radio" aria-checked="false">Source</button></div></div>
   </div>
   <div class="texts">
-    <div data-ui="part-does"><h3>What it does</h3><ul><li>It lets somebody pick one of a few things that can be shown, such as a theme.</li><li>For one of many, or for words only, there is a field with a list.</li></ul></div>
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It lets somebody pick one of a few things that can be shown, such as a theme.</li><li>Two or three short words can be picked here too, such as hour, day and week. For one of many, or for longer words, there is a field with a list.</li></ul></div>
     <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A press picks at once, and the page follows at once. The keyboard picks with the arrows.</li><li>A theme that somebody picked holds on every page and in every Project.</li></ul></div>
     <div data-ui="part-looks"><h3>How it looks</h3><ul><li>The picked one has a strong frame of 2 px, and never a fill. A theme gets a tick too.</li><li>A theme is shown by a small picture of itself, light at the left and dark at the right.</li></ul></div>
   </div>
@@ -639,7 +702,10 @@ Add the class "opens" when it comes. It slides in then.</pre></details>
       &lt;button class="mode" role="radio" aria-checked="true"&gt;(icon monitor)As the computer&lt;/button&gt;
       &lt;button class="mode" role="radio" aria-checked="false"&gt;(icon sun)Light&lt;/button&gt;
       &lt;button class="mode" role="radio" aria-checked="false"&gt;(icon moon)Dark&lt;/button&gt;
-    &lt;/div&gt;</pre></details>
+    &lt;/div&gt;
+
+Two or three short words, without an icon:
+&lt;div class="modes" role="radiogroup" aria-label="Which time"&gt;&lt;button class="mode" role="radio" aria-checked="true"&gt;Last hour&lt;/button&gt;&lt;button class="mode" role="radio" aria-checked="false"&gt;Last day&lt;/button&gt;&lt;button class="mode" role="radio" aria-checked="false"&gt;Last week&lt;/button&gt;&lt;/div&gt;</pre></details>
 </section>
 
 <section class="topic" data-ui="part" data-id="field" id="field">
@@ -651,7 +717,7 @@ Add the class "opens" when it comes. It slides in then.</pre></details>
     <div class="composer low"><input aria-label="Write to the thread" value="Take the older one" placeholder="Write to the thread"><button class="button strong"><i data-icon="send-horizontal"></i>Send</button></div>
   </div>
   <div class="texts">
-    <div data-ui="part-does"><h3>What it does</h3><ul><li>It takes what somebody writes, or lets them take one of several from a list.</li><li>With things beside the words, such as a button that sends, all of it stands in one frame.</li></ul></div>
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It takes what somebody writes, or lets them take one of several from a list.</li><li>With things beside the words, such as a button that sends, all of it stands in one frame.</li><li>Where the list is too long to look through, there is a field that searches.</li></ul></div>
     <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>While somebody writes, its frame is strong.</li><li>The button that sends comes with the first letter.</li><li>What was written stays when they go to another page and come back. In a window it is gone with the window.</li><li>The list of several is the one that the computer draws, so it works with every keyboard and on every phone.</li></ul></div>
     <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It has a frame and the colour of a card. A button has a fill and no frame, so nobody takes one for the other.</li><li>It is 36 px high, with corners of 10 px. One with things beside the words has 16 px.</li><li>Its name stands above it, or before the chosen word. The pale words inside are an example, and never the only name.</li></ul></div>
   </div>
@@ -659,6 +725,53 @@ Add the class "opens" when it comes. It slides in then.</pre></details>
     &lt;label class="label"&gt;Description&lt;textarea class="field" rows="2" placeholder="What is it for? Agents read this first."&gt;&lt;/textarea&gt;&lt;/label&gt;
     &lt;div class="row"&gt;&lt;label class="select"&gt;&lt;span&gt;Workflow:&lt;/span&gt;&lt;b&gt;bugfix&lt;/b&gt;(icon chevron-down)&lt;select aria-label="Workflow"&gt;&lt;option&gt;bugfix&lt;/option&gt;&lt;option&gt;towpath&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;
     &lt;div class="composer low"&gt;&lt;input aria-label="Write to the thread" value="Take the older one" placeholder="Write to the thread"&gt;&lt;button class="button strong"&gt;(icon send-horizontal)Send&lt;/button&gt;&lt;/div&gt;</pre></details>
+</section>
+
+<section class="topic" data-ui="part" data-id="finds" id="finds">
+  <h2>Field that searches</h2>
+  <div class="shown" data-ui="part-example">
+    <div class="searches"><label class="label" for="where">Where does it work?</label>
+    <div class="finds"><input class="field" id="where" role="combobox" aria-expanded="true" aria-controls="found" aria-autocomplete="list" autocomplete="off" value="lau">
+      <div class="menu" id="found" role="listbox" aria-label="Folders"></div></div></div>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It takes one of many, where a list is too long to look through, such as the folders of a computer.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>What it finds opens below it as a menu, with the first letter.</li><li>The arrows go through what it found, Enter takes one, and Escape closes the menu. A press takes one too.</li><li>When it finds nothing, the menu says so.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It looks as every field. The menu is as wide as it is, and lies over what follows.</li><li>The letters that somebody wrote are strong. What kind of thing it is stands at the right.</li><li>The line that Enter takes has a pale fill.</li></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;label class="label" for="where"&gt;Where does it work?&lt;/label&gt;
+    &lt;div class="finds"&gt;&lt;input class="field" id="where" role="combobox" aria-expanded="true" aria-controls="found" aria-autocomplete="list" autocomplete="off" value="lau"&gt;
+      &lt;div class="menu" id="found" role="listbox" aria-label="Folders"&gt;
+        &lt;div role="option" id="found-0" aria-selected="true"&gt;&lt;span&gt;&lt;b&gt;lau&lt;/b&gt;ndry&lt;/span&gt;&lt;small&gt;repo&lt;/small&gt;&lt;/div&gt;
+        &lt;div role="option" id="found-1" aria-selected="false"&gt;&lt;span&gt;&lt;b&gt;lau&lt;/b&gt;ndry/app&lt;/span&gt;&lt;small&gt;folder&lt;/small&gt;&lt;/div&gt;
+        &lt;div role="option" id="found-2" aria-selected="false"&gt;&lt;span&gt;archive/old-&lt;b&gt;lau&lt;/b&gt;ndry&lt;/span&gt;&lt;small&gt;repo&lt;/small&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+aria-activedescendant on the field names the line that Enter takes. One line is marked at a time: the arrows and the pointer both move the mark, and the menu scrolls to it. A press into the field opens the menu again.</pre></details>
+</section>
+
+<section class="topic" data-ui="part" data-id="along" id="along">
+  <h2>Files that go along</h2>
+  <div class="shown" data-ui="part-example">
+    <div class="composer"><ul class="along"><li><img alt="The old calendar" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 80 80%27%3E%3Cpath fill=%27%239db8a5%27 d=%27M0 0h80v80H0z%27/%3E%3Ccircle cx=%2756%27 cy=%2724%27 r=%2710%27 fill=%27%23f3e2a9%27/%3E%3Cpath fill=%27%234f7560%27 d=%27M0 64l26-30 20 22 12-12 22 24v12H0z%27/%3E%3C/svg%3E"><button class="button" aria-label="Take the picture away"><i data-icon="x" data-size="14"></i></button></li><li><span class="name">rules-of-the-laundry-2026.pdf</span><small>PDF · 240 KB</small><button class="button" aria-label="Take rules-of-the-laundry-2026.pdf away"><i data-icon="x" data-size="14"></i></button></li></ul><textarea aria-label="What do you want?">Tenants get a mail the evening before their hour</textarea><div class="row"><button class="button bare only" aria-label="Add files"><i data-icon="plus"></i></button><small class="says">2 files, 1.3 MB</small></div></div>
+    <h3 class="of">While somebody drags files over it</h3>
+    <div class="composer drop"><div class="here">Let go here, and the files go along</div></div>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>They are the files that go out together with what somebody writes.</li><li>They stand in the field itself, above the words.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>Three ways bring a file in: the button with the plus, dragging it over the field, and pasting a picture.</li><li>The small button at its corner takes a file away.</li><li>While files are dragged over it, the field says that they can be let go.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>A picture shows itself. Another file shows its name, its kind and its size.</li><li>A long name takes a second line, and is cut after that.</li><li>The button is 26 px wide, and a finger can hit it from 9 px around it.</li><li>A dashed frame in the colour of the strong button says where files can be dropped.</li></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;div class="composer"&gt;
+  &lt;ul class="along"&gt;
+    &lt;li&gt;&lt;img alt="The old calendar" src="…"&gt;&lt;button class="button" aria-label="Take the picture away"&gt;(icon x)&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class="name"&gt;rules-of-the-laundry-2026.pdf&lt;/span&gt;&lt;small&gt;PDF · 240 KB&lt;/small&gt;&lt;button class="button" aria-label="Take rules-of-the-laundry-2026.pdf away"&gt;(icon x)&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;textarea aria-label="What do you want?"&gt;&lt;/textarea&gt;
+&lt;/div&gt;
+
+&lt;div class="composer drop"&gt;&lt;div class="here"&gt;Let go here, and the files go along&lt;/div&gt;&lt;/div&gt;</pre></details>
 </section>
 
 <section class="topic" data-ui="part" data-id="switch" id="switch">
@@ -740,6 +853,108 @@ Add the class "opens" when it comes. It slides in then.</pre></details>
     &lt;/table&gt;&lt;/div&gt;</pre></details>
 </section>
 
+<section class="topic" data-ui="part" data-id="files" id="files">
+  <h2>Files</h2>
+  <div class="shown" data-ui="part-example">
+    <div><nav class="path" aria-label="Where this is"><a class="link" href="#files">laundry</a><span>/</span><a class="link" href="#files">web</a><span>/</span><b>booking</b></nav><ul class="folder"><li><a href="#files"><i data-icon="folder"></i><span class="name"><b>pictures</b></span><small>4 items</small><time>yesterday</time></a></li><li><a href="#files"><i data-icon="folder"></i><span class="name"><b>tests</b></span><small>12 items</small><time>2 h ago</time></a></li><li><a href="#files"><i data-icon="link"></i><span class="name">latest<small>leads to pictures/2026-12</small></span><small></small><time>5 days ago</time></a></li><li><span class="no"><i data-icon="lock"></i><span class="name">.env</span><small>1 KB</small><time>3 Dec</time></span></li><li><a href="#files"><i data-icon="file"></i><span class="name">booking.py</span><small>6 KB</small><time>4 min ago</time></a></li><li><a href="#files"><i data-icon="file"></i><span class="name">a-file-with-a-name-that-is-longer-than-a-phone-is-wide.json</span><small>2.4 MB</small><time>9 Nov</time></a></li><li><a href="#files"><i data-icon="file-text"></i><span class="name">README.md</span><small>3 KB</small><time>yesterday</time></a></li></ul></div>
+    <h3 class="of">What a search found. The folder stands below the name</h3>
+    <ul class="folder"><li><a href="#files"><i data-icon="file"></i><span class="name">booking.py<small>laundry/web</small></span><small>6 KB</small><time>4 min ago</time></a></li><li><a href="#files"><i data-icon="file-text"></i><span class="name">booking.md<small>laundry/docs</small></span><small>2 KB</small><time>yesterday</time></a></li><li><a href="#files"><i data-icon="folder"></i><span class="name"><b>booking</b><small>bikes/app</small></span><small>8 items</small><time>3 Dec</time></a></li></ul>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows what a folder holds: folders, files and links, each with its size and when it changed.</li><li>The path above it says where the folder is.</li><li>It also shows what a search found, in several folders.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A press on a line opens it. In the path, each part but the last one leads there.</li><li>A file that cannot be opened has a lock and is no link.</li><li>Beside an open file the list is narrow and shows only the names, and the open one is marked. See "Code".</li><li>On a phone the time is left out.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It lies on a sheet. The lines are 40 px high, and 44 px on a phone.</li><li>Folders are strong, and stand first in what a folder holds.</li><li>A link says below its name where it leads. What a search found has its folder there.</li><li>A long name takes a second line, and is never cut.</li></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;nav class="path" aria-label="Where this is"&gt;&lt;a class="link" href="#files"&gt;laundry&lt;/a&gt;&lt;span&gt;/&lt;/span&gt;&lt;a class="link" href="#files"&gt;web&lt;/a&gt;&lt;span&gt;/&lt;/span&gt;&lt;b&gt;booking&lt;/b&gt;&lt;/nav&gt;
+&lt;ul class="folder"&gt;
+  &lt;li&gt;&lt;a href="#files"&gt;(icon folder)&lt;span class="name"&gt;&lt;b&gt;pictures&lt;/b&gt;&lt;/span&gt;&lt;small&gt;4 items&lt;/small&gt;&lt;time&gt;yesterday&lt;/time&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#files"&gt;(icon link)&lt;span class="name"&gt;latest&lt;small&gt;leads to pictures/2026-12&lt;/small&gt;&lt;/span&gt;&lt;small&gt;&lt;/small&gt;&lt;time&gt;5 days ago&lt;/time&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;span class="no"&gt;(icon lock)&lt;span class="name"&gt;.env&lt;/span&gt;&lt;small&gt;1 KB&lt;/small&gt;&lt;time&gt;3 Dec&lt;/time&gt;&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#files"&gt;(icon file)&lt;span class="name"&gt;booking.py&lt;/span&gt;&lt;small&gt;6 KB&lt;/small&gt;&lt;time&gt;4 min ago&lt;/time&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+With "narrow" beside "folder" only the icon and the name show. aria-current="page" marks the open one.
+An icon says what a line is: folder, file, file-text (a document), link, lock (it cannot be opened).</pre></details>
+</section>
+
+<section class="topic" data-ui="part" data-id="code" id="code">
+  <h2>Code</h2>
+  <div class="shown" data-ui="part-example">
+    <div class="beside"><ul class="folder narrow"><li><a href="#files"><i data-icon="folder"></i><span class="name"><b>pictures</b></span></a></li><li><a href="#files"><i data-icon="folder"></i><span class="name"><b>tests</b></span></a></li><li><a href="#files" aria-current="page"><i data-icon="file"></i><span class="name">booking.py</span></a></li><li><a href="#files"><i data-icon="file-text"></i><span class="name">README.md</span></a></li></ul><section class="sheet framed"><header><span class="grow"><b>booking.py</b> <small>6 KB · 4 min ago</small></span><button class="button quiet small">Wrap lines</button><button class="button quiet small"><i data-icon="copy" data-size="16"></i>Copy</button></header><div class="code" tabindex="0" role="region" aria-label="booking.py"><div data-n="38"><span><i data-word="keyword">def</i> book(hour, tenant):</span></div><div data-n="39"><span>    <i data-word="text">"""Books an hour, or says who has it."""</i></span></div><div data-n="40"><span>    <i data-word="keyword">with</i> database.begin() <i data-word="keyword">as</i> run:</span></div><div data-n="41"><span>        taken = run.execute(HOURS.select().where(HOURS.c.hour == hour).with_for_update()).first()</span></div><div data-n="42"><span>        <i data-word="keyword">if</i> taken:</span></div><div data-n="43"><span>            <i data-word="keyword">return</i> Taken(by=taken.tenant)</span></div><div data-n="44"><span>        run.execute(HOURS.insert().values(hour=hour, tenant=tenant))</span></div><div data-n="45"><span>    <i data-word="keyword">return</i> Booked(hour)</span></div><div data-n="46"><span> </span></div><div data-n="47"><span> </span></div><div data-n="48"><span><i data-word="keyword">def</i> free_hours(day):</span></div><div data-n="49"><span>    <i data-word="keyword">return</i> [h <i data-word="keyword">for</i> h <i data-word="keyword">in</i> range(<i data-word="number">7</i>, <i data-word="number">22</i>) <i data-word="keyword">if not</i> booked(day, h)]  <i data-word="comment"># 7 to 22</i></span></div></div></section></div>
+    <h3 class="of">Names are blue in a file of settings, and long lines can be wrapped</h3>
+    <section class="sheet framed"><header><span class="grow"><b>laundry.yaml</b> <small>1 KB · yesterday</small></span><button class="button quiet small">Do not wrap</button><button class="button quiet small"><i data-icon="copy" data-size="16"></i>Copy</button></header><div class="code wrap" tabindex="0" role="region" aria-label="laundry.yaml"><div data-n="1"><span><i data-word="comment"># When the laundry can be booked</i></span></div><div data-n="2"><span><i data-word="keyword">laundry</i>:</span></div><div data-n="3"><span>  <i data-word="keyword">name</i>: <i data-word="text">"House 4"</i></span></div><div data-n="4"><span>  <i data-word="keyword">opens</i>: <i data-word="number">7</i></span></div><div data-n="5"><span>  <i data-word="keyword">closes</i>: <i data-word="number">22</i></span></div><div data-n="6"><span>  <i data-word="keyword">reminder</i>: <i data-word="number">true</i></span></div><div data-n="7"><span>  <i data-word="keyword">note</i>: <i data-word="text">"The drying room is booked together with the machine at its left, and has no hours of its own"</i></span></div></div></section>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows the text of a file with the number of each line.</li><li>It lies in a sheet with a head, which has the name and what can be done. The same sheet holds a version, see "Two versions", and a terminal.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A long line slides sideways, and its number stays in sight. With "wrap" it goes on in the next line instead.</li><li>The numbers are not copied along.</li><li>The product finds out what each word is. loom.css only gives the colours, and a file in one colour can be read just as well.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>Three colours: blue for the words of the language, green for text, pink for numbers, and for true, false and null. A comment is muted and slanted.</li><li>In a file of settings, in HTML and in CSS the names at the left are blue too.</li><li>Everything else has the colour of text, also the name of a function.</li><li>None of them is the orange of what needs the person, or the red of an error. They are the same in every theme.</li></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;section class="sheet framed"&gt;
+  &lt;header&gt;&lt;span class="grow"&gt;&lt;b&gt;booking.py&lt;/b&gt; &lt;small&gt;6 KB · 4 min ago&lt;/small&gt;&lt;/span&gt;&lt;button class="button quiet small"&gt;Wrap lines&lt;/button&gt;&lt;/header&gt;
+  &lt;div class="code" tabindex="0" role="region" aria-label="booking.py"&gt;
+    &lt;div data-n="38"&gt;&lt;span&gt;&lt;i data-word="keyword"&gt;def&lt;/i&gt; book(hour, tenant):&lt;/span&gt;&lt;/div&gt;
+    &lt;div data-n="39"&gt;&lt;span&gt;    &lt;i data-word="text"&gt;"""Books an hour, or says who has it."""&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+"wrap" beside "code" wraps the lines. An empty line holds a space.
+data-word: comment, keyword, text, number. A word without one has the colour of text.
+A paragraph directly after the header says something about what is shown.</pre></details>
+</section>
+
+<section class="topic" data-ui="part" data-id="versions" id="versions">
+  <h2>Two versions</h2>
+  <div class="shown" data-ui="part-example">
+    <div class="either" role="radiogroup" aria-label="Which version"><button class="button quiet" role="radio" aria-checked="false">Revision 3</button><button class="button quiet" role="radio" aria-checked="true">Revision 4</button></div>
+    <div class="pair"><section class="sheet framed" data-version="3" data-off><header><label class="select"><b>Revision 3</b><i data-icon="chevron-down" data-size="16"></i><select aria-label="Which revision"><option>Revision 4</option><option selected>Revision 3</option><option>Revision 2</option><option>Revision 1</option></select></label><span class="grow"></span><a class="button quiet small" href="#versions"><i data-icon="external-link" data-size="16"></i>Open full</a></header><p>The calendar begins on Monday.</p><div class="made" aria-hidden="true"><i style="width:50%;height:22px"></i><i style="width:90%;height:12px"></i><i style="width:80%;height:12px"></i><i style="width:60%;height:70px"></i><i style="width:85%;height:12px"></i></div></section><section class="sheet framed" data-version="4"><header><label class="select"><b>Revision 4</b><i data-icon="chevron-down" data-size="16"></i><select aria-label="Which revision"><option selected>Revision 4</option><option>Revision 3</option><option>Revision 2</option><option>Revision 1</option></select></label><span class="grow"></span><a class="button quiet small" href="#versions"><i data-icon="external-link" data-size="16"></i>Open full</a></header><p>The calendar begins on Sunday, and the free hours are wider.</p><div class="made" aria-hidden="true"><i style="width:70%;height:22px"></i><i style="width:90%;height:12px"></i><i style="width:65%;height:12px"></i><i style="width:60%;height:110px"></i><i style="width:85%;height:12px"></i></div></section></div>
+    <p class="says">In a narrow window two buttons switch between them.</p>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows two versions of the same thing beside each other, so that somebody sees what became different.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>Each side has a list of the versions in its head. So any two can be compared.</li><li>Up to 820 px one of them shows at a time, and two buttons above switch. They stay at the top while the page scrolls, and the place on the page stays the same.</li><li>"Open full" shows one of them by itself.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>Each version lies in a sheet with a head, as code does. One or two sentences below the head say what is new in it.</li><li>Both are equally wide, and the older one stands at the left.</li><li>On a phone the two buttons have a frame, so that they stand apart from what scrolls below them.</li></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;div class="either" role="radiogroup" aria-label="Which version"&gt;
+  &lt;button class="button quiet" role="radio" aria-checked="false"&gt;Revision 3&lt;/button&gt;
+  &lt;button class="button quiet" role="radio" aria-checked="true"&gt;Revision 4&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="pair"&gt;
+  &lt;section class="sheet framed" data-off&gt;
+    &lt;header&gt;&lt;label class="select"&gt;&lt;b&gt;Revision 3&lt;/b&gt;(icon chevron-down)&lt;select aria-label="Which revision"&gt;(the options)&lt;/select&gt;&lt;/label&gt;&lt;span class="grow"&gt;&lt;/span&gt;&lt;a class="button quiet small"&gt;(icon external-link)Open full&lt;/a&gt;&lt;/header&gt;
+    &lt;p&gt;The calendar begins on Monday.&lt;/p&gt;
+    (the version)
+  &lt;/section&gt;
+  &lt;section class="sheet framed"&gt;(the other one)&lt;/section&gt;
+&lt;/div&gt;
+
+data-off stands at the one that a phone hides. A wide screen shows both, and leaves the two buttons out.
+The buttons stay 8 px below the upper edge of a phone. A page with a bar of its own there gives "either" a larger top.</pre></details>
+</section>
+
+<section class="topic" data-ui="part" data-id="terminal" id="terminal">
+  <h2>Terminal</h2>
+  <div class="shown" data-ui="part-example">
+    <section class="sheet framed"><header><b class="grow">Terminal</b><button class="button quiet small"><i data-icon="maximize" data-size="16"></i>Full screen</button></header><div class="terminal" tabindex="0" role="region" aria-label="Terminal">$ git log --oneline -3
+8f2c1d0 feat(mail): a reminder the evening before
+41b7e9a fix(calendar): begin on Monday
+0c55d3e docs: say how a booking is cancelled
+$ </div></section>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows the terminal of an agent. The product puts its own terminal in it.</li><li>It is for typing. What is only to read is a document, or code.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It scrolls inside itself. "Full screen" gives it the whole window.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It is black in every theme, light and dark, because the program in it picks its own colours for black.</li><li>It lies in a sheet with a head, as code does.</li></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;section class="sheet framed"&gt;
+  &lt;header&gt;&lt;b class="grow"&gt;Terminal&lt;/b&gt;&lt;button class="button quiet small"&gt;(icon maximize)Full screen&lt;/button&gt;&lt;/header&gt;
+  &lt;div class="terminal" tabindex="0" role="region" aria-label="Terminal"&gt;$ git log --oneline -3
+8f2c1d0 feat(mail): a reminder the evening before
+41b7e9a fix(calendar): begin on Monday
+0c55d3e docs: say how a booking is cancelled
+$ &lt;/div&gt;
+&lt;/section&gt;</pre></details>
+</section>
+
 <section class="topic" data-ui="part" data-id="empty" id="empty">
   <h2>Empty</h2>
   <div class="shown" data-ui="part-example">
@@ -753,6 +968,21 @@ Add the class "opens" when it comes. It slides in then.</pre></details>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;div class="empty"&gt;&lt;b&gt;Nothing waits for you&lt;/b&gt;In none of your Projects. You hear of it when an agent needs you.&lt;/div&gt;</pre></details>
 </section>
 
+<section class="topic" data-ui="part" data-id="notice" id="notice">
+  <h2>Notice</h2>
+  <div class="shown" data-ui="part-example">
+    <div class="notice" role="status"><i data-icon="refresh-cw"></i><span>Updating. What stands here is from 16:02.</span></div>
+    <div class="notice" data-by="error" role="alert"><i data-icon="triangle-alert"></i><span>The server does not answer. What stands here is from 16:02. What you write is kept, and goes out as soon as it answers.</span></div>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It says that something goes on with the whole page, or that something failed, such as the connection.</li><li>It says what still holds: what stands on the page, and from when it is.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It stands above the page, and goes by itself when that is over.</li><li>It cannot be pressed. When the person has to do something, that is a question or a button.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It is one line, or a few sentences, on a pale fill. For an error it is red.</li><li>It is never orange, because nothing waits for the person.</li><li>An icon stands before the words: refresh-cw for something that goes on, triangle-alert for an error.</li></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;div class="notice" role="status"&gt;(icon refresh-cw)&lt;span&gt;Updating. What stands here is from 16:02.&lt;/span&gt;&lt;/div&gt;
+&lt;div class="notice" data-by="error" role="alert"&gt;(icon triangle-alert)&lt;span&gt;The server does not answer. What stands here is from 16:02. What you write is kept, and goes out as soon as it answers.&lt;/span&gt;&lt;/div&gt;</pre></details>
+</section>
+
 <section class="topic" data-ui="part" data-id="meter" id="meter">
   <h2>Meter</h2>
   <div class="shown" data-ui="part-example">
@@ -761,9 +991,70 @@ Add the class "opens" when it comes. It slides in then.</pre></details>
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows how much of something is used, such as the limit of a Claude account.</li><li>It is not for the time of a thread. That has the way.</li></ul></div>
     <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It cannot be pressed.</li><li>The number stands beside it.</li></ul></div>
-    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It is 8 px high. What is used has the fill of used time. It is never orange, not even near the limit. The question that Loom asks then is.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It is 8 px high, and 6 px in the side. What is used has the fill of used time, and in the side the colour of the words there. It is never orange, not even near the limit. The question that Loom asks then is.</li></ul></div>
   </div>
   <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;div class="row"&gt;&lt;span class="meter" style="width:160px"&gt;&lt;i style="width:62%"&gt;&lt;/i&gt;&lt;/span&gt;62%&lt;/div&gt;</pre></details>
+</section>
+
+<section class="topic" data-ui="part" data-id="graph" id="graph">
+  <h2>Graph</h2>
+  <div class="shown" data-ui="part-example">
+    <div class="graphs" id="graphs"></div>
+    <p class="says">Point at a graph, or put a finger on it. With the keyboard, go there with Tab and press the arrows.</p>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows how a figure went over time, such as how busy a processor was in the last hour.</li><li>Its large number says how it is now, so that nobody has to read it from the line.</li><li>It is for one figure. Two of them stand beside each other as two graphs.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>While somebody points at it, the large number says that moment and not now, such as "43% at 16:16". The arrow keys go from one moment to the next. Nothing lies under the finger.</li><li>When the pointer, the finger or the keyboard leaves, the number says now again.</li><li>For a day or a week the moment has its day, such as "at Tue 16:16", and for months only the date, such as "at 3 Dec".</li><li>Where nothing was measured, the line has a gap, and the number says "Not measured".</li><li>The same figures stand in a table that opens below it.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It lies on a sheet. The number has the size "big", and is the largest thing on it.</li><li>The line has the colour that a meter has for what is used, and never one that says something can be pressed.</li><li>A red point is an error. Words below the graph say what happened, and when.</li><li>Three thin lines and three numbers are the scale. It begins at zero.</li></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;figure class="sheet graph"&gt;
+  &lt;figcaption&gt;&lt;h3&gt;Processor&lt;/h3&gt;&lt;/figcaption&gt;
+  &lt;p class="is"&gt;&lt;b&gt;38%&lt;/b&gt;of 16 threads&lt;/p&gt;
+  &lt;div class="plot"&gt;
+    &lt;div class="scale"&gt;&lt;span&gt;100%&lt;/span&gt;&lt;span&gt;50%&lt;/span&gt;&lt;span&gt;0%&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="area" tabindex="0" role="slider" aria-label="Processor, the last hour" aria-valuemin="0" aria-valuemax="59" aria-valuenow="59" aria-valuetext="38% now"&gt;
+      &lt;svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"&gt;
+        &lt;path class="under" d="M0 58L1.7 52L3.4 61L3.4 100L0 100Z"/&gt;
+        &lt;path class="run" d="M0 58L1.7 52L3.4 61"/&gt;
+      &lt;/svg&gt;
+      &lt;i class="hair" hidden&gt;&lt;/i&gt;
+      &lt;i class="dot" style="left:100%;top:62%"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+    &lt;div class="times"&gt;&lt;span&gt;15:33&lt;/span&gt;&lt;span&gt;16:03&lt;/span&gt;&lt;span&gt;now&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="marks"&gt;&lt;i&gt;&lt;/i&gt;At 16:10 memory was full, and Linux ended a program&lt;/p&gt;
+  &lt;details&gt;&lt;summary class="link"&gt;As a table&lt;/summary&gt;&lt;div class="table" tabindex="0" role="region" aria-label="Processor as a table"&gt;&lt;table&gt;(a line for each moment)&lt;/table&gt;&lt;/div&gt;&lt;/details&gt;
+&lt;/figure&gt;
+
+The drawing is 100 wide and 100 high, and stretches. A point of the line is at (its place in the time, 100 - its share of the scale). For each stretch without a gap there are two paths: "run" is the line, and "under" is the same closed along the lower edge. Write a figure that stands alone between two gaps twice (M35 44L35 44), else nothing is drawn for it.
+"dot" stands at now, or at the moment that somebody points at, and then "hair" stands there too. In a gap there is only "hair". A dot with data-by="error" stays, and the paragraph "marks" says what it means.
+loom.css has no script. The product moves dot and hair, and writes the number and aria-valuetext. The script of this page shows one way.</pre></details>
+</section>
+
+<section class="topic" data-ui="part" data-id="figures" id="figures">
+  <h2>Figures</h2>
+  <div class="shown" data-ui="part-example">
+    <div class="shell"><nav class="side" aria-label="Pages"><a class="logo" href="#figures"><i>L</i><span><b>Loom</b><small>Laundry</small></span></a><a class="entry" href="#figures"><i data-icon="inbox"></i>Inbox<span class="count">2</span></a><div class="pages"><a class="entry" href="#figures" aria-current="page"><i data-icon="house"></i>Home</a><a class="entry" href="#figures"><i data-icon="square-kanban"></i>Board</a></div><a class="figures" href="#figures"><span class="says-it"><b>VM</b><span>Has room</span></span><span><span class="full">Processor</span><span class="brief">CPU <b>38%</b></span></span><span class="meter"><i style="width:38%"></i></span><b class="full">38%</b><span><span class="full">Memory</span><span class="brief">Mem <b>72%</b></span></span><span class="meter"><i style="width:72%"></i></span><b class="full">72%</b><span><span class="full">Disk</span><span class="brief">Disk <b>50%</b></span></span><span class="meter"><i style="width:50%"></i></span><b class="full">50%</b></a><div class="pop you"><button class="entry" aria-expanded="false"><i class="av">E</i><span>You</span></button></div></nav><div class="main"><div class="head"><h1>Home</h1><span>4 threads</span></div></div></div>
+    <h3 class="of">When it is tight, and when nothing could be measured</h3>
+    <div class="sides"><div class="side"><a class="figures" href="#figures" data-full><span class="says-it"><b>VM</b><span>Tight</span></span><span><span class="full">Processor</span><span class="brief">CPU <b>71%</b></span></span><span class="meter"><i style="width:71%"></i></span><b class="full">71%</b><span><span class="full">Memory</span><span class="brief">Mem <b>93%</b></span></span><span class="meter"><i style="width:93%"></i></span><b class="full">93%</b><span><span class="full">Disk</span><span class="brief">Disk <b>50%</b></span></span><span class="meter"><i style="width:50%"></i></span><b class="full">50%</b></a></div><div class="side"><a class="figures" href="#figures" data-full><span class="says-it"><b>VM</b><span>Not measured</span></span></a></div></div>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It says how full the computer is that a product runs on: the processor, the memory and the disk.</li><li>It is in sight on every page, because agents stop when one of the three is full.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A press opens the page with the graphs.</li><li>One word says what the three mean together: "Has room", "Busy" or "Tight". When nothing could be measured, "Not measured" stands there without numbers.</li><li>Up to 820 px it stands in the row at the top as three short numbers. There the word shows only when it matters.</li><li>Where a Project stands in that row, its name stays and the numbers are left out. Only the word stands beside it, when it matters.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It stands at the foot of the side, above "You", between two thin lines.</li><li>A bar in it is 6 px high, and has the colour of the words beside it.</li><li>The word gets strong when the computer is busy or tight, or was not measured. It is never orange, because nothing waits for the person.</li></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;nav class="side" aria-label="Pages"&gt;
+  (the sign, the entries and the pages)
+  &lt;a class="figures" href="(the page with the graphs)"&gt;
+    &lt;span class="says-it"&gt;&lt;b&gt;VM&lt;/b&gt;&lt;span&gt;Has room&lt;/span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;span class="full"&gt;Processor&lt;/span&gt;&lt;span class="brief"&gt;CPU &lt;b&gt;38%&lt;/b&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="meter"&gt;&lt;i style="width:38%"&gt;&lt;/i&gt;&lt;/span&gt;&lt;b class="full"&gt;38%&lt;/b&gt;
+    (the same for memory and disk)
+  &lt;/a&gt;
+  (the pop "you")
+&lt;/nav&gt;
+
+It stands in "side", before "pop you". data-full makes the word strong, and shows it on a phone.
+"full" shows on a wide screen, and "brief" on a phone.</pre></details>
 </section>
 
 <section class="topic" data-ui="part" data-id="window" id="window">
@@ -824,6 +1115,67 @@ Before it stands &lt;div class="veil"&gt;&lt;/div&gt;, which makes the page dark
     &lt;/div&gt;
 
 The icon at the left of a line has the class "margin".</pre></details>
+</section>
+
+<section class="topic" data-ui="part" data-id="document" id="document">
+  <h2>Document</h2>
+  <div class="shown" data-ui="part-example">
+    <div class="document">
+  <h1>A swap of two bookings</h1>
+  <p>Two tenants can <b>exchange their hours</b> without the caretaker. The rules stand in <a href="#document"><code>docs/rules.md</code></a>, and the hour itself in <code>booking.hour</code>.</p>
+  <h2>What must hold</h2>
+  <ol><li>Both have said yes before anything changes.</li><li>Nobody loses an hour when one of them says no.<ul><li>Also not when the mail never arrives.</li></ul></li></ol>
+  <blockquote><p>A swap is one act. There is no moment in which both have the same hour.</p></blockquote>
+  <h3>What each one sees</h3>
+  <div class="sheet table"><table><thead><tr><th>Moment</th><th>Who asked</th><th>The other one</th></tr></thead><tbody><tr><td>Asked</td><td>Waits for a yes</td><td>A mail with two buttons</td></tr><tr><td>Agreed</td><td>The new hour</td><td>The new hour</td></tr></tbody></table></div>
+  <h4>What the server does</h4>
+  <pre><code>swap(mine="Sun 10:00", yours="Mon 18:00")</code></pre>
+</div>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It is a long text that somebody reads: a plan, a report, the README of a repo.</li><li>A text in Markdown becomes this, without a class on its parts.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A wide table slides sideways inside its frame, and so does code. The text itself never does.</li><li>A table in it is only read. Nothing happens when a line is pressed.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>A line ends at 700 px, because a longer one is hard to read.</li><li>The title has the size "big", a heading the size "title", and one below it the size "lead". The levels after that are as large as the text, and strong.</li><li>A code word in a sentence has a pale fill. Code by itself lies on the colour of a list, in one colour. What somebody else said has a line at its left edge.</li></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;div class="document"&gt;
+  &lt;h1&gt;A swap of two bookings&lt;/h1&gt;
+  &lt;p&gt;Two tenants can &lt;b&gt;exchange their hours&lt;/b&gt; without the caretaker. The rules stand in &lt;a href="#document"&gt;&lt;code&gt;docs/rules.md&lt;/code&gt;&lt;/a&gt;, and the hour itself in &lt;code&gt;booking.hour&lt;/code&gt;.&lt;/p&gt;
+  &lt;h2&gt;What must hold&lt;/h2&gt;
+  &lt;ol&gt;&lt;li&gt;Both have said yes before anything changes.&lt;/li&gt;&lt;li&gt;Nobody loses an hour when one of them says no.&lt;ul&gt;&lt;li&gt;Also not when the mail never arrives.&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ol&gt;
+  &lt;blockquote&gt;&lt;p&gt;A swap is one act. There is no moment in which both have the same hour.&lt;/p&gt;&lt;/blockquote&gt;
+  &lt;h3&gt;What each one sees&lt;/h3&gt;
+  &lt;div class="sheet table"&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Moment&lt;/th&gt;&lt;th&gt;Who asked&lt;/th&gt;&lt;th&gt;The other one&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Asked&lt;/td&gt;&lt;td&gt;Waits for a yes&lt;/td&gt;&lt;td&gt;A mail with two buttons&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Agreed&lt;/td&gt;&lt;td&gt;The new hour&lt;/td&gt;&lt;td&gt;The new hour&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+  &lt;h4&gt;What the server does&lt;/h4&gt;
+  &lt;pre&gt;&lt;code&gt;swap(mine="Sun 10:00", yours="Mon 18:00")&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
+
+A table needs the element around it. Everything else is as Markdown gives it.
+A long text may be cut into &lt;section&gt;s, and its gaps stay the same. End none of them with a heading.</pre></details>
+</section>
+
+<section class="topic" data-ui="part" data-id="steps" id="steps">
+  <h2>Steps</h2>
+  <div class="shown" data-ui="part-example">
+    <ul class="steps"><li data-step="done"><i data-icon="circle-check" data-says="Done"></i><span>Idea</span></li><li data-step="now"><i data-icon="loader" data-says="At work"></i><span>Build</span><ul class="steps"><li data-step="done"><i data-icon="circle-check" data-says="Done"></i><span>The mail is written</span></li><li data-step="dropped"><i data-icon="circle-slash" data-says="Dropped"></i><span>It goes out by text message<small>No tenant wanted it</small></span></li><li data-step="asks"><i data-icon="message-circle-question" data-says="Needs you"></i><span>When it goes out<small>Waits for your answer</small></span></li><li data-step="now"><i data-icon="loader" data-says="At work"></i><span>Tenants can switch it off</span></li><li data-step="later"><i data-icon="circle" data-says="Later"></i><span>Who has no address</span></li></ul></li><li data-step="later"><i data-icon="circle" data-says="Later"></i><span>Verify</span></li><li data-step="later"><i data-icon="circle" data-says="Later"></i><span>Ship</span></li></ul>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It says what the steps of a thread are, and how each of them stands.</li><li>The way of a thread says how far it is. This list says what is done, and what comes.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It is only read.</li><li>A step can hold steps of its own. They show while the step is at work.</li><li>A dropped step stays in the list, and a few words say why.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>Each step has the icon of how it stands: done, at work, later, needs you, dropped. They are those of the status, but for done and later.</li><li>What is at work is strong, and what comes later is muted. A dropped one is crossed out.</li><li>Orange is only for the step that waits for the person.</li></ul></div>
+  </div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>&lt;ul class="steps"&gt;
+  &lt;li data-step="done"&gt;(icon circle-check, which says "Done")&lt;span&gt;Idea&lt;/span&gt;&lt;/li&gt;
+  &lt;li data-step="now"&gt;(icon loader, which says "At work")&lt;span&gt;Build&lt;/span&gt;
+    &lt;ul class="steps"&gt;
+      &lt;li data-step="dropped"&gt;(icon circle-slash, which says "Dropped")&lt;span&gt;It goes out by text message&lt;small&gt;No tenant wanted it&lt;/small&gt;&lt;/span&gt;&lt;/li&gt;
+      &lt;li data-step="asks"&gt;(icon message-circle-question, which says "Needs you")&lt;span&gt;When it goes out&lt;small&gt;Waits for your answer&lt;/small&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li data-step="later"&gt;(icon circle, which says "Later")&lt;span&gt;Ship&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+data-step and the icon: done (circle-check), now (loader), later (circle), asks (message-circle-question), dropped (circle-slash).
+The icon says how the step stands, for somebody who cannot see it: role="img" and aria-label="Done" in place of aria-hidden. The words are Done, At work, Later, Needs you, Dropped.</pre></details>
 </section>
 
 <section class="topic" data-ui="part" data-id="message" id="message">
@@ -1396,17 +1748,22 @@ const ICON = {
   'check':'<path d="M20 6 9 17l-5-5"/>',
   'chevron-down':'<path d="m6 9 6 6 6-6"/>',
   'chevron-right':'<path d="m9 18 6-6-6-6"/>',
+  'circle':'<circle cx="12" cy="12" r="10"/>',
   'circle-check':'<circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/>',
   'circle-pause':'<circle cx="12" cy="12" r="10"/><line x1="10" x2="10" y1="15" y2="9"/><line x1="14" x2="14" y1="15" y2="9"/>',
   'circle-slash':'<circle cx="12" cy="12" r="10"/><line x1="9" x2="15" y1="15" y2="9"/>',
   'circle-user':'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/>',
   'clock':'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   'code-xml':'<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>',
+  'copy':'<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  'download':'<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
   'ellipsis':'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
   'external-link':'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   'eye':'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+  'file':'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/>',
   'file-text':'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
   'flag':'<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/>',
+  'folder':'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
   'folder-git-2':'<path d="M18 19a5 5 0 0 1-5-5v8"/><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"/><circle cx="13" cy="12" r="2"/><circle cx="20" cy="19" r="2"/>',
   'git-branch':'<path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>',
   'git-commit-horizontal':'<circle cx="12" cy="12" r="3"/><line x1="3" x2="9" y1="12" y2="12"/><line x1="15" x2="21" y1="12" y2="12"/>',
@@ -1424,20 +1781,25 @@ const ICON = {
   'image':'<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
   'inbox':'<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/>',
   'key-round':'<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>',
+  'link':'<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/>',
   'loader':'<path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/>',
   'lock':'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  'maximize':'<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
   'message-circle-question':'<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/>',
   'message-square':'<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/>',
   'message-square-reply':'<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.7.7 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M16 14v-1a2 2 0 0 0-2-2H8"/><path d="m11 8-3 3 3 3"/>',
+  'minus':'<path d="M5 12h14"/>',
   'monitor':'<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>',
   'moon':'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
   'octagon-pause':'<path d="M10 15V9"/><path d="M14 15V9"/><path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z"/>',
+  'own-agent-asleep':'<rect width="16" height="11" x="2" y="10" rx="2"/><path d="M10 10V7H7"/><path d="M5.5 15q1.25 1.5 2.5 0"/><path d="M12 15q1.25 1.5 2.5 0"/><path d="M16 2h5l-5 5h5"/>',
   'own-quorum':'<circle cx="5" cy="5" r="2.25"/><circle cx="12" cy="5" r="2.25"/><circle cx="19" cy="5" r="2.25"/><path d="m6.5 16 4 4 7.5-8.5"/>',
   'pause':'<rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>',
   'pencil-line':'<path d="M13 21h8"/><path d="m15 5 4 4"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
   'play':'<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>',
   'plus':'<path d="M5 12h14"/><path d="M12 5v14"/>',
   'puzzle':'<path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/>',
+  'refresh-cw':'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
   'repeat':'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
   'route':'<path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/>',
   'scale':'<path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/>',
@@ -1452,6 +1814,7 @@ const ICON = {
   'swords':'<path d="m13 19 6-6"/><path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5"/><path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="m5 14 4 4"/><path d="m5 21-2-2"/><path d="M7.5 16.5 4 20"/>',
   'table':'<path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/>',
   'tag':'<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
+  'terminal':'<path d="M12 19h8"/><path d="m4 17 6-6-6-6"/>',
   'triangle-alert':'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
   'undo-2':'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/>',
   'user':'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
@@ -1467,18 +1830,92 @@ const $ = s => document.querySelector(s), all = s => document.querySelectorAll(s
 const TYPES = { bug: ['Bug', 'bug'], enhancement: ['Enhancement', 'puzzle'], docs: ['Docs', 'file-text'], debt: ['Debt', 'wrench'] };
 const STATUS = [['blocked', 'you', 'hand', 'Fix', 'Blocked by you'], ['blocked', 'error', 'triangle-alert', 'Build', 'Blocked by an error'], ['blocked', 'agent', 'hourglass', 'Build', 'Blocked by an agent'], ['blocked', 'outside', 'cable', 'Ship', 'Blocked from outside'],
   ['need', 'you', 'message-circle-question', 'Build', 'Needs you'], ['need', 'agent', 'hourglass', 'Idea', 'Needs an agent'], ['need', 'outside', 'cable', 'Verify', 'Needs something outside'],
-  ['working', '', 'loader', 'Build', 'Working'], ['paused', '', 'circle-pause', 'Build', 'Paused'], ['done', '', 'git-merge', 'Ship', 'Merged'], ['dropped', '', 'circle-slash', 'Idea', 'Dropped']];
+  ['working', '', 'loader', 'Build', 'Working'], ['paused', '', 'circle-pause', 'Build', 'Paused'], ['rest', '', 'own-agent-asleep', 'Build', 'At rest'], ['done', '', 'git-merge', 'Ship', 'Merged'], ['dropped', '', 'circle-slash', 'Idea', 'Dropped']];
 const type = t => `<span class="type" data-type="${t}">${ic(TYPES[t][1])}</span>`;
 const status = ([level, by, icon, phase, text]) => `<span class="status" data-level="${level}"${by ? ` data-by="${by}"` : ''}>${ic(icon, 16)}<span class="phase">${phase}</span> <span class="cut">${text}</span></span>`;
 const small = (L, words) => `<div class="way small" role="img" aria-label="${words}" style="--parts:${L.length};grid-template-columns:${L.map(x => x[0] + 'fr').join(' ')}">${L.map(([w, x]) => `<div><span class="part ahead"><i class="spent" style="width:${x}%"></i></span></div>`).join('')}</div>`;
 const card = (t, from, title, tags, s, left = '', way = '') => `<div class="card" role="button" tabindex="0" aria-expanded="false"><span class="about">${type(t)}<span class="words"><b>${TYPES[t][0]}</b><span>${from}</span></span>${left && `<span class="left">${left} left</span>`}</span><h3>${title}</h3>${tags.length ? `<span class="tags">${tags.map(x => `<span class="tag">${x}</span>`).join('')}</span>` : ''}${way}${s ? status(s) : ''}</div>`;
 
 $('#some-cards').innerHTML = card('bug', 'web #42', 'Two tenants can book the same hour', ['High', 'v1.1'], STATUS[0], '1 h 24 min', small([[18, 100], [42, 43], [45, 0], [15, 0]], 'Reproduce 18 min, Fix 18 of about 42 min, Test about 45 min, Ship about 15 min')) + card('enhancement', 'web #47', 'Swap a booking with a neighbour', ['High', 'v1.1'], STATUS[4], '3 h 30 min', small([[40, 100], [230, 48], [50, 0], [40, 0]], 'Idea 40 min, Build 1 h 50 min of about 3 h 50 min, Verify about 50 min, Ship about 40 min')) + card('docs', 'docs #6', 'A page for new tenants', ['Low'], STATUS[7], '37 min', small([[15, 100], [25, 32], [10, 0], [10, 0]], 'Idea 15 min, Build 8 of about 25 min, Verify about 10 min, Ship about 10 min')) + card('debt', 'web #60', 'The calendar is written twice', ['Low'], null);
-const W = [['bug', 'web #42', 'Two tenants can book the same hour'], ['enhancement', 'api #19', 'Send a reminder one hour before'], ['enhancement', 'shop #21', 'Show when a bike is ready'], ['docs', 'docs #4', 'Say how a booking is cancelled'], ['enhancement', 'web #47', 'Swap a booking with a neighbour'], ['enhancement', 'web #53', 'Undo a swap'], ['bug', 'api #31', 'A reminder comes twice'], ['enhancement', 'api #22', 'Print a label for each door'], ['debt', 'web #60', 'The calendar is written twice'], ['bug', 'web #39', 'The calendar begins on Sunday'], ['enhancement', 'web #58', 'Book the drying room too']];
+const W = [['bug', 'web #42', 'Two tenants can book the same hour'], ['enhancement', 'api #19', 'Send a reminder one hour before'], ['enhancement', 'shop #21', 'Show when a bike is ready'], ['docs', 'docs #4', 'Say how a booking is cancelled'], ['enhancement', 'web #47', 'Swap a booking with a neighbour'], ['enhancement', 'web #53', 'Undo a swap'], ['bug', 'api #31', 'A reminder comes twice'], ['enhancement', 'api #22', 'Print a label for each door'], ['debt', 'web #60', 'The calendar is written twice'], ['docs', 'docs #9', 'How the drying room is booked'], ['bug', 'web #39', 'The calendar begins on Sunday'], ['enhancement', 'web #58', 'Book the drying room too']];
 $('#all-cards').innerHTML = STATUS.map((s, n) => card(...W[n], [], s)).join('');
 for (const e of all('[data-badges]')) e.innerHTML = STATUS.filter(s => e.dataset.badges === 'rest' ? !s[1] : s[0] === e.dataset.badges).map(status).join('');
 $('#types').innerHTML = Object.keys(TYPES).map(t => `<span class="about">${type(t)}<b>${TYPES[t][0]}</b></span>`).join('');
-for (const e of all('[data-icon]')) { const s = document.createElement('template'); s.innerHTML = ic(e.dataset.icon, e.dataset.size); if (e.dataset.class) s.content.firstChild.setAttribute('class', e.dataset.class); e.replaceWith(s.content); }
+for (const e of all('[data-icon]')) { const s = document.createElement('template'); s.innerHTML = ic(e.dataset.icon, e.dataset.size); if (e.dataset.says) { s.content.firstChild.removeAttribute('aria-hidden'); s.content.firstChild.setAttribute('role', 'img'); s.content.firstChild.setAttribute('aria-label', e.dataset.says); } if (e.dataset.class) s.content.firstChild.setAttribute('class', e.dataset.class); e.replaceWith(s.content); }
+
+/* The graphs. The figures are made up. A product takes its own, and may write this in another way. */
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const wave = (n, middle, high, rough) => Array.from({ length: n }, (_, k) => Math.max(2, Math.min(98, Math.round(middle + high * Math.sin(k / n * 8) + rough * (rnd() - .5)))));
+const two = n => String(n).padStart(2, '0'), DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const back = (n, minutes, say) => Array.from({ length: n }, (_, k) => say(new Date(Date.UTC(2026, 11, 10, 16, 32) - (n - 1 - k) * minutes * 6e4)));
+const clock = d => two(d.getUTCHours()) + ':' + two(d.getUTCMinutes()), GB = v => (v * .64).toFixed(1) + ' GB', PC = v => v + '%';
+const GRAPHS = [
+  { name: 'Processor', time: 'the last hour', of: 'of 16 threads', say: PC, scale: ['100%', '50%', '0%'], at: back(60, 1, clock), share: wave(60, 44, 18, 20) },
+  { name: 'Memory', time: 'the last hour', of: 'of 64 GB', say: GB, scale: ['64', '32', '0'], at: back(60, 1, clock), share: wave(60, 62, 12, 6), mark: [37, 'memory was full, and Linux ended a program'] },
+  { name: 'Processor, the last week', time: 'the last week', of: 'of 16 threads', say: PC, scale: ['100%', '50%', '0%'], at: back(84, 120, d => DAY[d.getUTCDay()] + ' ' + clock(d)), share: wave(84, 36, 20, 26) },
+  { name: 'Disk, the last three months', time: 'the last three months', of: 'of 500 GB', say: PC, scale: ['100%', '50%', '0%'], at: back(90, 1440, d => d.getUTCDate() + ' ' + MONTH[d.getUTCMonth()]), share: Array.from({ length: 90 }, (_, k) => Math.round(31 + k * .21)) }];
+Object.assign(GRAPHS[0].share, { 20: null, 21: null, 22: null, 23: null, 43: 43, 59: 38 }); Object.assign(GRAPHS[1].share, { 36: 90, 37: 97, 38: 55, 59: 72 }); GRAPHS[2].share.fill(null, 50, 56);
+$('#graphs').innerHTML = GRAPHS.map(g => {
+  const last = g.share.length - 1, x = k => +(k / last * 100).toFixed(2), runs = [];
+  g.share.forEach((v, k) => { if (v === null) return; if (!k || g.share[k - 1] === null) runs.push([]); runs.at(-1).push(k); });
+  /* A figure alone between two gaps is written twice, because a browser draws nothing for one point. */
+  const line = r => 'M' + (r.length > 1 ? r : [r[0], r[0]]).map(k => x(k) + ' ' + (100 - g.share[k])).join('L');
+  return `<figure class="sheet graph"><figcaption><h3>${g.name}</h3></figcaption><p class="is"></p><div class="plot"><div class="scale">${g.scale.map(s => `<span>${s}</span>`).join('')}</div><div class="area" tabindex="0" role="slider" aria-label="${g.name.split(',')[0]}, ${g.time}" aria-valuemin="0" aria-valuemax="${last}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${runs.map(r => `<path class="under" d="${line(r)}L${x(r.at(-1))} 100L${x(r[0])} 100Z"/><path class="run" d="${line(r)}"/>`).join('')}</svg>${g.mark ? `<i class="dot" data-by="error" style="left:${x(g.mark[0])}%;top:${100 - g.share[g.mark[0]]}%"></i>` : ''}<i class="hair" hidden></i><i class="dot" data-is="moment"></i></div><div class="times"><span>${g.at[0]}</span><span>${g.at[last >> 1]}</span><span>now</span></div></div>${g.mark ? `<p class="marks"><i></i>At ${g.at[g.mark[0]]} ${g.mark[1]}</p>` : ''}<details><summary class="link">As a table</summary><div class="table" tabindex="0" role="region" aria-label="${g.name} as a table"><table><thead><tr><th>When</th><th>How much</th></tr></thead><tbody>${g.share.map((v, k) => `<tr><td>${g.at[k]}</td><td>${v === null ? 'Not measured' : g.say(v)}</td></tr>`).join('')}</tbody></table></div></details></figure>`;
+}).join('');
+all('#graphs .graph').forEach((figure, n) => {
+  const g = GRAPHS[n], last = g.share.length - 1, area = figure.querySelector('.area'), is = figure.querySelector('.is'), hair = figure.querySelector('.hair'), dot = figure.querySelector('[data-is=moment]');
+  let now = last, keys;
+  /* Without a moment it says how it is now. */
+  const show = k => {
+    const points = k !== undefined, v = g.share[now = points ? k : last], words = v === null ? 'Not measured' : g.say(v);
+    is.innerHTML = `<b>${words}</b>${points ? 'at ' + g.at[now] : g.of}`;
+    area.setAttribute('aria-valuenow', now); area.setAttribute('aria-valuetext', words + (points ? ' at ' + g.at[now] : ' now'));
+    hair.hidden = !points; dot.hidden = v === null; hair.style.left = dot.style.left = now / last * 100 + '%'; dot.style.top = 100 - v + '%';
+  };
+  const point = e => { const r = area.getBoundingClientRect(); show(Math.max(0, Math.min(last, Math.round((e.clientX - r.left) / r.width * last)))); };
+  area.onpointerdown = e => { keys = undefined; point(e); };
+  area.onpointermove = point;
+  /* The keyboard may still be at a moment when a mouse has passed over. */
+  area.onpointerleave = area.onpointercancel = () => show(keys);
+  area.onblur = () => show(keys = undefined);
+  area.onpointerup = e => { if (e.pointerType !== 'mouse') show(); };
+  area.onkeydown = e => {
+    const to = { ArrowLeft: now - 1, ArrowDown: now - 1, ArrowRight: now + 1, ArrowUp: now + 1, Home: 0, End: last }[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); show(keys = Math.max(0, Math.min(last, to)));
+  };
+  show();
+});
+
+/* The field that searches, in a few made-up folders. */
+{
+  const field = $('#where'), menu = $('#found'), FOLDERS = [['bikes', 'repo'], ['bikes/app', 'folder'], ['house', 'repo'], ['laundry', 'repo'], ['laundry/app', 'folder'], ['archive/old-laundry', 'repo']];
+  let on = 0;
+  const lines = () => [...menu.children].filter(x => x.matches('[role=option]'));
+  const mark = n => { const L = lines(); on = (n + L.length) % (L.length || 1); L.forEach((x, k) => x.setAttribute('aria-selected', k === on)); if (L[on] && menu.scrollHeight > menu.clientHeight) menu.scrollTop = Math.max(L[on].offsetTop + L[on].offsetHeight + 8 - menu.clientHeight, Math.min(menu.scrollTop, L[on].offsetTop - 8)); if (L[on]) field.setAttribute('aria-activedescendant', L[on].id); else field.removeAttribute('aria-activedescendant'); };
+  const open = yes => { menu.hidden = !yes; field.setAttribute('aria-expanded', yes); if (!yes) field.removeAttribute('aria-activedescendant'); };
+  const find = () => {
+    const w = field.value.trim().toLowerCase(), found = FOLDERS.filter(([n]) => n.includes(w)); menu.textContent = '';
+    for (const [n, kind] of found) { const x = document.createElement('div'), s = document.createElement('span'), b = document.createElement('b'), at = n.indexOf(w); x.id = 'found-' + menu.children.length; x.setAttribute('role', 'option'); b.textContent = n.slice(at, at + w.length); s.append(n.slice(0, at), b, n.slice(at + w.length)); x.append(s, Object.assign(document.createElement('small'), { textContent: kind })); menu.append(x); }
+    if (!found.length) menu.append(Object.assign(document.createElement('p'), { className: 'title', textContent: 'Nothing found' }));
+    open(true); mark(0);
+  };
+  const take = x => { if (!x) return; field.value = x.firstChild.textContent; open(false); };
+  field.oninput = find;
+  field.onkeydown = e => {
+    if (/^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); if (menu.hidden) find(); else mark(on + (e.key === 'ArrowDown' ? 1 : -1)); }
+    else if (e.key === 'Enter' && !menu.hidden) { e.preventDefault(); take(lines()[on]); }
+    else if (e.key === 'Escape' && !menu.hidden) { e.preventDefault(); open(false); }
+  };
+  /* The field keeps the focus while a line is pressed. */
+  menu.onmousedown = e => e.preventDefault();
+  /* One line is marked, and never two: the pointer marks it too. A press into the field opens the menu again. */
+  menu.onmousemove = e => { const x = e.target.closest('[role=option]'); if (x && x !== lines()[on]) mark(lines().indexOf(x)); };
+  field.onclick = () => { if (menu.hidden) find(); };
+  menu.onclick = e => take(e.target.closest('[role=option]'));
+  field.onblur = () => open(false);
+  find();
+}
 
 /* The pickers. */
 const root = document.documentElement;
@@ -1493,24 +1930,33 @@ document.addEventListener('click', e => {
   const tab = e.target.closest('.shown .tabs>a'); if (tab) { e.preventDefault(); for (const x of tab.parentElement.children) x.removeAttribute('aria-current'); tab.setAttribute('aria-current', 'page'); return; }
   const c = e.target.closest('.shown .choice, .shown [role=radio], .shown [role=switch], .shown [role=checkbox]'); if (!c) return;
   const tick = `<span class="tick">${ic('check', 14)}</span>`;
-  if (c.matches('.choice')) { const on = c.getAttribute('aria-pressed') !== 'true'; for (const x of c.parentElement.children) { x.setAttribute('aria-pressed', on && x === c); x.querySelector('.tick')?.remove(); } if (on) c.insertAdjacentHTML('beforeend', tick); }
+  if (c.matches('.choice[role=radio]')) { for (const x of c.parentElement.children) { x.setAttribute('aria-checked', x === c); x.querySelector('.tick')?.remove(); } c.insertAdjacentHTML('beforeend', tick); }
+  else if (c.matches('.choice')) { const on = c.getAttribute('aria-pressed') !== 'true'; for (const x of c.parentElement.children) { x.setAttribute('aria-pressed', on && x === c); x.querySelector('.tick')?.remove(); } if (on) c.insertAdjacentHTML('beforeend', tick); }
+  else if (c.closest('.either')) { const L = [...c.parentElement.children]; for (const x of L) x.setAttribute('aria-checked', x === c); [...c.parentElement.nextElementSibling.children].forEach((x, n) => x.toggleAttribute('data-off', n !== L.indexOf(c))); }
   else if (c.matches('[role=radio]')) { for (const x of c.parentElement.children) { x.setAttribute('aria-checked', x === c); if (x.matches('.theme')) x.querySelector('svg')?.remove(); } if (c.matches('.theme')) c.querySelector('span:not(.theme-look)').insertAdjacentHTML('beforeend', ic('check', 16)); }
   else { const on = c.getAttribute('aria-checked') !== 'true'; c.setAttribute('aria-checked', on); const k = c.querySelector('.check'); if (k) k.innerHTML = on ? ic('check', 16) : ''; }
+});
+
+/* A list says what was picked in it, and so does the button of the switch that shows this version on a phone. */
+document.addEventListener('change', e => {
+  const list = e.target.closest('.shown .select'); if (!list) return;
+  const name = e.target.selectedOptions[0].textContent, one = list.closest('.pair>*'); list.querySelector('b').textContent = name;
+  if (one) one.parentElement.previousElementSibling.children[[...one.parentElement.children].indexOf(one)].textContent = name;
 });
 
 /* The arrows go through what one can pick. */
 document.addEventListener('keydown', e => {
   if (!/^Arrow/.test(e.key) || !e.target.matches('[role=radio]')) return;
-  const L = [...e.target.parentNode.children], to = L[(L.indexOf(e.target) + (/Down|Right/.test(e.key) ? 1 : -1) + L.length) % L.length];
+  const L = [...e.target.parentNode.children].filter(x => !x.disabled), to = L[(L.indexOf(e.target) + (/Down|Right/.test(e.key) ? 1 : -1) + L.length) % L.length];
   e.preventDefault(); to.click(); to.focus();
 });
 
 /* A card is one button, by pointer and by keyboard. One at a time is open. */
-const press = c => { const open = c.getAttribute('aria-expanded') !== 'true'; for (const x of all('.card')) x.setAttribute('aria-expanded', open && x === c); };
-document.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) press(c); });
+const press = c => { const open = c.getAttribute('aria-expanded') !== 'true'; for (const x of all('.card:not(a)')) x.setAttribute('aria-expanded', open && x === c); };
+document.addEventListener('click', e => { const c = e.target.closest('.card:not(a)'); if (c) press(c); });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') return all('.card').forEach(x => x.setAttribute('aria-expanded', false));
-  if (!e.target.matches('.card') || (e.key !== 'Enter' && e.key !== ' ')) return;
+  if (e.key === 'Escape') return all('.card:not(a)').forEach(x => x.setAttribute('aria-expanded', false));
+  if (!e.target.matches('.card:not(a)') || (e.key !== 'Enter' && e.key !== ' ')) return;
   e.preventDefault(); if (e.repeat) return; press(e.target); e.target.classList.add('press'); setTimeout(() => e.target.classList.remove('press'), 90);
 });
 

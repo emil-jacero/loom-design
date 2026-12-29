@@ -144,6 +144,22 @@ class TheCheck(unittest.TestCase):
                 for word in words:
                     self.assertRegex(run.stderr, r'--%s #\w+ is too pale on --%s ' % (word, ground))
 
+    def test_it_stops_when_a_text_of_a_diagram_gets_a_colour_that_is_too_pale(self):
+        for text in ('.diagram .key', '.diagram pre.mermaid', '.diagram .map .name', '.diagram .map .more', '.diagram .map .box[data-is=planned] .name'):
+            def pale(css):
+                out, n = re.subn(r'(?m)^(%s\{[^}]*?(?<![\w-])color:)[^;}]+' % re.escape(text), r'\1var(--line)', css)
+                self.assertEqual(n, 1, 'loom.css gives %s no colour' % text)
+                return out
+            with self.subTest(text=text):
+                run = self.check(pale)
+                self.assertNotEqual(run.returncode, 0)
+                self.assertIn('the text %s is too pale' % text, run.stderr)
+
+    def test_it_stops_when_nobody_wrote_down_where_a_new_text_of_a_diagram_stands(self):
+        run = self.check(lambda css: css.rstrip().replace('/* loom.css: end */', '') + '\n.diagram .new{color:var(--muted)}\n')
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn('the text .diagram .new has a colour', run.stderr)
+
     def test_it_stops_when_words_cannot_be_read_on_a_ground(self):
         for c in FIVE:
             for i, mode in enumerate(('light', 'dark')):
