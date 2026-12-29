@@ -1,5 +1,6 @@
 // Looks at the diagrams of the site for test_diagrams.py, and says what it saw. It decides nothing.
-// On /look.html it opens the pages one after the other. On /tree.html it is the page that draws in trees of its own.
+// On /look.html it opens the pages one after the other. On /tree.html it is the page that draws in trees of its own, on /alone.html
+// one that has Mermaid and nothing of Loom, on /painted.html it reads one from the pixels, and on /how.html it tries what mermaid.js gives.
 (function () {
   var THEMES = ['great-grey-owl', 'tawny-owl', 'blue-green', 'forest'];
   function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
@@ -23,6 +24,11 @@
   function solid(e, svg) {
     for (var out = parseFloat(getComputedStyle(e).fillOpacity), up = e; up && up !== svg; up = up.parentElement) out *= getComputedStyle(up).opacity;
     return out;
+  }
+  // How it mixes with what lies below it, by itself or by what it stands in.
+  function blend(e, svg) {
+    for (var up = e; up && up !== svg; up = up.parentElement) if (getComputedStyle(up).mixBlendMode !== 'normal') return getComputedStyle(up).mixBlendMode;
+    return 'normal';
   }
   // The filled shapes that lie under the middle of each word, the lowest first.
   function grounds(svg) {
@@ -53,7 +59,11 @@
   // How each shape and each word of a drawing looks. '' is a colour that nobody sees.
   function look(svg) {
     var css = svg.ownerDocument.defaultView.getComputedStyle;
-    function seen(c) { return c === 'none' || c === 'rgba(0, 0, 0, 0)' ? '' : c; }
+    // A colour that runs into another one is written as "from ... to ...", because its name is made up for each drawing.
+    function seen(c) {
+      var runs = /^url\("#([^"]+)"\)/.exec(c), its = runs && svg.querySelector('#' + CSS.escape(runs[1]));
+      return c === 'none' || c === 'rgba(0, 0, 0, 0)' ? '' : its ? 'from ' + [].slice.call(its.querySelectorAll('stop')).map(function (s) { return css(s).stopColor; }).join(' to ') : c;
+    }
     return [].slice.call(svg.querySelectorAll('rect,path,circle,ellipse,polygon,line,polyline,text')).filter(function (e) {
       // The head of an arrow that is drawn by hand can stand in a marker, which has no place of its own.
       return e.matches('.tip') || e.getClientRects().length && css(e).visibility === 'visible' && !e.closest('defs,marker');
@@ -65,7 +75,7 @@
         tag: e.tagName, is: e.dataset.is || (e.matches('.tip') ? 'tip' : ''), box: box ? box.dataset.id || '' : '', words: text ? e.textContent.trim() : '',
         id: id && svg.contains(id) ? id.dataset.id : '', is_a: e.getAttribute('class') || '',
         // A line has no inside.
-        fill: e.tagName === 'line' ? '' : seen(part ? css(part).fill : s.fill), stroke: seen(s.stroke), width: seen(s.stroke) && s.strokeWidth, dash: s.strokeDasharray, corner: parseFloat(s.rx) || 0, shade: s.filter, solid: solid(e, svg),
+        fill: e.tagName === 'line' ? '' : seen(part ? css(part).fill : s.fill), stroke: seen(s.stroke), width: seen(s.stroke) && s.strokeWidth, dash: s.strokeDasharray, corner: parseFloat(s.rx) || 0, shade: s.filter, solid: solid(e, svg), blend: blend(e, svg), line: seen(s.stroke) && parseFloat(s.strokeOpacity),
         size: text ? parseFloat(s.fontSize) : 0, weight: text ? s.fontWeight : '', letters: text ? s.fontFamily.split(',')[0].replace(/"/g, '') : ''
       };
     });
@@ -76,10 +86,15 @@
     svg.querySelectorAll('.node').forEach(function (e) { var s = e.querySelector('rect,path,polygon,circle'); if (s) out[e.dataset.id] = s.getBBox().width; });
     return out;
   }
-  // The same drawing: the element that was there first is still in the page, and nobody wrote it anew.
-  function holder(svg) {
+  // The same drawing: the element that was there first is still in the page, and nobody wrote it anew. "now" finds the one that is there now.
+  function holder(svg, now) {
     var inside = svg.innerHTML;
-    return function () { return { same: svg.isConnected && svg.innerHTML === inside, look: look(svg) }; };
+    return function () { var is = now ? now() : svg; return { same: is === svg && svg.isConnected && svg.innerHTML === inside, look: look(is) }; };
+  }
+  // Sets the computer to light or dark, for every page in this browser. Without a mode it is again as it was at the start.
+  async function computer(mode) {
+    var said = await fetch('/computer/' + (mode || ''));
+    if (!said.ok) throw new Error('the computer could not be set to ' + mode + ': ' + await said.text());
   }
 
   async function open(at) {
@@ -427,7 +442,7 @@
     var copies = [].slice.call(file.querySelectorAll('#mermaid details pre')).map(function (e) { return e.textContent; });
     await until(function () { return all(d.querySelector('#mermaid'), DRAWN).length === texts.length; }, 15000);
     await d.fonts.ready;
-    var drawn = all(d.querySelector('#mermaid'), DRAWN), held = drawn.map(holder);
+    var drawn = all(d.querySelector('#mermaid'), DRAWN), held = drawn.map(function (svg) { return holder(svg); });
     out.texts = texts;
     out.kinds = drawn.map(function (svg) { return svg.getAttribute('aria-roledescription'); });
     out.copied = texts.map(function (t) { return copies.some(function (c) { return c.indexOf(t) >= 0; }); });
@@ -513,10 +528,50 @@
     return out;
   }
 
-  async function tree() {
-    var f = await open('/tree.html'), w = f.contentWindow;
+  // A page that looks by itself, and leaves what it saw in window.saw.
+  async function itself(at) {
+    var f = await open(at), w = f.contentWindow;
     var out = await until(function () { return w.saw; }, 200000) || { sorry: 'it did not come to an end', forms: {}, settings: {}, refused: [], look: '' };
     f.remove();
+    return out;
+  }
+
+  // The first colour below a drawing that is not see-through.
+  function below(svg) {
+    for (var up = svg.parentElement; up; up = up.parentElement) {
+      var c = up.ownerDocument.defaultView.getComputedStyle(up).backgroundColor;
+      if (c !== 'rgba(0, 0, 0, 0)') return c;
+    }
+    return '';
+  }
+  // A page while its theme changes and light and dark do, by a press, by the root of the page or by the computer. Each step is a list of
+  // things to do, with 40 ms between them. It is looked at when nothing in the page has changed for a while.
+  async function changing(is) {
+    var f = await open(is.at), d = f.contentDocument, root = d.documentElement, wrong = f.contentWindow.wrong || [], before = [], out = { steps: {}, wrong: wrong };
+    var drawings = function () { return all(d, DRAWN).filter(function (e) { return e.getAttribute('aria-roledescription') !== 'error'; }); };
+    var act = {
+      press: function (chosen) { d.querySelector(chosen).click(); },
+      root: function (name, value) { if (value) root.dataset[name] = value; else delete root.dataset[name]; },
+      computer: computer
+    };
+    await until(function () { return drawings().length >= is.count; }, 15000);
+    await d.fonts.ready;
+    for (var step of is.steps) {
+      for (var i = 0; i < step.does.length; i++) { if (i) await wait(40); await act[step.does[i][0]].apply(null, step.does[i].slice(1)); }
+      var last = Date.now(), watch = new MutationObserver(function () { last = Date.now(); });
+      watch.observe(root, { subtree: true, childList: true, attributes: true });
+      await until(function () { return Date.now() - last > 600; }, 15000);
+      watch.disconnect();
+      var now = drawings();
+      out.steps[step.name] = {
+        drawings: now.map(function (svg, n) { return { kind: svg.getAttribute('aria-roledescription'), kept: before[n] === svg, look: look(svg), read: read(svg, grounds(svg)), below: below(svg) }; }),
+        texts: [].slice.call(d.querySelectorAll('pre.mermaid')).filter(function (e) { return visible(e) && !e.querySelector('svg'); }).map(function (e) { return e.textContent.trim(); }),
+        left: d.querySelectorAll('[aria-roledescription=error],body>[id^=dmermaid]').length
+      };
+      before = now;
+    }
+    await computer();
+    close(f);
     return out;
   }
 
@@ -525,27 +580,169 @@
     var refused = [], out = { forms: {}, refused: refused, settings: {}, look: '' }, root = document.documentElement;
     document.addEventListener('securitypolicyviolation', function (e) { refused.push(e.violatedDirective + ' ' + e.blockedURI); });
     try {
-      var texts = JSON.parse(document.getElementById('texts').textContent), seen = [];
+      var given = JSON.parse(document.getElementById('texts').textContent), texts = given.texts, seen = [], open = 0, forms = [];
       out.settings = JSON.parse(JSON.stringify(loomMermaid.settings));
       out.look = loomMermaid.look;
       root.dataset.theme = THEMES[0]; root.dataset.mode = 'light';
       await Promise.all([400, 500, 600].map(function (n) { return document.fonts.load(n + ' 14px "IBM Plex Sans"'); }));
       mermaid.initialize(Object.assign({}, loomMermaid.settings, { startOnLoad: false }));
-      for (var i = 0; i < texts.length; i++) {
-        var at = document.createElement('div').attachShadow({ mode: 'open' }), svg = (await mermaid.render('test-' + i, texts[i])).svg;
-        at.innerHTML = '<style>' + loomMermaid.look + '</style>' + svg;
+      // One text in a tree of its own. mermaid.js says how it is drawn, and when again. Some are drawn once without it, to look at beside the others.
+      var put = async function (i) {
+        var at = document.createElement('div').attachShadow({ mode: 'open' }), its = { times: 0, svg: function () { return at.querySelector('svg'); } };
+        var draws = async function (how) {
+          open++;
+          try { at.innerHTML = '<style>' + loomMermaid.look + '</style>' + (await mermaid.render('test-' + i, texts[i], how)).svg; its.times++; its.grounds = null; } finally { open--; }
+        };
         // As wide as the text of a document at most.
         at.host.style.width = '900px';
         document.body.append(at.host);
-        seen.push([holder(at.querySelector('svg')), at.querySelector('svg'), grounds(at.querySelector('svg'))]);
+        await (given.plain.indexOf(i) < 0 ? loomMermaid.draw(texts[i], draws) : draws());
+        its.see = holder(its.svg(), its.svg);
+        return its;
+      };
+      for (var i = 0; i < texts.length; i++) seen.push(await put(i));
+      // Between two themes light or dark stays as it is, so what a theme does alone can be seen.
+      THEMES.forEach(function (theme, n) { (n % 2 ? ['dark', 'light'] : ['light', 'dark']).forEach(function (mode) { forms.push([theme, mode]); }); });
+      for (var form of forms) {
+        root.dataset.theme = form[0]; root.dataset.mode = form[1];
+        do await wait(100); while (open);
+        out.forms[form.join(' ')] = seen.map(function (s) {
+          var svg = s.svg(), css = getComputedStyle(svg);
+          s.grounds = s.grounds || grounds(svg);
+          return Object.assign(s.see(), { read: read(svg, s.grounds), times: s.times, sheet: [css.backgroundColor, css.boxShadow] });
+        });
       }
-      for (var theme of THEMES) for (var mode of ['light', 'dark']) {
-        root.dataset.theme = theme; root.dataset.mode = mode;
-        await wait(100);
-        out.forms[theme + ' ' + mode] = seen.map(function (s) { return Object.assign(s[0](), { read: read(s[1], s[2]) }); });
+      out.places = seen.map(function (s) { return placed(s.svg()); });
+      out.boxes = seen.map(function (s) { return widths(s.svg()); });
+    } catch (e) { out.sorry = String(e && e.stack || e); }
+    window.saw = out;
+  }
+
+  // The colours of Mermaid's own dark theme: a page that has nothing of Loom.
+  async function alone() {
+    var out = { looks: {} };
+    try {
+      var texts = JSON.parse(document.getElementById('texts').textContent), n = 0;
+      mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+      for (var name in texts) {
+        var at = document.createElement('div');
+        document.body.append(at);
+        at.innerHTML = (await mermaid.render('alone-' + n++, texts[name])).svg;
+        out.looks[name] = look(at.querySelector('svg'));
       }
-      out.places = seen.map(function (s) { return placed(s[1]); });
-      out.boxes = seen.map(function (s) { return widths(s[1]); });
+    } catch (e) { out.sorry = String(e && e.stack || e); }
+    window.saw = out;
+  }
+
+  // A sankey as it is painted in dark. Its flows lie above its words and mix with them. So each word is painted once as a block of its own
+  // colour and once not at all, and both pictures are read. The page stands in the look.html, so its place there counts.
+  async function painted() {
+    var out = { forms: {} }, root = document.documentElement, taken = 0;
+    var hex = function (d, n) { return '#' + [0, 1, 2].map(function (i) { return ('0' + d[n + i].toString(16)).slice(-2); }).join(''); };
+    async function picture(at) {
+      var frame = window.frameElement.getBoundingClientRect(), img = new Image(), c = document.createElement('canvas');
+      await new Promise(function (ok) { requestAnimationFrame(function () { requestAnimationFrame(ok); }); });
+      img.src = '/picture/' + [frame.x + at.x, frame.y + at.y, at.width, at.height].join() + '/' + taken++;
+      await img.decode();
+      c.width = img.width; c.height = img.height;
+      var g = c.getContext('2d');
+      g.drawImage(img, 0, 0);
+      var d = g.getImageData(0, 0, c.width, c.height).data;
+      return function (x, y) { return hex(d, 4 * (Math.floor(y) * c.width + Math.floor(x))); };
+    }
+    try {
+      var text = JSON.parse(document.getElementById('texts').textContent), look = document.createElement('style'), at = document.createElement('div');
+      look.textContent = loomMermaid.look;
+      document.head.append(look);
+      mermaid.initialize(loomMermaid.settings);
+      at.style.width = '700px';
+      document.body.append(at);
+      root.dataset.mode = 'dark';
+      await loomMermaid.letters();
+      await loomMermaid.draw(text, async function (how) { at.innerHTML = (await mermaid.render('painted', text, how)).svg; });
+      var svg = at.querySelector('svg'), b = svg.getBoundingClientRect(), box = { x: Math.floor(b.x), y: Math.floor(b.y), width: Math.ceil(b.width) + 1, height: Math.ceil(b.height) + 1 }, words = worded(svg);
+      for (var theme of THEMES) {
+        root.dataset.theme = theme;
+        var blocks = words.map(function (t) {
+          var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'), at = t.getBBox(), s = getComputedStyle(t);
+          ['x', 'y', 'width', 'height'].forEach(function (k) { r.setAttribute(k, at[k]); });
+          if (t.hasAttribute('transform')) r.setAttribute('transform', t.getAttribute('transform'));
+          r.style.cssText = 'stroke:none;fill:' + s.fill + ';fill-opacity:' + s.fillOpacity + ';opacity:' + s.opacity;
+          t.before(r);
+          t.style.visibility = 'hidden';
+          return r;
+        });
+        var ink = await picture(box);
+        blocks.forEach(function (r) { r.remove(); });
+        var ground = await picture(box), form = out.forms[theme] = { words: {}, flows: [], sheet: ground(1, 1) };
+        words.forEach(function (t) {
+          var r = t.getBoundingClientRect(), pairs = new Set();
+          for (var y = Math.ceil(r.top - box.y) + 1; y < r.bottom - box.y - 2; y++) for (var x = Math.ceil(r.left - box.x) + 1; x < r.right - box.x - 2; x++) pairs.add(ink(x, y) + ' ' + ground(x, y));
+          form.words[t.textContent.trim().replace(/\s+/g, ' ')] = Array.from(pairs);
+          t.style.visibility = '';
+        });
+        // Each flow, near its beginning, in its middle and near its end.
+        form.flows = [].slice.call(svg.querySelectorAll('.links path')).map(function (p) {
+          return [.2, .5, .8].map(function (n) { var q = p.getPointAtLength(n * p.getTotalLength()).matrixTransform(p.getScreenCTM()); return ground(q.x - box.x, q.y - box.y); });
+        });
+      }
+    } catch (e) { out.sorry = String(e && e.stack || e); }
+    window.saw = out;
+  }
+
+  // What loomMermaid.how gives for each text, and when loomMermaid.draw calls. Each thing that "how" gives has a number, in the order in
+  // which it is seen first, and out.things says what it is in the end.
+  async function gives() {
+    var root = document.documentElement, given = JSON.parse(document.getElementById('texts').textContent), things = [], out = { how: {}, plays: {} };
+    function number(is) { if (is === undefined) return 'nothing'; if (things.indexOf(is) < 0) things.push(is); return 'thing ' + things.indexOf(is); }
+    function how(text) { try { return number(loomMermaid.how(text)); } catch (e) { return 'it fails: ' + e.message; } }
+    try {
+      mermaid.initialize(loomMermaid.settings);
+      out.secure = loomMermaid.settings.secure;
+      // A kind that this version of Mermaid does not have.
+      await mermaid.registerExternalDiagrams([{ id: 'later', detector: function (t) { return /^\s*later\b/.test(t); }, loader: function () { return Promise.resolve({ id: 'later', diagram: {} }); } }]);
+      for (var scheme of given.schemes) {
+        root.style.colorScheme = scheme;
+        out.how[scheme] = {};
+        for (var name in given.texts) out.how[scheme][name] = how(given.texts[name]);
+      }
+      // What is no diagram, and a page on which Mermaid did not load. There window.mermaid can be an element.
+      out.none = [];
+      for (scheme of ['light', 'dark']) {
+        root.style.colorScheme = scheme;
+        given.none.concat([undefined]).forEach(function (text) { out.none.push([scheme + ', ' + JSON.stringify(text), how(text)]); });
+        var kept = window.mermaid;
+        [undefined, document.createElement('section')].forEach(function (is) { window.mermaid = is; out.none.push([scheme + ', without Mermaid', how(given.again)]); });
+        window.mermaid = kept;
+      }
+      root.style.colorScheme = '';
+      // At that moment, also when nothing has been painted since.
+      out.moments = ['dark', 'light', 'dark'].map(function (mode) { root.dataset.mode = mode; return how(given.again); });
+
+      for (var play of given.plays) {
+        delete root.dataset.theme; delete root.dataset.mode;
+        if (play.mode) root.dataset.mode = play.mode;
+        await wait(50);
+        var seen = await (async function (play) {
+          var calls = [], open = 0, most = 0, promise;
+          promise = loomMermaid.draw(given[play.text], function (is) {
+            calls.push(number(is));
+            var n = calls.length;
+            most = Math.max(most, ++open);
+            return wait(play.ms).then(function () { open--; if (play.fails === n) throw new Error('call ' + n + ' fails'); return 'drawing ' + n; });
+          });
+          var at_once = calls.length, end = Promise.resolve(promise).then(function (is) { return is; }, function (e) { return e.message; });
+          for (var does of play.does) {
+            if (does[0] === 'wait') await wait(does[1]);
+            else if (does[0] === 'computer') { await computer(does[1]); await wait(100); }
+            else root.dataset[does[0]] = does[1];
+          }
+          return { at_once: at_once, end: await end, calls: calls.slice(), most: most };
+        })(play);
+        out.plays[play.name] = seen;
+      }
+      await computer();
+      out.things = things;
     } catch (e) { out.sorry = String(e && e.stack || e); }
     window.saw = out;
   }
@@ -565,10 +762,19 @@
     saw.script = await script();
     saw.outside = await outside();
     saw.hand = await hand();
-    saw.tree = await tree();
+    saw.tree = await itself('/tree.html');
+    saw.alone = await itself('/alone.html');
+    saw.painted = await itself('/painted.html');
+    saw.gives = await itself('/how.html');
+    saw.changing = {};
+    for (var one of await (await fetch('/site/test-changing.json')).json()) saw.changing[one.page] = await changing(one);
     saw.plain = await plain();
     for (var is of await (await fetch('/site/test-documents.json')).json()) saw.documents.push(await paper(is));
     await fetch('/saw', { method: 'POST', body: JSON.stringify(saw) });
   }
-  if (location.pathname === '/tree.html') draw(); else lookAtAll();
+  if (location.pathname === '/tree.html') draw();
+  else if (location.pathname === '/alone.html') alone();
+  else if (location.pathname === '/painted.html') painted();
+  else if (location.pathname === '/how.html') gives();
+  else lookAtAll().catch(function (e) { return fetch('/saw', { method: 'POST', body: JSON.stringify({ sorry: String(e && e.stack || e) }) }); });
 })();

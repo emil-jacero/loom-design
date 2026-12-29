@@ -152,6 +152,9 @@
       gantt: { useWidth: 700, fontSize: 13, sectionFontSize: 13, barHeight: 26, barGap: 6, leftPadding: 90, axisFormat: '%d %b' }
     },
     look: rules.join('\n'),
+    /* Not built yet: "how" is what mermaid.render needs for one text in light or in dark, and "draw" calls again when that changes. */
+    how: function () {},
+    draw: function (text, call) { return call(); },
     letters: function () {
       return Promise.race([
         Promise.all([400, 600].map(function (weight) { return document.fonts.load(weight + ' 14px "IBM Plex Sans"'); })),

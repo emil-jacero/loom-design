@@ -5,12 +5,12 @@
 
 It builds the site into a folder that is thrown away, and opens the page of the Design System, the documents, and a
 page that draws in a tree of its own (shadow root) with the policy of Towpath. test_diagrams.js looks at the drawings
-there, and says what it saw. What is right is decided here.
+there, and says what it saw. What is right is decided here. test_diagrams_light.json keeps how five kinds looked in light before.
 
 It needs what site/build.py needs, the network for Mermaid, and a Chromium: the one that CHROMIUM names, or the one on
 the path, or the one that Playwright keeps. Without one the tests fail, because then nothing was looked at.
 """
-import contextlib, datetime, functools, html, http.server, io, json, math, os, pathlib, queue, re, shutil, subprocess, sys, tempfile, threading, unittest, urllib.request
+import base64, contextlib, datetime, functools, html, http.server, io, json, math, os, pathlib, queue, re, shutil, subprocess, sys, tempfile, threading, unittest, urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build, design_system
@@ -291,26 +291,70 @@ DAY = lambda n: (datetime.date.today() + datetime.timedelta(n)).isoformat()
 OTHER = {
     # Mermaid draws a line where today is.
     'today': 'gantt\n  dateFormat YYYY-MM-DD\n  section Build\n  Finished :done, a, %s, 5d\n  Later : b, %s, 8d\n' % (DAY(-9), DAY(-4)),
-    # Kinds that nobody promises a look for. Mermaid has a class "main" of its own in the first two.
+    # Kinds that nobody promises a look for. Mermaid has a class "main" of its own in the first one.
     'quadrant': 'quadrantChart\n  title Reach\n  x-axis Low --> High\n  y-axis Few --> Many\n  quadrant-1 First\n  quadrant-2 Second\n  Laundry: [0.3, 0.6]\n  Bikes: [0.7, 0.2]\n',
-    'xychart': 'xychart-beta\n  title "Hours"\n  x-axis [jan, feb, mar]\n  y-axis "Hours" 0 --> 10\n  bar [5, 6, 7]\n  line [5, 6, 7]\n',
     'timeline': 'timeline\n  title A year\n  section Spring\n  2024 : Laundry : Bikes\n  2025 : Sauna\n  section Autumn\n  2026 : Guests : Mail\n  2027 : Doors\n',
     'timeline without sections': 'timeline\n  title Years\n' + ''.join('  %d : Hours\n' % y for y in range(2020, 2027)),
-    'kanban': 'kanban\n' + ''.join('  c%d[%s]\n    t%d[Card %d]\n' % (i, name, i, i) for i, name in enumerate(('To do', 'At work', 'Done', 'Later', 'Fifth', 'Sixth', 'Seventh'))),
     'packet': 'packet-beta\n  title A packet\n  0-15: "From"\n  16-31: "To"\n  32-63: "Number"\n',
-    'treemap': 'treemap-beta\n' + ''.join('"%s"\n  "%s a": 30\n  "%s b": 20\n' % (n, n, n) for n in ('House', 'Garden', 'Street', 'Roof', 'Cellar', 'Yard')),
-    'tree': 'treeView-beta\n  "src"\n    "a.py"\n    "b.py"\n',
-    'events': 'eventmodeling\n\ntf 01 ui CartUI\ntf 02 cmd AddItem\ntf 03 evt ItemAdded\n',
-    'json': 'json\n{"a": 1, "b": ["x", true], "c": {"d": null}}\n',
-    'railroad': 'railroad-ebnf\nrule = "a", ["b"], { digit };\ndigit = "0" | "1";\n',
-    'cynefin': 'cynefin-beta\n  title Field\n  clear\n    "Known"\n  complex\n    "Unknown"\n',
-    'c4': 'C4Context\n  title House\n  Enterprise_Boundary(e, "House") {\n    Person(a, "Anna", "asks")\n    System(b, "Bookings", "keeps")\n  }\n  Rel(a, b, "uses", "web")\n',
+    'block': 'block-beta\n  columns 2\n  a["One"] b["Two"]\n  c["Three"] d["Four"]\n  a --> d\n',
+    'architecture': 'architecture-beta\n  group api(cloud)[API]\n  service db(database)[Database] in api\n  service s(server)[Server] in api\n  db:L -- R:s\n',
+    'requirement': 'requirementDiagram\n  requirement r1 {\n    id: 1\n    text: must hold\n    risk: high\n    verifymethod: test\n  }\n  element e1 {\n    type: sim\n  }\n  e1 - satisfies -> r1\n',
+    'ishikawa': 'ishikawa-beta\n  Late\n    People\n      Ill\n    Tools\n      Old\n',
+    'wardley': 'wardley-beta\ntitle Tea\nanchor Business [0.95, 0.63]\ncomponent Cup [0.79, 0.61]\ncomponent Tea [0.63, 0.81]\nBusiness -> Cup\nCup -> Tea\n',
+    'zenuml': 'zenuml\n  title Order\n  Anna->Erik: hello\n  Erik->Anna: hi\n',
+    'agentflow': 'agentflow\n  a["Plan"] --> b["Do"]\n',
+    'swimlane': 'swimlane-beta LR\n  subgraph A["Anna"]\n    a["Ask"]\n  end\n  subgraph B["Erik"]\n    b["Agree"]\n  end\n  a --> b\n',
     'short boxes': 'flowchart TB\n  A["Yes"] --> B["No"]\n',
     'short states': 'stateDiagram-v2\n  on --> off\n',
 }
-WITHOUT_A_LOOK = ('quadrant', 'xychart', 'timeline', 'timeline without sections', 'kanban', 'packet', 'treemap', 'tree', 'events', 'json', 'railroad', 'cynefin', 'c4')
+WITHOUT_A_LOOK = ('quadrant', 'timeline', 'timeline without sections', 'packet', 'block', 'architecture', 'requirement', 'ishikawa', 'wardley', 'zenuml', 'agentflow', 'swimlane')
+# The fourteen kinds that have Mermaid's own colours in dark. Nobody could read them there with the names of the Design System, or see
+# all of them. In light they look as they always did. So they are drawn again when light and dark change.
+OWN_DARK = {
+    'c4': 'C4Context\n  title House\n  Enterprise_Boundary(e, "House") {\n    Person(a, "Anna", "asks")\n    System(b, "Bookings", "keeps")\n  }\n  Rel(a, b, "uses", "web")\n',
+    'c4, container': 'C4Container\n  Person(a, "Anna", "asks")\n  Container(b, "Page", "web", "shows")\n  ContainerDb(d, "Hours", "sql", "keeps")\n  Rel(a, b, "uses")\n',
+    'cynefin': 'cynefin-beta\n  title Field\n  clear\n    "Known"\n  complicated\n    "Ask"\n  complex\n    "Unknown"\n  chaotic\n    "Fire"\n',
+    'eventmodeling': 'eventmodeling\n\ntf 01 ui CartUI\ntf 02 cmd AddItem\ntf 03 evt ItemAdded\ntf 04 rmo Items\n',
+    'json': 'json\n{"a": 1, "b": ["x", true], "c": {"d": null}}\n',
+    'yaml': 'yaml\na: 1\nb:\n  - x\n  - y\n',
+    'railroad': 'railroad-beta\n  rule = sequence(terminal("ask"), nonterminal("hour")) ;\n',
+    'railroad, ebnf': 'railroad-ebnf\nrule = "a", ["b"], { digit };\ndigit = "0" | "1";\n',
+    'railroad, abnf': 'railroad-abnf\nrule = "a" "b" ;\n',
+    'railroad, peg': 'railroad-peg\nrule <- "a" "b"* ;\n',
+    'treeView': 'treeView-beta\n  "src"\n    "a.py"\n    "b.py"\n',
+    'usecase': 'usecase\n  actor Anna\n  Anna --> Swap\n',
+    'venn': 'venn-beta\n  title Sets\n  set A["Alpha"]\n  set B["Beta"]\n  union A,B["Both"]\n',
+    'xychart': 'xychart-beta\n  title "Hours"\n  x-axis [jan, feb, mar]\n  y-axis "Hours" 0 --> 10\n  bar [5, 6, 7]\n  line [5, 6, 7]\n',
+    'kanban': 'kanban\n' + ''.join('  c%d[%s]\n    t%d[Card %d]\n' % (i, name, i, i) for i, name in enumerate(('To do', 'At work', 'Done', 'Later', 'Fifth', 'Sixth', 'Seventh'))),
+    'treemap': 'treemap-beta\n' + ''.join('"%s"\n  "%s a": 30\n  "%s b": 20\n' % (n, n, n) for n in ('House', 'Garden', 'Street', 'Roof', 'Cellar', 'Yard')),
+    'sankey': 'sankey-beta\n\nLaundry,Guests,10\nLaundry,Garden,5\n',
+    'radar': 'radar-beta\n  axis a["One"], b["Two"], c["Three"]\n  curve x["X"]{3,4,5}\n  curve y["Y"]{1,2,5}\n',
+}
+# These have more of Mermaid's own colours in light than of ours, and the person wants them to stay just so.
+KEPT_IN_LIGHT = ('treemap', 'kanban', 'radar', 'xychart', 'sankey')
+# In light, Mermaid writes a few words of these pale, with and without the look of Loom.
+PALE_IN_LIGHT = ('c4, container', 'venn')
+# Everything that a text can say about the colours of its whole diagram, in its first line and in its front matter.
+SAYS = {'theme': 'forest', 'darkMode': False, 'look': 'handDrawn', 'themeCSS': 'rect,path,circle,text{fill:#ff0000 !important;stroke:#ff0000 !important}',
+        'themeVariables': dict.fromkeys(('background', 'mainBkg', 'primaryColor', 'primaryTextColor', 'textColor', 'lineColor', 'nodeBorder'), '#ff0000'), 'output': {'cssVariables': True}}
+SAID = {'in its first line': '%%{init: ' + json.dumps(SAYS) + '}%%\n', 'in its front matter': '---\nconfig: ' + json.dumps(SAYS) + '\n---\n'}
 # What nobody can draw.
 WITH_A_MISTAKE = 'flowchart TB\n  A["One" --> --> B]]'
+OWN_DARK_WITH_A_MISTAKE = 'json\n{"a": '
+# What stands on a page where light and dark change: each of these kinds, one that is never drawn again, and one that nobody can draw.
+CHANGING = {**OWN_DARK, 'flowchart': FLOWCHART, 'mistake': OWN_DARK_WITH_A_MISTAKE}
+# What loomMermaid.how is asked for. First what has Mermaid's own dark: also a text that begins with something else than its kind, and a
+# kind that this version of Mermaid does not have.
+ASKED_OWN = {**OWN_DARK, 'c4, component': 'C4Component\n  Component(b, "Login")\n', 'c4, dynamic': 'C4Dynamic\n  Person(a, "Anna")\n', 'c4, deployment': 'C4Deployment\n  Person(a, "Anna")\n', 'c4-beta': 'c4-beta\n',
+             'treeView, not beta': 'treeView\n  "src"\n', 'json, after empty lines': '\n\n  json\n{"a": 1}\n', 'json, after a comment': '%% the hours\njson\n{"a": 1}\n', 'json, after a title': '---\ntitle: The hours\n---\njson\n{"a": 1}\n',
+             **{'json, which says something ' + where: said + OWN_DARK['json'] for where, said in SAID.items()}, 'json, with a mistake': OWN_DARK_WITH_A_MISTAKE, 'a later kind': 'later\n  a\n',
+             'xychart, not beta': 'xychart\n  x-axis [a, b]\n  bar [1, 2]\n', 'sankey, not beta': 'sankey\n\nA,B,1\n', 'treemap, after a title': '---\ntitle: All\n---\n' + OWN_DARK['treemap']}
+ASKED_OTHER = {**KINDS, **{k: OTHER[k] for k in WITHOUT_A_LOOK}, 'graph': 'graph TD\n  a --> b\n', 'flowchart-elk': 'flowchart-elk TD\n  a --> b\n', 'state, the first version': 'stateDiagram\n  a --> b\n',
+               'class, version 2': 'classDiagram-v2\n  class A\n', 'flowchart, after a title': '---\ntitle: json\n---\nflowchart TB\n  json --> yaml\n', 'flowchart, after a comment': '%% json\nflowchart TB\n  a --> b\n', 'a flowchart with a mistake': WITH_A_MISTAKE}
+# What the color-scheme of the root of a page can be, and what the page then is: light, dark, or as the computer.
+SCHEMES = {'light': 'light', 'dark': 'dark', 'only light': 'light', 'only dark': 'dark', 'light dark': '', 'dark light': ''}
+# What is no diagram.
+NONE = ['', ' \n', 'nonsense here', '---\n', '%%{init: {', '{}', None, 5, {}]
 
 
 def by_hand():
@@ -412,18 +456,29 @@ def browser():
 
 class Site(http.server.SimpleHTTPRequestHandler):
     """The built site below /site/, and beside it the pages that look at it."""
-    said, mermaid, sources = queue.Queue(), b'', []
+    said, mermaid, sources, plain, pipes, folder = queue.Queue(), b'', [], [], None, None
 
     def do_GET(self):
         path = self.path.partition('?')[0]
         script = lambda src: '<script src="%s"></script>' % src
         if path == '/look.html':
             self.give(PAGE % ('', script('/test_diagrams.js')), 'text/html')
-        elif path == '/tree.html':
-            body = '<script type="application/json" id="texts">%s</script>' % json.dumps(self.sources).replace('<', '\\u003c')
-            self.give(PAGE % ('<link rel="stylesheet" href="/site/design-system/loom.css">',
-                              body + script('/mermaid.min.js') + script('/site/design-system/mermaid.js') + script('/test_diagrams.js')),
+        elif path in ('/tree.html', '/alone.html', '/how.html'):
+            given = {'/tree.html': {'texts': self.sources, 'plain': self.plain}, '/alone.html': OWN_DARK,
+                     '/how.html': {'texts': {**ASKED_OWN, **ASKED_OTHER}, 'schemes': [*SCHEMES], 'none': NONE, 'again': OWN_DARK['json'], 'other': FLOWCHART, 'plays': PLAYS}}[path]
+            body = '<script type="application/json" id="texts">%s</script>' % json.dumps(given).replace('<', '\\u003c')
+            loom = path != '/alone.html'
+            self.give(PAGE % ('<link rel="stylesheet" href="/site/design-system/loom.css">' * loom,
+                              body + script('/mermaid.min.js') + script('/site/design-system/mermaid.js') * loom + script('/test_diagrams.js')),
                       'text/html', {'Content-Security-Policy': POLICY})
+        elif path == '/painted.html':
+            self.give(PAGE % ('<link rel="stylesheet" href="/site/design-system/loom.css"><style>body{background:var(--surface)}</style>', script('/mermaid.min.js') + script('/site/design-system/mermaid.js')
+                              + '<script type="application/json" id="texts">%s</script>' % json.dumps(OWN_DARK['sankey']) + script('/test_diagrams.js')), 'text/html')
+        elif path.startswith('/computer/'):
+            self.pipes.computer(path[len('/computer/'):])
+            self.give('', 'text/plain')
+        elif path.startswith('/picture/'):
+            self.give(self.pipes.picture(*(float(n) for n in path.split('/')[2].split(','))), 'image/png')
         elif path == '/hand.html':
             self.give(PAGE % ('<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/site/design-system/loom.css">', by_hand()), 'text/html')
         elif path in ('/map.html', '/map-unknown.html'):
@@ -436,12 +491,12 @@ class Site(http.server.SimpleHTTPRequestHandler):
         elif path == '/maps.html':
             self.give(PAGE % ('<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/site/design-system/loom.css">'
                               '<script>window.wrong=[];addEventListener("error",function(e){wrong.push(e.message)})</script>', of_other_people()), 'text/html')
-        elif path == '/site/design-system/copied-script.html':
+        elif path in ('/site/design-system/copied-script.html', '/site/design-system/copied-script-changing.html'):
             # It stands beside mermaid.js, as the page that it is copied from.
             chapter = re.search(r'<section[^>]*id="mermaid".*?</section>', (design_system.HOME / 'index.html').read_text(), re.S)[0]
             given = ''.join(one for t in re.findall(r'<details.*?</details>', chapter, re.S) for one in re.findall(r'<script\b.*?</script>', html.unescape(t), re.S))
             self.give(PAGE % ('<link rel="stylesheet" href="loom.css"><script>window.wrong=[];addEventListener("error",function(e){wrong.push(e.message)});addEventListener("unhandledrejection",function(e){wrong.push(String(e.reason))})</script>',
-                              ''.join('<pre class="mermaid">%s</pre>' % html.escape(t) for t in (KINDS['flowchart'], WITH_A_MISTAKE)) + given), 'text/html')
+                              ''.join('<pre class="mermaid">%s</pre>' % html.escape(t) for t in (CHANGING.values() if 'changing' in path else (KINDS['flowchart'], WITH_A_MISTAKE))) + given), 'text/html')
         elif path in ('/outside.html', '/outside-without.html'):
             sheet = '/site/design-system/loom.css' if path == '/outside.html' else '/site/design-system/without-diagrams.css'
             self.give(PAGE % ('<link rel="stylesheet" href="%s">' % sheet, outside_of_a_diagram()), 'text/html')
@@ -459,10 +514,14 @@ class Site(http.server.SimpleHTTPRequestHandler):
             threading.Event().wait(60)
         elif path.startswith('/refused/') and path.endswith('.woff2'):
             self.send_error(404)
-        elif path.startswith(('/blocked/', '/broken/', '/silent/', '/refused/')) and path.endswith('.html'):
+        elif path.startswith(('/blocked/', '/broken/', '/silent/', '/refused/', '/changing/')) and path.endswith('.html'):
             which, _, rest = path[1:].partition('/')
             text = (pathlib.Path(self.directory) / rest).read_text()
-            if which == 'blocked':
+            if which == 'changing':
+                # The chapter "Mermaid" with more diagrams at its end, each as the others stand there.
+                more = ''.join('<div class="diagram"><pre class="mermaid">%s</pre></div>' % html.escape(t) for t in CHANGING.values())
+                text = re.sub(r'(<section[^>]*id="mermaid".*?)(?=</section>)', lambda m: m[1] + more, text, count=1, flags=re.S)
+            elif which == 'blocked':
                 text = re.sub(r'src="https://[^"]*/mermaid@[^"]*"', 'src="/nothing.js"', text)
             elif which in ('silent', 'refused'):
                 # The server of the letters does not answer, or says no. The page of the Design System has its letters beside it, and a document has them from Google.
@@ -470,7 +529,7 @@ class Site(http.server.SimpleHTTPRequestHandler):
             else:
                 text = re.sub(r'(<pre class="mermaid"[^>]*>).*?(?=</pre>)', lambda m: m[1] + html.escape(WITH_A_MISTAKE), text, count=1, flags=re.S)
             self.give(text, 'text/html')
-        elif path.startswith(('/blocked/', '/broken/', '/silent/', '/refused/')):
+        elif path.startswith(('/blocked/', '/broken/', '/silent/', '/refused/', '/changing/')):
             self.path = '/' + path[1:].partition('/')[2]
             super().do_GET()
         else:
@@ -492,19 +551,138 @@ class Site(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class Pipes:
+    """The two pipes through which a browser takes orders (--remote-debugging-pipe): to set its computer to light or dark, and to take a picture."""
+    def __init__(self):
+        self.theirs, to = os.pipe()
+        back, self.answers = os.pipe()
+        self.to, self.back, self.session, self.count, self.one = os.fdopen(to, 'wb', 0), os.fdopen(back, 'rb'), None, 0, threading.Lock()
+
+    def ask(self, method, **what):
+        self.count += 1
+        self.to.write(json.dumps({'id': self.count, 'method': method, 'params': what, **({'sessionId': self.session} if self.session else {})}).encode() + b'\0')
+        while True:
+            said = b''.join(iter(lambda: self.back.read(1), b'\0'))
+            if not said:
+                raise RuntimeError('the browser is gone')
+            said = json.loads(said)
+            if said.get('id') == self.count:
+                if 'error' in said:
+                    raise RuntimeError('%s: %s' % (method, said['error']))
+                return said['result']
+
+    def page(self, method, **what):
+        with self.one:
+            if not self.session:
+                page = next(t for t in self.ask('Target.getTargets')['targetInfos'] if t['url'].endswith('/look.html'))
+                self.session = self.ask('Target.attachToTarget', targetId=page['targetId'], flatten=True)['sessionId']
+            return self.ask(method, **what)
+
+    def computer(self, mode):
+        """Sets the computer to light or to dark for every page. '' is what it was at the start."""
+        self.page('Emulation.setEmulatedMedia', features=[{'name': 'prefers-color-scheme', 'value': mode}])
+
+    def picture(self, x, y, width, height):
+        return base64.b64decode(self.page('Page.captureScreenshot', format='png', clip={'x': x, 'y': y, 'width': width, 'height': height, 'scale': 1})['data'])
+
+    def close(self):
+        self.to.close()
+        self.back.close()
+
+
 def look(port, computer):
     """What test_diagrams.js saw in a new browser, on a computer that is set to light or to dark."""
+    (Site.folder / 'test-changing.json').write_text(json.dumps([{'page': page, 'at': at, 'count': count, 'steps': [{'name': name, 'does': does} for name, does, *_ in steps(computer)]} for page, (at, count, steps) in PAGES_THAT_CHANGE.items()]))
+    pipes = Pipes()
+    Site.pipes = pipes
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
-        run = subprocess.Popen([browser(), '--headless', '--no-sandbox', '--disable-gpu', '--no-first-run', '--hide-scrollbars', '--user-data-dir=' + profile, '--window-size=1400,1000',
+        # The browser reads its orders from 3 and answers to 4.
+        run = subprocess.Popen(['sh', '-c', 'exec "$0" "$@" 3<&%d 4>&%d' % (pipes.theirs, pipes.answers), browser(), '--remote-debugging-pipe',
+                                '--headless', '--no-sandbox', '--disable-gpu', '--no-first-run', '--hide-scrollbars', '--user-data-dir=' + profile, '--window-size=1400,1000',
                                 '--blink-settings=preferredColorScheme=%d' % (computer == 'light'), 'http://127.0.0.1:%d/look.html' % port],
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, pass_fds=(pipes.theirs, pipes.answers))
+        os.close(pipes.theirs)
+        os.close(pipes.answers)
         try:
-            return Site.said.get(timeout=480)
+            saw = Site.said.get(timeout=480)
         except queue.Empty:
             raise RuntimeError('the browser said nothing for 480 seconds') from None
         finally:
             run.kill()
             run.wait()
+            pipes.close()
+    if 'sorry' in saw:
+        raise RuntimeError('the browser could not look at all: ' + saw['sorry'])
+    return saw
+
+
+def the_other(mode):
+    return {'light': 'dark', 'dark': 'light'}[mode]
+
+
+# What is done on each page where light and dark change, on a computer that is set to c: (name of the step, what is done, light or dark
+# afterwards, the theme afterwards, whether light or dark has changed. None: there and back, so it may be drawn again or not).
+def on_the_design_system(c):
+    o, mode, theme = the_other(c), lambda m: ('press', '#modes [data-id="%s"]' % m), 'great-grey-owl'
+    return [('at the start', [], c, theme, True),
+            ('the computer changes', [('computer', o)], o, theme, True),
+            ('the computer changes back', [('computer', c)], c, theme, True),
+            ('what shows already is picked', [mode(c)], c, theme, False),
+            ('the other one is picked', [mode(o)], o, theme, True),
+            ('another theme is picked', [('press', '#themes [data-id="forest"]')], o, 'forest', False),
+            ('the computer changes while one is picked', [('computer', o), ('computer', c)], o, 'forest', False),
+            ('there and back', [mode(c), mode(o)], o, 'forest', None),
+            ('there, back and there', [mode(c), mode(o), mode(c)], c, 'forest', True),
+            ('another theme is picked again', [('press', '#themes [data-id="blue-green"]')], c, 'blue-green', False),
+            ('as the computer is picked', [mode('computer')], c, 'blue-green', False)]
+
+
+def on_a_document(c):
+    o, switch = the_other(c), ('press', '.theme-switch')
+    return [('at the start', [], c, 'forest', True),
+            ('the computer changes', [('computer', o)], o, 'forest', True),
+            ('the computer changes back', [('computer', c)], c, 'forest', True),
+            ('the switch is pressed', [switch], o, 'forest', True),
+            ('the computer changes after that', [('computer', o), ('computer', c)], o, 'forest', False),
+            ('the switch is pressed again', [switch], c, 'forest', True),
+            ('there and back', [switch, switch], c, 'forest', None),
+            ('there, back and there', [switch, switch, switch], o, 'forest', True)]
+
+
+def with_the_copied_script(c):
+    o, theme = the_other(c), 'great-grey-owl'
+    return [('at the start', [], c, theme, True),
+            ('the computer changes', [('computer', o)], o, theme, True),
+            ('the computer changes back', [('computer', c)], c, theme, True),
+            ('the root says the other one', [('root', 'mode', o)], o, theme, True),
+            ('the root says another theme', [('root', 'theme', 'tawny-owl')], o, 'tawny-owl', False),
+            ('there and back', [('root', 'mode', c), ('root', 'mode', o)], o, 'tawny-owl', None),
+            ('the root says nothing any more', [('root', 'mode', '')], c, 'tawny-owl', True)]
+
+
+# Each page: where it is, how many of its diagrams can be drawn, and its steps. setUpModule adds those that the chapter has already.
+PAGES_THAT_CHANGE = {
+    'the page of the Design System': ('/changing/design-system/index.html', len(CHANGING) - 1, on_the_design_system),
+    'a document': ('/site/documents/changing.html', len(CHANGING) - 1, on_a_document),
+    'a page with the script to copy': ('/site/design-system/copied-script-changing.html', len(CHANGING) - 1, with_the_copied_script)}
+# How loomMermaid.draw is tried: the text (one with Mermaid's own dark, or another one), how long each drawing takes, which one fails, and
+# what happens. The page is light at the start, or dark, or as the computer.
+def play(name, does, text='again', ms=20, mode='light', fails=0):
+    return {'name': name, 'text': text, 'ms': ms, 'mode': mode, 'fails': fails, 'does': does}
+SOON = ('wait', 200)
+PLAYS = [
+    play('light and dark change', [SOON, ('mode', 'dark'), SOON, ('mode', 'dark'), SOON, ('mode', 'light'), SOON]),
+    play('a kind that follows by itself', [SOON, ('mode', 'dark'), SOON, ('mode', 'light'), SOON], text='other'),
+    play('the theme changes, in dark', [SOON, ('theme', 'forest'), SOON, ('theme', 'tawny-owl'), SOON], mode='dark'),
+    play('the computer changes', [SOON, ('computer', 'light'), SOON, ('computer', 'dark'), SOON, ('computer', 'light'), SOON, ('computer', '')], mode=''),
+    play('the computer changes while light is picked', [SOON, ('computer', 'light'), SOON, ('computer', 'dark'), SOON, ('computer', '')]),
+    play('a change while the first drawing is made', [('wait', 50), ('mode', 'dark'), ('wait', 1000)], ms=300),
+    play('there and back while it is drawn', [('wait', 500), ('mode', 'dark'), ('wait', 50), ('mode', 'light'), ('wait', 1200)], ms=300),
+    play('there, back and there while it is drawn', [('wait', 500), ('mode', 'dark'), ('wait', 50), ('mode', 'light'), ('wait', 50), ('mode', 'dark'), ('wait', 1500)], ms=300),
+    play('there and back in one go', [SOON, ('mode', 'dark'), ('mode', 'light'), ('wait', 300)]),
+    play('the first drawing fails', [SOON, ('mode', 'dark'), SOON], fails=1),
+    play('the second drawing fails', [SOON, ('mode', 'dark'), SOON, ('mode', 'light'), SOON], fails=2),
+]
 
 
 def setUpModule():
@@ -523,14 +701,23 @@ def setUpModule():
         if texts:
             documents.append({'at': '/site/' + d['target'], 'first': len(Site.sources), 'count': len(texts)})
             Site.sources += texts
+    def take(paper):
+        # The page names the file that it is made from. The path of a temporary folder can be so long that it makes the page wider than a phone.
+        made = pathlib.Path(folder.name) / 'beside/documents' / (paper.stem + '.html')
+        (out / 'documents' / made.name).write_text(made.read_text().replace(str(paper), paper.name))
     # Two documents that nobody sees but these tests: one with every kind, and one with every mark. The site makes a page of each as of every other.
     for name, texts in (('every-kind', KINDS), ('every-mark', MARKED)):
         paper = pathlib.Path(folder.name) / (name + '.md')
         paper.write_text('# %s\n\nOne of each.\n\n' % name + '\n'.join('```mermaid\n%s```\n' % t for t in texts.values()))
         build.build_documents(pathlib.Path(folder.name) / 'beside', [{'source': str(paper), 'target': 'documents/%s.html' % name, 'group': 'Design'}])
-        shutil.copy(pathlib.Path(folder.name) / 'beside/documents' / (name + '.html'), out / 'documents')
+        take(paper)
         documents.append({'at': '/site/documents/%s.html' % name, 'first': len(Site.sources), 'count': len(texts)})
         Site.sources += texts.values()
+    # A third one, where light and dark change.
+    paper = pathlib.Path(folder.name) / 'changing.md'
+    paper.write_text('# Changing\n\nOne of each.\n\n' + '\n'.join('```mermaid\n%s\n```\n' % t.strip('\n') for t in CHANGING.values()))
+    build.build_documents(pathlib.Path(folder.name) / 'beside', [{'source': str(paper), 'target': 'documents/changing.html', 'group': 'Design'}])
+    take(paper)
     chapter = re.search(r'<section[^>]*id="mermaid".*?</section>', (out / 'design-system/index.html').read_text(), re.S)
     PAGE_TEXTS = [html.unescape(t) for t in re.findall(r'<pre class="mermaid"[^>]*>(.*?)</pre>', chapter[0], re.S)] if chapter else []
     # Where each text stands among all that the page with a tree of its own draws.
@@ -538,10 +725,18 @@ def setUpModule():
                      *((('marked', k), t) for k, t in MARKED.items()), *((('own', k), t) for k, (t, _) in OWN.items()),
                      *((('groups', k), t) for k, t in GROUPS.items()), *((('other', k), t) for k, t in OTHER.items()),
                      *((('whole', k), FOR_THE_WHOLE + t) for k, t in KINDS.items()),
-                     *(((what, k), first + t) for what, first in FOR_THE_WHOLE_TOO.items() for k, t in KINDS.items()), *((('page', i), t) for i, t in enumerate(PAGE_TEXTS))]
+                     *(((what, k), first + t) for what, first in FOR_THE_WHOLE_TOO.items() for k, t in KINDS.items()), *((('page', i), t) for i, t in enumerate(PAGE_TEXTS)),
+                     *((('own dark', k), t) for k, t in OWN_DARK.items()), *(((where, k), said + t) for where, said in SAID.items() for k, t in OWN_DARK.items()),
+                     # The same once more, drawn without asking mermaid.js how.
+                     *((('own dark, plain', k), t) for k, t in OWN_DARK.items())]
     for name, text in texts:
         AT[name] = len(Site.sources)
+        if name[0] == 'own dark, plain':
+            Site.plain.append(len(Site.sources))
         Site.sources.append(text)
+    at, count, steps = PAGES_THAT_CHANGE['the page of the Design System']
+    PAGES_THAT_CHANGE['the page of the Design System'] = at, count + len(PAGE_TEXTS), steps
+    Site.folder = out
     (out / 'test-documents.json').write_text(json.dumps(documents))
     (out / 'test-failures.json').write_text(json.dumps([
         {'at': '/blocked/design-system/index.html', 'drawn': 0}, {'at': '/broken/design-system/index.html', 'drawn': len(PAGE_TEXTS) - 1},
@@ -557,6 +752,8 @@ def setUpModule():
 
 def colour(value):
     """'#rrggbb' of what a browser says, or the words of the browser when it is no plain colour."""
+    if value.startswith('from '):
+        return 'from ' + ' to '.join(colour(one) for one in value[5:].split(' to '))
     parts = re.fullmatch(r'rgb\((\d+), (\d+), (\d+)\)', value)
     if parts:
         return '#%02x%02x%02x' % tuple(int(p) for p in parts.groups())
@@ -568,6 +765,33 @@ def mixed(colour, solid, under):
     """What is seen of a colour that lets some of the colour under it through."""
     one, two = ([int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in (colour, under))
     return '#' + ''.join('%02x' % round(a * solid + b * (1 - solid)) for a, b in zip(one, two))
+
+
+def too_pale(words, sheet):
+    """The words that do not have 4.5 to 1 on what lies below them, on a sheet of this colour: {word: its contrast}."""
+    out = {}
+    for word in words:
+        under = sheet
+        for ground, solid in word['on']:
+            under = mixed(colour(ground), solid, under)
+        contrast = design_system.contrast(mixed(colour(word['colour']), word['solid'], under), under)
+        if contrast < 4.5:
+            out[word['words']] = round(contrast, 2)
+    return out
+
+
+def in_all_themes(drawings):
+    """The same drawing in each theme, as test_diagrams_light.json has it: {theme: its look} becomes a list of shapes. What is the same in every
+    theme stands once, and what says nothing is left out."""
+    out = []
+    for shape in zip(*drawings.values(), strict=True):
+        says = {}
+        for k in ('tag', 'is_a', 'words', 'fill', 'stroke', 'width', 'line', 'dash', 'corner', 'solid', 'blend', 'size', 'weight'):
+            each = [colour(m[k]) if k in ('fill', 'stroke') else m[k] for m in shape]
+            if any(v not in ('', 0, 'none', 'normal') for v in each):
+                says[k] = each[0] if len(set(each)) == 1 else dict(zip(drawings, each))
+        out.append(says)
+    return out
 
 
 def at_the_edge(point, card):
@@ -763,6 +987,11 @@ class TheChapterDiagram(Diagrams):
                                   ('mermaid', 'Only the ten kinds on this page have the look of Loom.')):
             with self.subTest(sentence=sentence):
                 self.assertTrue([one for one in rules[chapter] if sentence in one], 'not among the rules of the chapter "%s"' % chapter)
+
+    def test_the_sentence_on_the_kinds_that_are_drawn_again_stands_right_after_the_one_on_the_ten(self):
+        # Word for word, in the same rule or as the next one.
+        self.assertIn('Only the ten kinds on this page have the look of Loom. Fourteen others, such as JSON and a tree map, have other colours in dark, '
+                      'and a page draws them again when light and dark change.', ' '.join(SAW['light']['chapter']['rules']['mermaid']))
 
     def test_the_examples_keep_what_is_outside_out_of_the_group(self):
         seen = SAW['light']['written']['outside']
@@ -1233,12 +1462,7 @@ class EachKind(Diagrams):
             for theme, mode, names, seen in self.forms(which, name):
                 self.assertTrue(seen['read'], 'no words')
                 for sheet in ('surface', 'ground'):
-                    for word in seen['read']:
-                        under = names[sheet]
-                        for ground, solid in word['on']:
-                            under = mixed(colour(ground), solid, under)
-                        ink = mixed(colour(word['colour']), word['solid'], under)
-                        self.assertGreaterEqual(design_system.contrast(ink, under), 4.5, '"%s", %s on %s, on --%s in %s, %s' % (word['words'], ink, under, sheet, theme, mode))
+                    self.assertEqual(too_pale(seen['read'], names[sheet]), {}, 'words on --%s in %s, %s' % (sheet, theme, mode))
 
     def test_it_is_quiet_where_nothing_has_to_be_told_apart(self):
         for name in [k for k in KINDS if k not in WITH_THE_SET]:
@@ -1283,9 +1507,9 @@ class EachKind(Diagrams):
             self.assertEqual(red, [], 'in the red of an error, %s, %s' % (theme, mode))
 
     def test_a_kind_without_a_look_is_not_hit_by_the_mark_for_what_it_is_about(self):
-        for name in WITHOUT_A_LOOK:
+        for which, name in [*(('other', k) for k in WITHOUT_A_LOOK), *(('own dark', k) for k in OWN_DARK)]:
             with self.subTest(kind=name):
-                for theme, mode, names, seen in self.forms('other', name):
+                for theme, mode, names, seen in self.forms(which, name):
                     self.assertTrue(seen['look'], 'nothing is drawn')
                     act = {names['act'].lower(), names['act-tint'].lower()}
                     self.assertEqual([m['words'] or m['is_a'] or m['tag'] for m in seen['look'] if {colour(m['fill']), colour(m['stroke'])} & act], [], 'in the colour of the theme, %s, %s' % (theme, mode))
@@ -1386,6 +1610,263 @@ class EachKind(Diagrams):
                     commits.setdefault(m['id'], self.in_the_set(names, m['fill']))
             self.assertEqual({k: commits[k] for k in ('one', 'two', 'three', 'four', 'five')},
                              {'one': 'blue', 'two': 'green', 'three': 'green', 'four': 'violet', 'five': 'blue'}, '%s, %s' % (theme, mode))
+
+
+class MermaidsOwnDark(Diagrams):
+    """The kinds that nobody could read in dark with the names of the Design System, each in a tree of its own, as Towpath draws. In dark
+    they have the colours of Mermaid's own dark theme, and in light those of the Design System. So they are drawn again when that changes."""
+    forms = EachKind.forms
+
+    def colours(self, drawing):
+        return {(m['tag'], part, colour(m[part])) for m in drawing for part in ('fill', 'stroke') if m[part]}
+
+    def test_in_dark_each_has_the_colours_of_mermaids_own_dark_theme_in_every_theme(self):
+        self.assertIsNone(SAW['light']['alone'].get('sorry'), 'Mermaid could not draw by itself')
+        for name in OWN_DARK:
+            with self.subTest(kind=name):
+                its = self.colours(SAW['light']['alone']['looks'][name])
+                self.assertTrue(its, 'Mermaid draws nothing by itself')
+                for theme, mode, names, seen in self.forms('own dark', name):
+                    if mode == 'dark':
+                        self.assertTrue(seen['look'], 'nothing is drawn')
+                        self.assertEqual(self.colours(seen['look']) - its, set(), 'colours that Mermaid does not have in its own dark theme, in ' + theme)
+
+    def test_in_dark_every_word_can_be_read_but_for_one_in_a_cynefin(self):
+        for name in OWN_DARK:
+            with self.subTest(kind=name):
+                for theme, mode, names, seen in self.forms('own dark', name):
+                    if mode == 'dark':
+                        self.assertTrue(seen['read'], 'no words')
+                        for sheet in ('surface', 'ground'):
+                            pale = too_pale(seen['read'], names[sheet])
+                            if name == 'cynefin' and len(pale) == 1 and min(pale.values()) >= 2.25:
+                                continue
+                            self.assertEqual(pale, {}, 'words on --%s in %s' % (sheet, theme))
+
+    def test_in_light_the_words_can_be_read_as_before(self):
+        for name in [k for k in OWN_DARK if k not in PALE_IN_LIGHT]:
+            with self.subTest(kind=name):
+                for theme, mode, names, seen in self.forms('own dark', name):
+                    if mode == 'light':
+                        self.assertEqual([too_pale(seen['read'], names[sheet]) for sheet in ('surface', 'ground')], [{}, {}], 'words on --surface and on --ground in ' + theme)
+
+    def test_in_light_each_has_the_names_of_the_design_system_as_before(self):
+        # Beside the same text, drawn without a word from mermaid.js on how.
+        for name in OWN_DARK:
+            with self.subTest(kind=name):
+                for (theme, mode, names, seen), (*_, plain) in zip(self.forms('own dark', name), self.forms('own dark, plain', name), strict=True):
+                    if mode == 'light':
+                        self.assertEqual(seen['look'], plain['look'], theme)
+
+    def test_in_light_five_kinds_look_exactly_as_they_did_before(self):
+        # test_diagrams_light.json says how they looked in c7bd15b, before any kind was drawn again.
+        before = json.loads((HERE / 'test_diagrams_light.json').read_text())
+        self.assertEqual(sorted(before), sorted(KEPT_IN_LIGHT))
+        for name in KEPT_IN_LIGHT:
+            for computer, saw in SAW.items():
+                with self.subTest(kind=name, computer=computer):
+                    self.assertEqual(in_all_themes({theme: saw['tree']['forms'][theme + ' light'][AT['own dark', name]]['look'] for theme in THEMES}), before[name])
+
+    def test_in_dark_the_flows_of_a_sankey_can_be_seen_and_its_words_can_be_read_through_them(self):
+        # The flows lie above the words and mix with them, so this comes from the pixels.
+        self.assertIsNone(SAW['light']['painted'].get('sorry'), 'the sankey was not painted')
+        for theme, seen in SAW['light']['painted']['forms'].items():
+            with self.subTest(theme=theme):
+                self.assertEqual(sorted(seen['words']), ['Garden 5', 'Guests 10', 'Laundry 15'])
+                self.assertEqual(len(seen['flows']), 2)
+                for word, pairs in seen['words'].items():
+                    self.assertTrue(pairs)
+                    self.assertGreaterEqual(min(design_system.contrast(*pair.split()) for pair in pairs), 4.5, 'the word "%s"' % word)
+                for flow in seen['flows']:
+                    self.assertGreaterEqual(min(design_system.contrast(one, seen['sheet']) for one in flow), 1.5, 'a flow beside the sheet, where 1 is the same colour')
+
+    def test_none_lies_on_a_sheet_of_its_own(self):
+        for (which, name), at in AT.items():
+            if which in ('kind', 'other', 'own dark'):
+                with self.subTest(text=which, kind=name):
+                    for theme, mode, names, seen in self.forms(which, name):
+                        self.assertEqual(seen['sheet'], ['rgba(0, 0, 0, 0)', 'none'], 'its ground and its shadow in %s, %s' % (theme, mode))
+
+    def test_it_is_drawn_again_when_light_and_dark_change_and_not_when_only_the_theme_does(self):
+        for name in OWN_DARK:
+            with self.subTest(kind=name):
+                for saw in SAW.values():
+                    self.assertIsNone(saw['tree'].get('sorry'), 'the page could not draw')
+                    # The page is light when it draws for the first time.
+                    last, wanted, times, seen = 'light', 1, [], []
+                    for form, all_seen in saw['tree']['forms'].items():
+                        mode = form.split()[1]
+                        wanted, last = wanted + (mode != last), mode
+                        times.append((form, wanted))
+                        seen.append((form, all_seen[AT['own dark', name]]['times']))
+                    self.assertEqual(seen, times, 'how often it was drawn until then')
+
+    def test_no_other_kind_is_ever_drawn_again(self):
+        for (which, name), at in AT.items():
+            if which not in ('own dark', *SAID):
+                with self.subTest(text=which, kind=name):
+                    for theme, mode, names, seen in self.forms(which, name):
+                        self.assertEqual((seen['times'], seen['same']), (1, True), 'how often it was drawn, and whether its svg is the first one, in %s, %s' % (theme, mode))
+
+    def test_a_text_cannot_change_the_theme(self):
+        for where in SAID:
+            for name in OWN_DARK:
+                with self.subTest(kind=name, it_says=where):
+                    for (theme, mode, names, seen), (*_, plain) in zip(self.forms(where, name), self.forms('own dark', name), strict=True):
+                        self.assertEqual(seen['look'], plain['look'], '%s, %s' % (theme, mode))
+                        if mode == 'dark':
+                            self.assertEqual(self.colours(seen['look']) - self.colours(SAW['light']['alone']['looks'][name]), set(), 'colours that Mermaid does not have in its own dark theme, in ' + theme)
+
+
+class WhatMermaidJsGives(unittest.TestCase):
+    """loomMermaid.how and loomMermaid.draw, for whoever builds a page."""
+    OWN = {'config': {'theme': 'dark', 'output': {'cssVariables': False}}}
+
+    def given(self):
+        for computer, saw in SAW.items():
+            self.assertIsNone(saw['gives'].get('sorry'), 'the page came to no end')
+            yield computer, saw['gives']
+
+    def test_how_gives_mermaids_own_dark_in_dark_and_nothing_in_light(self):
+        """In dark as the color-scheme of the root says, and where that allows both, as the computer says."""
+        for name in ASKED_OWN:
+            with self.subTest(text=name):
+                for computer, seen in self.given():
+                    for scheme, mode in SCHEMES.items():
+                        self.assertEqual(seen['how'][scheme][name], 'thing 0' if (mode or computer) == 'dark' else 'nothing', '%s, on a computer that is %s' % (scheme, computer))
+
+    def test_what_how_gives_is_always_the_same_object_with_nothing_else_in_it(self):
+        for computer, seen in self.given():
+            self.assertEqual(seen['things'], [self.OWN], 'everything that it ever gave')
+
+    def test_how_gives_nothing_for_a_kind_that_follows_by_itself(self):
+        for computer, seen in self.given():
+            for scheme in SCHEMES:
+                self.assertEqual({name: seen['how'][scheme][name] for name in ASKED_OTHER}, dict.fromkeys(ASKED_OTHER, 'nothing'), '%s, on a computer that is %s' % (scheme, computer))
+
+    def test_what_how_gives_cannot_loosen_a_drawing(self):
+        def names(thing):
+            return {k for one in (thing.values() if isinstance(thing, dict) else thing) if isinstance(one, (dict, list)) for k in names(one)} | (set(thing) if isinstance(thing, dict) else set())
+        for computer, seen in self.given():
+            self.assertTrue(seen['things'], 'it never gave anything')
+            self.assertLessEqual({'securityLevel', 'secure', 'themeCSS', 'suppressErrorRendering'}, set(seen['secure']))
+            for thing in seen['things']:
+                self.assertEqual(names(thing) & {'securityLevel', *seen['secure']} - {'theme'}, set(), 'names in %s that a text cannot change either' % thing)
+
+    def test_how_reads_light_or_dark_at_that_moment(self):
+        for computer, seen in self.given():
+            self.assertEqual(seen['moments'], ['thing 0', 'nothing', 'thing 0'], 'in dark, light and dark')
+
+    def test_how_never_fails(self):
+        for computer, seen in self.given():
+            self.assertEqual(len(seen['none']), 2 * (len(NONE) + 3))
+            self.assertEqual([one for one in seen['none'] if one[1].startswith('it fails')], [])
+            self.assertEqual({it for text, it in seen['none'] if text.startswith('light')}, {'nothing'}, 'in light')
+
+    def played(self, name):
+        """(computer, what was seen), with 'dark' for a call with what "how" gives in dark, and 'light' for one with nothing."""
+        for computer, seen in self.given():
+            says = {'nothing': 'light', 'thing 0': 'dark'}
+            yield computer, {**seen['plays'][name], 'calls': [says.get(c, c) for c in seen['plays'][name]['calls']]}
+
+    def test_draw_calls_at_once_and_gives_the_promise_back(self):
+        for one in PLAYS:
+            for computer, seen in self.played(one['name']):
+                self.assertEqual((seen['at_once'], seen['end']), (1, 'call 1 fails' if one['fails'] == 1 else 'drawing 1'), one['name'])
+
+    def test_draw_calls_again_each_time_that_light_and_dark_change(self):
+        for computer, seen in self.played('light and dark change'):
+            self.assertEqual(seen['calls'], ['light', 'dark', 'light'])
+
+    def test_draw_calls_again_when_the_computer_changes(self):
+        for computer, seen in self.played('the computer changes'):
+            # A dark computer is dark at the start and in the end, too.
+            self.assertEqual(seen['calls'], ['light', 'dark', 'light'] if computer == 'light' else ['dark', 'light', 'dark', 'light', 'dark'], 'on a computer that is ' + computer)
+
+    def test_draw_does_not_call_again_when_nothing_changes_for_the_drawing(self):
+        for name, calls in {'a kind that follows by itself': ['light'], 'the theme changes, in dark': ['dark'], 'the computer changes while light is picked': ['light']}.items():
+            with self.subTest(play=name):
+                for computer, seen in self.played(name):
+                    self.assertEqual(seen['calls'], calls)
+
+    def test_draw_makes_one_drawing_after_the_other_and_the_last_one_is_right(self):
+        for name, last in {'a change while the first drawing is made': 'dark', 'there and back while it is drawn': 'light', 'there, back and there while it is drawn': 'dark'}.items():
+            with self.subTest(play=name):
+                for computer, seen in self.played(name):
+                    self.assertGreater(len(seen['calls']), 1, 'it did not call again')
+                    self.assertEqual((seen['most'], seen['calls'][-1]), (1, last), 'how many are made at the same time, and what the last one is made with')
+                    self.assertTrue(all(a != b for a, b in zip(seen['calls'], seen['calls'][1:])), 'two in a row are the same: %s' % seen['calls'])
+        for computer, seen in self.played('there and back in one go'):
+            self.assertEqual(seen['calls'][-1], 'light')
+
+    def test_a_drawing_that_fails_does_not_stop_the_next_one(self):
+        for name, calls in {'the first drawing fails': ['light', 'dark'], 'the second drawing fails': ['light', 'dark', 'light']}.items():
+            with self.subTest(play=name):
+                for computer, seen in self.played(name):
+                    self.assertEqual(seen['calls'], calls)
+
+
+class WhenLightAndDarkChange(Diagrams):
+    """The page of the Design System, a document, and an empty page with the script to copy. On each stands every kind that is drawn again, a
+    flowchart, and a text that nobody can draw. Light and dark change by a press and by the computer."""
+    def each_step(self, look):
+        """look(what was seen, {name: drawing} of the ones that these tests put there, light or dark, theme, whether that changed light or
+        dark, name of the step, computer), for each step on each page."""
+        names = [k for k in CHANGING if k != 'mistake']
+        for computer, saw in SAW.items():
+            for page, (at, count, steps) in PAGES_THAT_CHANGE.items():
+                for step, does, mode, theme, changed in steps(computer):
+                    with self.subTest(page=page, step=step, computer=computer):
+                        seen = saw['changing'][page]['steps'][step]
+                        self.assertEqual(len(seen['drawings']), count, 'how many are drawn')
+                        # The page of the Design System has its own ones first.
+                        look(seen, dict(zip(names, seen['drawings'][-len(names):], strict=True)), mode, theme, changed, step, computer)
+
+    def beside_a_tree_of_its_own(self, what):
+        def look(seen, own, mode, theme, changed, step, computer):
+            there = SAW[computer]['tree']['forms']['%s %s' % (theme, mode)]
+            differs = [name for name in own if what(own[name]['look']) != what(there[0 if name == 'flowchart' else AT['own dark', name]]['look'])]
+            self.assertEqual(differs, [], 'drawings that look different in a tree of their own in %s, %s' % (theme, mode))
+        self.each_step(look)
+
+    def test_the_shapes_of_each_have_the_right_look_after_every_change(self):
+        self.beside_a_tree_of_its_own(lambda drawing: [m for m in drawing if m['tag'] != 'text'])
+
+    def test_the_words_of_each_have_the_right_look_after_every_change(self):
+        # Mermaid calls some words "label", and loom.css has a class with that name, too. And in a document the text has the class "mermaid" as the drawing in it.
+        self.beside_a_tree_of_its_own(lambda drawing: [m for m in drawing if m['tag'] == 'text'])
+
+    def test_in_dark_every_word_can_be_read_there(self):
+        def look(seen, own, mode, theme, changed, step, computer):
+            for name, drawing in own.items():
+                if mode == 'dark':
+                    self.assertRegex(colour(drawing['below']), '^#', 'what lies below it')
+                    pale = too_pale(drawing['read'], colour(drawing['below']))
+                    if not (name == 'cynefin' and len(pale) == 1 and min(pale.values()) >= 2.25):
+                        self.assertEqual(pale, {}, '%s, on %s' % (name, colour(drawing['below'])))
+        self.each_step(look)
+
+    def test_these_are_drawn_again_when_light_and_dark_change_and_only_then(self):
+        def look(seen, own, mode, theme, changed, step, computer):
+            if step != 'at the start' and changed is not None:
+                self.assertEqual([name for name in OWN_DARK if own[name]['kept'] == changed], [], 'drawings that were %s' % ('not made again' if changed else 'made again'))
+        self.each_step(look)
+
+    def test_no_other_kind_is_drawn_again(self):
+        def look(seen, own, mode, theme, changed, step, computer):
+            if step != 'at the start':
+                others = [*seen['drawings'][:-len(own)], own['flowchart']]
+                self.assertEqual([d['kind'] for d in others if not d['kept']], [], 'kinds whose svg is another one than before')
+        self.each_step(look)
+
+    def test_what_cannot_be_drawn_shows_its_text_all_the_time(self):
+        def look(seen, own, mode, theme, changed, step, computer):
+            self.assertEqual((seen['texts'], seen['left']), ([OWN_DARK_WITH_A_MISTAKE.strip()], 0), 'the texts that show, and what Mermaid left behind')
+        self.each_step(look)
+
+    def test_the_script_to_copy_makes_no_mistake(self):
+        for saw in SAW.values():
+            self.assertEqual(saw['changing']['a page with the script to copy']['wrong'], [])
 
 
 class WhatATextSays(Diagrams):
