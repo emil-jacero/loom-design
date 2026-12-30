@@ -5,7 +5,8 @@
 
 It builds the site into a folder that is thrown away, and opens the page of the Design System, the documents, and a
 page that draws in a tree of its own (shadow root) with the policy of Towpath. test_diagrams.js looks at the drawings
-there, and says what it saw. What is right is decided here. test_diagrams_light.json keeps how five kinds looked in light before.
+there, and says what it saw. What is right is decided here. test_diagrams_light.json keeps how five kinds looked in light before, and
+test_diagrams_before.json how everything looked that the ten looks of single shapes leave alone (TheTenLooks).
 
 It needs what site/build.py needs, the network for Mermaid, and a Chromium: the one that CHROMIUM names, or the one on
 the path, or the one that Playwright keeps. Without one the tests fail, because then nothing was looked at.
@@ -225,6 +226,21 @@ OWN = {
   style H fill:#102030,stroke:#405060,color:#f0f1f2
   classDef mine fill:#112233,stroke:#445566,color:#ddeeff
 ''', named(('H', ONE), ('G', TWO))),
+    'flowchart, on a stack, a data store and a window': ('''flowchart TB
+  A@{shape: docs, label: "One"} --> B@{shape: datastore, label: "Two"}
+  B --> C@{shape: browser, label: "Three"}
+  C --> D@{shape: docs, label: "Four"}
+  D --> E(["Five"])
+  class A main
+  class B blue
+  class C you
+  class E planned
+  style A fill:#102030,stroke:#405060,color:#f0f1f2
+  style B fill:#112233,stroke:#445566,color:#ddeeff
+  style C fill:#708090
+  style D fill:#223344,stroke:#556677,color:#eeddcc
+  style E fill:#102030,stroke:#405060,color:#f0f1f2
+''', {*named(('A', ONE), ('B', TWO), ('D', THREE), ('E', ONE)), ('C', 'fill', '#708090')}),
     'sequence': ('''sequenceDiagram
   box rgb(16,32,48) The house
     participant A
@@ -338,6 +354,206 @@ PALE_IN_LIGHT = ('c4, container', 'venn')
 SAYS = {'theme': 'forest', 'darkMode': False, 'look': 'handDrawn', 'themeCSS': 'rect,path,circle,text{fill:#ff0000 !important;stroke:#ff0000 !important}',
         'themeVariables': dict.fromkeys(('background', 'mainBkg', 'primaryColor', 'primaryTextColor', 'textColor', 'lineColor', 'nodeBorder'), '#ff0000'), 'output': {'cssVariables': True}}
 SAID = {'in its first line': '%%{init: ' + json.dumps(SAYS) + '}%%\n', 'in its front matter': '---\nconfig: ' + json.dumps(SAYS) + '\n---\n'}
+# Every shape that a box of a flowchart can have, by its short name. One more, "anchor", draws nothing.
+SHAPES = ('rect rounded stadium fr-rect cyl lin-cyl circle dbl-circ diam hex odd text sm-circ f-circ fr-circ fork hourglass bolt cross-circ choice lean-r lean-l '
+          'trap-b trap-t notch-rect notch-pent lin-rect div-rect win-pane tag-rect st-rect tri flip-tri sl-rect delay h-cyl curv-trap bow-rect doc tag-doc lin-doc '
+          'docs flag brace brace-r braces datastore folder bucket console browser person bang cloud').split()
+# All of them, without a mark and with each. The name of each box is its shape.
+SHAPED = {mark: 'flowchart LR\n' + ''.join('  %s@{shape: %s, label: "%s"}\n' % (s, s, s) for s in SHAPES) + ('  class %s %s\n' % (','.join(SHAPES), mark) if mark != 'plain' else '')
+          for mark in ('plain', *EACH)}
+def linked(text, *boxes):
+    """The same text, where each of these boxes has a link, written in one of the ways that its kind has."""
+    ways = {'class': ('click %s href "https://example.org"', 'link %s "https://example.org" "a tip"'), 'state': ('click %s "https://example.org" "a tip"', 'click %s href "https://example.org"')
+            }.get(re.match(r'class|state|', text)[0], ('click %s "https://example.org"', 'click %s href "https://example.org" "a tip" _blank'))
+    return text + ''.join('  %s\n' % ways[n % 2] % box for n, box in enumerate(boxes))
+# Each text without links, by its place in AT, and the names of its boxes that get one.
+LINKED = {**{('shaped', mark): SHAPES for mark in SHAPED}, **{('marked', kind): [m.title() for m in ('plain', *EACH)] for kind in ('state', 'class')},
+          ('groups', 'flowchart'): [name for c in COLOURS for name in (c.title(), 'in' + c)], ('groups', 'state'): [name for c in COLOURS for name in (c.title(), 'a' + c)],
+          **{('own', name): boxes.split() for name, boxes in {'flowchart': 'A B C H', 'flowchart, on boxes with a mark': 'A B C D E F G', 'flowchart, classes called like a mark': 'A B C D',
+                                                              'flowchart, on groups with a mark': 'A B H G',
+                                                              'flowchart, on a stack, a data store and a window': 'A B C D E', 'state': 'a b c d e Big', 'class': 'Booking Person Room'}.items()}}
+def of_that(which, name):
+    return {'shaped': SHAPED, 'marked': MARKED, 'groups': GROUPS, 'own': {k: text for k, (text, _) in OWN.items()}}[which][name]
+# A gantt with weekends that are free. Of each sort of task one has a link and one has none, once with its words inside of the bar and once
+# beside it. The name of a task with a link begins with l, and that of a vertical line with v.
+SORTS = ('', 'active, ', 'done, ', 'crit, ', 'crit, active, ', 'crit, done, ', 'milestone, ', 'done, milestone, ', 'crit, milestone, ', 'active, milestone, ')
+WORK = [(link + where[0] + str(n), '%s %s %d' % (where, 'with a link and a long name' if link == 'l' else 'without one, also long', n), sort, 5 + n % 7, 0 if 'milestone' in sort else days)
+        for where, days in (('inside', 14), ('beside', 1)) for n, sort in enumerate(SORTS) for link in 'lp' if where == 'beside' or 'milestone' not in sort]
+GANTT = 'gantt\n  title The work\n  dateFormat YYYY-MM-DD\n  excludes weekends\n  section Build\n' + ''.join(
+    '%s  %s :%s%s, 2026-01-%02d, %dd\n' % ('  section Ship\n' if id == 'lb0' else '', words, sort, id, day, days) for id, words, sort, day, days in WORK) + '''  section Days
+  First guests :vert, v1, 2026-01-08, 0d
+  Opening day :crit, vert, v2, 2026-01-14, 0d
+  Last day :vert, vl, 2026-01-21, 0d
+'''
+# What has one of the ten looks. The first five stand in a document, too.
+TEN = {
+    'flowchart': linked('''flowchart LR
+  a(["Start"]) --> b[("Bookings")] --> c@{shape: datastore, label: "Hours"} --> d@{shape: fork}
+  d --> e@{shape: docs, label: "Rules"} --> f@{shape: browser, label: "Page"} --> g(["End"])
+  h["Swap"]:::main --> i(["Later"]):::planned
+  class c out
+  class e blue
+  class f main
+''', 'a', 'c', 'f', 'h', 'i'),
+    'state': linked('''stateDiagram-v2
+  state split <<fork>>
+  state meet <<join>>
+  state marked <<join>>
+  [*] --> split
+  split --> Wash
+  split --> Dry:::main
+  Wash --> meet
+  Dry --> meet
+  meet --> marked
+  class marked blue
+''', 'Wash', 'Dry'),
+    'class': linked('classDiagram\n  class Booking:::main {\n    +hour\n  }\n  class Person\n  Booking --> Person\n', 'Booking', 'Person'),
+    'mindmap': 'mindmap\n  House\n    Laundry\n      Hours\n    Bikes\n',
+    'gantt': GANTT + ''.join('  click %s href "https://example.org"\n' % id for id, *_ in WORK if id[0] == 'l' and id != 'li0') + '  click li0 call go()\n  click vl href "https://example.org"\n',
+    'gantt without a link': GANTT,
+    'gantt, single free days': 'gantt\n  dateFormat YYYY-MM-DD\n  excludes 2026-01-07, 2026-01-08, sunday\n  includes 2026-01-11\n  section Build\n  Wash :done, a, 2026-01-05, 1d\n  A long name for one day :b, 2026-01-06, 1d\n  Dry :active, c, 2026-01-09, 9d\n',
+    'mindmap, only a root': 'mindmap\n  House\n',
+    'mindmap, a long root': 'mindmap\n  The house and all that belongs to it, with a name that needs many lines\n    Laundry\n',
+    'pills': 'flowchart TB\n  a([Start]) --> b@{shape: stadium, label: "End"}\n  c@{shape: pill, label: "Pause"} --> d(["A start with so many words that they need more than one line"])\n  subgraph H["The house"]\n    e([In a group])\n  end\n  x[Box] --> y(Round)\n',
+    'pills in a block diagram': 'block\n  columns 2\n  a(["Start"]) x["Box"]\n  y("Round") b(["End"])\n',
+    'pills in a swimlane': 'swimlane-beta LR\n  subgraph A["Anna"]\n    a(["Start"]) --> x["Box"]\n  end\n  subgraph B["Erik"]\n    y("Round") --> b(["End"])\n  end\n  x --> y\n',
+    'bars': 'flowchart TB\n  a@{shape: fork} --> b@{shape: join}\n  b --> c@{shape: fork}\n  class c out\n',
+    'bars, from left to right': 'stateDiagram-v2\n  direction LR\n  state a <<fork>>\n  state b <<join>>\n  [*] --> a\n  a --> One\n  a --> Two\n  One --> b\n  Two --> b\n  b --> [*]\n',
+    'stores': 'flowchart LR\n  a@{shape: datastore, label: "Hours"} --> b@{shape: data-store, label: "A store with so many words that they need more than one line"}\n',
+}
+# In each of these texts, the boxes that are pills, bars and data stores. The others are none.
+PILLS = {'flowchart': 'agi', 'pills': 'abcde', 'pills in a block diagram': 'ab', 'pills in a swimlane': 'ab'}
+BARS = {'flowchart': ['d'], 'state': ['split', 'meet', 'marked'], 'bars': ['a', 'b', 'c'], 'bars, from left to right': ['a', 'b']}
+STORES = {'flowchart': ['c'], 'stores': ['a', 'b']}
+# More of what each kind can have, for test_diagrams_before.json.
+MORE = {
+    'flowchart': '''---
+title: The way
+---
+flowchart TB
+  a[Box] --> b(Round) --> d[[Sub]] --> e[(Store)] --> f((Circle))
+  g(((Double))) -- word --> h{Choice} -.-> i{{Hex}} ==> j[/In/] --- k[\\Out\\] --o l>Flag]
+  m[/Trap\\] --x n[\\Trap/] <--> o["`This **is** bold
+and _this_ is not`"] --> p["One<br/>two"]
+  subgraph A[Outer]
+    subgraph B[Inner]
+      q --> r
+    end
+  end
+  B --> a
+  s@{icon: "x:y", form: "rounded", label: "Icon"}
+  t@{icon: "x:y", form: "circle", label: "Icon"}
+  u@{icon: "x:y", form: "square", label: "Icon"}
+''',
+    'sequence': '''sequenceDiagram
+  title The way
+  actor A as Anna
+  participant B as Page
+  participant C@{ "type": "boundary" }
+  participant D@{ "type": "control" }
+  participant E@{ "type": "entity" }
+  participant F@{ "type": "database" }
+  participant G@{ "type": "collections" }
+  participant H@{ "type": "queue" }
+  link B: Wiki @ https://example.org/b
+  A->>+B: Ask
+  B-->>-A: Answer
+  C-)D: Later
+  E-xF: Lost
+  G->H: plain
+  Note right of H: Right
+  opt maybe
+    A->>B: Three
+  end
+  par first
+    A->>B: Four
+  and second
+    A->>B: Five
+  end
+  critical must
+    A->>B: Six
+  option late
+    A->>B: Seven
+  end
+  break stop
+    A->>B: Eight
+  end
+  create participant I
+  A->>I: New
+  destroy I
+  A-xI: Gone
+''',
+    'state': '''---
+title: States
+---
+stateDiagram-v2
+  [*] --> A
+  state "Long name" as A
+  A --> C : word
+  state C <<choice>>
+  C --> Big
+  state Big {
+    [*] --> one
+    one --> [*]
+    --
+    [*] --> three
+  }
+  Big --> [*]
+  A : a line of text
+  note left of A : A note
+''',
+    'class': '''---
+title: Classes
+---
+classDiagram
+  class Animal {
+    <<abstract>>
+    +String name
+    #int age$
+    +run()* void
+  }
+  Animal <|-- Dog : is
+  Animal "1" *-- "many" Leg : has
+  Dog o-- Bone
+  Dog ..> Air
+  Dog ..|> Bark
+  Dog ()-- lolly
+  namespace Zoo {
+    class Cage
+  }
+  note "A free note"
+''',
+    'er': '''---
+title: Tables
+---
+erDiagram
+  GUEST ||--o{ BOOKING : makes
+  BOOKING }|..|{ HOUR : has
+  GUEST {
+    int id PK "the key"
+    string name UK
+    int room FK
+  }
+  p[Person] {
+    string first PK, FK
+  }
+  p |o--o| GUEST : is
+''',
+    'mindmap': 'mindmap\n  r[Root]\n    a[Square]\n      a1(Round)\n    b)Cloud(\n      b1))Bang((\n    c((Circle))\n    d{{Hex}}\n    e\n      f\n        g\n',
+    'git': '''---
+title: Branches
+---
+gitGraph TB:
+  commit id: "one" tag: "v1"
+  branch dev
+  commit id: "two" type: HIGHLIGHT
+  commit id: "three" type: REVERSE
+  checkout main
+  merge dev id: "four" type: HIGHLIGHT
+''',
+}
+# Everything that test_diagrams_before.json has, by its place in AT.
+BEFORE = [*(('kind', k) for k in KINDS), *(('more', k) for k in MORE), *(('other', k) for k in WITHOUT_A_LOOK), ('shaped', 'plain'), ('ten', 'gantt')]
 # What nobody can draw.
 WITH_A_MISTAKE = 'flowchart TB\n  A["One" --> --> B]]'
 OWN_DARK_WITH_A_MISTAKE = 'json\n{"a": '
@@ -705,15 +921,15 @@ def setUpModule():
         # The page names the file that it is made from. The path of a temporary folder can be so long that it makes the page wider than a phone.
         made = pathlib.Path(folder.name) / 'beside/documents' / (paper.stem + '.html')
         (out / 'documents' / made.name).write_text(made.read_text().replace(str(paper), paper.name))
-    # Two documents that nobody sees but these tests: one with every kind, and one with every mark. The site makes a page of each as of every other.
-    for name, texts in (('every-kind', KINDS), ('every-mark', MARKED)):
+    # Three documents that nobody sees but these tests: one with every kind, one with every mark, and one with the ten looks. The site makes a page of each as of every other.
+    for name, texts in (('every-kind', KINDS), ('every-mark', MARKED), ('ten-looks', {k: TEN[k] for k in KINDS if k in TEN})):
         paper = pathlib.Path(folder.name) / (name + '.md')
         paper.write_text('# %s\n\nOne of each.\n\n' % name + '\n'.join('```mermaid\n%s```\n' % t for t in texts.values()))
         build.build_documents(pathlib.Path(folder.name) / 'beside', [{'source': str(paper), 'target': 'documents/%s.html' % name, 'group': 'Design'}])
         take(paper)
         documents.append({'at': '/site/documents/%s.html' % name, 'first': len(Site.sources), 'count': len(texts)})
         Site.sources += texts.values()
-    # A third one, where light and dark change.
+    # Another one, where light and dark change.
     paper = pathlib.Path(folder.name) / 'changing.md'
     paper.write_text('# Changing\n\nOne of each.\n\n' + '\n'.join('```mermaid\n%s\n```\n' % t.strip('\n') for t in CHANGING.values()))
     build.build_documents(pathlib.Path(folder.name) / 'beside', [{'source': str(paper), 'target': 'documents/changing.html', 'group': 'Design'}])
@@ -727,6 +943,8 @@ def setUpModule():
                      *((('whole', k), FOR_THE_WHOLE + t) for k, t in KINDS.items()),
                      *(((what, k), first + t) for what, first in FOR_THE_WHOLE_TOO.items() for k, t in KINDS.items()), *((('page', i), t) for i, t in enumerate(PAGE_TEXTS)),
                      *((('own dark', k), t) for k, t in OWN_DARK.items()), *(((where, k), said + t) for where, said in SAID.items() for k, t in OWN_DARK.items()),
+                     *((('shaped', k), t) for k, t in SHAPED.items()), *((('linked', at), linked(of_that(*at), *boxes)) for at, boxes in LINKED.items()),
+                     *((('ten', k), t) for k, t in TEN.items()), *((('more', k), t) for k, t in MORE.items()),
                      # The same once more, drawn without asking mermaid.js how.
                      *((('own dark, plain', k), t) for k, t in OWN_DARK.items())]
     for name, text in texts:
@@ -776,7 +994,7 @@ def too_pale(words, sheet):
             under = mixed(colour(ground), solid, under)
         contrast = design_system.contrast(mixed(colour(word['colour']), word['solid'], under), under)
         if contrast < 4.5:
-            out[word['words']] = round(contrast, 2)
+            out[word['words']] = min(round(contrast, 2), out.get(word['words'], 21))
     return out
 
 
@@ -792,6 +1010,19 @@ def in_all_themes(drawings):
                 says[k] = each[0] if len(set(each)) == 1 else dict(zip(drawings, each))
         out.append(says)
     return out
+
+
+def in_short(m):
+    """A shape or a word as test_diagrams_before.json has it, without what says nothing."""
+    says = {k: round(m[k], 3) if isinstance(m[k], float) else m[k] for k in ('tag', 'words', 'dash', 'width', 'line', 'corner', 'corner_down', 'solid', 'blend', 'size', 'weight', 'underlined')}
+    says |= {k: colour(m[k]) for k in ('fill', 'stroke')}
+    # Nobody sees how a line is dashed that is not drawn, or the corners of a rect without any colour. And a corner is round unless it says otherwise.
+    unseen = set() if m['stroke'] else {'dash', 'width', 'line'}
+    if m['tag'] != 'rect' or not (m['fill'] or m['stroke']):
+        unseen |= {'corner', 'corner_down'}
+    if m['corner_down'] == m['corner']:
+        unseen |= {'corner_down'}
+    return {k: v for k, v in says.items() if k not in unseen and v not in ('', 0, 'none', 'normal') and (k, v) not in (('solid', 1), ('line', 1), ('weight', '400'))}
 
 
 def at_the_edge(point, card):
@@ -1948,6 +2179,180 @@ class WhatATextSays(Diagrams):
                 for (theme, mode, names, seen), (*_, plain) in zip(self.forms('whole', name), self.forms('kind', name), strict=True):
                     self.from_names(seen['look'], theme, mode, name)
                     self.assertEqual(seen['look'], plain['look'], '%s, %s' % (theme, mode))
+
+
+class TheTenLooks(Diagrams):
+    """Ten looks of single shapes, each in four themes, light and dark. Everything else stays as it was before them."""
+    forms = EachKind.forms
+
+    def in_every_form(self, which, name, wrong):
+        """wrong(what was seen, names of the colours, form) finds nothing in any form of the page. If it does, the message names each form where it did."""
+        with self.subTest(text=name, of=which):
+            found = {}
+            for theme, mode, names, seen in self.forms(which, name):
+                self.assertTrue(seen['look'], 'nothing is drawn')
+                its = wrong(seen, {k: v.lower() for k, v in names.items()}, (theme, mode))
+                if its:
+                    found.setdefault('%s %s' % (theme, mode), its)
+            if found:
+                self.fail('wrong in %s. In the first one: %s' % (', '.join(found), str(next(iter(found.values())))[:1000]))
+
+    def looks(self, which, name):
+        return {(theme, mode): seen['look'] for theme, mode, names, seen in self.forms(which, name)}
+
+    def corner(self, seen, box):
+        """The smaller radius of the corners that the ground of a box has."""
+        its = next(m for m in of(seen['look'], box) if m['tag'] == 'rect')
+        return min(its['corner'], its['corner_down'])
+
+    def gantts(self):
+        return [(which, name) for (which, name), at in AT.items() if which in ('kind', 'other', 'page', 'ten') and Site.sources[at].lstrip().startswith('gantt')]
+
+    def test_the_free_days_of_a_gantt_have_the_ground_of_a_note(self):
+        notes = {form: {colour(m['fill']) for m in look if 'note' in m['is_a'].split()} for form, look in self.looks('kind', 'sequence').items()}
+        def wrong(seen, names, form):
+            free = [m for m in seen['look'] if 'exclude-range' in m['is_a'].split()]
+            self.assertGreaterEqual(len(free), 2, 'free days that are drawn')
+            self.assertEqual(notes[form], {names['quiet-tint']}, 'the ground of a note')
+            return sorted({'%s, of which %s comes through' % (colour(m['fill']), m['solid']) for m in free if (colour(m['fill']), m['solid']) != (names['quiet-tint'], 1)})
+        for name in ('gantt', 'gantt without a link', 'gantt, single free days'):
+            self.in_every_form('ten', name, wrong)
+
+    def test_every_word_of_a_gantt_can_be_read_from_its_beginning_to_its_end(self):
+        self.assertLessEqual({'gantt', 'today', 'gantt without a link', 'gantt, single free days'}, {name for which, name in self.gantts()})
+        for which, name in self.gantts():
+            self.in_every_form(which, name, lambda seen, names, form: too_pale(seen['along'], names['surface']) or too_pale(seen['along'], names['ground']))
+
+    def test_words_of_these_gantts_do_lie_on_free_days(self):
+        # If none did, the test before this one would have nothing to look at.
+        long = {'beside with a link and a long name 2', 'beside without one, also long 2'}
+        for name, some in {'gantt': long, 'gantt without a link': long, 'gantt, single free days': {'A long name for one day'}}.items():
+            def wrong(seen, names, form):
+                free = next(m['fill'] for m in seen['look'] if 'exclude-range' in m['is_a'].split())
+                return some - {word['words'] for word in seen['along'] if free in [ground for ground, solid in word['on']]}
+            self.in_every_form('ten', name, wrong)
+
+    def test_the_words_of_a_task_with_a_link_have_the_colour_of_all_others_and_a_line_below(self):
+        def wrong(seen, names, form):
+            words = {m['id']: m for m in seen['look'] if m['tag'] == 'text' and m['id'] in {id for id, *_ in WORK}}
+            self.assertEqual(len(words), len(WORK), 'tasks with words')
+            self.assertEqual({colour(m['fill']) for id, m in words.items() if id[0] == 'p'}, {names['ink']}, 'the words of tasks without a link')
+            return [(m['words'], colour(m['fill']), 'a line below' if m['underlined'] else 'no line') for id, m in words.items() if (colour(m['fill']), m['underlined']) != (names['ink'], id[0] == 'l')]
+        self.in_every_form('ten', 'gantt', wrong)
+
+    def test_nothing_without_a_link_has_a_line_below(self):
+        its = {id for id, *_ in WORK if id[0] == 'l'} | {'vl'}
+        for which, name in AT:
+            if which in ('kind', 'marked', 'shaped', 'linked', 'ten'):
+                self.in_every_form(which, name, lambda seen, names, form: [m['words'] for m in seen['look'] if m['underlined'] and (name != 'gantt' or m['id'] not in its)])
+
+    def test_the_words_of_a_vertical_line_have_the_colour_of_words_on_arrows(self):
+        def wrong(seen, names, form):
+            words = {m['id']: m for m in seen['look'] if 'vertText' in m['is_a'].split()}
+            self.assertEqual(sorted(words), ['v1', 'v2', 'vl'], 'vertical lines with words')
+            # The last one has a link in the first text. The plan does not say which of the two colours it has then, so both are right.
+            return [(m['words'], colour(m['fill'])) for id, m in words.items() if colour(m['fill']) != names['ink-2'] and not (m['underlined'] and id == 'vl' and colour(m['fill']) == names['ink'])]
+        for name in ('gantt', 'gantt without a link'):
+            self.in_every_form('ten', name, wrong)
+
+    def test_a_start_or_an_end_is_a_pill_and_no_other_box_is(self):
+        for name, pills in PILLS.items():
+            boxes = SAW['light']['tree']['shorter'][AT['ten', name]]
+            self.assertLess(set(pills), set(boxes), 'boxes that are drawn')
+            def wrong(seen, names, form):
+                # The ends of a pill are half circles.
+                return {box: 'corners of %s px on a box of %s px' % (self.corner(seen, box), high) for box, high in boxes.items() if (self.corner(seen, box) >= high / 2 - .1) != (box in pills)}
+            self.in_every_form('ten', name, wrong)
+
+    def test_the_ground_of_a_data_store_is_straight(self):
+        for name, stores in STORES.items():
+            def wrong(seen, names, form):
+                return {box: 'corners of %s px' % self.corner(seen, box) for box in stores if self.corner(seen, box)}
+            self.in_every_form('ten', name, wrong)
+
+    def test_the_bar_of_a_fork_or_a_join_is_straight(self):
+        # Mermaid itself takes 2 px off the corners of a bar that is 10 px thick. So it was on the picture that got the yes.
+        for name, bars in BARS.items():
+            def wrong(seen, names, form):
+                return {box: 'corners of %s px' % self.corner(seen, box) for box in bars if self.corner(seen, box) > 2}
+            self.in_every_form('ten', name, wrong)
+
+    def test_a_box_with_a_link_looks_like_one_without(self):
+        for (which, name), boxes in LINKED.items():
+            without = self.looks(which, name)
+            def wrong(seen, names, form):
+                return ['%s: %s and not %s' % (now['box'] or now['id'], in_short(now), in_short(then)) for now, then in zip(seen['look'], without[form], strict=True) if now != then]
+            self.in_every_form('linked', (which, name), wrong)
+
+    def with_a_mark(self, mark, shapes):
+        """The boxes with these shapes have the look that this mark gives to a box: its ground, its frame, and the colour of its words."""
+        without = self.looks('shaped', 'plain')
+        def wrong(seen, names, form):
+            ground = names['act-tint'] if mark == 'main' else names['d-%s-fill' % mark] if mark in COLOURS else ''
+            frame = names['d-' + mark] if mark in COLOURS else names.get({'main': 'act', 'you': 'you-edge', 'planned': 'line'}.get(mark), '')
+            out = []
+            for now, then in zip(seen['look'], without[form], strict=True):
+                has, wanted = in_short(now), in_short(then)
+                if now['tag'] == 'text':
+                    wanted |= {'fill': names['muted']} if mark == 'planned' else {}
+                    has['weight'] = wanted['weight']
+                else:
+                    # The three dots of a browser have no frame. A mark leaves them as they are.
+                    wanted |= {'fill': ground} if ground and then['fill'] and (now['box'], now['tag']) != ('browser', 'circle') else {}
+                    wanted |= {'stroke': frame} if frame and then['stroke'] else {}
+                    wanted |= {'width': '1px' if mark == 'planned' else '2px'} if mark in ('main', 'you', 'planned') and then['stroke'] else {}
+                    wanted |= {'dash': has.get('dash', 'a dashed frame')} if mark == 'out' and then['stroke'] else {}
+                if now['box'] in shapes and has != wanted:
+                    out.append('%s: %s and not %s' % (now['box'], has, wanted))
+            self.assertEqual({m['box'] for m in seen['look']} & set(shapes), set(shapes), 'boxes that are drawn')
+            return out
+        self.in_every_form('shaped', mark, wrong)
+
+    def test_a_mark_on_a_stack_of_documents_shows_on_every_sheet(self):
+        self.assertEqual({len([m for m in of(look, 'docs') if m['fill']]) for look in self.looks('shaped', 'plain').values()}, {3}, 'sheets')
+        for mark in EACH:
+            self.with_a_mark(mark, ['docs'])
+
+    def test_a_marked_browser_window_keeps_its_three_dots(self):
+        self.assertEqual({len([m for m in of(look, 'browser') if m['tag'] == 'circle']) for look in self.looks('shaped', 'plain').values()}, {3}, 'dots')
+        for mark in EACH:
+            self.with_a_mark(mark, ['browser'])
+
+    def test_a_mark_shows_on_every_other_shape_as_before(self):
+        for mark in EACH:
+            self.with_a_mark(mark, [s for s in SHAPES if s not in ('docs', 'browser')])
+
+    def test_the_words_on_every_shape_can_be_read(self):
+        for mark in SHAPED:
+            def wrong(seen, names, form):
+                # The sign on a console is a drawing and no word.
+                words = [word for word in seen['read'] if word['words'] != '>_']
+                return too_pale(words, names['surface']) or too_pale(words, names['ground'])
+            self.in_every_form('shaped', mark, wrong)
+
+    def test_the_root_of_a_mindmap_without_brackets_has_no_line_below(self):
+        for name in ('mindmap', 'mindmap, only a root', 'mindmap, a long root'):
+            def wrong(seen, names, form):
+                self.assertTrue([m for m in seen['look'] if 'node-bkg' in m['is_a'].split() and colour(m['fill']) == names['list']], 'the root is drawn')
+                return ['%s, %s' % (colour(m['stroke']), m['width']) for m in seen['look'] if m['tag'] == 'line' and m['stroke'] and m['line'] and float(m['width'].removesuffix('px'))]
+            self.in_every_form('ten', name, wrong)
+
+    def test_everything_else_looks_as_it_did_before(self):
+        # test_diagrams_before.json says how each shape and each word looked in d5b5bad. A colour stands there as a name of loom.css, or for
+        # each form of the page when Mermaid mixed it itself. "?" stands where one of the ten looks came afterwards.
+        before = json.loads((HERE / 'test_diagrams_before.json').read_text())
+        self.assertEqual(sorted(before), sorted('%s: %s' % at for at in BEFORE))
+        for which, name in BEFORE:
+            shapes = before['%s: %s' % (which, name)]
+            def wrong(seen, names, form):
+                out = []
+                for now, then in zip(seen['look'], shapes, strict=True):
+                    wanted = {k: v['%s %s' % form] if isinstance(v, dict) else names[v[2:]] if k in ('fill', 'stroke') and v.startswith('--') else v for k, v in then.items() if v != '?'}
+                    has = {k: v for k, v in in_short(now).items() if then.get(k) != '?'}
+                    if has != wanted:
+                        out.append('%s: %s and not %s' % (now['box'] or now['id'] or now['is_a'], has, wanted))
+                return out
+            self.in_every_form(which, name, wrong)
 
 
 class TheChapterMermaid(Diagrams):

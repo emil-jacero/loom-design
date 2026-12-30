@@ -30,15 +30,21 @@
     for (var up = e; up && up !== svg; up = up.parentElement) if (getComputedStyle(up).mixBlendMode !== 'normal') return getComputedStyle(up).mixBlendMode;
     return 'normal';
   }
-  // The filled shapes that lie under the middle of each word, the lowest first.
-  function grounds(svg) {
+  // The filled shapes that lie under the middle of each word, the lowest first. With "along" it looks at so many places from the
+  // beginning of each word to its end, and says each one that has other shapes below it.
+  function grounds(svg, along) {
     var shapes = [].slice.call(svg.querySelectorAll('rect,path,circle,ellipse,polygon')).filter(function (e) { return e.getClientRects().length && !e.closest('defs,marker'); });
-    return worded(svg).map(function (t) {
-      var b = t.getBoundingClientRect(), middle = new DOMPoint(b.x + b.width / 2, b.y + b.height / 2);
-      return { text: t, on: shapes.filter(function (s) {
-        return s.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING && s.isPointInFill(middle.matrixTransform(s.getScreenCTM().inverse()));
-      }) };
-    });
+    return [].concat.apply([], worded(svg).map(function (t) {
+      var b = t.getBoundingClientRect(), places = [], known = {};
+      for (var n = 0; n < (along || 1); n++) {
+        var point = new DOMPoint(b.x + b.width * (along ? n / (along - 1) : 1 / 2), b.y + b.height / 2);
+        var on = shapes.filter(function (s) {
+          return s.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING && s.isPointInFill(point.matrixTransform(s.getScreenCTM().inverse()));
+        }), which = on.map(function (s) { return shapes.indexOf(s); }).join();
+        if (!known[which]) { known[which] = true; places.push({ text: t, on: on }); }
+      }
+      return places;
+    }));
   }
   // The elements that hold words themselves, and not only through another one.
   function worded(svg) {
@@ -53,6 +59,14 @@
       var sheet = getComputedStyle(svg).backgroundColor;
       return { words: u.text.textContent.trim(), colour: getComputedStyle(u.text).fill, solid: solid(u.text, svg),
         on: [[sheet, 1]].concat(u.on.map(function (s) { return [getComputedStyle(s).fill, solid(s, svg)]; })).filter(function (c) { return c[0] !== 'none' && c[0] !== 'rgba(0, 0, 0, 0)' && c[1]; }) };
+    });
+  }
+
+  // Whether a line runs below a word, its own or one of what it stands in.
+  function underlined(t, svg) {
+    return [t].concat([].slice.call(t.querySelectorAll('tspan'))).some(function (e) {
+      for (var up = e; up && up !== svg; up = up.parentElement) if (/underline/.test(getComputedStyle(up).textDecorationLine)) return true;
+      return false;
     });
   }
 
@@ -75,7 +89,9 @@
         tag: e.tagName, is: e.dataset.is || (e.matches('.tip') ? 'tip' : ''), box: box ? box.dataset.id || '' : '', words: text ? e.textContent.trim() : '',
         id: id && svg.contains(id) ? id.dataset.id : '', is_a: e.getAttribute('class') || '',
         // A line has no inside.
-        fill: e.tagName === 'line' ? '' : seen(part ? css(part).fill : s.fill), stroke: seen(s.stroke), width: seen(s.stroke) && s.strokeWidth, dash: s.strokeDasharray, corner: parseFloat(s.rx) || 0, shade: s.filter, solid: solid(e, svg), blend: blend(e, svg), line: seen(s.stroke) && parseFloat(s.strokeOpacity),
+        fill: e.tagName === 'line' ? '' : seen(part ? css(part).fill : s.fill), stroke: seen(s.stroke), width: seen(s.stroke) && s.strokeWidth, dash: s.strokeDasharray, corner: parseFloat(s.rx) || 0,
+        // A corner has a radius for each direction. Without the second one it is round.
+        corner_down: parseFloat(s.ry === 'auto' ? s.rx : s.ry) || 0, underlined: text && underlined(e, svg), shade: s.filter, solid: solid(e, svg), blend: blend(e, svg), line: seen(s.stroke) && parseFloat(s.strokeOpacity),
         size: text ? parseFloat(s.fontSize) : 0, weight: text ? s.fontWeight : '', letters: text ? s.fontFamily.split(',')[0].replace(/"/g, '') : ''
       };
     });
@@ -84,6 +100,12 @@
   function widths(svg) {
     var out = {};
     svg.querySelectorAll('.node').forEach(function (e) { var s = e.querySelector('rect,path,polygon,circle'); if (s) out[e.dataset.id] = s.getBBox().width; });
+    return out;
+  }
+  // The shorter side of the rect that is the ground of a box, in the measure of its corners.
+  function shorter(svg) {
+    var out = {};
+    svg.querySelectorAll('.node').forEach(function (e) { var s = e.querySelector('rect'), b = s && s.getBBox(); if (s) out[e.dataset.id] = Math.min(b.width, b.height); });
     return out;
   }
   // The same drawing: the element that was there first is still in the page, and nobody wrote it anew. "now" finds the one that is there now.
@@ -591,7 +613,7 @@
         var at = document.createElement('div').attachShadow({ mode: 'open' }), its = { times: 0, svg: function () { return at.querySelector('svg'); } };
         var draws = async function (how) {
           open++;
-          try { at.innerHTML = '<style>' + loomMermaid.look + '</style>' + (await mermaid.render('test-' + i, texts[i], how)).svg; its.times++; its.grounds = null; } finally { open--; }
+          try { at.innerHTML = '<style>' + loomMermaid.look + '</style>' + (await mermaid.render('test-' + i, texts[i], how)).svg; its.times++; its.grounds = its.along = null; } finally { open--; }
         };
         // As wide as the text of a document at most.
         at.host.style.width = '900px';
@@ -609,11 +631,14 @@
         out.forms[form.join(' ')] = seen.map(function (s) {
           var svg = s.svg(), css = getComputedStyle(svg);
           s.grounds = s.grounds || grounds(svg);
-          return Object.assign(s.see(), { read: read(svg, s.grounds), times: s.times, sheet: [css.backgroundColor, css.boxShadow] });
+          // The words of a gantt can begin on one ground and end on another one.
+          if (svg.getAttribute('aria-roledescription') === 'gantt') s.along = s.along || grounds(svg, 17);
+          return Object.assign(s.see(), { read: read(svg, s.grounds), along: s.along && read(svg, s.along), times: s.times, sheet: [css.backgroundColor, css.boxShadow] });
         });
       }
       out.places = seen.map(function (s) { return placed(s.svg()); });
       out.boxes = seen.map(function (s) { return widths(s.svg()); });
+      out.shorter = seen.map(function (s) { return shorter(s.svg()); });
     } catch (e) { out.sorry = String(e && e.stack || e); }
     window.saw = out;
   }
