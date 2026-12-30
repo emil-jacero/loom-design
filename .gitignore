@@ -1,3 +1,4 @@
 # The site as built on a computer, and the Python environment for building it.
 /_site/
 /.venv/
+__pycache__/

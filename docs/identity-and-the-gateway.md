@@ -29,7 +29,7 @@ A step runs in a sandbox. It reaches the world only through doors that the kerne
 **The rule:** before anything passes a door, the kernel knows who acts, for whom, and with what grant. It writes the three into the record, together with the call.
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["Person"] -->|"starts a run, answers a gate"| K
     X["Program or agent outside Loom"] -->|"the way in"| K
     subgraph LOOM["One install of Loom"]

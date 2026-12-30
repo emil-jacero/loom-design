@@ -25,7 +25,7 @@ Everything here is about Dagger v1.0.0-beta.28, the version that Loom uses. Its 
 ## How Dagger runs a step
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph PC["This computer, one kernel"]
         K["Kernel of Loom, and the dagger command"]
         subgraph EN["Engine: one container with all rights"]

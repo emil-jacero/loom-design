@@ -87,7 +87,7 @@ If a thread were one run, the flow would be its workflow. So the four phases of 
 The check passed. This is the workflow:
 
 ```mermaid
-flowchart LR
+flowchart TB
     I["idea"] -->|done| PG{"plan gate"}
     I -->|ask| IQ{"a question"}
     IQ -->|answered| I

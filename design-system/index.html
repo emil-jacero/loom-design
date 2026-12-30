@@ -19,7 +19,7 @@
 .ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}.ranks>div{display:grid;gap:10px;justify-items:start;align-content:start}
 .cards.wide{grid-template-columns:repeat(auto-fill,minmax(224px,1fr))}
 .texts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.texts h3{font-size:var(--second);line-height:20px;font-weight:600;color:var(--muted);margin-bottom:6px}
-.texts ul{display:grid;gap:8px}.texts li{line-height:21px}
+:is(.texts,.advice) ul{display:grid;gap:8px}:is(.texts,.advice) li{line-height:21px}.advice h3{font-size:var(--second);line-height:20px;font-weight:600;color:var(--muted);margin-bottom:6px}
 .how summary{width:fit-content;padding:4px 0;color:var(--muted);font-size:var(--second);line-height:20px;cursor:pointer}.how summary:hover{color:var(--ink)}
 .how pre{margin:8px 0 0;padding:14px 16px;border-radius:var(--round-2);background:var(--list);color:var(--ink-2);font-size:var(--small);line-height:20px;white-space:pre-wrap;overflow-wrap:anywhere}
 @media (max-width:820px){.texts{grid-template-columns:minmax(0,1fr);gap:20px}.page{padding:24px 16px 64px;gap:44px}.shown{padding:16px}}
@@ -38,7 +38,7 @@
 <main class="page">
 <header>
   <h1>The Design System of Loom</h1>
-  <p>How every product of Loom looks and behaves. The file <code>loom.css</code> beside this page holds all of it, and a page of Loom uses it as it is. Each part below has a live example, and three texts: what it does, how it behaves, and how it looks. Its HTML is folded in below them.</p>
+  <p>How every product of Loom looks and behaves. The file <code>loom.css</code> beside this page holds the look, and a page of Loom uses it as it is. A page with Mermaid diagrams also loads <code>mermaid.js</code>, which gives them the same look. Each part below has a live example, and three texts: what it does, how it behaves, and how it looks. Its HTML is folded in below them.</p>
   <p>There are four themes, and each has a light and a dark form. A product begins with a theme of its own, and whoever uses it can pick another one. The Software Factory begins with Great grey owl. The Integration Platform begins with Blue-green.</p>
   <div class="pickers"><div role="radiogroup" aria-label="Theme" id="themes"></div><div role="radiogroup" aria-label="Light or dark" id="modes"></div></div>
   <details class="how"><summary>How a page begins, for whoever builds one</summary><pre>&lt;!DOCTYPE html&gt;
@@ -62,7 +62,7 @@ data-theme is one of great-grey-owl, tawny-owl, blue-green, forest. With data-mo
 A page only places the parts. Its own styles have no colour, no size of letters and no corner that is not a name of loom.css.</pre></details>
 </header>
 
-<nav class="contents" data-ui="contents" aria-label="What this page holds"><a class="link" href="#colours">Colours</a><a class="link" href="#letters">Letters, corners and movement</a><a class="link" href="#icons">Icons</a><a class="link" href="#page">Page</a><a class="link" href="#button">Button</a><a class="link" href="#card">Card</a><a class="link" href="#status">Status</a><a class="link" href="#type">Type</a><a class="link" href="#tag">Tag</a><a class="link" href="#choice">Choice</a><a class="link" href="#way">Way of a thread</a><a class="link" href="#side">Side</a><a class="link" href="#bar">Bar</a><a class="link" href="#tabs">Tabs</a><a class="link" href="#menu">Menu</a><a class="link" href="#threads">List of threads</a><a class="link" href="#needs">What needs you</a><a class="link" href="#opened-card">Opened card</a><a class="link" href="#picker">Picker</a><a class="link" href="#field">Field</a><a class="link" href="#finds">Field that searches</a><a class="link" href="#along">Files that go along</a><a class="link" href="#switch">Switch</a><a class="link" href="#list">List</a><a class="link" href="#table">Table</a><a class="link" href="#files">Files</a><a class="link" href="#code">Code</a><a class="link" href="#versions">Two versions</a><a class="link" href="#terminal">Terminal</a><a class="link" href="#empty">Empty</a><a class="link" href="#notice">Notice</a><a class="link" href="#meter">Meter</a><a class="link" href="#graph">Graph</a><a class="link" href="#figures">Figures</a><a class="link" href="#window">Window</a><a class="link" href="#chapter">Chapter</a><a class="link" href="#document">Document</a><a class="link" href="#steps">Steps</a><a class="link" href="#message">Message</a><a class="link" href="#question">Question</a></nav>
+<nav class="contents" data-ui="contents" aria-label="What this page holds"><a class="link" href="#colours">Colours</a><a class="link" href="#letters">Letters, corners and movement</a><a class="link" href="#icons">Icons</a><a class="link" href="#page">Page</a><a class="link" href="#button">Button</a><a class="link" href="#card">Card</a><a class="link" href="#status">Status</a><a class="link" href="#type">Type</a><a class="link" href="#tag">Tag</a><a class="link" href="#choice">Choice</a><a class="link" href="#way">Way of a thread</a><a class="link" href="#side">Side</a><a class="link" href="#bar">Bar</a><a class="link" href="#tabs">Tabs</a><a class="link" href="#menu">Menu</a><a class="link" href="#threads">List of threads</a><a class="link" href="#needs">What needs you</a><a class="link" href="#opened-card">Opened card</a><a class="link" href="#picker">Picker</a><a class="link" href="#field">Field</a><a class="link" href="#finds">Field that searches</a><a class="link" href="#along">Files that go along</a><a class="link" href="#switch">Switch</a><a class="link" href="#list">List</a><a class="link" href="#table">Table</a><a class="link" href="#files">Files</a><a class="link" href="#code">Code</a><a class="link" href="#versions">Two versions</a><a class="link" href="#terminal">Terminal</a><a class="link" href="#empty">Empty</a><a class="link" href="#notice">Notice</a><a class="link" href="#meter">Meter</a><a class="link" href="#graph">Graph</a><a class="link" href="#figures">Figures</a><a class="link" href="#window">Window</a><a class="link" href="#chapter">Chapter</a><a class="link" href="#document">Document</a><a class="link" href="#steps">Steps</a><a class="link" href="#message">Message</a><a class="link" href="#question">Question</a><a class="link" href="#diagram">Diagram</a><a class="link" href="#mermaid">Mermaid</a></nav>
 
 <section class="topic" id="colours" data-ui="basics" data-id="colours">
   <h2>Colours</h2>
@@ -77,6 +77,7 @@ A page only places the parts. Its own styles have no colour, no size of letters 
     <div><h3 class="of">Nothing is needed <span>The pale badge, the stripes of estimated time, and where somebody was needed.</span></h3><div class="swatches"><span data-ui="colour" data-id="quiet"><i style="background:var(--quiet)"></i><code>--quiet</code></span><span data-ui="colour" data-id="quiet-ink"><i style="background:var(--quiet-ink)"></i><code>--quiet-ink</code></span><span data-ui="colour" data-id="quiet-line"><i style="background:var(--quiet-line)"></i><code>--quiet-line</code></span><span data-ui="colour" data-id="strip"><i style="background:var(--strip)"></i><code>--strip</code></span></div></div>
     <div><h3 class="of">Code, and the terminal <span>Words of the language, text, numbers. The terminal is black. The same in every theme.</span></h3><div class="swatches"><span data-ui="colour" data-id="code-keyword"><i style="background:var(--code-keyword)"></i><code>--code-keyword</code></span><span data-ui="colour" data-id="code-text"><i style="background:var(--code-text)"></i><code>--code-text</code></span><span data-ui="colour" data-id="code-number"><i style="background:var(--code-number)"></i><code>--code-number</code></span><span data-ui="colour" data-id="terminal"><i style="background:var(--terminal)"></i><code>--terminal</code></span><span data-ui="colour" data-id="terminal-ink"><i style="background:var(--terminal-ink)"></i><code>--terminal-ink</code></span></div></div>
     <div><h3 class="of">The types of work <span>Always softer than a status. The same in every theme.</span></h3><div class="swatches"><span data-ui="colour" data-id="bug"><i style="background:var(--bug)"></i><code>--bug</code></span><span data-ui="colour" data-id="bug-ink"><i style="background:var(--bug-ink)"></i><code>--bug-ink</code></span><span data-ui="colour" data-id="enhancement"><i style="background:var(--enhancement)"></i><code>--enhancement</code></span><span data-ui="colour" data-id="enhancement-ink"><i style="background:var(--enhancement-ink)"></i><code>--enhancement-ink</code></span><span data-ui="colour" data-id="docs"><i style="background:var(--docs)"></i><code>--docs</code></span><span data-ui="colour" data-id="docs-ink"><i style="background:var(--docs-ink)"></i><code>--docs-ink</code></span><span data-ui="colour" data-id="debt"><i style="background:var(--debt)"></i><code>--debt</code></span><span data-ui="colour" data-id="debt-ink"><i style="background:var(--debt-ink)"></i><code>--debt-ink</code></span></div></div>
+    <div><h3 class="of">Diagrams <span>To tell things apart, in this order. Each has a line and a ground. The same in every theme.</span></h3><div class="swatches"><span data-ui="colour" data-id="d-blue"><i style="background:var(--d-blue)"></i><code>--d-blue</code></span><span data-ui="colour" data-id="d-blue-fill"><i style="background:var(--d-blue-fill)"></i><code>--d-blue-fill</code></span><span data-ui="colour" data-id="d-green"><i style="background:var(--d-green)"></i><code>--d-green</code></span><span data-ui="colour" data-id="d-green-fill"><i style="background:var(--d-green-fill)"></i><code>--d-green-fill</code></span><span data-ui="colour" data-id="d-violet"><i style="background:var(--d-violet)"></i><code>--d-violet</code></span><span data-ui="colour" data-id="d-violet-fill"><i style="background:var(--d-violet-fill)"></i><code>--d-violet-fill</code></span><span data-ui="colour" data-id="d-olive"><i style="background:var(--d-olive)"></i><code>--d-olive</code></span><span data-ui="colour" data-id="d-olive-fill"><i style="background:var(--d-olive-fill)"></i><code>--d-olive-fill</code></span><span data-ui="colour" data-id="d-pink"><i style="background:var(--d-pink)"></i><code>--d-pink</code></span><span data-ui="colour" data-id="d-pink-fill"><i style="background:var(--d-pink-fill)"></i><code>--d-pink-fill</code></span></div></div>
     <div><h3 class="of">The side <span>It has colours of its own.</span></h3><div class="swatches"><span data-ui="colour" data-id="side"><i style="background:var(--side)"></i><code>--side</code></span><span data-ui="colour" data-id="nav"><i style="background:var(--nav)"></i><code>--nav</code></span><span data-ui="colour" data-id="nav-on"><i style="background:var(--nav-on)"></i><code>--nav-on</code></span><span data-ui="colour" data-id="nav-ground"><i style="background:var(--nav-ground)"></i><code>--nav-ground</code></span><span data-ui="colour" data-id="nav-line"><i style="background:var(--nav-line)"></i><code>--nav-line</code></span><span data-ui="colour" data-id="side-line"><i style="background:var(--side-line)"></i><code>--side-line</code></span><span data-ui="colour" data-id="logo"><i style="background:var(--logo)"></i><code>--logo</code></span><span data-ui="colour" data-id="logo-ink"><i style="background:var(--logo-ink)"></i><code>--logo-ink</code></span><span data-ui="colour" data-id="count"><i style="background:var(--count)"></i><code>--count</code></span><span data-ui="colour" data-id="count-ink"><i style="background:var(--count-ink)"></i><code>--count-ink</code></span></div></div>
     <div><h3 class="of">The logo of GitHub <span>Its owner wants it black or white.</span></h3><div class="swatches"><span data-ui="colour" data-id="github"><i style="background:var(--github)"></i><code>--github</code></span></div></div>
   </div>
@@ -1223,6 +1224,521 @@ The icon says how the step stands, for somebody who cannot see it: role="img" an
       &lt;div class="row"&gt;&lt;button class="link"&gt;Show where it came up&lt;/button&gt;&lt;button class="link"&gt;Answer in your own words&lt;/button&gt;&lt;/div&gt;
     &lt;/article&gt;</pre></details>
 </section>
+<section class="topic" data-ui="part" data-id="diagram" id="diagram">
+  <h2>Diagram</h2>
+  <div class="shown" data-ui="part-example">
+    <h3 class="of">What the parts of a house do. A box, a store, a group, and arrows with words</h3>
+    <figure class="diagram">
+      <svg class="drawing" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="A neighbour asks on the page of the house. The bookings swap both hours in the calendar, and the caretaker gets a note.">
+        <defs><marker id="swap-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs>
+        <rect class="group" x="176" y="16" width="392" height="268"/><text class="group-name" x="192" y="38">The house</text>
+        <g><rect class="box" data-is="out" x="8" y="72" width="128" height="56"/><text class="name" x="72" y="97">Neighbour</text><text class="more" x="72" y="114">asks for a swap</text></g>
+        <g><rect class="box" x="208" y="72" width="144" height="56"/><text class="name" x="280" y="97">Page</text><text class="more" x="280" y="114">what they see</text></g>
+        <g><rect class="box" data-is="main" x="208" y="196" width="144" height="56"/><text class="name" x="280" y="221">Bookings</text><text class="more" x="280" y="238">the rules of a swap</text></g>
+        <g><path class="store" d="M408 200a68 8 0 0 1 136 0v46a68 8 0 0 1-136 0zM544 200a68 8 0 0 1-136 0"/><text class="name" x="476" y="227">Calendar</text><text class="more" x="476" y="243">who has which hour</text></g>
+        <g><rect class="box" data-is="out" x="624" y="196" width="128" height="56"/><text class="name" x="688" y="221">Caretaker</text><text class="more" x="688" y="238">reads the notes</text></g>
+        <path class="wire" marker-end="url(#swap-tip)" d="M136 100H206"/><text class="word" x="156" y="90">asks</text>
+        <path class="wire" marker-end="url(#swap-tip)" d="M280 128V194"/><text class="word" data-on="group" x="280" y="165">both agree</text>
+        <path class="wire" marker-end="url(#swap-tip)" d="M352 224H406"/>
+        <path class="wire" marker-end="url(#swap-tip)" d="M476 192V110Q476 100 466 100H354"/><text class="word" data-on="group" x="476" y="150">the new hours</text>
+        <path class="wire" data-is="later" marker-end="url(#swap-tip)" d="M544 224H622"/><text class="word" x="596" y="214">a note</text>
+      </svg>
+      <svg class="drawing tall" width="310" height="520" viewBox="0 0 310 520" role="img" aria-label="The same, for a narrow screen">
+        <defs><marker id="swap-tall-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs>
+        <rect class="group" x="8" y="104" width="294" height="308"/><text class="group-name" x="24" y="126">The house</text>
+        <g><rect class="box" data-is="out" x="83" y="8" width="144" height="56"/><text class="name" x="155" y="33">Neighbour</text><text class="more" x="155" y="50">asks for a swap</text></g>
+        <g><rect class="box" x="83" y="140" width="144" height="56"/><text class="name" x="155" y="165">Page</text><text class="more" x="155" y="182">what they see</text></g>
+        <g><rect class="box" data-is="main" x="83" y="236" width="144" height="56"/><text class="name" x="155" y="261">Bookings</text><text class="more" x="155" y="278">the rules of a swap</text></g>
+        <g><path class="store" d="M83 340a72 8 0 0 1 144 0v46a72 8 0 0 1-144 0zM227 340a72 8 0 0 1-144 0"/><text class="name" x="155" y="367">Calendar</text><text class="more" x="155" y="383">who has which hour</text></g>
+        <g><rect class="box" data-is="out" x="83" y="456" width="144" height="56"/><text class="name" x="155" y="481">Caretaker</text><text class="more" x="155" y="498">reads the notes</text></g>
+        <path class="wire" marker-end="url(#swap-tall-tip)" d="M155 64V138"/><text class="word" x="155" y="90">asks</text>
+        <path class="wire" marker-end="url(#swap-tall-tip)" d="M155 196V234"/><text class="word" data-on="group" x="155" y="220">both agree</text>
+        <path class="wire" marker-end="url(#swap-tall-tip)" d="M155 292V330"/>
+        <path class="wire" marker-end="url(#swap-tall-tip)" d="M227 364H240Q250 364 250 354V178Q250 168 240 168H229"/><text class="word" data-on="group" x="250" y="316">the new hours</text>
+        <path class="wire" data-is="later" marker-end="url(#swap-tall-tip)" d="M155 392V454"/><text class="word" x="155" y="434">a note</text>
+      </svg>
+    </figure>
+    <h3 class="of">How far a work is. Finished, at work, needs you, planned</h3>
+    <figure class="diagram">
+      <svg class="drawing" width="760" height="60" viewBox="0 0 760 60" role="img" aria-label="The bookings are finished, the calendar is at work, the fees need you, and the mail is planned.">
+        <defs><marker id="work-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs>
+        <g><rect class="box" x="2" y="2" width="150" height="56"/><text class="name" x="77" y="27">Bookings</text><text class="more" x="77" y="44">finished</text></g>
+        <g><rect class="box" data-is="work" x="204" y="2" width="150" height="56"/><text class="name" x="279" y="27">Calendar</text><text class="more" x="279" y="44">an agent is on it</text></g>
+        <g><rect class="box" data-is="you" x="406" y="2" width="150" height="56"/><text class="name" x="481" y="27">Fees</text><text class="more" x="481" y="44">two open questions</text></g>
+        <g><rect class="box" data-is="planned" x="608" y="2" width="150" height="56"/><text class="name" x="683" y="27">Mail</text><text class="more" x="683" y="44">planned</text></g>
+        <path class="wire" data-is="on" marker-end="url(#work-tip)" d="M152 30H202"/>
+        <path class="wire" marker-end="url(#work-tip)" d="M354 30H404"/>
+        <path class="wire" marker-end="url(#work-tip)" d="M556 30H606"/>
+      </svg>
+      <svg class="drawing tall" width="310" height="344" viewBox="0 0 310 344" role="img" aria-label="The same, for a narrow screen">
+        <defs><marker id="work-tall-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs>
+        <g><rect class="box" x="75" y="2" width="160" height="56"/><text class="name" x="155" y="27">Bookings</text><text class="more" x="155" y="44">finished</text></g>
+        <g><rect class="box" data-is="work" x="75" y="96" width="160" height="56"/><text class="name" x="155" y="121">Calendar</text><text class="more" x="155" y="138">an agent is on it</text></g>
+        <g><rect class="box" data-is="you" x="75" y="190" width="160" height="56"/><text class="name" x="155" y="215">Fees</text><text class="more" x="155" y="232">two open questions</text></g>
+        <g><rect class="box" data-is="planned" x="75" y="284" width="160" height="56"/><text class="name" x="155" y="309">Mail</text><text class="more" x="155" y="326">planned</text></g>
+        <path class="wire" data-is="on" marker-end="url(#work-tall-tip)" d="M155 58V94"/>
+        <path class="wire" marker-end="url(#work-tall-tip)" d="M155 152V188"/>
+        <path class="wire" marker-end="url(#work-tall-tip)" d="M155 246V282"/>
+      </svg>
+    </figure>
+    <h3 class="of">Who looks after what. The set of colours, with a key</h3>
+    <figure class="diagram">
+      <svg class="drawing" width="760" height="164" viewBox="0 0 760 164" role="img" aria-label="Ten parts of a house, coloured by who looks after them.">
+        <defs><marker id="who-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs>
+        <g><rect class="box" data-colour="blue" x="4" y="2" width="136" height="56"/><text class="name" x="72" y="27">Bookings</text><text class="more" x="72" y="44">the rules of a swap</text></g><g><rect class="box" data-colour="blue" x="4" y="106" width="136" height="56"/><text class="name" x="72" y="131">Calendar</text><text class="more" x="72" y="148">who has which hour</text></g>
+        <g><rect class="box" data-colour="green" x="158" y="2" width="136" height="56"/><text class="name" x="226" y="27">Laundry</text><text class="more" x="226" y="44">two machines</text></g><g><rect class="box" data-colour="green" x="158" y="106" width="136" height="56"/><text class="name" x="226" y="131">Bikes</text><text class="more" x="226" y="148">the repair stand</text></g>
+        <g><rect class="box" data-colour="violet" x="312" y="2" width="136" height="56"/><text class="name" x="380" y="27">Mail</text><text class="more" x="380" y="44">to the tenants</text></g><g><rect class="box" data-colour="violet" x="312" y="106" width="136" height="56"/><text class="name" x="380" y="131">Notes</text><text class="more" x="380" y="148">to the caretaker</text></g>
+        <g><rect class="box" data-colour="olive" x="466" y="2" width="136" height="56"/><text class="name" x="534" y="27">Fees</text><text class="more" x="534" y="44">what a guest pays</text></g><g><rect class="box" data-colour="olive" x="466" y="106" width="136" height="56"/><text class="name" x="534" y="131">Year</text><text class="more" x="534" y="148">the sum of the year</text></g>
+        <g><rect class="box" data-colour="pink" x="620" y="2" width="136" height="56"/><text class="name" x="688" y="27">Doors</text><text class="more" x="688" y="44">which key opens</text></g><g><rect class="box" data-colour="pink" x="620" y="106" width="136" height="56"/><text class="name" x="688" y="131">Guests</text><text class="more" x="688" y="148">a key for a day</text></g>
+        <path class="wire" marker-end="url(#who-tip)" d="M72 58V104"/>
+        <path class="wire" marker-end="url(#who-tip)" d="M226 58V104"/>
+        <path class="wire" marker-end="url(#who-tip)" d="M380 58V104"/>
+        <path class="wire" marker-end="url(#who-tip)" d="M534 58V104"/>
+        <path class="wire" marker-end="url(#who-tip)" d="M688 58V104"/>
+      </svg>
+      <svg class="drawing tall" width="310" height="364" viewBox="0 0 310 364" role="img" aria-label="The same, for a narrow screen">
+        <defs><marker id="who-tall-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs>
+        <g><rect class="box" data-colour="blue" x="2" y="2" width="136" height="56"/><text class="name" x="70" y="27">Bookings</text><text class="more" x="70" y="44">the rules of a swap</text></g><g><rect class="box" data-colour="blue" x="172" y="2" width="136" height="56"/><text class="name" x="240" y="27">Calendar</text><text class="more" x="240" y="44">who has which hour</text></g>
+        <g><rect class="box" data-colour="green" x="2" y="78" width="136" height="56"/><text class="name" x="70" y="103">Laundry</text><text class="more" x="70" y="120">two machines</text></g><g><rect class="box" data-colour="green" x="172" y="78" width="136" height="56"/><text class="name" x="240" y="103">Bikes</text><text class="more" x="240" y="120">the repair stand</text></g>
+        <g><rect class="box" data-colour="violet" x="2" y="154" width="136" height="56"/><text class="name" x="70" y="179">Mail</text><text class="more" x="70" y="196">to the tenants</text></g><g><rect class="box" data-colour="violet" x="172" y="154" width="136" height="56"/><text class="name" x="240" y="179">Notes</text><text class="more" x="240" y="196">to the caretaker</text></g>
+        <g><rect class="box" data-colour="olive" x="2" y="230" width="136" height="56"/><text class="name" x="70" y="255">Fees</text><text class="more" x="70" y="272">what a guest pays</text></g><g><rect class="box" data-colour="olive" x="172" y="230" width="136" height="56"/><text class="name" x="240" y="255">Year</text><text class="more" x="240" y="272">the sum of the year</text></g>
+        <g><rect class="box" data-colour="pink" x="2" y="306" width="136" height="56"/><text class="name" x="70" y="331">Doors</text><text class="more" x="70" y="348">which key opens</text></g><g><rect class="box" data-colour="pink" x="172" y="306" width="136" height="56"/><text class="name" x="240" y="331">Guests</text><text class="more" x="240" y="348">a key for a day</text></g>
+        <path class="wire" marker-end="url(#who-tall-tip)" d="M138 30H170"/>
+        <path class="wire" marker-end="url(#who-tall-tip)" d="M138 106H170"/>
+        <path class="wire" marker-end="url(#who-tall-tip)" d="M138 182H170"/>
+        <path class="wire" marker-end="url(#who-tall-tip)" d="M138 258H170"/>
+        <path class="wire" marker-end="url(#who-tall-tip)" d="M138 334H170"/>
+      </svg>
+      <ul class="key"><li data-colour="blue">the board</li><li data-colour="green">the caretaker</li><li data-colour="violet">the office</li><li data-colour="olive">the accountant</li><li data-colour="pink">the locksmith</li></ul>
+    </figure>
+    <h3 class="of">Where the parts of a large work are. A map of cards</h3>
+    <figure class="diagram">
+      <div class="map">
+        <svg aria-hidden="true"><defs><marker id="map-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs></svg>
+        <div>
+          <a class="box" href="#diagram" id="part-1" data-done><b class="name">1 · Bookings</b><span class="more">✓ Out</span><span class="more">3 of 3 pieces</span></a>
+        </div>
+        <div>
+          <a class="box" href="#diagram" id="part-2" data-after="part-1" data-is="you"><b class="name">2 · Calendar</b><span class="more">Needs you</span><span class="more">Two open questions</span><span class="more">1 of 4 pieces</span></a>
+          <a class="box" href="#diagram" id="part-3" data-after="part-1" data-is="work"><b class="name">3 · Mail</b><span class="more">Builds</span><span class="more">An agent is on it</span><span class="more">2 of 5 pieces</span></a>
+        </div>
+        <div>
+          <div class="box" id="part-4" data-after="part-2 part-3" data-is="planned"><b class="name">4 · Fees</b><span class="more">Planned</span></div>
+        </div>
+      </div>
+    </figure>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows what has a place: an overview, layers, a before and after. It is drawn by hand.</li><li>A map of cards is for what changes by itself, such as the parts of a large work. Its cards hold more lines than a box, and can be pressed.</li><li>What follows an order, such as a flow, a sequence or states, is for <a class="link" href="#mermaid">Mermaid</a>.</li><li>A box is a thing, with its name and what it does. A store is a thing that keeps something. A group is what belongs together.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A diagram stands on a sheet.</li><li>It follows the theme by itself.</li><li>One that is wider than a phone is drawn a second time, tall. Only that one shows as soon as the wide one does not fit.</li><li>It is quiet, until at least two kinds of things have to be told apart, and place, groups and words do not do it. Then it takes the set of colours: blue, green, violet, olive and pink, in this order. Each means one thing, and a key or a name says what. Nothing in that diagram has the colour of the theme.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>A box in the colour of the theme is what the diagram is about, or a part that is at work.</li><li>A box with an orange frame needs the person.</li><li>A pale box with grey words is planned.</li><li>A box with a dashed frame is outside of what the diagram is about. What is outside stands outside of the group.</li><li>Arrows are grey, and straight with round corners. One in the colour of the theme says that what it comes from is finished, so the next one can go on.</li><li>A dashed line is an answer that comes back, or something that happens only sometimes.</li></ul></div>
+  </div>
+  <div data-ui="part-advice" class="advice"><h3>Advice</h3><ul><li>Words smaller than 12.5 px are hard to read, on a phone above all.</li><li>A drawing by hand that is at most 310 px wide needs no second one for a phone.</li></ul></div>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;figure class="diagram"&gt;
+      &lt;svg class="drawing" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="A neighbour asks on the page of the house. The bookings swap both hours in the calendar, and the caretaker gets a note."&gt;
+        &lt;defs&gt;&lt;marker id="swap-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;
+        &lt;rect class="group" x="176" y="16" width="392" height="268"/&gt;&lt;text class="group-name" x="192" y="38"&gt;The house&lt;/text&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="out" x="8" y="72" width="128" height="56"/&gt;&lt;text class="name" x="72" y="97"&gt;Neighbour&lt;/text&gt;&lt;text class="more" x="72" y="114"&gt;asks for a swap&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" x="208" y="72" width="144" height="56"/&gt;&lt;text class="name" x="280" y="97"&gt;Page&lt;/text&gt;&lt;text class="more" x="280" y="114"&gt;what they see&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="main" x="208" y="196" width="144" height="56"/&gt;&lt;text class="name" x="280" y="221"&gt;Bookings&lt;/text&gt;&lt;text class="more" x="280" y="238"&gt;the rules of a swap&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;path class="store" d="M408 200a68 8 0 0 1 136 0v46a68 8 0 0 1-136 0zM544 200a68 8 0 0 1-136 0"/&gt;&lt;text class="name" x="476" y="227"&gt;Calendar&lt;/text&gt;&lt;text class="more" x="476" y="243"&gt;who has which hour&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="out" x="624" y="196" width="128" height="56"/&gt;&lt;text class="name" x="688" y="221"&gt;Caretaker&lt;/text&gt;&lt;text class="more" x="688" y="238"&gt;reads the notes&lt;/text&gt;&lt;/g&gt;
+        &lt;path class="wire" marker-end="url(#swap-tip)" d="M136 100H206"/&gt;&lt;text class="word" x="156" y="90"&gt;asks&lt;/text&gt;
+        &lt;path class="wire" marker-end="url(#swap-tip)" d="M280 128V194"/&gt;&lt;text class="word" data-on="group" x="280" y="165"&gt;both agree&lt;/text&gt;
+        &lt;path class="wire" marker-end="url(#swap-tip)" d="M352 224H406"/&gt;
+        &lt;path class="wire" marker-end="url(#swap-tip)" d="M476 192V110Q476 100 466 100H354"/&gt;&lt;text class="word" data-on="group" x="476" y="150"&gt;the new hours&lt;/text&gt;
+        &lt;path class="wire" data-is="later" marker-end="url(#swap-tip)" d="M544 224H622"/&gt;&lt;text class="word" x="596" y="214"&gt;a note&lt;/text&gt;
+      &lt;/svg&gt;
+      &lt;svg class="drawing tall" width="310" height="520" viewBox="0 0 310 520" role="img" aria-label="The same, for a narrow screen"&gt;
+        &lt;defs&gt;&lt;marker id="swap-tall-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;
+        &lt;rect class="group" x="8" y="104" width="294" height="308"/&gt;&lt;text class="group-name" x="24" y="126"&gt;The house&lt;/text&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="out" x="83" y="8" width="144" height="56"/&gt;&lt;text class="name" x="155" y="33"&gt;Neighbour&lt;/text&gt;&lt;text class="more" x="155" y="50"&gt;asks for a swap&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" x="83" y="140" width="144" height="56"/&gt;&lt;text class="name" x="155" y="165"&gt;Page&lt;/text&gt;&lt;text class="more" x="155" y="182"&gt;what they see&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="main" x="83" y="236" width="144" height="56"/&gt;&lt;text class="name" x="155" y="261"&gt;Bookings&lt;/text&gt;&lt;text class="more" x="155" y="278"&gt;the rules of a swap&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;path class="store" d="M83 340a72 8 0 0 1 144 0v46a72 8 0 0 1-144 0zM227 340a72 8 0 0 1-144 0"/&gt;&lt;text class="name" x="155" y="367"&gt;Calendar&lt;/text&gt;&lt;text class="more" x="155" y="383"&gt;who has which hour&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="out" x="83" y="456" width="144" height="56"/&gt;&lt;text class="name" x="155" y="481"&gt;Caretaker&lt;/text&gt;&lt;text class="more" x="155" y="498"&gt;reads the notes&lt;/text&gt;&lt;/g&gt;
+        &lt;path class="wire" marker-end="url(#swap-tall-tip)" d="M155 64V138"/&gt;&lt;text class="word" x="155" y="90"&gt;asks&lt;/text&gt;
+        &lt;path class="wire" marker-end="url(#swap-tall-tip)" d="M155 196V234"/&gt;&lt;text class="word" data-on="group" x="155" y="220"&gt;both agree&lt;/text&gt;
+        &lt;path class="wire" marker-end="url(#swap-tall-tip)" d="M155 292V330"/&gt;
+        &lt;path class="wire" marker-end="url(#swap-tall-tip)" d="M227 364H240Q250 364 250 354V178Q250 168 240 168H229"/&gt;&lt;text class="word" data-on="group" x="250" y="316"&gt;the new hours&lt;/text&gt;
+        &lt;path class="wire" data-is="later" marker-end="url(#swap-tall-tip)" d="M155 392V454"/&gt;&lt;text class="word" x="155" y="434"&gt;a note&lt;/text&gt;
+      &lt;/svg&gt;
+    &lt;/figure&gt;</pre><pre>    &lt;figure class="diagram"&gt;
+      &lt;svg class="drawing" width="760" height="60" viewBox="0 0 760 60" role="img" aria-label="The bookings are finished, the calendar is at work, the fees need you, and the mail is planned."&gt;
+        &lt;defs&gt;&lt;marker id="work-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;
+        &lt;g&gt;&lt;rect class="box" x="2" y="2" width="150" height="56"/&gt;&lt;text class="name" x="77" y="27"&gt;Bookings&lt;/text&gt;&lt;text class="more" x="77" y="44"&gt;finished&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="work" x="204" y="2" width="150" height="56"/&gt;&lt;text class="name" x="279" y="27"&gt;Calendar&lt;/text&gt;&lt;text class="more" x="279" y="44"&gt;an agent is on it&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="you" x="406" y="2" width="150" height="56"/&gt;&lt;text class="name" x="481" y="27"&gt;Fees&lt;/text&gt;&lt;text class="more" x="481" y="44"&gt;two open questions&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="planned" x="608" y="2" width="150" height="56"/&gt;&lt;text class="name" x="683" y="27"&gt;Mail&lt;/text&gt;&lt;text class="more" x="683" y="44"&gt;planned&lt;/text&gt;&lt;/g&gt;
+        &lt;path class="wire" data-is="on" marker-end="url(#work-tip)" d="M152 30H202"/&gt;
+        &lt;path class="wire" marker-end="url(#work-tip)" d="M354 30H404"/&gt;
+        &lt;path class="wire" marker-end="url(#work-tip)" d="M556 30H606"/&gt;
+      &lt;/svg&gt;
+      &lt;svg class="drawing tall" width="310" height="344" viewBox="0 0 310 344" role="img" aria-label="The same, for a narrow screen"&gt;
+        &lt;defs&gt;&lt;marker id="work-tall-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;
+        &lt;g&gt;&lt;rect class="box" x="75" y="2" width="160" height="56"/&gt;&lt;text class="name" x="155" y="27"&gt;Bookings&lt;/text&gt;&lt;text class="more" x="155" y="44"&gt;finished&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="work" x="75" y="96" width="160" height="56"/&gt;&lt;text class="name" x="155" y="121"&gt;Calendar&lt;/text&gt;&lt;text class="more" x="155" y="138"&gt;an agent is on it&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="you" x="75" y="190" width="160" height="56"/&gt;&lt;text class="name" x="155" y="215"&gt;Fees&lt;/text&gt;&lt;text class="more" x="155" y="232"&gt;two open questions&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-is="planned" x="75" y="284" width="160" height="56"/&gt;&lt;text class="name" x="155" y="309"&gt;Mail&lt;/text&gt;&lt;text class="more" x="155" y="326"&gt;planned&lt;/text&gt;&lt;/g&gt;
+        &lt;path class="wire" data-is="on" marker-end="url(#work-tall-tip)" d="M155 58V94"/&gt;
+        &lt;path class="wire" marker-end="url(#work-tall-tip)" d="M155 152V188"/&gt;
+        &lt;path class="wire" marker-end="url(#work-tall-tip)" d="M155 246V282"/&gt;
+      &lt;/svg&gt;
+    &lt;/figure&gt;</pre><pre>    &lt;figure class="diagram"&gt;
+      &lt;svg class="drawing" width="760" height="164" viewBox="0 0 760 164" role="img" aria-label="Ten parts of a house, coloured by who looks after them."&gt;
+        &lt;defs&gt;&lt;marker id="who-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="blue" x="4" y="2" width="136" height="56"/&gt;&lt;text class="name" x="72" y="27"&gt;Bookings&lt;/text&gt;&lt;text class="more" x="72" y="44"&gt;the rules of a swap&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="blue" x="4" y="106" width="136" height="56"/&gt;&lt;text class="name" x="72" y="131"&gt;Calendar&lt;/text&gt;&lt;text class="more" x="72" y="148"&gt;who has which hour&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="green" x="158" y="2" width="136" height="56"/&gt;&lt;text class="name" x="226" y="27"&gt;Laundry&lt;/text&gt;&lt;text class="more" x="226" y="44"&gt;two machines&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="green" x="158" y="106" width="136" height="56"/&gt;&lt;text class="name" x="226" y="131"&gt;Bikes&lt;/text&gt;&lt;text class="more" x="226" y="148"&gt;the repair stand&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="violet" x="312" y="2" width="136" height="56"/&gt;&lt;text class="name" x="380" y="27"&gt;Mail&lt;/text&gt;&lt;text class="more" x="380" y="44"&gt;to the tenants&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="violet" x="312" y="106" width="136" height="56"/&gt;&lt;text class="name" x="380" y="131"&gt;Notes&lt;/text&gt;&lt;text class="more" x="380" y="148"&gt;to the caretaker&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="olive" x="466" y="2" width="136" height="56"/&gt;&lt;text class="name" x="534" y="27"&gt;Fees&lt;/text&gt;&lt;text class="more" x="534" y="44"&gt;what a guest pays&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="olive" x="466" y="106" width="136" height="56"/&gt;&lt;text class="name" x="534" y="131"&gt;Year&lt;/text&gt;&lt;text class="more" x="534" y="148"&gt;the sum of the year&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="pink" x="620" y="2" width="136" height="56"/&gt;&lt;text class="name" x="688" y="27"&gt;Doors&lt;/text&gt;&lt;text class="more" x="688" y="44"&gt;which key opens&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="pink" x="620" y="106" width="136" height="56"/&gt;&lt;text class="name" x="688" y="131"&gt;Guests&lt;/text&gt;&lt;text class="more" x="688" y="148"&gt;a key for a day&lt;/text&gt;&lt;/g&gt;
+        &lt;path class="wire" marker-end="url(#who-tip)" d="M72 58V104"/&gt;
+        &lt;path class="wire" marker-end="url(#who-tip)" d="M226 58V104"/&gt;
+        &lt;path class="wire" marker-end="url(#who-tip)" d="M380 58V104"/&gt;
+        &lt;path class="wire" marker-end="url(#who-tip)" d="M534 58V104"/&gt;
+        &lt;path class="wire" marker-end="url(#who-tip)" d="M688 58V104"/&gt;
+      &lt;/svg&gt;
+      &lt;svg class="drawing tall" width="310" height="364" viewBox="0 0 310 364" role="img" aria-label="The same, for a narrow screen"&gt;
+        &lt;defs&gt;&lt;marker id="who-tall-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="blue" x="2" y="2" width="136" height="56"/&gt;&lt;text class="name" x="70" y="27"&gt;Bookings&lt;/text&gt;&lt;text class="more" x="70" y="44"&gt;the rules of a swap&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="blue" x="172" y="2" width="136" height="56"/&gt;&lt;text class="name" x="240" y="27"&gt;Calendar&lt;/text&gt;&lt;text class="more" x="240" y="44"&gt;who has which hour&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="green" x="2" y="78" width="136" height="56"/&gt;&lt;text class="name" x="70" y="103"&gt;Laundry&lt;/text&gt;&lt;text class="more" x="70" y="120"&gt;two machines&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="green" x="172" y="78" width="136" height="56"/&gt;&lt;text class="name" x="240" y="103"&gt;Bikes&lt;/text&gt;&lt;text class="more" x="240" y="120"&gt;the repair stand&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="violet" x="2" y="154" width="136" height="56"/&gt;&lt;text class="name" x="70" y="179"&gt;Mail&lt;/text&gt;&lt;text class="more" x="70" y="196"&gt;to the tenants&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="violet" x="172" y="154" width="136" height="56"/&gt;&lt;text class="name" x="240" y="179"&gt;Notes&lt;/text&gt;&lt;text class="more" x="240" y="196"&gt;to the caretaker&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="olive" x="2" y="230" width="136" height="56"/&gt;&lt;text class="name" x="70" y="255"&gt;Fees&lt;/text&gt;&lt;text class="more" x="70" y="272"&gt;what a guest pays&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="olive" x="172" y="230" width="136" height="56"/&gt;&lt;text class="name" x="240" y="255"&gt;Year&lt;/text&gt;&lt;text class="more" x="240" y="272"&gt;the sum of the year&lt;/text&gt;&lt;/g&gt;
+        &lt;g&gt;&lt;rect class="box" data-colour="pink" x="2" y="306" width="136" height="56"/&gt;&lt;text class="name" x="70" y="331"&gt;Doors&lt;/text&gt;&lt;text class="more" x="70" y="348"&gt;which key opens&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;rect class="box" data-colour="pink" x="172" y="306" width="136" height="56"/&gt;&lt;text class="name" x="240" y="331"&gt;Guests&lt;/text&gt;&lt;text class="more" x="240" y="348"&gt;a key for a day&lt;/text&gt;&lt;/g&gt;
+        &lt;path class="wire" marker-end="url(#who-tall-tip)" d="M138 30H170"/&gt;
+        &lt;path class="wire" marker-end="url(#who-tall-tip)" d="M138 106H170"/&gt;
+        &lt;path class="wire" marker-end="url(#who-tall-tip)" d="M138 182H170"/&gt;
+        &lt;path class="wire" marker-end="url(#who-tall-tip)" d="M138 258H170"/&gt;
+        &lt;path class="wire" marker-end="url(#who-tall-tip)" d="M138 334H170"/&gt;
+      &lt;/svg&gt;
+      &lt;ul class="key"&gt;&lt;li data-colour="blue"&gt;the board&lt;/li&gt;&lt;li data-colour="green"&gt;the caretaker&lt;/li&gt;&lt;li data-colour="violet"&gt;the office&lt;/li&gt;&lt;li data-colour="olive"&gt;the accountant&lt;/li&gt;&lt;li data-colour="pink"&gt;the locksmith&lt;/li&gt;&lt;/ul&gt;
+    &lt;/figure&gt;</pre><pre>    &lt;figure class="diagram"&gt;
+      &lt;div class="map"&gt;
+        &lt;svg aria-hidden="true"&gt;&lt;defs&gt;&lt;marker id="map-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;&lt;/svg&gt;
+        &lt;div&gt;
+          &lt;a class="box" href="#diagram" id="part-1" data-done&gt;&lt;b class="name"&gt;1 · Bookings&lt;/b&gt;&lt;span class="more"&gt;✓ Out&lt;/span&gt;&lt;span class="more"&gt;3 of 3 pieces&lt;/span&gt;&lt;/a&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;a class="box" href="#diagram" id="part-2" data-after="part-1" data-is="you"&gt;&lt;b class="name"&gt;2 · Calendar&lt;/b&gt;&lt;span class="more"&gt;Needs you&lt;/span&gt;&lt;span class="more"&gt;Two open questions&lt;/span&gt;&lt;span class="more"&gt;1 of 4 pieces&lt;/span&gt;&lt;/a&gt;
+          &lt;a class="box" href="#diagram" id="part-3" data-after="part-1" data-is="work"&gt;&lt;b class="name"&gt;3 · Mail&lt;/b&gt;&lt;span class="more"&gt;Builds&lt;/span&gt;&lt;span class="more"&gt;An agent is on it&lt;/span&gt;&lt;span class="more"&gt;2 of 5 pieces&lt;/span&gt;&lt;/a&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;div class="box" id="part-4" data-after="part-2 part-3" data-is="planned"&gt;&lt;b class="name"&gt;4 · Fees&lt;/b&gt;&lt;span class="more"&gt;Planned&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/figure&gt;
+&lt;script&gt;
+/* The arrows of each map of cards. They are drawn again when a card changes its size, its place or its marks. */
+for (const map of document.querySelectorAll('.diagram .map')) {
+  const svg = map.querySelector('svg');
+  const draw = () =&gt; {
+    const at = svg.getBoundingClientRect(), cards = [...map.querySelectorAll('.box')], arrows = [], paths = [];
+    const lies = new Map(cards.map(c =&gt; { const r = c.getBoundingClientRect(); return [c, { left: r.left - at.left, right: r.right - at.left, top: r.top - at.top, bottom: r.bottom - at.top, middle: r.left + r.width / 2 - at.left }]; }));
+    for (const card of cards) for (const id of (card.dataset.after || '').split(' ')) {
+      const before = cards.find(c =&gt; c.id === id);
+      if (!before || before === card) continue;
+      const a = lies.get(before), b = lies.get(card), up = b.bottom &lt;= a.top;
+      /* The cards that lie in the rows between. The arrow goes around them, on the shortest way. */
+      const from = up ? b.bottom : a.bottom, to = up ? a.top : b.top;
+      const between = cards.map(c =&gt; lies.get(c)).filter(c =&gt; c !== a &amp;&amp; c !== b &amp;&amp; c.bottom &gt; from &amp;&amp; c.top &lt; to);
+      const free = x =&gt; between.every(c =&gt; x &lt; c.left - 7 || x &gt; c.right + 7);
+      const way = x =&gt; Math.abs(x - a.middle) + Math.abs(x - b.middle);
+      const lane = between.length ? [a.middle, b.middle, ...between.flatMap(c =&gt; [c.left - 11, c.right + 11])].filter(free).sort((x, y) =&gt; way(x) - way(y))[0] : b.middle;
+      arrows.push({ card, a, b, up, between, lane, on: 'done' in before.dataset });
+    }
+    for (const { card, a, b, up, between, lane, on } of arrows) {
+      /* Arrows of one colour meet at the card. Those of two colours end beside each other, each on the side that it comes from. */
+      const into = arrows.filter(o =&gt; o.card === card &amp;&amp; o.up === up), side = L =&gt; L.reduce((sum, o) =&gt; sum + (o.between.length ? o.lane : o.a.middle), 0) / L.length;
+      const one = into.filter(o =&gt; o.on === on), other = into.filter(o =&gt; o.on !== on);
+      /* An arrow also ends beside the middle where another one of that card begins, because those begin in the middle. */
+      const row = a.bottom &gt; b.top &amp;&amp; a.top &lt; b.bottom, begins = arrows.some(o =&gt; o.a === b &amp;&amp; o.up !== (up || row));
+      const left = other.length ? side(one) &lt; side(other) || (side(one) === side(other) &amp;&amp; on) : a.middle &lt; b.middle;
+      const end = b.middle + (left ? -1 : 1) * (begins ? 12 : other.length ? 9 : 0);
+      const start = up ? a.top : a.bottom, stop = up ? b.bottom + 2 : b.top - 2, way = up ? -1 : 1;
+      const points = [[a.middle, start]];
+      const step = (x, y) =&gt; points.push([points.at(-1)[0], y], [x, y]);
+      if (row) {
+        /* In the same row: below both. */
+        points[0][1] = a.bottom; step(end, Math.max(a.bottom, b.bottom) + 14); points.push([end, b.bottom + 2]);
+      } else if (between.length) {
+        const first = up ? Math.max(...between.map(c =&gt; c.bottom)) : Math.min(...between.map(c =&gt; c.top)), last = up ? Math.min(...between.map(c =&gt; c.top)) : Math.max(...between.map(c =&gt; c.bottom));
+        step(lane, (start + first) / 2); step(end, last + (stop - last) * .3); points.push([end, stop]);
+      } else { if (Math.abs(end - a.middle) &gt; 1) step(end, (start + stop) / 2); points.push([end, stop]); }
+      /* Straight lines with round corners. */
+      const p = points.filter((q, i) =&gt; !i || Math.hypot(q[0] - points[i - 1][0], q[1] - points[i - 1][1]) &gt; .5), long = (q, r) =&gt; Math.hypot(q[0] - r[0], q[1] - r[1]);
+      const toward = (q, r, n) =&gt; q.map((v, i) =&gt; (v + (r[i] - v) * n / long(q, r)).toFixed(1)).join(' ');
+      const d = p.map((q, i) =&gt; {
+        if (!i || i === p.length - 1) return (i ? 'L' : 'M') + q.map(v =&gt; v.toFixed(1)).join(' ');
+        const n = Math.min(10, long(q, p[i - 1]) / 2, long(q, p[i + 1]) / 2);
+        return `L${toward(q, p[i - 1], n)}Q${q.map(v =&gt; v.toFixed(1)).join(' ')} ${toward(q, p[i + 1], n)}`;
+      }).join('');
+      paths.push(`&lt;path class="wire"${on ? ' data-is="on"' : ''} marker-end="url(#${svg.querySelector('marker').id})" d="${d}"/&gt;`);
+    }
+    for (const old of svg.querySelectorAll('.wire')) old.remove();
+    svg.insertAdjacentHTML('beforeend', paths.join(''));
+  };
+  const size = new ResizeObserver(draw), watch = () =&gt; { for (const e of [map, ...map.querySelectorAll('.box')]) size.observe(e); };
+  /* What the script draws itself is no change. */
+  new MutationObserver(L =&gt; { if (L.every(c =&gt; svg.contains(c.target))) return; if (L.some(c =&gt; c.type === 'childList')) watch(); draw(); }).observe(map, { subtree: true, childList: true, attributes: true });
+  watch();
+}
+&lt;/script&gt;</pre><pre>A mark stands on the box or the store: data-is="main", "work", "you", "planned" or "out", or data-colour="blue", "green", "violet", "olive" or "pink".
+On an arrow stands data-is="on", for the colour of the theme, or "later", for a dashed line. Words that lie on a group have data-on="group".
+The id of the marker is another one in each drawing of a page. A wide drawing is at most 760 px wide, and a tall one 310 px. All of it stands in an element with the class diagram.
+The set of colours has the names --d-blue for a line and --d-blue-fill for a ground, and so on.
+In a map each row is a div. A card is a div, a link or a button, with the same marks. data-after names the cards it comes after, with a space between them, and data-done stands on one that is finished.</pre></details>
+<script>
+/* The arrows of each map of cards. They are drawn again when a card changes its size, its place or its marks. */
+for (const map of document.querySelectorAll('.diagram .map')) {
+  const svg = map.querySelector('svg');
+  const draw = () => {
+    const at = svg.getBoundingClientRect(), cards = [...map.querySelectorAll('.box')], arrows = [], paths = [];
+    const lies = new Map(cards.map(c => { const r = c.getBoundingClientRect(); return [c, { left: r.left - at.left, right: r.right - at.left, top: r.top - at.top, bottom: r.bottom - at.top, middle: r.left + r.width / 2 - at.left }]; }));
+    for (const card of cards) for (const id of (card.dataset.after || '').split(' ')) {
+      const before = cards.find(c => c.id === id);
+      if (!before || before === card) continue;
+      const a = lies.get(before), b = lies.get(card), up = b.bottom <= a.top;
+      /* The cards that lie in the rows between. The arrow goes around them, on the shortest way. */
+      const from = up ? b.bottom : a.bottom, to = up ? a.top : b.top;
+      const between = cards.map(c => lies.get(c)).filter(c => c !== a && c !== b && c.bottom > from && c.top < to);
+      const free = x => between.every(c => x < c.left - 7 || x > c.right + 7);
+      const way = x => Math.abs(x - a.middle) + Math.abs(x - b.middle);
+      const lane = between.length ? [a.middle, b.middle, ...between.flatMap(c => [c.left - 11, c.right + 11])].filter(free).sort((x, y) => way(x) - way(y))[0] : b.middle;
+      arrows.push({ card, a, b, up, between, lane, on: 'done' in before.dataset });
+    }
+    for (const { card, a, b, up, between, lane, on } of arrows) {
+      /* Arrows of one colour meet at the card. Those of two colours end beside each other, each on the side that it comes from. */
+      const into = arrows.filter(o => o.card === card && o.up === up), side = L => L.reduce((sum, o) => sum + (o.between.length ? o.lane : o.a.middle), 0) / L.length;
+      const one = into.filter(o => o.on === on), other = into.filter(o => o.on !== on);
+      /* An arrow also ends beside the middle where another one of that card begins, because those begin in the middle. */
+      const row = a.bottom > b.top && a.top < b.bottom, begins = arrows.some(o => o.a === b && o.up !== (up || row));
+      const left = other.length ? side(one) < side(other) || (side(one) === side(other) && on) : a.middle < b.middle;
+      const end = b.middle + (left ? -1 : 1) * (begins ? 12 : other.length ? 9 : 0);
+      const start = up ? a.top : a.bottom, stop = up ? b.bottom + 2 : b.top - 2, way = up ? -1 : 1;
+      const points = [[a.middle, start]];
+      const step = (x, y) => points.push([points.at(-1)[0], y], [x, y]);
+      if (row) {
+        /* In the same row: below both. */
+        points[0][1] = a.bottom; step(end, Math.max(a.bottom, b.bottom) + 14); points.push([end, b.bottom + 2]);
+      } else if (between.length) {
+        const first = up ? Math.max(...between.map(c => c.bottom)) : Math.min(...between.map(c => c.top)), last = up ? Math.min(...between.map(c => c.top)) : Math.max(...between.map(c => c.bottom));
+        step(lane, (start + first) / 2); step(end, last + (stop - last) * .3); points.push([end, stop]);
+      } else { if (Math.abs(end - a.middle) > 1) step(end, (start + stop) / 2); points.push([end, stop]); }
+      /* Straight lines with round corners. */
+      const p = points.filter((q, i) => !i || Math.hypot(q[0] - points[i - 1][0], q[1] - points[i - 1][1]) > .5), long = (q, r) => Math.hypot(q[0] - r[0], q[1] - r[1]);
+      const toward = (q, r, n) => q.map((v, i) => (v + (r[i] - v) * n / long(q, r)).toFixed(1)).join(' ');
+      const d = p.map((q, i) => {
+        if (!i || i === p.length - 1) return (i ? 'L' : 'M') + q.map(v => v.toFixed(1)).join(' ');
+        const n = Math.min(10, long(q, p[i - 1]) / 2, long(q, p[i + 1]) / 2);
+        return `L${toward(q, p[i - 1], n)}Q${q.map(v => v.toFixed(1)).join(' ')} ${toward(q, p[i + 1], n)}`;
+      }).join('');
+      paths.push(`<path class="wire"${on ? ' data-is="on"' : ''} marker-end="url(#${svg.querySelector('marker').id})" d="${d}"/>`);
+    }
+    for (const old of svg.querySelectorAll('.wire')) old.remove();
+    svg.insertAdjacentHTML('beforeend', paths.join(''));
+  };
+  const size = new ResizeObserver(draw), watch = () => { for (const e of [map, ...map.querySelectorAll('.box')]) size.observe(e); };
+  /* What the script draws itself is no change. */
+  new MutationObserver(L => { if (L.every(c => svg.contains(c.target))) return; if (L.some(c => c.type === 'childList')) watch(); draw(); }).observe(map, { subtree: true, childList: true, attributes: true });
+  watch();
+}
+</script>
+</section>
+
+<section class="topic" data-ui="part" data-id="mermaid" id="mermaid">
+  <h2>Mermaid</h2>
+  <div class="shown" data-ui="part-example">
+    <h3 class="of">A flow</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="flowchart">flowchart TB
+  N["Neighbour"]:::out --&gt;|"asks to swap"| P
+  subgraph H["The house"]
+    P["Page of the house"] --&gt; B["Bookings"]:::main
+    B --&gt;|"both agree"| C[("Calendar")]
+  end
+  C -.-&gt;|"a note"| K["Caretaker"]:::out</pre></div>
+    <h3 class="of">A sequence, of who says what to whom</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="sequence">sequenceDiagram
+  participant A as Anna
+  participant B as Bookings
+  participant E as Erik
+  A-&gt;&gt;B: wants the hour of Erik
+  B-&gt;&gt;+E: asks
+  E--&gt;&gt;-B: agrees
+  B--&gt;&gt;A: the hours are swapped
+  Note over A,E: Both see the new hours</pre></div>
+    <h3 class="of">The states of one thing</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="state">stateDiagram-v2
+  [*] --&gt; asked
+  asked --&gt; swapped : the neighbour agrees
+  asked --&gt; kept : no answer in a day
+  swapped --&gt; [*]
+  kept --&gt; [*]</pre></div>
+    <h3 class="of">When what is done. A bar at work has the colour of the theme</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="gantt">gantt
+  dateFormat YYYY-MM-DD
+  tickInterval 2day
+  section Build
+  Bookings :done, a, 2026-03-02, 4d
+  Calendar :active, b, after a, 5d
+  section Ship
+  Try it in one house :c, after b, 4d
+  All houses :milestone, d, after c, 0d</pre></div>
+    <h3 class="of">The parts of a program</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="class">classDiagram
+  class Booking {
+    +hour
+    +swap(other)
+  }
+  class Person {
+    +name
+  }
+  Booking --&gt; Person : belongs to
+  Laundry --|&gt; Room
+  Booking --&gt; Room : is for</pre></div>
+    <h3 class="of">What is kept, and how it hangs together</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="er">erDiagram
+  PERSON ||--o{ BOOKING : has
+  ROOM ||--o{ BOOKING : "is booked by"
+  BOOKING {
+    date day
+    int hour
+  }</pre></div>
+    <h3 class="of">Shares of a whole</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="pie">pie title Hours booked in a week
+  "Laundry" : 40
+  "Bikes" : 25
+  "Sauna" : 20
+  "Guest room" : 15</pre></div>
+    <h3 class="of">What belongs to a subject</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="mindmap">mindmap
+  root((The house))
+    Laundry
+      Two machines
+      Drying room
+    Bikes
+      Repair stand
+    Sauna
+    Guest room</pre></div>
+    <h3 class="of">How somebody gets on with a task</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="journey">journey
+  title A swap
+  section Ask
+    Open the page: 5: Anna
+    Pick an hour: 3: Anna
+  section Answer
+    Read the note: 4: Erik
+    Agree: 5: Erik, Anna</pre></div>
+    <h3 class="of">Branches and commits</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="git">gitGraph
+  commit id: "calendar"
+  branch swap
+  commit id: "ask"
+  commit id: "agree"
+  checkout main
+  commit id: "fix"
+  merge swap tag: "v1.1"</pre></div>
+  </div>
+  <div class="texts">
+    <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows what follows an order, and what a text says well: a flow, a sequence, states, a plan, shares, branches. Mermaid places the boxes.</li><li>What has a place is <a class="link" href="#diagram">drawn by hand</a>.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>It follows the theme by itself, without a new drawing.</li><li>One that is wider than its page is made smaller.</li><li>When Mermaid does not load, or the text has a mistake, the text shows.</li><li>A flowchart runs in the direction that its writer picks.</li></ul></div>
+    <div data-ui="part-looks"><h3>How it looks</h3><ul><li>It has the boxes, lines and letters of a diagram that is drawn by hand, and is as quiet.</li><li>A mark stands behind a box. <code>:::main</code> says that the diagram is about it, <code>:::out</code> that it is outside, <code>:::you</code> that it needs the person, and <code>:::planned</code> that it is planned. <code>:::blue</code>, <code>:::green</code>, <code>:::violet</code>, <code>:::olive</code> and <code>:::pink</code> are the set of colours, for telling things apart. A mark works in a flowchart, and in a state, a class and an er diagram.</li><li>A pie, a mindmap, a journey and a git graph take the set by themselves. The set has five colours, and the sixth thing gets the first one again.</li><li>The text may name a colour of its own for a box, a line or a section, and it shows as it is written. Write it as a number such as <code>#ff6347</code>, because Mermaid does not know every colour word. Colours for the whole diagram, in its <code>init</code> line, do not show.</li><li>Mermaid also draws other lines dashed: the one from a note, the one between two halves of a state, and some in a class and an er diagram.</li><li>Only the ten kinds on this page have the look of Loom. Fourteen others, such as JSON and a tree map, have other colours in dark, and a page draws them again when light and dark change.</li></ul></div>
+  </div>
+  <div data-ui="part-advice" class="advice"><h3>Advice</h3><ul><li>A flowchart from top to bottom fits a phone better than one from left to right.</li><li>A colour of your own does not follow the theme. Look at it in light and in dark, or take a mark such as <code>:::main</code> instead.</li></ul></div>
+  <details class="how"><summary>The text of each, and how a page draws it</summary><pre>flowchart TB
+  N["Neighbour"]:::out --&gt;|"asks to swap"| P
+  subgraph H["The house"]
+    P["Page of the house"] --&gt; B["Bookings"]:::main
+    B --&gt;|"both agree"| C[("Calendar")]
+  end
+  C -.-&gt;|"a note"| K["Caretaker"]:::out</pre><pre>sequenceDiagram
+  participant A as Anna
+  participant B as Bookings
+  participant E as Erik
+  A-&gt;&gt;B: wants the hour of Erik
+  B-&gt;&gt;+E: asks
+  E--&gt;&gt;-B: agrees
+  B--&gt;&gt;A: the hours are swapped
+  Note over A,E: Both see the new hours</pre><pre>stateDiagram-v2
+  [*] --&gt; asked
+  asked --&gt; swapped : the neighbour agrees
+  asked --&gt; kept : no answer in a day
+  swapped --&gt; [*]
+  kept --&gt; [*]</pre><pre>gantt
+  dateFormat YYYY-MM-DD
+  tickInterval 2day
+  section Build
+  Bookings :done, a, 2026-03-02, 4d
+  Calendar :active, b, after a, 5d
+  section Ship
+  Try it in one house :c, after b, 4d
+  All houses :milestone, d, after c, 0d</pre><pre>classDiagram
+  class Booking {
+    +hour
+    +swap(other)
+  }
+  class Person {
+    +name
+  }
+  Booking --&gt; Person : belongs to
+  Laundry --|&gt; Room
+  Booking --&gt; Room : is for</pre><pre>erDiagram
+  PERSON ||--o{ BOOKING : has
+  ROOM ||--o{ BOOKING : "is booked by"
+  BOOKING {
+    date day
+    int hour
+  }</pre><pre>pie title Hours booked in a week
+  "Laundry" : 40
+  "Bikes" : 25
+  "Sauna" : 20
+  "Guest room" : 15</pre><pre>mindmap
+  root((The house))
+    Laundry
+      Two machines
+      Drying room
+    Bikes
+      Repair stand
+    Sauna
+    Guest room</pre><pre>journey
+  title A swap
+  section Ask
+    Open the page: 5: Anna
+    Pick an hour: 3: Anna
+  section Answer
+    Read the note: 4: Erik
+    Agree: 5: Erik, Anna</pre><pre>gitGraph
+  commit id: "calendar"
+  branch swap
+  commit id: "ask"
+  commit id: "agree"
+  checkout main
+  commit id: "fix"
+  merge swap tag: "v1.1"</pre><pre>&lt;script defer src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"&gt;&lt;/script&gt;
+&lt;script defer src="mermaid.js"&gt;&lt;/script&gt;
+
+&lt;script&gt;
+addEventListener('DOMContentLoaded', async () =&gt; {
+  /* window.mermaid can be an element with that id when Mermaid did not load. */
+  if (!window.mermaid?.render || !window.loomMermaid) return;
+  const look = document.createElement('style'); look.textContent = loomMermaid.look; document.head.append(look);
+  mermaid.initialize(loomMermaid.settings);
+  await loomMermaid.letters();
+  /* All at once, because Mermaid itself waits for letters that do not come, for each drawing anew. */
+  document.querySelectorAll('pre.mermaid').forEach(async (text, n) =&gt; {
+    const source = text.textContent, drawn = document.createElement('div');
+    drawn.className = 'drawn';
+    try {
+      /* Some kinds are drawn again when light and dark change. */
+      await loomMermaid.draw(source, async how =&gt; { drawn.innerHTML = (await mermaid.render('mermaid-' + n, source, how)).svg; });
+      text.replaceWith(drawn);
+    } catch { /* the text stays */ }
+  });
+});
+&lt;/script&gt;
+
+Each text stands in a &lt;pre class="mermaid"&gt; in a &lt;div class="diagram"&gt;. It is drawn when the letters are there, because Mermaid measures the words.
+mermaid.js goes with this version of Mermaid. Look at this page before you take another one.</pre></details>
+</section>
 </main>
 <script>
 'use strict';
@@ -1453,6 +1969,19 @@ document.addEventListener('keydown', e => {
   if (!e.target.matches('.card:not(a)') || (e.key !== 'Enter' && e.key !== ' ')) return;
   e.preventDefault(); if (e.repeat) return; press(e.target); e.target.classList.add('press'); setTimeout(() => e.target.classList.remove('press'), 90);
 });
+
+/* Diagrams that are written as Mermaid text. Until one is drawn, and when it cannot be, its text shows. */
+addEventListener('DOMContentLoaded', async () => {
+  /* window.mermaid is the chapter with that id when Mermaid did not load. */
+  if (!window.mermaid?.render || !window.loomMermaid) return;
+  const look = document.createElement('style'); look.textContent = loomMermaid.look; document.head.append(look);
+  mermaid.initialize(loomMermaid.settings);
+  await loomMermaid.letters();
+  /* All at once, because Mermaid itself waits for letters that do not come, for each drawing anew. */
+  all('pre.mermaid').forEach(async (e, n) => { const source = e.textContent, d = document.createElement('div'); d.className = 'drawn'; for (const k in e.dataset) d.dataset[k] = e.dataset[k]; try { await loomMermaid.draw(source, async how => { d.innerHTML = (await mermaid.render('mermaid-' + n, source, how)).svg; }); e.replaceWith(d); } catch { } });
+});
 </script>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"></script>
+<script defer src="mermaid.js"></script>
 </body>
 </html>
