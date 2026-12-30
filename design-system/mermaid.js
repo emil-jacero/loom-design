@@ -38,7 +38,7 @@
     /* groups, notes and what is active */
     'strip': 'clusterBkg compositeBackground compositeTitleBackground altBackground rowEven sectionBkgColor sectionBkgColor2 commitLabelBackground',
     'line': 'clusterBorder actorLineColor noteBorderColor gridColor guideLineColor',
-    'quiet-tint': 'noteBkgColor',
+    'quiet-tint': 'noteBkgColor excludeBkgColor',
     'quiet': 'activationBkgColor doneTaskBkgColor',
     /* a gantt: what is at work */
     'act-tint': 'activeTaskBkgColor',
@@ -59,11 +59,13 @@
   /* Mermaid writes its own colours as names, and a colour that the text of a diagram gives to a thing as it is written. So this finds
      the shapes and words that still have the usual colour, and the colours of a text stay. */
   function usual(part) { return '[' + part + '^="var("]'; }
-  /* What a mark such as ":::main" gives to a box or to a group. */
+  /* The parts of a box. Mermaid puts them into an "a" when the box has a link, and each sheet of a stack of documents into a "g". */
+  function parts(its) { return ':is(' + [its, its + '>a', its + '>g:not([class])', its + '>a>g:not([class])'] + ')>'; }
+  /* What a mark such as ":::main" gives to a box or to a group. A circle without a line is one of the three dots of a browser window. */
   function mark(name, fill, stroke, width) {
     var its = '.mermaid :is(.node,.cluster,.statediagram-cluster).' + name;
-    if (fill) rules.push(its + '>' + usual('fill') + ':not(text,g){fill:' + fill + '}', its + '>.cluster-label' + usual('fill') + '{fill:var(--ink)}');
-    if (stroke) rules.push(its + '>' + usual('stroke') + '{stroke:' + stroke + (width ? ';stroke-width:' + width : '') + '}');
+    if (fill) rules.push(parts(its) + usual('fill') + ':not(text,g,circle[stroke=none]){fill:' + fill + '}', its + '>.cluster-label' + usual('fill') + '{fill:var(--ink)}');
+    if (stroke) rules.push(parts(its) + usual('stroke') + '{stroke:' + stroke + (width ? ';stroke-width:' + width : '') + '}');
     return its;
   }
   /* What has no name in Mermaid: corners, the weight of words, and the marks that a text gives to a box with ":::". */
@@ -71,7 +73,9 @@
     'svg.mermaid{' + tied + '}',
     /* Mermaid has a class "label" of its own, and in a page the one of loom.css reaches it. This takes that away again. */
     '.mermaid .label{display:revert-layer;font-size:revert-layer;color:revert-layer}',
-    '.mermaid .node>rect,.mermaid rect.actor,.mermaid rect.note{rx:var(--round-2);ry:var(--round-2)}',
+    /* The corners of a box, also of a window and a person, which have others in Mermaid. The ones of a pill are half its height, a data
+       store has no frame, and the bar of a fork has a class or 2 px. Those three stay as Mermaid draws them. */
+    '.mermaid :is(.node,.node>a)>rect:is(:not([rx]),[rx="3"],[rx="5"],[rx="12"]):not([stroke=none],.fork-join),.mermaid rect.actor,.mermaid rect.note{rx:var(--round-2);ry:var(--round-2)}',
     '.mermaid .cluster>rect{rx:var(--round);ry:var(--round)}',
     '.mermaid .node text,.mermaid text.actor{font-weight:600}',
     /* The heads of a kanban have the class of the name of a group, on colours of their own. The text of a diagram in a document has the
@@ -92,15 +96,20 @@
     '.mermaid[aria-roledescription=er] .node>g:has(+.divider)>rect{clip-path:inset(1px round 0 0 var(--round-2) var(--round-2))}',
     /* gantt */
     '.mermaid .grid text,.mermaid .tick text{font-size:var(--small)}',
+    /* the words of a vertical line, and of a task with a link: Mermaid gives them the colour of the line and a fixed dark blue */
+    '.mermaid .vertText{fill:var(--ink-2)}',
+    '.mermaid text.clickable{fill:var(--ink);text-decoration:underline}',
     /* mindmap: the middle is neutral, and each branch has a colour */
     '.mermaid .mindmap-edges path{stroke-width:3px}',
+    /* the line below a box without brackets, which has no colour of the set */
+    '.mermaid .mindmap-node line{stroke:none}',
     '.mermaid .mindmap-node-label{fill:var(--ink)}'
   ];
   mark('main', 'var(--act-tint)', 'var(--act)', '2px');
   mark('you', '', 'var(--you-edge)', '2px');
   var planned = mark('planned', '', 'var(--line)', '1px');
   rules.push(planned + ' text{font-weight:500}', planned + ' text:is(:not([fill]),' + usual('fill') + '){fill:var(--muted)}');
-  rules.push(mark('out') + '>[stroke]{stroke-dasharray:5 4}');
+  rules.push(parts(mark('out')) + '[stroke]{stroke-dasharray:5 4}');
   set.forEach(function (c) { mark(c[0], c[2], c[1]); });
   /* Mermaid numbers the branches of a mindmap and of git, and who takes part in a journey. After the fifth the set begins again.
      It numbers the sections of a timeline with the same classes, and their words are dark in dark, too. */
@@ -111,7 +120,6 @@
     rules.push(
       '.mermaid .section-edge-' + n + ',.mermaid .arrow' + n + '{stroke:' + line + '}',
       MINDMAP + ' .section-' + n + ' .node-bkg{fill:' + ground + ';stroke:' + line + ';stroke-width:1.5px}',
-      MINDMAP + ' .section-' + n + ' line{stroke:none}',
       '.mermaid .commit' + n + ',.mermaid .commit-highlight' + n + '{fill:' + line + ';stroke:' + line + '}',
       '.mermaid .label' + n + '{fill:' + ground + ';stroke:' + line + '}'
     );
