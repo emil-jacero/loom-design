@@ -61,10 +61,10 @@
   function usual(part) { return '[' + part + '^="var("]'; }
   /* The parts of a box. Mermaid puts them into an "a" when the box has a link, and each sheet of a stack of documents into a "g". */
   function parts(its) { return ':is(' + [its, its + '>a', its + '>g:not([class])', its + '>a>g:not([class])'] + ')>'; }
-  /* What a mark such as ":::main" gives to a box or to a group. A circle without a line is one of the three dots of a browser window. */
+  /* What a mark such as ":::main" gives to a box or to a group. The small circles are the three dots of a browser window. */
   function mark(name, fill, stroke, width) {
     var its = '.mermaid :is(.node,.cluster,.statediagram-cluster).' + name;
-    if (fill) rules.push(parts(its) + usual('fill') + ':not(text,g,circle[stroke=none]){fill:' + fill + '}', its + '>.cluster-label' + usual('fill') + '{fill:var(--ink)}');
+    if (fill) rules.push(parts(its) + usual('fill') + ':not(text,g,circle[r="2.5"]:not([class])){fill:' + fill + '}', its + '>.cluster-label' + usual('fill') + '{fill:var(--ink)}');
     if (stroke) rules.push(parts(its) + usual('stroke') + '{stroke:' + stroke + (width ? ';stroke-width:' + width : '') + '}');
     return its;
   }
@@ -73,10 +73,12 @@
     'svg.mermaid{' + tied + '}',
     /* Mermaid has a class "label" of its own, and in a page the one of loom.css reaches it. This takes that away again. */
     '.mermaid .label{display:revert-layer;font-size:revert-layer;color:revert-layer}',
-    /* The corners of a box, also of a window and a person, which have others in Mermaid. The ones of a pill are half its height, a data
-       store has no frame, and the bar of a fork has a class or 2 px. Those three stay as Mermaid draws them. */
-    '.mermaid :is(.node,.node>a)>rect:is(:not([rx]),[rx="3"],[rx="5"],[rx="12"]):not([stroke=none],.fork-join),.mermaid rect.actor,.mermaid rect.note{rx:var(--round-2);ry:var(--round-2)}',
-    '.mermaid .cluster>rect{rx:var(--round);ry:var(--round)}',
+    /* The corners of a box. Three shapes keep the ones that Mermaid gives them: a data store, which has lines and no frame, the bar of a
+       fork, and a pill. The corners of a pill are half its height. So it is what has a radius, but none that a box has in Mermaid (3, 5
+       or 12) and no second one, which only a text can give. A group that is folded up is a box, too, with the corners of a group. */
+    '.mermaid :is(.node:not(.cluster),.node:not(.cluster)>a)>rect:is(:not([rx]),[ry],[rx="3"],[rx="5"],[rx="12"]):not(.fork-join,[stroke=none]:has(+path:not([stroke=none]))){rx:var(--round-2);ry:var(--round-2)}',
+    '.mermaid rect.actor,.mermaid rect.note{rx:var(--round-2);ry:var(--round-2)}',
+    '.mermaid :is(.cluster,.cluster>a)>rect{rx:var(--round);ry:var(--round)}',
     '.mermaid .node text,.mermaid text.actor{font-weight:600}',
     /* The heads of a kanban have the class of the name of a group, on colours of their own. The text of a diagram in a document has the
        class "mermaid", too, so this names the drawing. */

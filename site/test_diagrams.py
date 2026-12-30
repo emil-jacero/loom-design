@@ -367,13 +367,14 @@ def linked(text, *boxes):
             }.get(re.match(r'class|state|', text)[0], ('click %s "https://example.org"', 'click %s href "https://example.org" "a tip" _blank'))
     return text + ''.join('  %s\n' % ways[n % 2] % box for n, box in enumerate(boxes))
 # Each text without links, by its place in AT, and the names of its boxes that get one.
-LINKED = {**{('shaped', mark): SHAPES for mark in SHAPED}, **{('marked', kind): [m.title() for m in ('plain', *EACH)] for kind in ('state', 'class')},
+LINKED = {**{('shaped', mark): SHAPES for mark in SHAPED}, ('more', 'flowchart, folded groups'): ['g', 'h'], ('more', 'flowchart, marks without a frame'): SHAPES,
+          ('more', 'state, boxes without a frame'): ['A', 'B', 'C'], ('more', 'class, boxes without a frame'): ['A', 'B'], **{('marked', kind): [m.title() for m in ('plain', *EACH)] for kind in ('state', 'class')},
           ('groups', 'flowchart'): [name for c in COLOURS for name in (c.title(), 'in' + c)], ('groups', 'state'): [name for c in COLOURS for name in (c.title(), 'a' + c)],
           **{('own', name): boxes.split() for name, boxes in {'flowchart': 'A B C H', 'flowchart, on boxes with a mark': 'A B C D E F G', 'flowchart, classes called like a mark': 'A B C D',
                                                               'flowchart, on groups with a mark': 'A B H G',
                                                               'flowchart, on a stack, a data store and a window': 'A B C D E', 'state': 'a b c d e Big', 'class': 'Booking Person Room'}.items()}}
 def of_that(which, name):
-    return {'shaped': SHAPED, 'marked': MARKED, 'groups': GROUPS, 'own': {k: text for k, (text, _) in OWN.items()}}[which][name]
+    return {'shaped': SHAPED, 'more': MORE, 'marked': MARKED, 'groups': GROUPS, 'own': {k: text for k, (text, _) in OWN.items()}}[which][name]
 # A gantt with weekends that are free. Of each sort of task one has a link and one has none, once with its words inside of the bar and once
 # beside it. The name of a task with a link begins with l, and that of a vertical line with v.
 SORTS = ('', 'active, ', 'done, ', 'crit, ', 'crit, active, ', 'crit, done, ', 'milestone, ', 'done, milestone, ', 'crit, milestone, ', 'active, milestone, ')
@@ -414,17 +415,17 @@ TEN = {
     'gantt, single free days': 'gantt\n  dateFormat YYYY-MM-DD\n  excludes 2026-01-07, 2026-01-08, sunday\n  includes 2026-01-11\n  section Build\n  Wash :done, a, 2026-01-05, 1d\n  A long name for one day :b, 2026-01-06, 1d\n  Dry :active, c, 2026-01-09, 9d\n',
     'mindmap, only a root': 'mindmap\n  House\n',
     'mindmap, a long root': 'mindmap\n  The house and all that belongs to it, with a name that needs many lines\n    Laundry\n',
-    'pills': 'flowchart TB\n  a([Start]) --> b@{shape: stadium, label: "End"}\n  c@{shape: pill, label: "Pause"} --> d(["A start with so many words that they need more than one line"])\n  subgraph H["The house"]\n    e([In a group])\n  end\n  x[Box] --> y(Round)\n',
+    'pills': 'flowchart TB\n  a([Start]) --> b@{shape: stadium, label: "End"}\n  c@{shape: pill, label: "Pause"} --> d(["A start with so many words that they need more than one line"])\n  subgraph H["The house"]\n    e([In a group])\n  end\n  x[Box] --> y(Round)\n  f(["Flat"]) --> g(["Own"])\n  z[Flat box]\n  style f stroke:none\n  style g fill:#112233,stroke:#445566,color:#ddeeff\n  style z stroke:none\n',
     'pills in a block diagram': 'block\n  columns 2\n  a(["Start"]) x["Box"]\n  y("Round") b(["End"])\n',
     'pills in a swimlane': 'swimlane-beta LR\n  subgraph A["Anna"]\n    a(["Start"]) --> x["Box"]\n  end\n  subgraph B["Erik"]\n    y("Round") --> b(["End"])\n  end\n  x --> y\n',
     'bars': 'flowchart TB\n  a@{shape: fork} --> b@{shape: join}\n  b --> c@{shape: fork}\n  class c out\n',
     'bars, from left to right': 'stateDiagram-v2\n  direction LR\n  state a <<fork>>\n  state b <<join>>\n  [*] --> a\n  a --> One\n  a --> Two\n  One --> b\n  Two --> b\n  b --> [*]\n',
-    'stores': 'flowchart LR\n  a@{shape: datastore, label: "Hours"} --> b@{shape: data-store, label: "A store with so many words that they need more than one line"}\n',
+    'stores': 'flowchart LR\n  a@{shape: datastore, label: "Hours"} --> b@{shape: data-store, label: "A store with so many words that they need more than one line"}\n  c@{shape: datastore, label: "Own"}\n  style c fill:#112233,stroke:#445566,color:#ddeeff\n',
 }
 # In each of these texts, the boxes that are pills, bars and data stores. The others are none.
-PILLS = {'flowchart': 'agi', 'pills': 'abcde', 'pills in a block diagram': 'ab', 'pills in a swimlane': 'ab'}
+PILLS = {'flowchart': 'agi', 'pills': 'abcdefg', 'pills in a block diagram': 'ab', 'pills in a swimlane': 'ab'}
 BARS = {'flowchart': ['d'], 'state': ['split', 'meet', 'marked'], 'bars': ['a', 'b', 'c'], 'bars, from left to right': ['a', 'b']}
-STORES = {'flowchart': ['c'], 'stores': ['a', 'b']}
+STORES = {'flowchart': ['c'], 'stores': ['a', 'b', 'c']}
 # More of what each kind can have, for test_diagrams_before.json.
 MORE = {
     'flowchart': '''---
@@ -551,6 +552,33 @@ gitGraph TB:
   checkout main
   merge dev id: "four" type: HIGHLIGHT
 ''',
+}
+# Texts that take the frame of their boxes away, or name corners of their own. Mermaid writes them as it writes a data store or a pill.
+FLAT = '  classDef flat stroke:none\n'
+MORE |= {
+    'flowchart, boxes without a frame': SHAPED['plain'] + FLAT + '  class %s flat\n' % ','.join(SHAPES),
+    'flowchart, marks without a frame': SHAPED['main'] + FLAT + '  class %s flat\n' % ','.join(SHAPES),
+    'flowchart, corners of its own': 'flowchart LR\n  a[Box] --> b(Round) --> c[[Sub]] --> d@{shape: browser, label: "Page"}\n  classDef own rx:20,ry:20\n  class a,b,c,d own\n',
+    # A group that is folded up is a box and a group at once.
+    'flowchart, folded groups': """flowchart LR
+  subgraph g [Folded]
+    a --> b
+  end
+  subgraph h [Marked]
+    c --> d
+  end
+  subgraph i [Open]
+    e --> f
+  end
+  g@{view: collapsed}
+  h@{view: collapsed}
+  g --> h --> i
+  class h main
+""",
+    'state, boxes without a frame': 'stateDiagram-v2\n  [*] --> A\n  A --> B:::main\n  state Big {\n    C --> D\n  }\n  B --> Big\n' + FLAT + '  class A,B,C,Big flat\n',
+    'class, boxes without a frame': 'classDiagram\n  class A {\n    +int x\n  }\n  class B:::main\n  A --> B\n' + FLAT + '  cssClass "A,B" flat\n',
+    'er, boxes without a frame': 'erDiagram\n  A ||--o{ B : has\n  A {\n    int id PK\n  }\n' + FLAT + '  class A,B flat\n  class B main\n',
+    'block, boxes without a frame': 'block\n  columns 3\n  a["Box"] b("Round") c[["Sub"]] d(("Circle"))\n' + FLAT + '  class a,b,c,d flat\n  class d main\n',
 }
 # Everything that test_diagrams_before.json has, by its place in AT.
 BEFORE = [*(('kind', k) for k in KINDS), *(('more', k) for k in MORE), *(('other', k) for k in WITHOUT_A_LOOK), ('shaped', 'plain'), ('ten', 'gantt')]
