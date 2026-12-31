@@ -10,7 +10,7 @@ import itertools, math, pathlib, re, shutil, subprocess, sys, tempfile, unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import design_system
 
-THEMES = ('great-grey-owl', 'tawny-owl', 'blue-green', 'forest')
+THEMES = ('great-grey-owl', 'tawny-owl', 'blue-green', 'forest', 'graphite')
 # The five that the person said yes to, in their order: light, dark.
 FIVE = {'blue': ('#0895da', '#44a5f2'), 'green': ('#30a560', '#45b570'), 'violet': ('#564291', '#7668ad'),
         'olive': ('#616201', '#7e7721'), 'pink': ('#af609a', '#d778be')}
@@ -44,7 +44,7 @@ class TheFiveColours(unittest.TestCase):
         """(theme, mode, {colour: its value}) for each form of the page."""
         for theme in THEMES:
             for i, mode in enumerate(('light', 'dark')):
-                names = self.forms[theme, mode]
+                names = self.forms.get((theme, mode), {})
                 self.assertEqual([n for c in FIVE for n in ('d-' + c, 'd-%s-fill' % c) if n not in names], [], 'names without a colour in %s, %s' % (theme, mode))
                 yield theme, mode, i, names
 

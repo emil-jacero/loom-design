@@ -15,7 +15,8 @@ import base64, contextlib, datetime, functools, html, http.server, io, json, mat
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build, design_system
-from test_design_system import STATES
+# The states that a box can have. An error and what is not known are no marks of a diagram.
+from test_design_system import IN_A_DIAGRAM as STATES
 
 HERE = pathlib.Path(__file__).resolve().parent
 VERSION = '13.0.0'
@@ -24,7 +25,9 @@ CHECKSUM = 'sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3
 # What Towpath sends with its page, to the letter.
 POLICY = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; "
           "connect-src 'self'; frame-src 'self' https://vm.net:8443; base-uri 'none'; form-action 'none'; frame-ancestors 'self'")
-THEMES = ('great-grey-owl', 'tawny-owl', 'blue-green', 'forest')
+THEMES = ('great-grey-owl', 'tawny-owl', 'blue-green', 'forest', 'graphite')
+# Those that there were when test_diagrams_light.json and test_diagrams_before.json were written.
+THEMES_BEFORE = THEMES[:4]
 # P is plain, B is what the diagram is about, N and K are outside of it.
 FLOWCHART = '''flowchart TB
   N["Neighbour"]:::out -->|"asks to swap"| P
@@ -987,6 +990,9 @@ WITHOUT_STATE_JS = {'the page of the Design System': '/stateless/design-system/i
 
 def setUpModule():
     global SAW, NAMES, AT, PAGE_TEXTS, DOCUMENTS
+    # Otherwise the browser would draw such a theme in the colours of Great grey owl, and each test would break and not say why.
+    missing = set(THEMES) - {theme for theme, mode in design_system.forms((design_system.HOME / 'loom.css').read_text())}
+    assert not missing, 'loom.css has no theme "%s"' % '", "'.join(sorted(missing))
     folder = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
     unittest.addModuleCleanup(folder.cleanup)
     out = pathlib.Path(folder.name) / 'site'
@@ -1846,7 +1852,8 @@ class EachKind(Diagrams):
             with self.subTest(kind=name):
                 for theme, mode, names, seen in self.forms(which, name):
                     self.assertTrue(seen['look'], 'nothing is drawn')
-                    act = {names['act'].lower(), names['act-tint'].lower()}
+                    # In Graphite the colour of the theme is a grey, and Mermaid mixes the same one for a word of a quadrant. So nothing can be told there.
+                    act = {names['act'].lower(), names['act-tint'].lower()} if theme != 'graphite' else set()
                     self.assertEqual([m['words'] or m['is_a'] or m['tag'] for m in seen['look'] if {colour(m['fill']), colour(m['stroke'])} & act], [], 'in the colour of the theme, %s, %s' % (theme, mode))
                     self.assertEqual([m['words'] for m in seen['look'] if m['tag'] == 'text' and m['stroke']], [], 'words with a line around them')
 
@@ -2000,7 +2007,7 @@ class MermaidsOwnDark(Diagrams):
         for name in KEPT_IN_LIGHT:
             for computer, saw in SAW.items():
                 with self.subTest(kind=name, computer=computer):
-                    self.assertEqual(in_all_themes({theme: saw['tree']['forms'][theme + ' light'][AT['own dark', name]]['look'] for theme in THEMES}), before[name])
+                    self.assertEqual(in_all_themes({theme: saw['tree']['forms'][theme + ' light'][AT['own dark', name]]['look'] for theme in THEMES_BEFORE}), before[name])
 
     def test_in_dark_the_flows_of_a_sankey_can_be_seen_and_its_words_can_be_read_through_them(self):
         # The flows lie above the words and mix with them, so this comes from the pixels.
@@ -2286,7 +2293,7 @@ class WhatATextSays(Diagrams):
 
 
 class TheTenLooks(Diagrams):
-    """Ten looks of single shapes, each in four themes, light and dark. Everything else stays as it was before them."""
+    """Ten looks of single shapes, each in every theme, light and dark. Everything else stays as it was before them."""
     forms = EachKind.forms
 
     def in_every_form(self, which, name, wrong):
@@ -2451,6 +2458,8 @@ class TheTenLooks(Diagrams):
             shapes = before['%s: %s' % (which, name)]
             def wrong(seen, names, form):
                 out = []
+                if form[0] not in THEMES_BEFORE:
+                    return out
                 for now, then in zip(seen['look'], shapes, strict=True):
                     wanted = {k: v['%s %s' % form] if isinstance(v, dict) else names[v[2:]] if k in ('fill', 'stroke') and v.startswith('--') else v for k, v in then.items() if v != '?'}
                     has = {k: v for k, v in in_short(now).items() if then.get(k) != '?'}

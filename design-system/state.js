@@ -26,7 +26,10 @@
     work: { says: 'At work', at: [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 7, 12, 12, 0, 2], ground: 'var(--surface)', ring: 'var(--act)', sign: 'var(--act)' },
     you: { says: 'Needs you', at: [9.2, 9.7, 9.2, 5.8, 15, 6, 15, 9.6, 15, 11.6, 12, 11.5, 12, 13.6, 2, 12, 16.8, 1.25, 2], ground: 'var(--you)', ring: 'var(--you-edge)', sign: 'var(--you-ink)' },
     stopped: { says: 'Stopped', at: [8, 12, 9.3, 12, 10.6, 12, 12, 12, 13.3, 12, 14.6, 12, 16, 12, 2.4, 12, 12, 0, 2], ground: 'var(--ink-2)', ring: 'var(--ink-2)', sign: 'var(--surface)' },
-    done: { says: 'Finished', at: [7.8, 12.3, 8.8, 13.3, 9.8, 14.3, 10.8, 15.3, 12.6, 13.4, 14.4, 11.4, 16.2, 9.5, 2, 12, 12, 0, 2], ground: 'var(--done)', ring: 'var(--done)', sign: 'var(--surface)' }
+    done: { says: 'Finished', at: [7.8, 12.3, 8.8, 13.3, 9.8, 14.3, 10.8, 15.3, 12.6, 13.4, 14.4, 11.4, 16.2, 9.5, 2, 12, 12, 0, 2], ground: 'var(--done)', ring: 'var(--done)', sign: 'var(--surface)' },
+    /* Not drawn yet: both look as planned, and say nothing. */
+    error: { says: '', at: [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 0, 12, 12, 0, 1.5], ground: 'var(--surface)', ring: 'var(--quiet-line)', sign: 'var(--quiet-line)' },
+    unknown: { says: '', at: [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 0, 12, 12, 0, 1.5], ground: 'var(--surface)', ring: 'var(--quiet-line)', sign: 'var(--quiet-line)' }
   };
   var LASTS = 350, turns = new WeakMap(), still = matchMedia('(prefers-reduced-motion:reduce)');
 
