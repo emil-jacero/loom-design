@@ -15,7 +15,7 @@ The words are in the [glossary](../GLOSSARY.md). What a trial taught, and the so
 
 ```mermaid
 flowchart LR
-    O["Outside systems"] --> G["Gateway<br/>reads only"]
+    O["Outside systems"] -->|"reads only"| G["Gateway"]
     G --> C["Collectors<br/>one for each kind of system"]
     C --> S[("Map<br/>one database for each world:<br/>things, links, their past")]
     S --> Q["Questions in Cypher,<br/>and helpers"]
@@ -125,7 +125,7 @@ RETURN c
 | The Map says | When |
 | --- | --- |
 | **There,** with the time | The last look showed it |
-| **Could not look,** since when | The last look at its listing failed or was cut short. The last known state stands there, and grows old |
+| **Could not look,** since when | The last look at its listing failed or was cut short, or there was none yet. The last known state, when there is one, stands there and grows old |
 | **Doubted,** since when | The look seemed complete and did not show it, and the Map has a reason not to believe that |
 | **Gone,** since when | A complete look did not show it, and there is no reason for doubt, or a person ended the doubt |
 
@@ -179,7 +179,7 @@ A list in the Pane shows all of this in one place: what is doubted, loose ends, 
 A question has three parts.
 
 1. **The world.** The one who asks picks it, out of those that their grant names. It is never a part of the query, so no query can reach another world.
-2. **The time:** now, an earlier time, or two times to compare. It stands beside the query, so the same query asks about today and about last Tuesday.
+2. **The time:** now, an earlier time, or all that lies between two times. It stands beside the query, so the same query asks about today and about last Tuesday.
 3. **A query in Cypher,** or a helper with its blanks filled in.
 
 ```cypher
@@ -320,7 +320,7 @@ An agent will move the forge to another cluster. It takes the helper "the way", 
 
 Every look was made from the cluster `north`.
 
-**Missing or doubted:** nothing.
+**Missing or doubted:** the site `lab` could not be looked at since Friday, 18:05. A way that leads through it would not show here.
 
 **From the Handbook:** beside the load balancer, "What is open to the internet must limit its calls." Beside the forge, "Only the web page may be public."
 
@@ -335,7 +335,7 @@ RETURN b.open_ports, a
 
 ### Where does each site print?
 
-A person wants to take an old print server away, and asks which one each site uses, and which of them answer. The network system of each site knows where its devices print, and a collector for print servers asks each one whether it answers. No helper fits, so the person writes the query:
+A person wants to take an old print server away, and asks which one each site uses, and which of them answer. The network system of each site knows where its devices print, and a collector for print servers asks each one whether it answers. How it reaches them is one of the [open questions](#open-questions). No helper fits, so the person writes the query:
 
 ```cypher
 MATCH (s:Site)-[:PRINTS_AT]->(a:Address)

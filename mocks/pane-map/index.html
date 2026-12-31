@@ -1159,7 +1159,7 @@ const V = {
     if (S.to === 'print-2') return found(`<div class="empty"><b>${friday() ? 'There is none' : 'None was seen'}</b>${friday() ? 'Everything that this question touches could be looked at.' : 'That does not mean that there is none. A part of the world could not be looked at.'}</div>`) +
       missing(friday() ? [] : [{ ...LAB, says: 'The print server <code>print-2</code> stands there. What is known of it is from Friday, 18:02.' }]);
     return found(`<div class="sheet map-sheet" style="margin-bottom:12px"><figure class="diagram"><div class="map flat" data-wires="name>address,address>front,front>web,web>forge"><div>${box('name')}${box('address')}${box('front')}${box('web')}${box('forge', 'main')}</div></div></figure></div>${rows(['name', 'address', 'front', 'web', 'forge'])}`, '1 way') +
-      missing([]);
+      missing(friday() ? [] : [{ ...LAB, says: 'A way that leads through it would not show here.' }]);
   },
   changed() {
     const c = [

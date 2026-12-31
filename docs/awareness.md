@@ -39,7 +39,7 @@ What belongs in neither: a password or a key, and what goes on in a run or a thr
 ```mermaid
 flowchart LR
     O["Outside systems:<br/>clusters, clouds,<br/>networks, repos"]
-    G["Gateway<br/>reads only"]
+    G["Gateway"]
     P["People"]
     subgraph A["Awareness"]
         C["Collectors"]
@@ -48,7 +48,7 @@ flowchart LR
         Q["One question,<br/>one answer"]
     end
     U["Agents of every product,<br/>and people in the Pane"]
-    O --> G --> C --> M --> Q
+    O -->|"reads only"| G --> C --> M --> Q
     P -->|"write and approve"| H --> Q
     Q --> U
 ```
