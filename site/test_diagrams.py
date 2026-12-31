@@ -1161,7 +1161,7 @@ class TheChapterDiagram(Diagrams):
     def test_the_colour_of_the_theme_stands_only_on_what_is_marked(self):
         for theme, mode, names, figure in self.forms():
             act = {names['act'].lower(), names['act-tint'].lower()}
-            others = {m['is'] or m['tag'] for m in figure['look'] if {colour(m['fill']), colour(m['stroke'])} & act} - {'main', 'work', 'on', 'tip'}
+            others = {m['is'] or m['tag'] for m in figure['look'] if {colour(m['fill']), colour(m['stroke'])} & act} - {'main', 'work', 'on', 'tip', 'state work'}
             self.assertEqual(others, set(), 'in the colour of the theme, %s, %s' % (theme, mode))
 
     def test_a_drawing_with_the_set_has_two_colours_or_more_and_nothing_in_the_colour_of_the_theme(self):

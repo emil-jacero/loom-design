@@ -82,11 +82,11 @@
       // The head of an arrow that is drawn by hand can stand in a marker, which has no place of its own.
       return e.matches('.tip') || e.getClientRects().length && css(e).visibility === 'visible' && !e.closest('defs,marker');
     }).map(function (e) {
-      var s = css(e), box = e.closest('.node'), text = e.tagName === 'text', id = e.closest('[data-id]');
+      var s = css(e), box = e.closest('.node'), text = e.tagName === 'text', id = e.closest('[data-id]'), circle = e.closest('svg.state');
       // The words of a text can stand in parts of it, each with a colour of its own.
       var part = text && [].slice.call(e.querySelectorAll('tspan')).filter(function (t) { return t.childElementCount === 0 && t.textContent.trim(); })[0];
       return {
-        tag: e.tagName, is: e.dataset.is || (e.matches('.tip') ? 'tip' : ''), box: box ? box.dataset.id || '' : '', words: text ? e.textContent.trim() : '',
+        tag: e.tagName, is: e.dataset.is || (e.matches('.tip') ? 'tip' : circle ? 'state ' + circle.dataset.state : ''), box: box ? box.dataset.id || '' : '', words: text ? e.textContent.trim() : '',
         id: id && svg.contains(id) ? id.dataset.id : '', is_a: e.getAttribute('class') || '',
         // A line has no inside.
         fill: e.tagName === 'line' ? '' : seen(part ? css(part).fill : s.fill), stroke: seen(s.stroke), width: seen(s.stroke) && s.strokeWidth, dash: s.strokeDasharray, corner: parseFloat(s.rx) || 0,
@@ -344,7 +344,7 @@
     var has = function (c) { return figs.some(function (x) { return x.querySelector(c); }); };
     out.has = {};
     ['svg.drawing .box', 'svg.drawing .store', 'svg.drawing .group', 'svg.drawing .wire[marker-end]', 'svg.drawing .word', 'ul.key > li',
-      '[data-is=main]', '[data-is=work]', '[data-is=you]', '[data-is=planned]', '[data-is=out]', '.wire[data-is=on]', '.wire[data-is=later]',
+      '[data-is=main]', '[data-is=work]', '[data-is=you]', '[data-is=planned]', '[data-is=stopped]', '[data-is=done]', 'svg.state', '[data-is=out]', '.wire[data-is=on]', '.wire[data-is=later]',
       '[data-colour=blue]', '[data-colour=green]', '[data-colour=violet]', '[data-colour=olive]', '[data-colour=pink]'
     ].forEach(function (c) { out.has[c] = has(c); });
     var copies = [];
