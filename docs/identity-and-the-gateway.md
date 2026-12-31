@@ -14,7 +14,7 @@ The engine already has one piece of this. Its proxy for model calls knows which 
 | --- | --- |
 | Kernel | The program of the engine that starts every step and keeps the record. |
 | Launch | One start of a step by the kernel. Each launch has its own sandbox. |
-| Actor | Anything that can act: a person, a launch, an automation, a live data source, a collector, a program outside Loom. |
+| Actor | Anything that can act: a person, a launch, an automation, a live data source, a collector, Awareness when it writes its copy, a program outside Loom. |
 | Chain | The line from one call up to the one who started the work. It answers "for whom". |
 | Credential | A secret that an outside system accepts: an API key, an access token. |
 | Gateway | The one door for every call that leaves the engine, the Integration Platform and Awareness. It checks the grant, adds the credential and records the call. |

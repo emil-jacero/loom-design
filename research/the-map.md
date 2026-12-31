@@ -21,13 +21,13 @@ This is a research note, not a design. It says what a trial taught, and which so
 
 ## The trial
 
-The trial read a real infrastructure that serves one person: some Kubernetes clusters, an account at a cloud, a private network, the networks of several sites, and DNS. It used logins that can only look. It changed nothing, and its programs and its data are not published. This part says what it taught, in general words.
+The trial read one real infrastructure, with systems of several kinds. It used logins that can only look. It changed nothing, and its programs and its data are not published. This part says what it taught, in general words.
 
 ### What worked
 
-- **Reading everything is cheap.** A look at under two thousand things in about a hundred listings took some seconds. So looking at everything every few minutes is no burden at this size.
+- **Reading everything is cheap.** A look at everything took some seconds. So looking at everything every few minutes is no burden at this size.
 - **Keeping the past is cheap.** Most looks find little that is new. When only changes are kept, a week needs a small part of the space of whole copies.
-- **The questions were answered.** Three questions were asked: how is an app reached from the internet, which DNS servers answer at which site, and what changed between two looks? The first and the third were answered in full. The second was answered by half, because the computer that looked could not reach every site.
+- **The questions were answered.** Three questions were asked: how is an app reached from the internet, which servers does each site use and which of them answer, and what changed between two looks? Where an answer had a hole, the place that looked could not reach everything.
 
 ### How things join
 
@@ -46,7 +46,7 @@ The trial read a real infrastructure that serves one person: some Kubernetes clu
 | Only the first page of a list was read | Yes, for who looks: the page says that more follow |
 | The source leaves something out, because this login may not see it | No |
 | The collector does not know a kind of thing that is there | Only for who asks the source which kinds it has |
-| The source itself is old: it still lists a machine that has been off for long | Partly, when it says when it last saw the machine |
+| The source itself is old: it still lists what is no longer there | Partly, when it says when it last saw the thing |
 | Two sources say different things | No, each is sure of itself |
 | The look came from the wrong place, and a firewall lay between | No, silence looks the same as "nothing there" |
 
@@ -54,8 +54,8 @@ The third row is the worst one. Nothing in the answer shows it. It can only be n
 
 ### What changed
 
-- **One act of a person is many changes.** A new app showed up as about ten new things. An answer to "what changed?" is easy to read when it puts together what hangs together.
-- **A look says what, and not who or why.** A changed firewall rule stood there with its time. The reason stood nowhere in the systems.
+- **One act of a person is many changes.** An answer to "what changed?" is easy to read when it puts together what hangs together.
+- **A look says what, and not who or why.** The time of a change stood there. The reason stood nowhere in the systems.
 - **What comes and goes between two looks leaves no trace.**
 
 ## Storage

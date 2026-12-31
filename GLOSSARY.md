@@ -135,7 +135,7 @@ The part of a world that some work is about. It is what hangs on a short name, o
 _Avoid_: Scope, project, zone
 
 **Helper**:
-A question to the Map with a name and with blanks to fill in, such as "what changed". It shows the query behind it. Only "look now" has none.
+A question to the Map with a name and with blanks to fill in, such as "what changed". It shows the query behind it, when there is one.
 _Avoid_: Tool, macro, saved query
 
 ### Automation
@@ -215,7 +215,7 @@ All that a thread leaves for a person to read: its messages, questions, decision
 _Avoid_: History, log
 
 **State**:
-The structured facts of a thread, kept beside its record: its phase, its status, its branch, its sandbox and its handoffs.
+The structured facts of a thread, kept beside its record: its phase, its status, its branch, its sandbox and its handoffs. The state of a thing in the Map is the ordinary word.
 _Avoid_: Metadata, status
 
 **Store**:
@@ -223,7 +223,7 @@ Where the Software Factory keeps the record and the state of every thread, and t
 _Avoid_: Database, backend
 
 **Backup**:
-A copy of the store in a folder outside the cluster, made each hour. Loom needs it only when the cluster or its disk is gone.
+A copy of the store in a folder outside the cluster, made each hour. Loom needs it only when the cluster or its disk is gone. The backup of an app that the Map shows is the ordinary word.
 _Avoid_: Hourly copy, snapshot
 
 **Handoff**:
