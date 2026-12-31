@@ -1,7 +1,11 @@
 /* state.js: the circle that says how a part of the work stands.
 
      loomState.of(state, size)   the text of the circle, an <svg>. The size is 20 when none is given
-     loomState.set(svg, state)   turns a circle into another state. In the middle of a turn it goes on from where it is
+     loomState.say(state, word, colour)
+                                 the text of the circle with a word, a <span class="standing">. Without a word it is the name of the state.
+                                 When colour is true, the word is in colour. loom.css has the look of it
+     loomState.set(what, state, word)
+                                 turns a circle, or one with a word, into another state. In the middle of a turn it goes on from where it is
      loomState.mark(drawing)     gives each box of a Mermaid drawing its circle when the text marks it with one of the states, such as
                                  ":::done". The drawing is the <svg>, or what it stands in. Called again, it adds only what is missing
 
@@ -40,8 +44,14 @@
       + '<circle cx="' + at[15] + '" cy="' + at[16] + '" r="' + at[17] + '" style="fill:' + its.sign + ';stroke:none"/></svg>';
   }
 
-  /* The circle with a word beside it. Only the name is here so far. */
-  function say(state, word, colour) { return ''; }
+  function named(its, word) { return word === undefined || word === null || word === '' ? its.says : String(word); }
+  /* A word that is the name of the state says it already. With another one a screen reader also says the state. */
+  function hush(svg, word) { if (word === known(svg.dataset.state).says) svg.setAttribute('aria-hidden', 'true'); else svg.removeAttribute('aria-hidden'); }
+
+  function say(state, word, colour) {
+    var its = known(state), says = named(its, word), text = says.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    return '<span class="standing"' + (colour ? ' data-in="colour"' : '') + '>' + of(state, 18).replace(' role="img"', (says === its.says ? ' aria-hidden="true"' : '') + ' role="img"') + '<span>' + text + '</span></span>';
+  }
 
   function write(svg, at) {
     var ring = svg.children[0], sign = svg.children[1], dot = svg.children[2];
@@ -50,15 +60,18 @@
     ring.style.strokeWidth = at[18];
   }
 
-  function set(svg, state) {
-    if (svg.matches('.standing')) return; /* The one with a word is not built yet. */
-    var its = known(state), was = svg.dataset.state, turn = turns.get(svg);
-    if (was === state) return;
+  function set(what, state, word) {
+    var its = known(state), said = what.matches('.standing') ? what : null, svg = said ? said.querySelector('svg.state') : what, was = svg.dataset.state, turn = turns.get(svg);
+    if (said) said.lastElementChild.textContent = named(its, word);
+    if (was === state) { if (said) hush(svg, said.lastElementChild.textContent); return; }
     var from = turn ? turn.at : known(was).at, begun = performance.now(), parts = [].slice.call(svg.children);
     if (turn) cancelAnimationFrame(turn.next);
     svg.dataset.state = state; svg.setAttribute('aria-label', its.says);
+    if (said) hush(svg, said.lastElementChild.textContent);
     /* The browser turns the colours, over the same time and in the same way as the shapes below. */
-    parts.forEach(function (part) { part.style.transition = still.matches ? 'none' : 'fill ' + LASTS + 'ms cubic-bezier(.215,.61,.355,1),stroke ' + LASTS + 'ms cubic-bezier(.215,.61,.355,1)'; });
+    function over(names) { return still.matches ? 'none' : names.map(function (name) { return name + ' ' + LASTS + 'ms cubic-bezier(.215,.61,.355,1)'; }).join(); }
+    parts.forEach(function (part) { part.style.transition = over(['fill', 'stroke']); });
+    if (said) said.style.transition = over(['color', 'background-color', 'border-color']);
     parts[0].style.fill = its.ground; parts[0].style.stroke = its.ring; parts[1].style.stroke = parts[2].style.fill = its.sign;
     turn = { at: from, next: 0 }; turns.set(svg, turn);
     (function step() {
@@ -66,7 +79,7 @@
       turn.at = gone < 1 ? its.at.map(function (to, n) { return from[n] + (to - from[n]) * far; }) : its.at;
       write(svg, turn.at);
       if (gone < 1) turn.next = requestAnimationFrame(step);
-      else { turns.delete(svg); parts.forEach(function (part) { part.style.transition = ''; }); }
+      else { turns.delete(svg); parts.concat(said || []).forEach(function (part) { part.style.transition = ''; }); }
     })();
   }
 

@@ -270,6 +270,18 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 .card:has(>.status[data-level=blocked][data-by=you]){--outline:var(--you-edge)}
 .card:has(>.status[data-level=blocked][data-by=error]){--outline:var(--error)}
 
+/* ---------- state circle ---------- */
+/* The circle is drawn by state.js. Here is the word beside it. It takes its look from the circle, so the two always say the same. */
+.standing{display:inline-flex;vertical-align:middle;align-items:center;gap:7px;max-width:100%;font-size:var(--second);line-height:20px;font-weight:600;color:var(--ink);white-space:nowrap}
+.standing>svg{flex:none}
+.standing>span{overflow:hidden;text-overflow:ellipsis}
+.standing:has(>[data-state=planned]){color:var(--muted)}
+.standing[data-in=colour]{height:26px;padding:0 12px 0 4px;border:1.5px solid var(--quiet-line);border-radius:13px;background:var(--surface)}
+.standing[data-in=colour]:has(>[data-state=work]){border-color:var(--act);color:var(--act-text)}
+.standing[data-in=colour]:has(>[data-state=you]){border-color:var(--you-edge);background:var(--you);color:var(--you-ink)}
+.standing[data-in=colour]:has(>[data-state=stopped]){border-color:var(--ink-2);background:var(--ink-2);color:var(--surface)}
+.standing[data-in=colour]:has(>[data-state=done]){border-color:var(--done);background:var(--done);color:var(--surface)}
+
 /* ---------- list of threads ---------- */
 /* Threads below one another. A press on one opens it beside the list. The open one lies on the colour of a card, with a bar at its left edge. */
 .threads{background:var(--list)}

@@ -25,7 +25,7 @@ READ = {
     'ink': 'ground surface list cards strip quiet-tint act-tint', 'ink-2': 'ground surface list cards strip quiet-tint act-tint', 'muted': 'ground surface list cards strip quiet-tint',
     'act-text': 'ground surface list cards act-tint', 'act-ink': 'act', 'quiet-ink': 'quiet',
     'you-text': 'ground surface list cards strip', 'you-ink': 'you', 'error': 'ground surface list cards strip error-tint', 'error-ink': 'error',
-    'surface': 'muted done', 'nav': 'side', 'nav-on': 'side nav-ground', 'logo-ink': 'logo', 'count-ink': 'count',
+    'surface': 'muted done ink-2', 'nav': 'side', 'nav-on': 'side nav-ground', 'logo-ink': 'logo', 'count-ink': 'count',
     'code-keyword': 'surface list', 'code-text': 'surface list', 'code-number': 'surface list',
     'bug-ink': 'bug', 'enhancement-ink': 'enhancement', 'docs-ink': 'docs', 'debt-ink': 'debt',
 }
@@ -43,7 +43,7 @@ SEE.update({'d-' + name: 'ground surface' for name in SET})
 # The pale fill of a quiet button. Its words say what it does, and the fill only says that it can be pressed. Each pair needs 1.07 to 1.
 FILL = {'quiet-tint': 'ground surface'}
 # The sections of loom.css in which each rule with a colour of its own is listed below. A new part goes in here.
-LISTED = ('card', 'choice', 'picker', 'status', 'graph', 'files', 'code', 'two versions', 'figures', 'files that go along', 'document', 'steps', 'notice', 'field that searches', 'terminal', 'diagram')
+LISTED = ('card', 'choice', 'picker', 'status', 'state circle', 'graph', 'files', 'code', 'two versions', 'figures', 'files that go along', 'document', 'steps', 'notice', 'field that searches', 'terminal', 'diagram')
 # Such a rule, by its selector, and the grounds that its text stands on. The colour is read from the rule itself, and needs 4.5 to 1 too.
 # The check does not see `opacity`, and it believes this list. site/test_design_system.py measures each text on the page where it stands.
 TEXTS = {
@@ -52,6 +52,9 @@ TEXTS = {
     '.status': 'quiet',
     '.status[data-level=need]': 'ground surface strip', '.status[data-level=need][data-by=you]': 'ground surface strip',
     '.status[data-level=blocked]': 'muted', '.status[data-level=blocked][data-by=you]': 'you', '.status[data-level=blocked][data-by=error]': 'error',
+    '.standing': 'ground surface list cards', '.standing:has(>[data-state=planned])': 'ground surface list cards',
+    '.standing[data-in=colour]:has(>[data-state=work])': 'surface', '.standing[data-in=colour]:has(>[data-state=you])': 'you',
+    '.standing[data-in=colour]:has(>[data-state=stopped])': 'ink-2', '.standing[data-in=colour]:has(>[data-state=done])': 'done',
     '.graph .is': 'surface', '.graph .is b': 'surface', '.plot': 'surface', '.graph .marks': 'surface',
     '.path': 'ground surface', '.path b': 'ground surface',
     '.folder svg': 'surface quiet-tint', '.folder :is(small,time)': 'surface quiet-tint act-tint', '.folder [aria-current]': 'act-tint',
