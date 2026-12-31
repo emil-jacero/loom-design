@@ -400,7 +400,7 @@ h2 .ic svg { width: 26px; height: 26px; }
           <a class="b box pane" href="#pane" aria-label="Pane: open the diagram Pane" style="--x:760;--y:240;--w:610;--h:490">
             <header>
               <h3>Pane</h3>
-              <p>The single pane of glass between people and agents. It draws artifacts and live data, and collects gate answers and feedback on artifacts.</p>
+              <p>The single pane of glass between people and agents. It draws artifacts, live data and answers of the Map, and collects gate answers and feedback on artifacts.</p>
             </header>
             <div class="view">
               <p><b>View.</b> An arrangement of panels for one purpose. Its layout is an artifact with revisions.</p>
@@ -805,18 +805,22 @@ h2 .ic svg { width: 26px; height: 26px; }
           <section class="b zone ext" style="--x:440;--y:660;--w:620;--h:200">
             <h2>Not an artifact</h2>
           </section>
-          <div class="b box ext" style="--x:470;--y:720;--w:270;--h:120">
+          <div class="b box ext" style="--x:456;--y:720;--w:188;--h:125">
             <h3>Live data</h3>
-            <p>Shown on the Pane as it is now. Never stored, and it takes no feedback.</p>
+            <p>Shown on the Pane as it is now. Never stored.</p>
           </div>
-          <div class="b box ext" style="--x:760;--y:720;--w:270;--h:120">
-            <h3>A reference that can change</h3>
-            <p>A URL, a branch name, a tag.</p>
+          <div class="b box ext" style="--x:656;--y:720;--w:188;--h:125">
+            <h3>A fact of the Map</h3>
+            <p>Kept with its age and its past, in Awareness.</p>
+          </div>
+          <div class="b box ext" style="--x:856;--y:720;--w:188;--h:125">
+            <h3>A reference</h3>
+            <p>A URL, a branch name or a tag. It can change.</p>
           </div>
           <div class="b box" style="--x:1160;--y:660;--w:300;--h:200">
             <h3>Also artifacts</h3>
             <p>Loom keeps these as artifacts too.</p>
-            <ul class="chips row"><li>capture</li><li>live data source</li><li>view layout</li><li>template</li></ul>
+            <ul class="chips row"><li>capture</li><li>live data source</li><li>collector</li><li>view layout</li><li>template</li></ul>
           </div>
           <section class="b zone sub" style="--x:60;--y:910;--w:1400;--h:280">
             <h2>Forms of an artifact</h2>
@@ -839,7 +843,7 @@ h2 .ic svg { width: 26px; height: 26px; }
             </div>
           </section>
 
-          <svg class="wires" viewBox="0 0 1520 1210" role="img" aria-label="Arrows: What writes one to Artifact (writes); Name to Revision 2 (has revisions); Revision 2 to Artifact store (stored as); What points at one to Artifact (points at); Outside data to A read of outside data (read by a run); Outside data to Not an artifact (shown live).">
+          <svg class="wires" viewBox="0 0 1520 1210" role="img" aria-label="Arrows: What writes one to Artifact (writes); Name to Revision 2 (has revisions); Revision 2 to Artifact store (stored as); What points at one to Artifact (points at); Outside data to A read of outside data (read by a run); Outside data to Not an artifact (shown, or collected).">
             <path d="M340 300 L440 300" marker-end="url(#ah)"/>
             <text x="390" y="292" text-anchor="middle">writes</text>
             <path d="M750 200 L750 270" marker-end="url(#ah)"/>
@@ -851,7 +855,8 @@ h2 .ic svg { width: 26px; height: 26px; }
             <path d="M200 660 L200 560" marker-end="url(#ah)"/>
             <text x="211" y="614">read by a run</text>
             <path class="dash" d="M340 780 L440 780" marker-end="url(#ah)"/>
-            <text x="390" y="772" text-anchor="middle">shown live</text>
+            <text x="390" y="772" text-anchor="middle">shown,</text>
+            <text x="390" y="797" text-anchor="middle">or collected</text>
           </svg>
           </div>
         </div>
@@ -969,8 +974,8 @@ h2 .ic svg { width: 26px; height: 26px; }
             <p>Holds no credential. It holds one address at the gateway, which ends in the token of its launch. Its tools use their ordinary clients.</p>
           </div>
           <div class="b box ip" style="--x:60;--y:330;--w:360;--h:170">
-            <h3>A trigger or a live data source</h3>
-            <p>No step, so it follows the same rules. It acts for the person who made it, and its one way out is the gateway.</p>
+            <h3>A trigger, a live data source, a collector</h3>
+            <p>No step, and the same rules. It acts for the person who made it, and its one way out is the gateway.</p>
           </div>
           <div class="b box" style="--x:60;--y:530;--w:360;--h:204">
             <h3>Sandbox</h3>
@@ -978,7 +983,7 @@ h2 .ic svg { width: 26px; height: 26px; }
           </div>
           <section class="b zone engine" style="--x:540;--y:20;--w:620;--h:714">
             <h2>Gateway</h2>
-            <p>The one door of the engine and the Integration Platform. A part of the kernel.</p>
+            <p>In the kernel, for the engine, the Integration Platform and Awareness.</p>
           </section>
           <div class="b box" style="--x:570;--y:110;--w:560;--h:88">
             <h3><span class="num">1</span>Who acts, and for whom?</h3>
@@ -1042,7 +1047,7 @@ h2 .ic svg { width: 26px; height: 26px; }
             <dl><dt>Injected</dt><dd>Added by the gateway. The step never sees it.</dd><dt>Handed</dt><dd>Passed to the step, as for a signing key. The riskier kind.</dd></dl>
           </div>
 
-          <svg class="wires" viewBox="0 0 1640 1080" role="img" aria-label="Arrows: A step of a run to Gateway (call, with its token); Gateway to A step of a run (reply); A trigger or a live data source to Gateway (the same door); Gateway to Outside world (with credential); Outside world to Gateway (reply); Grants and secrets to Gateway (the grant and the credential); Workflow to Grants and secrets (asks); Connection to Grants and secrets (allows); Secret reference to Provider.">
+          <svg class="wires" viewBox="0 0 1640 1080" role="img" aria-label="Arrows: A step of a run to Gateway (call, with its token); Gateway to A step of a run (reply); A trigger, a live data source or a collector to Gateway (the same door); Gateway to Outside world (with credential); Outside world to Gateway (reply); Grants and secrets to Gateway (the grant and the credential); Workflow to Grants and secrets (asks); Connection to Grants and secrets (allows); Secret reference to Provider.">
             <path d="M420 170 L540 170" marker-end="url(#ah)"/>
             <text x="480" y="162" text-anchor="middle">call, with token</text>
             <path d="M540 250 L420 250" marker-end="url(#ah)"/>
@@ -1064,7 +1069,7 @@ h2 .ic svg { width: 26px; height: 26px; }
           </div>
         </div>
       </div>
-      <figcaption>A step holds no credential. Every call that leaves the engine or the Integration Platform passes the gateway, which knows who acts and for whom, names the act, checks the grant, adds the credential and records the call. A trigger and a live data source use the same door. The design is in <code>docs/identity-and-the-gateway.md</code>.</figcaption>
+      <figcaption>A step holds no credential. Every call that leaves the engine, the Integration Platform or Awareness passes the gateway, which knows who acts and for whom, names the act, checks the grant, adds the credential and records the call. A trigger, a live data source and a collector use the same door. The design is in <code>docs/identity-and-the-gateway.md</code>.</figcaption>
     </figure>
   </section>
 
@@ -1568,7 +1573,7 @@ h2 .ic svg { width: 26px; height: 26px; }
           </div>
           <section class="b zone ip" style="--x:480;--y:20;--w:820;--h:780">
             <h2>Pane</h2>
-            <p>It draws artifacts and live data, and collects gate answers and feedback on artifacts.</p>
+            <p>It draws artifacts, live data and answers of the Map, and collects gate answers and feedback on artifacts.</p>
           </section>
           <div class="b " style="--x:510;--y:130;--w:760;--h:480">
             <div class="view" style="height:100%">
@@ -1886,7 +1891,7 @@ h2 .ic svg { width: 26px; height: 26px; }
     'Software Factory': 'factory', 'Gateway': 'gate',
     'Run': 'run', 'Runs': 'run', 'Start': 'play', 'Start a run': 'play',
     'Artifacts': 'box', 'Artifact': 'box', 'An artifact': 'box', 'What the workflow wrote': 'box', 'Artifact store': 'archive',
-    'Secrets': 'key', 'Grants and secrets': 'key', 'Grant': 'check', 'A trigger or a live data source': 'zap', 'The name the world sees': 'user', 'Secret reference': 'tag', 'Provider': 'lock', 'Two classes of secret': 'split',
+    'Secrets': 'key', 'Grants and secrets': 'key', 'Grant': 'check', 'A trigger, a live data source, a collector': 'zap', 'A fact of the Map': 'map', 'A reference': 'swap', 'The name the world sees': 'user', 'Secret reference': 'tag', 'Provider': 'lock', 'Two classes of secret': 'split',
     'Workflow': 'flow', 'A workflow': 'flow', 'Workflow, version N': 'flow', 'Workflow, version N+1': 'flow',
     'Loom engine': 'cog', 'Kernel': 'cog', 'From the engine': 'cog', 'Kernel loop': 'refresh',
     'Feedback store': 'msg', 'Feedback': 'msg', 'Recall': 'bulb', 'Recall slot': 'slot', 'Distiller': 'funnel', 'Lessons': 'bookmark',
@@ -1899,7 +1904,7 @@ h2 .ic svg { width: 26px; height: 26px; }
     'Model proxy': 'route', 'Model provider': 'cloud',
     'What writes one': 'pen', 'What points at one': 'pointer', 'Name': 'tag',
     'Revision 1': 'file', 'Revision 2': 'file', 'Revision 3': 'file',
-    'Not an artifact': 'ban', 'A reference that can change': 'swap', 'Forms of an artifact': 'shapes', 'Also artifacts': 'layers',
+    'Not an artifact': 'ban', 'Forms of an artifact': 'shapes', 'Also artifacts': 'layers',
     'Platform service': 'server', 'Fetches live data': 'pulse', 'Keeps time and listens': 'clock', 'Tells people': 'bell', 'Serves the Pane': 'pane', 'Artifacts, gates and feedback': 'box',
     'Triggers': 'bell', 'Schedule trigger': 'clock', 'Event trigger': 'signal', 'What an automation binds': 'clip',
     'Awareness': 'compass', 'Collectors': 'funnel', 'Map': 'map', 'Handbook': 'book', 'One question, one answer': 'msg', 'Repos of the world': 'code',

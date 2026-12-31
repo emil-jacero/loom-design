@@ -45,22 +45,31 @@ The engine keeps the artifacts. The Integration Platform reads them and writes n
 
 ## Outside data
 
-Much of what a workflow works with lives outside Loom: a web page, a pull request, a feed. Loom handles it in two ways.
+Much of what a workflow works with lives outside Loom: a web page, a pull request, a feed. Loom handles it in three ways.
 
 | Kind | What it is | Is it an artifact? |
 | --- | --- | --- |
 | Capture | A copy of outside data as it was at one moment. It holds the bytes that were read, where they came from, and when they were read. | Yes |
 | Live data | Outside data as it is right now, shown on the Pane. | No |
+| A fact of the Map | What an outside system said about a thing at the last [look](map.md#a-look), such as the version of an app. It is kept with its age and its past, in [Awareness](awareness.md). | No |
 
 When a run reads outside data, what it read is kept as a capture. The outside data may change later, but the capture does not, so the run can be checked and replayed against what it saw.
 
 Live data is never stored as an artifact. A card on the Pane that shows live data is marked as live.
 
+A fact of the Map is stored, and it is no artifact either: nobody wrote it, and the next look can change it. When a run asks the Map, the answer that it got is kept as a capture. So the run can be replayed, whatever the Map says later.
+
+| | Capture | Live data | Fact of the Map |
+| --- | --- | --- | --- |
+| Kept | Yes, for good | No | Yes, until the owner of the world has it cleaned |
+| Changes | Never | All the time | With each look, and the state before is kept |
+| It answers | What did this run read? | What is it now? | What is there, how does it hang together, and what changed? |
+
 ## Feedback
 
 A person can give feedback on any artifact that a workflow produced, and on nothing else.
 
-Live data takes no feedback, because it can change after the feedback is given. When a live card looks wrong, the feedback goes to its live data source, the part that fetches the data. A workflow wrote that live data source, so it is an artifact.
+Live data takes no feedback, because it can change after the feedback is given. When a live card looks wrong, the feedback goes to its live data source, the part that fetches the data. A workflow wrote that live data source, so it is an artifact. The same holds for a fact of the Map: the feedback goes to the collector that read it.
 
 One limit follows. When a person answers a question at a gate, the answer is recorded against the artifact the question is about. If a live card was on the screen at that moment, Loom does not record what it showed.
 
@@ -70,7 +79,7 @@ One limit follows. When a person answers a question at a gate, the answer is rec
 | --- | --- |
 | A report, a file, a table | A workflow produced it. |
 | A capture | It was kept when a run read outside data. |
-| A live data source | A workflow wrote it. |
+| A live data source, a collector | A workflow wrote it. |
 | The layout of a view | A workflow or a person arranged it. A layout has revisions, so a person can go back to an earlier one. |
 | A template | See below. |
 
@@ -83,6 +92,7 @@ A card, a panel and a view are drawn by a template. A template is an artifact: a
 - Does the engine stay the keeper of artifacts when the platform is designed in detail?
 - The roadmap of the engine lists a URL as a storage kind in milestone 4, and asks what a revision holds when the thing changes outside Loom. This document's answer is the capture. See [what the Integration Platform asks of the engine](engine-needs.md).
 - A live data source keeps working after the run that wrote it has ended. The [Platform service](platform-service.md) fetches for it. With which credentials, and under which limit on cost?
+- One collector can come with Loom, and no workflow wrote it. Is it an artifact too, so that feedback on it has a place?
 - Who may see which live data source, and what does a live card show when its live data source is down?
 - How is an effect outside Loom recorded, such as a sent message or an opened pull request?
 - What stays of an artifact when its bytes must be deleted? Video makes this more urgent, because each revision keeps all its bytes.

@@ -504,7 +504,7 @@ ROADMAP_JS = """<script>
   go();
 })();
 </script>"""
-COLOURS = ['--en', '--lb', '--ip', '--sf', '--loop']
+COLOURS = ['--en', '--lb', '--ip', '--sf', '--aw', '--loop']
 STATES = {'being built': 'built', 'being designed': 'design', 'by hand': 'hand'}
 
 

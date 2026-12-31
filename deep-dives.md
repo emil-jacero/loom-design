@@ -67,6 +67,12 @@ Every subject of Loom that somebody has to look into before it is designed or bu
 - [49. Insight into the prompt cache, and other numbers of a model call](#49-insight-into-the-prompt-cache-and-other-numbers-of-a-model-call)
 - [50. A workflow as a graph without loops](#50-a-workflow-as-a-graph-without-loops)
 
+**Awareness**
+
+- [52. Cypher over an ordinary database, also about the past](#52-cypher-over-an-ordinary-database-also-about-the-past)
+- [53. Looking from several places](#53-looking-from-several-places)
+- [54. Changing infrastructure through Loom](#54-changing-infrastructure-through-loom)
+
 **Settled**
 
 - [17. Look and feel, and a Design System](#17-look-and-feel-and-a-design-system)
@@ -457,6 +463,29 @@ Whether a workflow of the engine can be described as a graph without loops, as D
 - **Source:** [A workflow as a graph without loops](research/workflow-as-a-graph.md)
 - **Added:** 2026-12-20
 
+## Awareness
+
+### 52. Cypher over an ordinary database, also about the past
+
+The Map is asked in Cypher, and kept in PostgreSQL or SQLite. The note found libraries that translate Cypher to SQL, and tried none of them. Find out whether one of them carries the questions of the Map, whether it refuses a name that is not declared, and whether it can be given only the rows that were true at a chosen time. Then the same query would ask about today and about last Tuesday. If it cannot, the past is asked through helpers only.
+
+- **Source:** [The Map](research/the-map.md#not-settled), [the Map, the design](docs/map.md#open-questions)
+- **Added:** 2026-12-31
+
+### 53. Looking from several places
+
+A collector sees only what can be reached from where it stands. For a site behind a firewall something of Loom has to stand inside. Find out what that is, how its calls reach the gateway, and what it may keep when the line to Loom is down.
+
+- **Source:** [The Map](docs/map.md#open-questions)
+- **Added:** 2026-12-31
+
+### 54. Changing infrastructure through Loom
+
+Awareness only reads. How an agent changes infrastructure, who gives leave for it, and how such a change is found again in the Map, has no design. The owner set it apart as a subject of its own (2026-12-31).
+
+- **Source:** [Awareness](docs/awareness.md#not-in-this-design)
+- **Added:** 2026-12-31
+
 ## Settled
 
 ### 17. Look and feel, and a Design System
@@ -475,6 +504,8 @@ A smaller question stands in the document that it belongs to, under "Open questi
 - [The Platform service](docs/platform-service.md#open-questions)
 - [The Pane](docs/pane.md#open-questions)
 - [Artifacts](docs/artifacts.md#open-questions)
+- [Awareness](docs/awareness.md#open-questions)
+- [The Map](docs/map.md#open-questions)
 - [Identity and the gateway](docs/identity-and-the-gateway.md#open-questions)
 - [What the Integration Platform asks of the engine](docs/engine-needs.md#open-questions)
 - [The walk-through](docs/walkthrough-advisories.md#open-questions)
