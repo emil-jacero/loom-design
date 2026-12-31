@@ -33,7 +33,7 @@ A sample of real sentences from the documents of one private infrastructure was 
 
 Two patterns came back several times:
 
-- **A reason outlives its fact.** "We do it this way, because that server is dead." The server comes back, and the sentence stays. When it was copied into several files, each copy stays wrong.
+- **A reason outlives its fact.** A sentence rests on how something was on the day it was written. That changes, and the sentence stays. When it was copied into several files, each copy stays wrong.
 - **A hard rule has no home.** It is about a thing that several repos touch, so it belongs to none of them.
 
 ## Five kinds of sentences

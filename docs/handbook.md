@@ -22,9 +22,9 @@ The words are in the [glossary](../GLOSSARY.md). The reasons and the sources are
 | Which way leads from the internet to the forge? | The Map |
 | Why is only the web page of the forge public? | The Handbook |
 | Does the DNS server answer? | The Map |
-| What must never be done to the old cluster? | The Handbook |
+| What must never be done to the forge? | The Handbook |
 
-The test for a sentence: **take away everything that a system can be asked. If nothing is left, it is no text of the Handbook.** "The cluster has no operator" goes away whole. Of "the cluster has no operator, on purpose" the last two words stay, and they are why the text exists. It counts what a system could tell, also when no collector reads it yet. Then a collector is missing, and not a text.
+The test for a sentence: **take away everything that a system can be asked. If nothing is left, it is no text of the Handbook.** "The shop has two entrances" goes away whole. Of "the shop has two entrances, on purpose" the last two words stay, and they are why the text exists. It counts what a system could tell, also when no collector reads it yet. Then a collector is missing, and not a text.
 
 So a text may name the state that it speaks of, but nobody looks that state up there. The Map stands beside it and says how it is now. This also holds for facts that never change.
 
@@ -36,9 +36,9 @@ Two more things are left out of every text: the settings that stand in the files
 | --- | --- | --- |
 | **Short name** | What people call a thing that matters, and [how the Map finds it](map.md#what-a-thing-is-called) | "The forge" is the app that answers at `git.example.org`. |
 | **Rule** | What must be so, or must never be done | What is open to the internet must limit its calls. |
-| **Reason** | Why something is as it is, what it is for, or what else only a person knows about it | The entrance of the old cluster has no limit on purpose, until the new firewall is there. |
+| **Reason** | Why something is as it is, what it is for, or what else only a person knows about it | The load balancer `front` may go without a limit on calls until the new firewall is there. This breaks the rule above. |
 | **Procedure** | How something is done safely, from its first step to its last | Moving a volume: stop the app, copy, compare, start it in the new place, and only then delete the old one. |
-| **Trap** | What surprised somebody in this world, and what no system tells | The alarm "backup failed" goes on after a good backup. Seen on version 2 of the backup program. |
+| **Trap** | What surprised somebody in this world, and what no system tells | The shop shows the old price for an hour after a change. Seen on version 3 of the shop. |
 
 A text is small and says one thing. A sentence that holds two is split: "never do this, because …" is a rule, and a reason beside it.
 
@@ -54,7 +54,7 @@ A text is small and says one thing. A sentence that holds two is split: "never d
 
 In doubt it is a rule, because rules come to an agent in full and everything else as a title, as [How a text is read](#how-a-text-is-read) says.
 
-- **A rule** is short and worded as a demand, with "must", "may only" or "never". Otherwise it reads like a statement about today, and that would be the Map's. "A port lets in named senders only" is meant for every port, also for the next one, so it is a rule and gets a "must".
+- **A rule** is short and worded as a demand, with "must", "may only" or "never". Otherwise it reads like a statement about today, and that would be the Map's. "A public name ends in `example.org`" is meant for every public name, also for the next one, so it is a rule and gets a "must".
 - **A reason** can be as little as "on purpose" or "accepted for now". When it allows something that breaks a rule, it names the rule, and the two always come together. It may say how long it is meant to hold, but Loom does not watch that date.
 - **A trap** says on which version it was seen, when it is about a program. How a program behaves everywhere is in its documentation. A trap is what caught somebody here, and it can point there. When nobody knows of such a case, it is no trap.
 
@@ -88,7 +88,7 @@ A pattern is written in the language of the Map, and the words beside it say the
 
 So a rule about public load balancers also holds for the one that is made tomorrow. That is the test between the first two rows: a text that will hold for the next one too is about a group. A pattern with a kind, a link or a field that the Map does not know is refused. The slip is seen when the text is proposed, and not later as a rule that never shows up.
 
-A thing is whatever the Map holds, also a repo, a program or an alarm. A text about an act is about the thing that is acted on: "never run this program on the old cluster" is about the old cluster. When the Map does not hold the thing, the text is about the thing that it belongs to, such as the app for one of its settings.
+A thing is whatever the Map holds, also a repo or a program. A text about an act is about the thing that is acted on: "never restart the shop by day" is about the shop. When the Map does not hold the thing, the text is about the thing that it belongs to, such as the app for one of its settings.
 
 ## The neighbours
 
@@ -143,7 +143,7 @@ flowchart LR
 
 ## How a text comes to count
 
-1. **Somebody writes it.** A person writes it in the repo. An agent proposes it when it hears or finds something that belongs here, such as "never do that, it would replace the server".
+1. **Somebody writes it.** A person writes it in the repo. An agent proposes it when it hears or finds something that belongs here, such as "never open the shop before the stock list is loaded".
 2. **It is a change in a repo,** like any other. The Handbook itself writes nothing. An agent makes the change with a [grant](identity-and-the-gateway.md) of its own.
 3. **A person merges it.** The merge is the yes. What stands on the main branch counts, and nothing else does.
 
