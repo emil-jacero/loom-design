@@ -194,7 +194,7 @@ Two texts that contradict each other are both shown, for the same reason.
 
 Loom does not search for wrong texts, and it asks nobody to read them again after some time.
 
-**A note of use** says who followed the procedure, when, whether it was right, and exactly which text it was. So a procedure whose words were changed after its last use says that too. An agent that corrects a step and follows the corrected one leaves its note on the text that it proposes, and the note counts from the merge on.
+**A note of use** says who followed the procedure, when, whether it was right, and exactly which text it was. It is [an act of its own](identity-and-the-gateway.md#asking-the-map), which a grant can allow or not. So a procedure whose words were changed after its last use says that too. An agent that corrects a step and follows the corrected one leaves its note on the text that it proposes, and the note counts from the merge on.
 
 The notes are the only thing of the Handbook that cannot be made again from git. Else each use of a procedure would be a change that somebody has to approve. When the notes are lost, a procedure shows "no use known", and nothing else is missing.
 
@@ -232,7 +232,7 @@ What an agent can do at all is decided by its [grants](identity-and-the-gateway.
 ## Open questions
 
 - **The leave to propose.** An agent comes upon a reason in the middle of its work, for a repo that nobody named before. Does every workflow get the leave to open a change in each repo of the world, or does it hand the text to a part that has that leave?
-- **A yes that no run waits for.** A gate belongs to a run. Who merges when the yes comes a day after the run has ended? Until that is designed, the person merges where the repo lives.
+- **A yes that no run waits for.** A gate belongs to a run. Who merges when the yes comes a day after the run has ended? Until that is designed, the person merges where the repo lives. Both questions are [subject 55](../deep-dives.md#55-how-an-agent-proposes-a-text-of-the-handbook) of the deep dives.
 - **What happens with a text** when its repo is given up, or goes to another world?
 
 These belong to the change that builds the Handbook:

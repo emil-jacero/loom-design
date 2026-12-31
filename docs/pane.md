@@ -47,10 +47,12 @@ An artifact of a kind with declared fields has a fixed form, so that the engine 
 - **A card of the Map** holds one question to the Map and shows its answer. The rule of its panel names that question, as the rule of a single report names the report.
 - **It is not a live card.** A live card fetches what a system says at this moment, and nothing of it is kept. A card of the Map shows what the last look found, with its age, and it can show the past.
 - **It always shows what is missing.** What could not be seen, and what is doubted, stands on the card as it stands in the answer. A template cannot leave it out.
-- **The texts of the Handbook** stand beside what they are about.
+- **The texts of [the Handbook](handbook.md)** stand beside what they are about.
 - **It takes no feedback on its facts.** Its icon gives feedback on the collector that read them.
 
 Loom brings four views of its own for this: an area, a way from here to there, what changed, and what the Map doubts. In each, a person can open the query behind it, change it and ask again. An agent that asks the same question gets the same answer.
+
+**For the Handbook** the Pane does two things more. It shows the new and changed texts of a change on their own, so that a person can read them and [say yes there](handbook.md#how-a-text-comes-to-count). And it lists the texts whose thing is gone.
 
 When a system can be read by a collector, a card of the Map is the better choice, because others can ask about it too. A live data source is for everything else, such as a number that changes each second.
 

@@ -276,6 +276,7 @@ The other way round, [the Map](map.md) is asked by steps, by agents outside and 
 - **The grant names a world.** A step asks about the worlds that its grant names, and the query cannot name another one.
 - **No credential is added.** The gateway tells Awareness who asks and for whom, and Awareness believes the gateway.
 - **A look now is an act of its own.** A grant can allow questions without it, because a look makes calls to outside systems.
+- **A note of use is an act of its own too.** With it, whoever followed a procedure of [the Handbook](handbook.md#how-a-text-stays-true) says whether it was right. It is the only thing that somebody who asks can leave in Awareness.
 
 ## Where code runs
 

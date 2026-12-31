@@ -103,7 +103,7 @@ It then does two things. It proposes the corrected step, as in step 4. And it le
 
 To do the move itself, the agent writes to the infrastructure. That is no part of Awareness.
 
-**Verdict: holds, with a gap.** The note has to name the exact text that was followed. Otherwise a procedure would show "worked today" for words that nobody has tried. And the grant for asking has to allow notes as well, or a second grant does.
+**Verdict: holds, with a gap.** The note has to name the exact text that was followed. Otherwise a procedure would show "worked today" for words that nobody has tried. And the grant has to allow notes beside questions.
 
 ## Step 8: the forge is somewhere else
 
@@ -135,9 +135,9 @@ The person opens the [copy](map.md#when-everything-is-down) on a phone. It holds
 
 | Nr | Hole or gap | Shows in | Size | What became of it |
 | --- | --- | --- | --- | --- |
-| 1 | Nobody says which world and area a run is about, and nothing puts the overview into its context | Step 1 | Large | Asked of the engine, in [the list of needs](engine-needs.md) |
-| 2 | An agent that comes upon a text needs the leave to propose it, in a repo that nobody knew before | Step 4 | Medium | Open in [the Handbook](handbook.md#open-questions) |
-| 3 | A yes that comes when no run waits for it | Step 5 | Medium | Open in [the Handbook](handbook.md#open-questions) |
+| 1 | Nobody says which world and area a run is about, and nothing puts the overview into its context | Step 1 | Large | Asked of the engine, in [the list of needs](engine-needs.md#what-awareness-asks) |
+| 2 | An agent that comes upon a text needs the leave to propose it, in a repo that nobody knew before | Step 4 | Medium | Open in [subject 55](../deep-dives.md#55-how-an-agent-proposes-a-text-of-the-handbook) |
+| 3 | A yes that comes when no run waits for it | Step 5 | Medium | Open in the same subject |
 | 4 | Which repo makes a thing is often not known | Step 4 | Small | Closed: then the text stands in the Handbook repo |
 | 5 | A note of use has to name the exact text | Step 7 | Small | Closed in [the Handbook](handbook.md#how-a-text-stays-true) |
 | 6 | Where the texts stand while a short name finds two things | Step 8 | Small | Closed in [the Handbook](handbook.md#short-names) |

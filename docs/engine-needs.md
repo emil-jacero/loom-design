@@ -100,7 +100,11 @@ The engine needs no clock, no open door to the outside for events, no screens, a
 | A record of the calls of a collector, without their replies | [Identity and the gateway](identity-and-the-gateway.md#callers-that-are-no-steps) | Not found |
 | A grant for a step that names a world, and the question as a call through the gateway | [Identity and the gateway](identity-and-the-gateway.md#asking-the-map) | Not found |
 | The answer of the Map kept as a capture of the run | [Artifacts](artifacts.md#outside-data) | Planned: the capture of the gateway |
-| The overview of its area for a step, when it starts | [Awareness](awareness.md#one-question-one-answer) | Not found. Today a step gets what its workflow names |
+| A run says which world and which area it is about | [Walk-through of the forge](walkthrough-forge.md), step 1 | Not found |
+| The overview of that area in the context of a step, before its first question | [Awareness](awareness.md#one-question-one-answer), and walk-through of the forge, step 1 | Not found. Today a step gets what its workflow names |
+| The leave to propose a text of the Handbook, in a repo that nobody named before the run | Walk-through of the forge, step 4 | Not found. How it should be given is [open](handbook.md#open-questions) |
+| The yes of a person to one change, when no run waits for it | Walk-through of the forge, step 5 | Not found: a gate belongs to a run. Who merges then is [open](handbook.md#open-questions) |
+| A step leaves a note of use when it has followed a procedure | [The Handbook](handbook.md#how-a-text-stays-true) | Not found |
 
 ## Where the documents of the engine differ
 
