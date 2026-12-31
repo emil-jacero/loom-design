@@ -897,7 +897,7 @@ header>.heading{margin-bottom:0}
 .diagram .map{position:relative;display:grid;gap:56px;width:100%}
 .diagram .map>div{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
 .diagram .map>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.diagram .map .box{position:relative;display:grid;gap:2px;align-content:center;flex:1 1 140px;max-width:220px;min-width:0;padding:10px 14px;border:1.5px solid var(--quiet-line);border-radius:var(--round-2);background:var(--list);text-align:start;overflow-wrap:anywhere}
+.diagram .map .box{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;align-content:center;flex:1 1 140px;max-width:220px;min-width:0;padding:10px 14px;border:1.5px solid var(--quiet-line);border-radius:var(--round-2);background:var(--list);text-align:start;overflow-wrap:anywhere}
 .diagram .map .name{font-size:var(--body);line-height:20px;font-weight:600;color:var(--ink)}
 .diagram .map .more{font-size:var(--small);line-height:17px;color:var(--muted)}
 .diagram .map .box:is([data-is=main],[data-is=work]){background:var(--act-tint);border:2px solid var(--act)}

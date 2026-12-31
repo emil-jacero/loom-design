@@ -2424,8 +2424,7 @@ class TheTenLooks(Diagrams):
 
     def test_a_mark_shows_on_every_other_shape_as_before(self):
         for mark in EACH:
-            # What a mark without a ground of its own makes of the dark dot of a start, nobody said.
-            self.with_a_mark(mark, [s for s in SHAPES if s not in ('docs', 'browser') and (s != 'sm-circ' or mark == 'main' or mark in COLOURS)])
+            self.with_a_mark(mark, [s for s in SHAPES if s not in ('docs', 'browser')])
 
     def test_the_words_on_every_shape_can_be_read(self):
         for mark in SHAPED:

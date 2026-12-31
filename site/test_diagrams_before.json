@@ -1484,7 +1484,7 @@
     {"tag": "text", "words": "odd", "fill": "--ink", "size": 14.5, "weight": "600"},
     {"tag": "rect"},
     {"tag": "text", "words": "text", "fill": "--ink", "size": 14.5, "weight": "600"},
-    {"tag": "circle", "fill": "--muted", "stroke": "--muted", "width": "?"},
+    {"tag": "circle", "fill": "--muted", "stroke": "--muted", "width": "1.5px"},
     {"tag": "circle", "fill": "--quiet-line", "stroke": "--quiet-line", "width": "1.5px"},
     {"tag": "circle", "fill": "--list", "stroke": "--quiet-line", "width": "1.5px"},
     {"tag": "circle", "fill": "--quiet-line", "stroke": "--quiet-line", "width": "1.5px"},

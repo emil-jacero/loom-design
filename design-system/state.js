@@ -7,7 +7,8 @@
      loomState.set(what, state, word)
                                  turns a circle, or one with a word, into another state. In the middle of a turn it goes on from where it is
      loomState.mark(drawing)     gives each box of a Mermaid drawing its circle when the text marks it with one of the states, such as
-                                 ":::done". The drawing is the <svg>, or what it stands in. Called again, it adds only what is missing
+                                 ":::done". The drawing is the <svg>, or what it stands in. It has to be shown, because its boxes are measured.
+                                 Called again, it adds only what is missing, such as in a tab that was closed at first
 
    The states are planned, work, you, stopped and done. The <svg> can also stand in the HTML of a page, so that it shows without this
    file. Every state has the same three parts, one ring, one line of seven points and one dot, so each can turn into each other one.

@@ -2868,6 +2868,32 @@ class TheTopicStateCircle(Circles):
         self.assertEqual(row[1], 'Green, and only for this. The same in every theme.')
         self.assertEqual(re.findall(r'data-id="([\w-]+)"', row[2]), ['done'])
 
+    def test_every_circle_in_the_page_is_the_one_that_state_js_gives(self):
+        """They are written out in the examples and in the texts to copy, so a change of state.js would leave them behind."""
+        text = html.unescape((design_system.HOME / 'index.html').read_text())
+        written = [re.sub(r' (?:x|y|aria-hidden)="[^"]*"', '', svg, count=3) for svg in re.findall(r'<svg class="state".*?</svg>', text, re.S)]
+        self.assertGreater(len(written), 40)
+        self.page()
+        for svg in sorted(set(written)):
+            state, size = re.search(r'data-state="(\w+)" width="(\d+)"', svg).groups()
+            with self.subTest(state=state, size=size):
+                self.assertEqual(svg, self.browser.run('return window.loomState.of(...given)', state, int(size)))
+
+    def test_without_its_script_a_press_shows_the_state_at_once(self):
+        text, n = re.subn(r'<script defer src="state\.js"></script>\n(?=<|$)', '', (design_system.HOME / 'index.html').read_text())
+        self.assertTrue(n, 'the page does not load state.js')
+        page = self.folder / 'without-state-js.html'
+        page.write_text(text.replace('<head>', '<head><base href="%s/">' % design_system.HOME.as_uri(), 1))
+        self.browser.open(page.as_uri(), 1280)
+        was = self.browser.run(CIRCLE + """if (window.loomState) throw 'state.js is there'; const all = () => [...document.querySelectorAll('#turning>*')].map(e => { const c = e.matches('svg') ? e : e.querySelector('svg'); return {...says(c), ...shape(c), word: e.matches('svg') ? null : e.textContent, high: box(e).bottom - box(e).top}; });
+            const first = all().map(x => x.high); return given.map(s => { document.querySelector(`#states [data-id=${s}]`).click(); return [all(), first]; })""", *STATES)
+        for state, (now, first) in zip(STATES, was, strict=True):
+            with self.subTest(state=state):
+                self.assertEqual([x['high'] for x in now], first, 'the size of the four forms')
+                self.assertEqual([x['word'] for x in now], [None, None, STATES[state][0], STATES[state][0]])
+                for one in now:
+                    self.is_state(one, state)
+
     def whole(self, find):
         """The circles as they stand in the text of the page, seen on a page without any script."""
         text = re.sub(r'<script\b.*?</script>', '', (design_system.HOME / 'index.html').read_text(), flags=re.S)
@@ -2952,6 +2978,44 @@ class TheTopicStateCircle(Circles):
             with self.subTest(width=width):
                 id = self.topic(width)
                 self.assertEqual(self.browser.run(SEEN + "return bad(document.getElementById(given[0]).querySelector('.shown'))", id), [])
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheCircleOnAShape(Circles):
+    """loomState.mark, on a small drawing that is built as Mermaid builds one. test_diagrams.py tries it on what Mermaid itself draws."""
+    SHAPES = {'box': '<rect x="-60" y="-25" width="120" height="50" rx="10"/>', 'diamond': '<polygon points="0,-70 70,0 0,70 -70,0"/>',
+              'hexagon': '<polygon points="-50,-30 50,-30 75,0 50,30 -50,30 -75,0"/>', 'circle': '<circle r="45"/>', 'pill': '<rect x="-60" y="-20" width="120" height="40" rx="20"/>'}
+    DRAW = CIRCLE + """const draw = L => '<svg class="mermaid" width="900" height="400">' + L.map(([kind, inside], n) => `<g transform="translate(${100 + n * 170} 100)"><g class="${kind} done">${inside}</g></g>`).join('') + '</svg>';
+        /* How far the middle of the circle is from the line around the shape, and from the upper right corner of the square around it. */
+        const lies = g => { const c = g.nextElementSibling; if (!c?.matches('svg.state')) return null; const f = g.firstElementChild, m = g.getScreenCTM(), p = place(c), x = (p.left + p.right) / 2 - m.e, y = (p.top + p.bottom) / 2 - m.f, b = f.getBBox();
+          let least = 1e9; for (let i = 0, all = f.getTotalLength(); i <= 400; i++) { const q = f.getPointAtLength(all * i / 400); least = Math.min(least, Math.hypot(q.x - x, q.y - y)); }
+          return {state: c.dataset.state, line: least, corner: Math.max(Math.abs(b.x + b.width - x), Math.abs(b.y - y)), wide: p.right - p.left}; };
+    """
+
+    def test_it_lies_on_the_edge_of_a_shape_without_a_corner(self):
+        """So it never floats beside a diamond. On a box it is at the corner."""
+        self.page()
+        was = self.browser.run(self.DRAW + "document.body.innerHTML = draw(given[0].map(s => ['node', s])); window.loomState.mark(document.body); return [...document.querySelectorAll('.node')].map(lies)", list(self.SHAPES.values()))
+        for shape, one in zip(self.SHAPES, was, strict=True):
+            with self.subTest(shape=shape):
+                self.assertIsNotNone(one, 'it has no circle')
+                self.assertEqual((one['state'], one['wide']), ('done', 20))
+                self.assertLess(one['line'], 8, 'how far the middle of the circle is from the line around the shape')
+                if shape in ('box', 'pill'):
+                    self.assertLess(one['corner'], 5, 'how far it is from the corner')
+
+    def test_a_group_has_it_at_its_corner(self):
+        self.page()
+        was = self.browser.run(self.DRAW + "document.body.innerHTML = draw(['cluster', 'statediagram-cluster'].map(k => [k, given[0]])); window.loomState.mark(document.body); return [...document.querySelectorAll('.done')].map(lies)", self.SHAPES['box'])
+        for one in was:
+            self.assertIsNotNone(one, 'a group has no circle')
+            self.assertLess(one['corner'], 5)
+
+    def test_a_drawing_that_was_hidden_gets_it_at_the_next_call(self):
+        self.page()
+        was = self.browser.run(self.DRAW + """document.body.innerHTML = '<div hidden>' + draw([['node', given[0]]]) + '</div>'; const at = document.body.firstChild, count = () => document.querySelectorAll('svg.state').length;
+            window.loomState.mark(at); const first = count(); at.hidden = false; window.loomState.mark(at); window.loomState.mark(at); return [first, count(), lies(document.querySelector('.node')).corner < 5]""", self.SHAPES['box'])
+        self.assertEqual(was, [0, 1, True])
 
 
 @unittest.skipUnless(chromium(), 'there is no Chromium')
@@ -3066,6 +3130,17 @@ class TheMapOfCards(Circles):
 
     def looks(self, find=ON_PAGE, n=0):
         return self.browser.run(self.LOOK + 'return looks(maps[given[1]])', find, n)
+
+    def test_a_long_word_is_cut_inside_of_its_card(self):
+        """With dots. It makes neither the card nor the page wider."""
+        for width in (360, 390, 1280):
+            self.browser.open(self.PAGE, width)
+            for form in ('map', 'list'):
+                was = self.browser.run(self.LOOK + """const map = maps[0], card = map.querySelector('#part-2'), first = box(card), e = card.querySelector('.standing'); map.dataset.form = given[1]; window.loomState.set(e, 'you', 'Waits for an agent of another part, and for that very long word Donaudampfschifffahrtsgesellschaftskapitaen');
+                    const word = e.lastElementChild, S = getComputedStyle(card); return {wider: document.documentElement.scrollWidth - document.documentElement.clientWidth, room: box(card).right - parseFloat(S.paddingRight) - box(e).right, cut: word.scrollWidth > word.clientWidth, dots: getComputedStyle(word).textOverflow, high: box(e).bottom - box(e).top}""", self.ON_PAGE, form)
+                with self.subTest(width=width, form=form):
+                    self.assertEqual((was['wider'], was['cut'], was['dots'], was['high']), (0, True, 'ellipsis', 26))
+                    self.assertGreaterEqual(was['room'], 0, 'the word runs out of the card')
 
     def is_map(self, was, switch=True):
         """The cards beside each other with an arrow from each to the ones that come after it, and nothing that belongs to the list."""
@@ -3380,8 +3455,10 @@ class TheStepsOfAThread(Circles):
         """And no icon for a step any more, but for a dropped one."""
         self.browser.open(self.PAGE, 1280)
         says = self.browser.run("return document.querySelector('#steps .how pre').textContent")
-        for step in self.STEPS:
+        for step, state in self.STEPS.items():
             self.assertRegex(says, r'\b%s\b' % step)
+            if state:
+                self.assertIn('%s (%s)' % (step, state), says)
         for word in ('Finished', 'At work', 'Needs you', 'Planned', 'Dropped'):
             self.assertRegex(says, r'\b%s\b' % word)
         self.assertRegex(says, r'class="state"|loomState\.of')
@@ -3556,6 +3633,8 @@ class TheKeyOfADiagram(SecondUse):
         self.browser.open(self.PAGE, 1280)
         copied = '\n'.join(self.browser.run("return [...document.querySelectorAll('#diagram .how pre')].map(e => e.textContent)"))
         keys = ''.join(re.findall(r'<ul class="key">.*?</ul>', copied, re.S))
+        for mark in ('planned', 'stopped'):
+            self.assertIn('<li data-is="%s">%s</li>' % (mark, mark), keys)
         self.assertEqual({mark for mark, says in re.findall(r'<li data-is="(\w+)">([^<]*)</li>', keys) if says.strip()}, set(self.MARKS))
 
     def test_the_example_with_the_set_of_colours_shows_no_states(self):

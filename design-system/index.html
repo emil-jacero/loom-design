@@ -1300,7 +1300,7 @@ The circle says its state by itself: Finished, At work, Planned, Needs you. The 
         <path class="wire" marker-end="url(#work-tip)" d="M442 40H465"/>
         <path class="wire" marker-end="url(#work-tip)" d="M597 40H620"/>
       </svg>
-      <svg class="drawing tall" width="310" height="446" viewBox="0 0 310 446" role="img" aria-label="The same, for a narrow screen">
+      <svg class="drawing tall" width="310" height="446" viewBox="0 0 310 446" role="img" aria-label="The bookings are finished, the calendar is at work, the fees need you, the doors are stopped, and the mail is planned.">
         <defs><marker id="work-tall-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs>
         <g><rect class="box" data-is="done" x="75" y="12" width="160" height="56"/><text class="name" x="155" y="37">Bookings</text><text class="more" x="155" y="54">finished</text><svg class="state" data-state="done" x="222" y="3" width="20" height="20" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Finished"><circle cx="12" cy="12" r="10" style="fill:var(--done);stroke:var(--done);stroke-width:2"/><path d="M7.8 12.3C8.8 13.3 9.8 14.3 10.8 15.3C12.6 13.4 14.4 11.4 16.2 9.5" style="fill:none;stroke:var(--surface);stroke-width:2"/><circle cx="12" cy="12" r="0" style="fill:var(--surface);stroke:none"/></svg></g>
         <g><rect class="box" data-is="work" x="75" y="106" width="160" height="56"/><text class="name" x="155" y="131">Calendar</text><text class="more" x="155" y="148">an agent is on it</text><svg class="state" data-state="work" x="222" y="97" width="20" height="20" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="At work"><circle cx="12" cy="12" r="10" style="fill:var(--surface);stroke:var(--act);stroke-width:2"/><path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" style="fill:none;stroke:var(--act);stroke-width:7"/><circle cx="12" cy="12" r="0" style="fill:var(--act);stroke:none"/></svg></g>
@@ -1409,7 +1409,7 @@ The circle says its state by itself: Finished, At work, Planned, Needs you. The 
         &lt;path class="wire" marker-end="url(#work-tip)" d="M442 40H465"/&gt;
         &lt;path class="wire" marker-end="url(#work-tip)" d="M597 40H620"/&gt;
       &lt;/svg&gt;
-      &lt;svg class="drawing tall" width="310" height="446" viewBox="0 0 310 446" role="img" aria-label="The same, for a narrow screen"&gt;
+      &lt;svg class="drawing tall" width="310" height="446" viewBox="0 0 310 446" role="img" aria-label="The bookings are finished, the calendar is at work, the fees need you, the doors are stopped, and the mail is planned."&gt;
         &lt;defs&gt;&lt;marker id="work-tall-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;
         &lt;g&gt;&lt;rect class="box" data-is="done" x="75" y="12" width="160" height="56"/&gt;&lt;text class="name" x="155" y="37"&gt;Bookings&lt;/text&gt;&lt;text class="more" x="155" y="54"&gt;finished&lt;/text&gt;&lt;svg class="state" data-state="done" x="222" y="3" width="20" height="20" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Finished"&gt;&lt;circle cx="12" cy="12" r="10" style="fill:var(--done);stroke:var(--done);stroke-width:2"/&gt;&lt;path d="M7.8 12.3C8.8 13.3 9.8 14.3 10.8 15.3C12.6 13.4 14.4 11.4 16.2 9.5" style="fill:none;stroke:var(--surface);stroke-width:2"/&gt;&lt;circle cx="12" cy="12" r="0" style="fill:var(--surface);stroke:none"/&gt;&lt;/svg&gt;&lt;/g&gt;
         &lt;g&gt;&lt;rect class="box" data-is="work" x="75" y="106" width="160" height="56"/&gt;&lt;text class="name" x="155" y="131"&gt;Calendar&lt;/text&gt;&lt;text class="more" x="155" y="148"&gt;an agent is on it&lt;/text&gt;&lt;svg class="state" data-state="work" x="222" y="97" width="20" height="20" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="At work"&gt;&lt;circle cx="12" cy="12" r="10" style="fill:var(--surface);stroke:var(--act);stroke-width:2"/&gt;&lt;path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" style="fill:none;stroke:var(--act);stroke-width:7"/&gt;&lt;circle cx="12" cy="12" r="0" style="fill:var(--act);stroke:none"/&gt;&lt;/svg&gt;&lt;/g&gt;
@@ -1528,6 +1528,7 @@ for (const map of document.querySelectorAll('.diagram .map')) {
   });
 }
 &lt;/script&gt;</pre><pre>A mark stands on the box or the store: data-is="main", "work", "you", "planned", "stopped", "done" or "out", or data-colour="blue", "green", "violet", "olive" or "pink".
+A box with "work", "you", "planned", "stopped" or "done" also has its circle, as loomState.of gives it, with x = the right edge of the box - 13 and y = its top edge - 9.
 On an arrow stands data-is="on", for the colour of the theme, or "later", for a dashed line. Words that lie on a group have data-on="group".
 The id of the marker is another one in each drawing of a page. A wide drawing is at most 760 px wide, and a tall one 310 px. All of it stands in an element with the class diagram.
 A key stands below the drawing. Its lines have data-colour="blue" and so on, or these. "later" is the dashed line:
@@ -1616,7 +1617,7 @@ for (const map of document.querySelectorAll('.diagram .map')) {
   S@{shape: sm-circ, label: " "} --&gt; A["Ask the neighbour"]:::done
   A --&gt; Q{"Do both agree?"}:::you
   Q --&gt;|"yes"| C["Swap the hours"]:::planned --&gt; E@{shape: fr-circ, label: " "}
-  Q --&gt;|"no"| K["Keep the hours"]:::planned --&gt; E</pre></div>
+  Q --&gt;|"no"| K["Keep the hours"]:::planned --&gt; E</pre><ul class="key"><li data-is="you">needs you</li><li data-is="planned">planned</li></ul></div>
     <h3 class="of">A sequence, of who says what to whom</h3>
     <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="sequence">sequenceDiagram
   participant A as Anna
@@ -1797,7 +1798,7 @@ addEventListener('DOMContentLoaded', async () =&gt; {
       /* Some kinds are drawn again when light and dark change. */
       await loomMermaid.draw(source, async how =&gt; { drawn.innerHTML = (await mermaid.render('mermaid-' + n, source, how)).svg; });
       text.replaceWith(drawn);
-      /* The circles of ":::done" and the other states. The drawing has to stand in the page for it. */
+      /* The circles of ":::done" and the other states. The drawing has to be shown for it. In a tab that is closed at first, call this again when it opens. */
       loomState.mark(drawn);
     } catch { /* the text stays */ }
   });
@@ -2016,7 +2017,15 @@ document.addEventListener('click', e => {
 });
 
 /* The state circle. */
-$('#states').addEventListener('click', e => { const b = e.target.closest('[role=radio]'); if (b) for (const x of $('#turning').children) window.loomState?.set(x, b.dataset.id); });
+$('#states').addEventListener('click', e => { const b = e.target.closest('[role=radio]'); if (!b) return;
+  const row = $('.forms-of tbody').rows[[...b.parentElement.children].indexOf(b)];
+  [...$('#turning').children].forEach((x, n) => {
+    if (window.loomState) return loomState.set(x, b.dataset.id);
+    /* Without the script the page itself puts the other circle there. */
+    const its = row.cells[Math.max(0, n - 1)].firstElementChild.cloneNode(true); if (n === 0) for (const side of ['width', 'height']) its.setAttribute(side, 48);
+    x.replaceWith(its);
+  });
+});
 
 /* A list says what was picked in it, and so does the button of the switch that shows this version on a phone. */
 document.addEventListener('change', e => {
