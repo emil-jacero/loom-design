@@ -1086,7 +1086,7 @@ const T = {
   cluster: { kind: 'Cluster', name: 'north', from: ['The cluster north'], at: '09:29', place: 'in the cloud', ends: 'Not everything else in it belongs to the forge.', fields: { Servers: '3' } },
   server: { kind: 'Server', name: 'server-4', from: ['The cluster north', 'The cloud'], both: 1, at: '09:28', place: 'in the cloud', ends: 'Not everything else on it belongs to the forge.', fields: { Memory: '16 GB', 'In use since': NOT_REPORTED } },
   volume: { kind: 'Volume', name: 'forge-data', from: ['The cluster north', 'The cloud'], both: 1, at: '09:28', place: 'in the cloud', fields: { Size: '300 GB', Encrypted: NOT_REPORTED }, friday: { Size: '200 GB' }, past: [['It grew from 200 to 300 GB', 'Saturday, between 11:00 and 11:05']] },
-  backup: { kind: 'Backup', name: 'forge-data', from: ['The cloud'], at: '09:28', place: 'in the cloud', fields: { 'Last made': 'Monday, 02:00', 'Key of the encryption': NOT_READ } },
+  backup: { kind: 'Backup', name: 'forge-data', from: ['The cloud'], at: '09:28', place: 'in the cloud', fields: { 'Last made': 'Monday, 02:00', 'Key of the encryption': NOT_READ }, friday: { 'Last made': 'Friday, 02:00' } },
 };
 const LAB = { icon: 'circle-slash', what: 'The site <code>lab</code> could not be looked at', since: 'Since Friday, 18:05' };
 const LOOSE = { icon: 'link', what: 'A loose end: <code>store</code> prints at <code>192.0.2.40</code>', since: 'For 3 weeks' };
@@ -1153,7 +1153,7 @@ const box = (id, is) => `<button class="box" data-do="open:${id}" data-box="${id
 const V = {
   area() {
     const order = ['forge', 'volume', 'backup', 'name', 'address', 'front', 'web', 'cluster', 'server'];
-    return found(`<div class="sheet map-sheet" style="margin-bottom:12px"><figure class="diagram"><div class="map" data-wires="name>address:points at,front>address:has,front>web:sends to,web>forge:sends to,forge>name:serves,forge>cluster:is in,forge>server:runs on,forge>volume:uses,volume>backup:is saved in"><div>${box('name')}${box('address')}${box('front', 'out')}${box('web', 'out')}</div><div>${box('forge', 'main')}</div><div>${box('cluster', 'out')}${box('server', 'out')}${box('volume')}${box('backup')}</div></div><ul class="key"><li data-is="plain">Belongs to the forge</li><li data-is="out">The area ends here, because others share it</li></ul></figure></div>${rows(order)}`, '9 things') + missing([]);
+    return found(`<div class="sheet map-sheet" style="margin-bottom:12px"><figure class="diagram"><div class="map" data-wires="name>address:points at,front>address:has,front>web:sends to,web>forge:sends to,forge>name:serves,forge>cluster:is in,forge>server:runs on,forge>volume:uses,volume>backup:is saved in"><div>${box('name')}${box('address')}${box('front', 'out')}${box('web', 'out')}</div><div>${box('forge', 'main')}</div><div>${box('cluster', 'out')}${box('server', 'out')}${box('volume')}${box('backup')}</div></div><ul class="key"><li data-is="plain">Belongs to the forge</li><li data-is="out">The area ends here, because others share it</li></ul></figure></div>${rows(order)}`, '9 things') + missing(friday() ? [] : [{ ...LAB, says: 'Something there that sends calls to the forge would not show here.' }]);
   },
   way() {
     if (S.to === 'print-2') return found(`<div class="empty"><b>${friday() ? 'There is none' : 'None was seen'}</b>${friday() ? 'Everything that this question touches could be looked at.' : 'That does not mean that there is none. A part of the world could not be looked at.'}</div>`) +
@@ -1169,7 +1169,7 @@ const V = {
       ...(S.gone ? [{ icon: 'folder', what: 'Six storage buckets of the cloud are gone', says: `You said so on ${S.gone}`, when: 'Between Monday, 07:55 and 08:00', more: '<p>The cloud showed 14 before, and 8 since then. The Map doubted it until you said that they are gone.</p>' }] : []),
     ].filter(x => S.scope === 'world' || x.a);
     return found(`<div class="sheet lines">${c.map(x => `<details><summary>${badge(x.icon)}<span><b>${x.what}</b>${x.says ? `<small>${x.says}</small>` : ''}</span><time>${x.when}</time>${ic('chevron-right', 16)}</summary><div class="more">${x.more}</div></details>`).join('')}</div>`, `${c.length} change${c.length > 1 ? 's' : ''}`) +
-      missing(S.scope === 'world' ? [{ ...LAB, says: 'What changed there is not known.' }, ...(S.gone ? [] : [{ ...BUCKETS, says: 'The cloud showed 14 before, and 8 since then. They are not in the list above, because the Map does not believe yet that they are gone.' }]), { ...LOOSE, says: 'No system shows who has this address.' }] : []);
+      missing(S.scope === 'world' ? [{ ...LAB, says: 'What changed there is not known.' }, ...(S.gone ? [] : [{ ...BUCKETS, says: 'The cloud showed 14 before, and 8 since then. They are not in the list above, because the Map does not believe yet that they are gone.' }]), { ...LOOSE, says: 'No system shows who has this address.' }] : [{ ...LAB, says: 'What changed there is not known.' }]);
   },
   doubted() {
     const g = [
@@ -1209,7 +1209,7 @@ const plain = (heads, lines) => `<div class="sheet table found" data-plain><tabl
 const times = t => friday() ? seen(t)[0] : `Address: ${seen(t)[0]}. Answer: ${seen('09:28')[0]}`;
 const NONE = '<span class="none">None is known</span>';
 const OWN = {
-  front: () => found(plain(['b.open_ports', 'a', 'Last seen'], [['443', 'App <b>forge</b>, version 14.2', seen('09:29')[0]], ['443', 'App <b>shop</b>, version 3.1', seen('09:29')[0]]]), '2 lines') + missing([]),
+  front: () => found(plain(['b.open_ports', 'a', 'Last seen'], [['443', 'App <b>forge</b>, version 14.2', seen('09:29')[0]], ['443', 'App <b>shop</b>, version 3.1', seen('09:29')[0]], ['443', 'App <b>files</b>, version 1.0', seen('09:29')[0]]]), '3 lines') + missing(friday() ? [] : [{ ...LAB, says: 'An app that stands there would not show here.' }]),
   print: () => found(plain(['s.name', 'a.name', 'p.name', 'p.answers', 'Last seen'], [
     ['office', '192.0.2.10', 'print-1', 'Yes, asked from the cluster north', times('09:27')], ['store', '192.0.2.40', NONE, NONE, seen('09:27')[0]],
     friday() ? ['lab', '192.0.2.20', 'print-2', 'Yes, asked from the cluster north', times('09:27')] : ['lab', '192.0.2.20', 'print-2', 'No answer, asked from the cluster north', `Address: Friday, 18:02. Answer: ${seen('09:28')[0]}`]]), '3 lines') +
@@ -1231,11 +1231,13 @@ const refuse = q => {
   const near = DECLARED[bad[0]].map(n => [far(n.toLowerCase(), bad[1].toLowerCase()), n]).sort((a, b) => a[0] - b[0])[0];
   return `There is no ${bad[0]} <code>${esc(bad[1])}</code>.${near[0] <= 3 ? ` Did you mean <code>${near[1]}</code>?` : ''}`;
 };
+/* "What changed" goes up to now, so a question that is asked there begins with now, whatever time was picked elsewhere. */
+const own = k => { if (S.view === 'changed' && !S.own) S.time = 'now'; S.own = k; };
 const ask = () => {
   const q = flat(S.query), hit = Object.keys(Q).find(k => flat(Q[k]) === q);
   S.refused = refuse(S.query);
   if (S.refused) return;
-  if (hit === 'front' || hit === 'print') S.own = hit;
+  if (hit === 'front' || hit === 'print') own(hit);
   else if (hit && hit === Object.keys(Q).find(k => flat(Q[k]) === flat(BEHIND[S.view]()))) S.own = null;
   else S.refused = 'This mock holds only the answers to its own examples. The Map would answer this query.';
 };
@@ -1268,7 +1270,7 @@ const draw = () => {
   ${phone.matches ? '' : `<span class="pages"><h2>The Map</h2>${VIEWS.map(([k, n, i]) => `<a class="entry" href="#${k}"${here(k)}>${ic(i)}${n}</a>`).join('')}</span>`}
   <span class="pop you"><button class="entry" data-do="pop:you" aria-label="You" aria-expanded="${S.pop === 'you'}"><i class="av">Y</i><span>You</span></button>${S.pop === 'you' ? you() : ''}</span></nav>
   <main class="main"><div>${S.own ? `<button class="back link" data-do="back">${ic('arrow-left', 16)}Back to ${esc(HEAD[S.view]()[0].toLowerCase().replace(/\bmap\b/, 'Map').replace(/friday/, 'Friday'))}</button>` : ''}<div class="head"><h1>${h}</h1><span>${sub}</span></div>
-  <div class="row blanks">${S.own ? pick('time', '', TIME(), S.time) : BLANKS[S.view]()}<span class="end"><button class="button quiet" data-do="look"${S.looking || (friday() && S.view !== 'changed') ? ' disabled' : ''}>${ic('refresh-cw', 16)}Look now</button><button class="button quiet" data-do="query" aria-expanded="${S.query !== null}">${ic('code-xml', 16)}The query</button></span></div>
+  <div class="row blanks">${S.own ? pick('time', '', TIME(), S.time) : BLANKS[S.view]()}<span class="end"><button class="button quiet" data-do="look"${S.looking || friday() ? ' disabled' : ''}>${ic('refresh-cw', 16)}Look now</button><button class="button quiet" data-do="query" aria-expanded="${S.query !== null}">${ic('code-xml', 16)}The query</button></span></div>
   ${S.looking ? `<div class="notice" style="margin-top:16px">${ic('refresh-cw')}<span>The collectors look. What stands here is from before.</span></div>` : ''}
   ${queryBox()}${S.refused ? '' : `<div class="answer">${S.own ? OWN[S.own]() : V[S.view]()}</div>`}
   <p class="foot">This is a mock, and all data is invented. It shows the design in docs/map.md.</p></div></main>
@@ -1298,7 +1300,7 @@ const DO = {
   open: id => { S.open = id; S.note = ''; S.tell = S.told = false; }, close: () => { S.open = null; },
   pop: k => { S.pop = S.pop === k ? null : k; }, theme: k => { S.theme = k; }, mode: k => { S.mode = k; },
   query: () => { S.query = S.query === null ? (S.own ? Q[S.own] : BEHIND[S.view]()) : null; S.refused = null; },
-  try: k => { S.query = Q[k]; S.refused = null; if (k !== 'slip') S.own = k; else S.refused = refuse(Q[k]); },
+  try: k => { S.query = Q[k]; S.refused = null; if (k !== 'slip') own(k); else S.refused = refuse(Q[k]); },
   ask, back: () => { S.own = null; S.query = null; S.refused = null; },
   gone: () => { S.gone = nowSays().replace('Now, ', '').replace(' ', ', '); say('The six storage buckets count as gone.'); },
   'back-gone': () => { S.gone = false; say('The six storage buckets are doubted again.'); },

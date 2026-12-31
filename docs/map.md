@@ -129,7 +129,7 @@ RETURN c
 | **Doubted,** since when | The look seemed complete and did not show it, and the Map has a reason not to believe that |
 | **Gone,** since when | A complete look did not show it, and there is no reason for doubt, or a person ended the doubt |
 
-Only "gone" says that the thing is no longer there.
+Only "gone" says that the thing is no longer there. It can be wrong in one case: a system leaves out a few things and does not say so. That looks the same as a few things that went.
 
 ### What it says about a field
 
@@ -159,7 +159,8 @@ The [trial](../research/the-map.md#how-a-look-can-be-wrong) met these ways. The 
 | --- | --- |
 | The login may not read a listing | The system refuses. The answer says "could not look" |
 | Only the first page was read | The system says that more follows, and the listing counts as cut short |
-| The system leaves something out and does not say so, all at once | The Map doubts, because much less is shown than before |
+| The system leaves out much and does not say so, all at once | The Map doubts, because much less is shown than before |
+| The system leaves out a few things and does not say so, all at once | It is less than what the owner calls "much less", so the Map says "gone", and that is wrong. A loose end shows when another system still points at one of them. **Otherwise it is not noticed** |
 | The system leaves something out and does not say so, from the beginning | Only when another system points at it: then there is a loose end. **Otherwise it is not noticed** |
 | There is a kind of thing that the collector does not know | When a system can list its kinds, the collector asks for them, and those that nobody reads are listed. **Otherwise it is not noticed** |
 | The system's own knowledge is old | Its own time stands beside that of the Map, when it gives one. **Otherwise it is not noticed** |
@@ -191,6 +192,8 @@ RETURN n, way
 **A question is refused** when it would change something, or when it names a kind, a link or a field that is not declared. The refusal names what is near: "There is no kind `Loadbalancers`. Did you mean `LoadBalancer`?" So a slip in a name is an error, and never an empty answer that looks like "there is none". The helper "what can be asked" lists all the names. When a question names a kind that a collector knows of and does not read, the refusal says that. A field like that is no reason to refuse: the answer says "not read".
 
 The Map can catch a wrong name. It cannot catch a wrong thought. The query above asks how the forge is reached from the internet, and it begins at the public addresses. Begun at the names in DNS it would look just as good. But an app that is open to the internet and has no name would then be missing, and the answer would be "there is none". That is why the usual questions come as helpers.
+
+The query also follows every link that says who passes a call on to whom. A load balancer does that, and so does a server, when an app listens at the address of the server itself. So a server has the link `SENDS_TO` to such an app, beside the link that says what runs on it. When a system shows that an app runs on a server with a public address, and does not say whether it listens there, the way is not known. The helper then names that server and that app in the third part of the answer.
 
 ### Helpers
 
@@ -271,7 +274,7 @@ The Map can collect everything that a system shows, also about people. When were
 
 ## Where it is kept
 
-- **PostgreSQL holds the Map,** and SQLite does the same for one person. Things, links and their past are ordinary rows, and Cypher is translated for them.
+- **PostgreSQL holds the Map,** and SQLite does the same for one person. Things, links and their past are ordinary rows, and Cypher is translated for them. Libraries for that exist, and [none of them was tried](#open-questions).
 - **The language is promised, and the database is not.** Nobody who asks can tell which one is below.
 - **A way that takes too long** is first asked in many small steps. Where that is not enough, a graph database can stand beside it, as a copy that can be made again at any time.
 
@@ -388,8 +391,9 @@ The server `build-7` was not there on Friday, and it is not there now. Two answe
 
 ## Open questions
 
+- **The translation of Cypher.** Does a library carry the questions of the Map in PostgreSQL and in SQLite, and does it refuse a name that is not declared? The queries here were tried in another database that speaks Cypher.
 - **The past in Cypher.** Can the translation be given only the rows that were true at the chosen time? Nobody was found who does it, and it was not tried. If it does not work, the past is asked through helpers only.
-- **The edge of doubt.** Is one number for each system enough to tell "much less" from an ordinary clean-up?
+- **The edge of doubt.** Is one number for each system enough to tell "much less" from an ordinary clean-up? What is lost below the edge is called "gone".
 - **Things that live for a minute.** A cluster makes and ends many of them. Should their past be cleaned sooner than that of others?
 - **Systems that are asked in other ways.** The gateway passes on web calls. A print server, or a switch, may be asked differently. How does a collector reach it?
 - **Several places to look from.** What runs at a site that Loom does not reach, and how does it get its way through the gateway?
