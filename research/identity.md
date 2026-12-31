@@ -135,7 +135,7 @@ flowchart TB
     C --> E["Run inside the run"]
     E --> F["Visit of a step"]
     F --> G["Launch"]
-    D --> H{"Outside door"}
+    D --> H["Outside door"]
     G --> H
     H --> I["A call with the credential of a connection"]
 ```

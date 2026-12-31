@@ -1587,6 +1587,12 @@ for (const map of document.querySelectorAll('.diagram .map')) {
     B --&gt;|"both agree"| C[("Calendar")]
   end
   C -.-&gt;|"a note"| K["Caretaker"]:::out</pre></div>
+    <h3 class="of">A flow with a start, a decision and an end, and how far it is</h3>
+    <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="states">flowchart TB
+  S@{shape: sm-circ, label: " "} --&gt; A["Ask the neighbour"]:::done
+  A --&gt; Q{"Do both agree?"}:::you
+  Q --&gt;|"yes"| C["Swap the hours"]:::planned --&gt; E@{shape: fr-circ, label: " "}
+  Q --&gt;|"no"| K["Keep the hours"]:::planned --&gt; E</pre></div>
     <h3 class="of">A sequence, of who says what to whom</h3>
     <div class="diagram"><pre class="mermaid" data-ui="mermaid" data-id="sequence">sequenceDiagram
   participant A as Anna
@@ -1681,7 +1687,11 @@ for (const map of document.querySelectorAll('.diagram .map')) {
     P["Page of the house"] --&gt; B["Bookings"]:::main
     B --&gt;|"both agree"| C[("Calendar")]
   end
-  C -.-&gt;|"a note"| K["Caretaker"]:::out</pre><pre>sequenceDiagram
+  C -.-&gt;|"a note"| K["Caretaker"]:::out</pre><pre>flowchart TB
+  S@{shape: sm-circ, label: " "} --&gt; A["Ask the neighbour"]:::done
+  A --&gt; Q{"Do both agree?"}:::you
+  Q --&gt;|"yes"| C["Swap the hours"]:::planned --&gt; E@{shape: fr-circ, label: " "}
+  Q --&gt;|"no"| K["Keep the hours"]:::planned --&gt; E</pre><pre>sequenceDiagram
   participant A as Anna
   participant B as Bookings
   participant E as Erik
@@ -1746,6 +1756,7 @@ for (const map of document.querySelectorAll('.diagram .map')) {
   commit id: "fix"
   merge swap tag: "v1.1"</pre><pre>&lt;script defer src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"&gt;&lt;/script&gt;
 &lt;script defer src="mermaid.js"&gt;&lt;/script&gt;
+&lt;script defer src="state.js"&gt;&lt;/script&gt;
 
 &lt;script&gt;
 addEventListener('DOMContentLoaded', async () =&gt; {
@@ -1762,6 +1773,8 @@ addEventListener('DOMContentLoaded', async () =&gt; {
       /* Some kinds are drawn again when light and dark change. */
       await loomMermaid.draw(source, async how =&gt; { drawn.innerHTML = (await mermaid.render('mermaid-' + n, source, how)).svg; });
       text.replaceWith(drawn);
+      /* The circles of ":::done" and the other states. The drawing has to stand in the page for it. */
+      loomState.mark(drawn);
     } catch { /* the text stays */ }
   });
 });
@@ -2012,7 +2025,7 @@ addEventListener('DOMContentLoaded', async () => {
   mermaid.initialize(loomMermaid.settings);
   await loomMermaid.letters();
   /* All at once, because Mermaid itself waits for letters that do not come, for each drawing anew. */
-  all('pre.mermaid').forEach(async (e, n) => { const source = e.textContent, d = document.createElement('div'); d.className = 'drawn'; for (const k in e.dataset) d.dataset[k] = e.dataset[k]; try { await loomMermaid.draw(source, async how => { d.innerHTML = (await mermaid.render('mermaid-' + n, source, how)).svg; }); e.replaceWith(d); } catch { } });
+  all('pre.mermaid').forEach(async (e, n) => { const source = e.textContent, d = document.createElement('div'); d.className = 'drawn'; for (const k in e.dataset) d.dataset[k] = e.dataset[k]; try { await loomMermaid.draw(source, async how => { d.innerHTML = (await mermaid.render('mermaid-' + n, source, how)).svg; }); e.replaceWith(d); window.loomState?.mark(d); } catch { } });
 });
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"></script>

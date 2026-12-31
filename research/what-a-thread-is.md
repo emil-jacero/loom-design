@@ -101,7 +101,7 @@ flowchart TB
     VD -->|pass| S["ship"]
     S -->|done| RG{"result gate"}
     RG -->|fix| V
-    RG -->|approve| D(["deliver"])
+    RG -->|approve| D["deliver"] --> E@{shape: fr-circ, label: " "}
     I <-.->|"side step"| IS["side"]
     B <-.-> BS["side"]
     V <-.-> VS["side"]

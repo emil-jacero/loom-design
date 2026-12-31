@@ -2,7 +2,8 @@
 
      loomState.of(state, size)   the text of the circle, an <svg>. The size is 20 when none is given
      loomState.set(svg, state)   turns a circle into another state. In the middle of a turn it goes on from where it is
-     loomState.mark(drawing)     puts the circle on each box of a Mermaid drawing that has one of the marks. It is not built yet
+     loomState.mark(drawing)     gives each box of a Mermaid drawing its circle when the text marks it with one of the states, such as
+                                 ":::done". The drawing is the <svg>, or what it stands in. Called again, it adds only what is missing
 
    The states are planned, work, you, stopped and done. The <svg> can also stand in the HTML of a page, so that it shows without this
    file. Every state has the same three parts, one ring, one line of seven points and one dot, so each can turn into each other one.
@@ -65,7 +66,28 @@
     })();
   }
 
-  function mark() {}
-
+  /* The circle of each box that a Mermaid text marks with ":::done" and the like. */
+  function mark(drawing) {
+    var drawings = drawing.matches && drawing.matches('svg.mermaid') ? [drawing] : [].slice.call(drawing.querySelectorAll('svg.mermaid'));
+    drawings.forEach(function (svg) {
+      [].forEach.call(svg.querySelectorAll('.node,.cluster,.statediagram-cluster'), function (box) {
+        var state = Object.keys(states).filter(function (one) { return box.classList.contains(one); }).pop(), before = box.nextElementSibling;
+        if (!state || before && before.matches('svg.state')) return;
+        var its = box.getBBox(), here = box.getScreenCTM(), frame = box.querySelector('rect,polygon,path,circle,ellipse'), point = svg.createSVGPoint(), x, y, far = 0;
+        if (!here || !its.width || !frame) return; /* It is not shown now. */
+        /* On the upper right corner. A shape that has nothing there, such as a diamond, has it on its edge instead, where the way from the
+           corner to its middle meets it. A round corner still counts as one: it is filled 4 px further in. */
+        function filled(more) { point.x = x - more; point.y = y + more; return frame.isPointInFill(point); }
+        function go(far) { x = its.x + its.width - 3 - far * (its.width / 2 - 3); y = its.y + 1 + far * (its.height / 2 - 1); }
+        go(0);
+        if (!filled(4)) while (far < 1 && !filled(0)) go(far += .02);
+        if (far >= 1) go(0);
+        /* It stands beside the box and not in it, because the frame of a table cuts off what lies outside. */
+        var to = box.parentNode.getScreenCTM().inverse().multiply(here);
+        box.insertAdjacentHTML('afterend', of(state).replace('<svg ', '<svg x="' + (x + to.e - 10) + '" y="' + (y + to.f - 10) + '" '));
+        svg.style.overflow = 'visible'; /* A drawing without room at its edge would cut it. */
+      });
+    });
+  }
   window.loomState = { of: of, set: set, mark: mark };
 })();

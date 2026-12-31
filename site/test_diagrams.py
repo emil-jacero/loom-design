@@ -2568,7 +2568,7 @@ class TheCircleOnABox(Diagrams):
     def test_a_diagram_without_a_state_gets_none(self):
         # Also where Mermaid itself has such a word, as for a bar of a gantt that is done.
         for saw in SAW.values():
-            for which, name in [*BEFORE, *(('page', i) for i in range(len(PAGE_TEXTS)))]:
+            for which, name in [*BEFORE, *(('page', i) for i, text in enumerate(PAGE_TEXTS) if not re.search(r':::(?:%s)\b' % '|'.join(STATES), text))]:
                 self.assertEqual(saw['tree']['forms']['forest light'][AT[which, name]]['signs'], [], '%s: %s' % (which, name))
 
     def test_without_state_js_there_are_the_frames_and_no_circle(self):
