@@ -129,7 +129,7 @@ RETURN c
 | **Doubted,** since when | The look seemed complete and did not show it, and the Map has a reason not to believe that |
 | **Gone,** since when | A complete look did not show it, and there is no reason for doubt, or a person ended the doubt |
 
-Only "gone" says that the thing is no longer there. It can be wrong in one case: a system leaves out a few things and does not say so. That looks the same as a few things that went.
+Only "gone" says that the thing is no longer there. It can still be wrong, most of all when a system leaves out a few things and does not say so. That looks the same as a few things that went.
 
 ### What it says about a field
 
@@ -153,7 +153,7 @@ Where a system tells how old its own knowledge is, both times are shown: when th
 
 ### In which ways a look can be wrong
 
-The [trial](../research/the-map.md#how-a-look-can-be-wrong) met these ways. The last two rows were added by thinking about it.
+The [trial](../research/the-map.md#how-a-look-can-be-wrong) met most of these ways. The others were added by thinking about it.
 
 | What goes wrong | How it is noticed |
 | --- | --- |
