@@ -1,6 +1,6 @@
 # What the Integration Platform asks of the engine
 
-This document gathers, in one list, everything that the design of the Integration Platform needs from the Loom engine. Each need names the document it comes from. The list is meant to be held against the roadmap of the engine.
+This document gathers, in one list, everything that the design of the Integration Platform needs from the Loom engine. A shorter list at the end holds what [Awareness](awareness.md) needs. Each need names the document it comes from. The list is meant to be held against the roadmap of the engine.
 
 The needs come from [the walk-through](walkthrough-advisories.md), [the Platform service](platform-service.md), [the Pane](pane.md), [artifacts](artifacts.md) and [automation](automation.md).
 
@@ -89,6 +89,19 @@ These needs are not settled, because the question behind each one is on [the lis
 
 The engine needs no clock, no open door to the outside for events, no screens, and no way to send messages to people. The Platform service does all four.
 
+## What Awareness asks
+
+[Awareness](awareness.md) is a part of its own beside the engine. It needs little from it. Some of it is planned in a milestone already, and the rest stands in none.
+
+| Need | From | Today |
+| --- | --- | --- |
+| The gateway for a collector, which is no step and runs all day | [The Map](map.md#the-way-through-the-gateway) | Not found. The same need as that of a trigger, milestone 11 |
+| A grant that holds acts of reading only, and a connector that tells reading from changing | [The Map](map.md#the-way-through-the-gateway) | Planned: milestone 5 has grants and a first connector |
+| A record of the calls of a collector, without their replies | [Identity and the gateway](identity-and-the-gateway.md#callers-that-are-no-steps) | Not found |
+| A grant for a step that names a world, and the question as a call through the gateway | [Identity and the gateway](identity-and-the-gateway.md#asking-the-map) | Not found |
+| The answer of the Map kept as a capture of the run | [Artifacts](artifacts.md#outside-data) | Planned: the capture of the gateway |
+| The overview of its area for a step, when it starts | [Awareness](awareness.md#one-question-one-answer) | Not found. Today a step gets what its workflow names |
+
 ## Where the documents of the engine differ
 
 These are differences in words and in design between `docs/design.md` and `docs/roadmap.md` of the engine and this repo. None is a need. Each needs a decision on which side changes.
@@ -98,6 +111,7 @@ These are differences in words and in design between `docs/design.md` and `docs/
 | "Source": the Catalog holds every versioned Source, and a workflow takes in advisories from a Source. | No bare "Source". An event trigger takes outside events, and a live data source feeds the Pane. |
 | `loom-platform` and `loom-frontend` are components that every product shares. | The Platform service and the Pane are parts of the Integration Platform. |
 | "A workflow step fills a view by picking a template and a slot from the ones it is granted; it never arranges the layout." | An agent creates and maintains templates and arranges the panels of a view. It never places a single card: the rule of a panel chooses. |
+| "Live data is never stored as truth. It is fetched at read time" (`docs/data.md`). Service health and permissions are examples of live data there. | Live data for the Pane is still not stored. The Map stores what the outside systems show, with its source, its age and its past, and says that it is what was seen and not what is true now. |
 | A URL is a storage kind of milestone 4. | A URL is not an artifact, because what is behind it can change. The capture of what it showed is the artifact. |
 
 ## Open questions

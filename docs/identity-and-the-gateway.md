@@ -14,10 +14,10 @@ The engine already has one piece of this. Its proxy for model calls knows which 
 | --- | --- |
 | Kernel | The program of the engine that starts every step and keeps the record. |
 | Launch | One start of a step by the kernel. Each launch has its own sandbox. |
-| Actor | Anything that can act: a person, a launch, an automation, a live data source, a program outside Loom. |
+| Actor | Anything that can act: a person, a launch, an automation, a live data source, a collector, Awareness when it writes its copy, a program outside Loom. |
 | Chain | The line from one call up to the one who started the work. It answers "for whom". |
 | Credential | A secret that an outside system accepts: an API key, an access token. |
-| Gateway | The one door for every call that leaves the engine and the Integration Platform. It checks the grant, adds the credential and records the call. |
+| Gateway | The one door for every call that leaves the engine, the Integration Platform and Awareness. It checks the grant, adds the credential and records the call. |
 | Connector | The code that knows one kind of outside system, such as a git forge, and can say which act a call is. |
 | Connection | One account at an outside system that a person has connected. |
 | Grant | What an actor may do: through which connection, which acts, on what, until when. |
@@ -67,6 +67,7 @@ The kernel gives every actor inside Loom its name. It does not have to find out 
 | A run, and a run inside a run | The kernel | The id of the run. |
 | A launch | The kernel, at the moment it starts the launch | Its place: the run, the step, the visit, the launch. |
 | An automation, a live data source | The Platform service, with the person who made it | Its place in the project. |
+| A [collector](map.md#collectors), and Awareness itself when it writes the [copy](map.md#when-everything-is-down) of the Map | [Awareness](awareness.md), with the person who set it up | Its place in the world. |
 | A program or an agent outside Loom | The install, when a person lets it in | A name that the person chose, and the person. |
 
 A model is no actor. A model chooses, but every act goes through the launch that called it.
@@ -178,7 +179,7 @@ A rule on host names cannot tell "read an issue" from "merge a pull request": bo
 - It can reach nothing: no network, no file, no credential. It only judges. So a connector that somebody else wrote can be used without trust in its author's care for secrets.
 - When it cannot read a call, it answers "unknown", and the gateway refuses.
 - Its bytes never change, so it is kept by its digest, and the record of a call can name the exact connector that judged it.
-- One connector serves a step, a trigger and a live data source.
+- One connector serves a step, a trigger, a live data source and a collector. The connector says which act a call is. The collector makes the calls and understands the replies.
 
 **A connection** is one account that a person has connected. It holds:
 
@@ -256,16 +257,27 @@ How the agents of two organisations should trust each other has no settled stand
 
 ## Callers that are no steps
 
-The check of a trigger and the fetch of a live data source run when no run is running. They follow the same rules.
+The check of a trigger, the fetch of a live data source and the look of a collector run when no run is running. They follow the same rules.
 
-| | A step | The check of a trigger, the fetch of a live data source |
-| --- | --- | --- |
-| Where it runs | A Dagger module, in the sandbox of a launch | A WebAssembly module, in the [Platform service](platform-service.md) |
-| Its way out | The gateway, at the address of its launch | One function that its host offers, which is the gateway |
-| Who acts | The launch | The automation, or the live data source |
-| For whom | The start of the run | The person who made it |
-| The grant | Set in the workflow, before the run | Set when the automation or the live data source is made, and approved by a person |
-| The record | The journal of the run | The record of the project |
+| | A step | The check of a trigger, the fetch of a live data source | The look of a collector |
+| --- | --- | --- | --- |
+| Where it runs | A Dagger module, in the sandbox of a launch | A WebAssembly module, in the [Platform service](platform-service.md) | A WebAssembly module, in [Awareness](awareness.md) |
+| Its way out | The gateway, at the address of its launch | One function that its host offers, which is the gateway | The same |
+| Who acts | The launch | The automation, or the live data source | The collector |
+| For whom | The start of the run | The person who made it | The person who set it up. When somebody asked for a look now, that one is named too |
+| The grant | Set in the workflow, before the run | Set when the automation or the live data source is made, and approved by a person | Set when the collector gets its connection, and approved by a person. It holds acts of reading only |
+| The record | The journal of the run | The record of the project | The record of the world |
+| The reply | Kept as a capture | Not kept | Not kept. The Map keeps the chosen fields |
+
+**The copy of the Map** is the one call of Awareness that writes. It goes to the place that a person named, with a grant for that place alone. Awareness is the actor, and works for that person.
+
+### Asking the Map
+
+The other way round, [the Map](map.md) is asked by steps, by agents outside and by people. For a step it is like an outside system: the question goes through the gateway, and the answer is kept as a capture. Three things differ.
+
+- **The grant names a world.** A step asks about the worlds that its grant names, and the query cannot name another one.
+- **No credential is added.** The gateway tells Awareness who asks and for whom, and Awareness believes the gateway.
+- **A look now is an act of its own.** A grant can allow questions without it, because a look makes calls to outside systems.
 
 ## Where code runs
 
@@ -274,6 +286,7 @@ The check of a trigger and the fetch of a live data source run when no run is ru
 | A tool that needs a computer: files, a shell, a compiler, git | A Dagger module, in the sandbox of a launch | Its ordinary client calls the gateway. |
 | A connector | A WebAssembly module at the gateway | It reaches nothing. |
 | Code that needs only a way out: the check of a trigger, the fetch of a live data source | A WebAssembly module in the Platform service | One function of its host, which is the gateway |
+| The look of a collector | A WebAssembly module in Awareness | The same |
 
 Code that works inside is Dagger. Code that stands at the border, or needs nothing but the border, is WebAssembly.
 
@@ -339,7 +352,7 @@ These needs add to [what the Integration Platform asks of the engine](engine-nee
 | An engine that Loom starts, on a network where the gateway is the one address | Not found. Tried by hand, see the research note. |
 | The address of the launch at the gateway on every container of a step | Not found |
 | No token of Dagger's own in a command that a model chose | Not found |
-| The gateway for a caller that is no step | Not found. It belongs to milestone 11. |
+| The gateway for a caller that is no step | Not found. It belongs to milestone 11. A collector needs it too. |
 | A name and a set of rights for each caller of the way in | Planned in part: milestone 10 builds the way in. |
 
 ## Open questions
@@ -358,6 +371,6 @@ These needs add to [what the Integration Platform asks of the engine](engine-nee
 - **The engine's own address.** The build of a module reads its packages in the engine's name. Should the engine read from a mirror at the gateway, so that it has no token that a container could hold?
 - **What a passed-on read leaves behind.** Playback wants to know what a run read. Is the host and the size enough, with a lock file for the packages, or must the gateway keep a copy?
 - **A key of the install.** Does an install get a key of its own, to sign what its runs made?
-- **No run.** Where is the record of an outside call kept when no run exists, as for the check of a trigger?
+- **No run.** Where is the record of an outside call kept when no run exists, as for the check of a trigger? For a collector it is the record of its world, and how much of it is kept is open: it makes many calls, day and night.
 - **The sender of an event.** How is it known before the event may start a run?
 - **A small tool of a step** that only calls an outside system: a Dagger module, or a WebAssembly module?

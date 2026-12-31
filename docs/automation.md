@@ -23,6 +23,8 @@ A trigger only starts a run. From then on the engine advances the run, and the t
 
 A trigger is not a live data source. A trigger takes an event and starts a run, and it shows nothing on the Pane. A live data source shows outside data on the Pane as it is now, and it starts nothing. The two are separate parts.
 
+A trigger is not a collector either. A [collector](map.md#collectors) fills the Map and starts nothing.
+
 ## Where triggers live
 
 Triggers live outside the engine, in the Integration Platform. The [Platform service](platform-service.md) keeps time and listens for them, because it is the one part that is always on. The engine offers one thing to them: a way to start a run of a workflow version with given inputs. A person who starts a run by hand uses the same way in.
@@ -38,4 +40,5 @@ The engine then needs no clock and no open door to the outside for this, and one
 - **A run that waits for an outside event.** The engine can hold a run until an outside event arrives. Does that event come in through the same door as the events of triggers?
 - **Where does it run for one person working alone?** As a part of the same program as the engine, or as a program of its own?
 - **Where is an automation kept?** It can be an artifact with revisions, as the layout of a view is, or a record of the part that runs it. A run should record which state of the automation started it.
+- **A change in the Map.** Can a trigger fire when the Map sees something, such as a new load balancer with a public address? It would come some minutes late, and once for each look that saw it.
 - **Who may create an automation,** and what limits its spend over many runs?

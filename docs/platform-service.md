@@ -18,7 +18,7 @@ It is a part of the Integration Platform. It is not a part of the engine, and it
 | --- | --- | --- |
 | Keeps time and listens | At a set time, or when an outside event arrives, it starts a run. It remembers what it has seen, so the same event does not start two runs. | [Automation](automation.md) and its triggers |
 | Fetches live data | When a view needs live data, it fetches for the live data source. Nothing it fetches is stored. | Live data sources |
-| Serves the Pane | It hands the Pane its views, the artifacts and the open gates, and takes gate answers and feedback back to the engine. | The Pane |
+| Serves the Pane | It hands the Pane its views, the artifacts and the open gates, and takes gate answers and feedback back to the engine. It passes the questions of a card to [the Map](map.md), and the answers back. | The Pane |
 | Tells people | It sends a message to a person when a run waits at a gate. | People |
 
 ## What it leaves to the engine
@@ -29,6 +29,12 @@ It is a part of the Integration Platform. It is not a part of the engine, and it
 What the Platform service keeps for itself is only what it needs to do its jobs, such as what a trigger has seen and the events that wait.
 
 What it needs from the engine is listed in [what the Integration Platform asks of the engine](engine-needs.md).
+
+## What it leaves to Awareness
+
+[Awareness](awareness.md) is a part of its own, and always on as well. The Platform service runs no collector and keeps no fact of the Map. When a person asks the Map in the Pane, the Platform service passes the question on, in the name of that person.
+
+What it fetches for a live data source is still not stored. The two do not meet: a live data source is for the screen, and a collector is for the Map.
 
 ## Open questions
 

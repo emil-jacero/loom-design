@@ -7,7 +7,7 @@ The design of Loom as a whole: the Loom engine, the products beside it, and how 
 ### Parts of Loom
 
 **Loom**:
-The whole: the Loom engine, the Lab, and the products, which are the Integration Platform and the Software Factory.
+The whole: the Loom engine, the Lab, Awareness, and the products, which are the Integration Platform and the Software Factory.
 _Avoid_: Loom Platform, AI platform
 
 **Loom engine**:
@@ -30,6 +30,10 @@ _Avoid_: Software Factory Platform, Development Platform
 The part that improves workflows offline, from recorded runs.
 _Avoid_: Playground, test bench
 
+**Awareness**:
+The part that knows the world that agents and people work in. It has two halves, the Map and the Handbook, and gives one answer from both. The engine and the products ask it.
+_Avoid_: Knowledge base, context, inventory
+
 **Insight**:
 The part of the Lab that reads past runs to find what went well and what went badly.
 _Avoid_: Analytics, monitoring
@@ -44,7 +48,7 @@ _Avoid_: Test, trial, benchmark
 A human who takes part in Loom: one who reads views, answers at gates and gives feedback. The plural is people.
 _Avoid_: User, human, operator
 
-### Look
+### Look and feel
 
 **Design System**:
 How every product of Loom looks and behaves: one style file, one file that gives Mermaid diagrams the same look, one that draws the state circle, the icons and the letters, and a page that describes each part. It stands in the folder [design-system](design-system/). What a view of the Pane is built from is the Pane framework.
@@ -65,11 +69,11 @@ An arrangement of panels for one purpose.
 _Avoid_: Page, dashboard, screen
 
 **Panel**:
-A group of cards that one rule chose. The rule chooses and sorts artifacts by their kind, by facts about them, and by the fields that their workflow declares.
+A group of cards that one rule chose. The rule chooses and sorts artifacts by their kind, by facts about them, and by the fields that their workflow declares. Or it names one question to the Map.
 _Avoid_: Section, widget, list
 
 **Card**:
-One drawn item in a panel. It shows one revision of an artifact, or live data.
+One drawn item in a panel. It shows one revision of an artifact, live data, or the answer to one question to the Map.
 _Avoid_: Tile, widget
 
 **Live card**:
@@ -92,6 +96,48 @@ _Avoid_: Card kind, card type, component
 The arrangement of the panels and cards of one view. A layout is an artifact.
 _Avoid_: Configuration, design
 
+### Awareness
+
+**World**:
+All the infrastructure and software that belong together, such as the network of a home, a company or one of its customers. It is closed to every other world. The "outside world" of the diagrams is something else: every system that Loom does not own.
+_Avoid_: Environment, tenant, estate
+
+**Map**:
+The half of Awareness that holds what the outside systems of a world can be asked: things, the links between them, and their past. Each fact says from where it is and when it was last seen. Only collectors bring facts into it.
+_Avoid_: Inventory, CMDB, graph, catalog
+
+**Handbook**:
+The half of Awareness that holds what only a person can say about a world: reasons, rules, procedures and short names. Its texts stand in git, and a person approves each one.
+_Avoid_: Wiki, runbook, documentation
+
+**Thing**:
+One entry of the Map: a server, an app, a volume, an address, a name in DNS. It has a kind and fields.
+_Avoid_: Asset, entity, node, object
+
+**Link**:
+How two things of the Map hang together, such as "runs on". It has a kind too. A link in a text, which leads to a page, is an ordinary link.
+_Avoid_: Edge, relation, relationship
+
+**Collector**:
+The code that reads one kind of outside system and turns what it shows into things and links. It reads through the gateway, and only reads. It is not the connector, which says which act a call is, and not a live data source, whose data is not stored.
+_Avoid_: Scanner, crawler, importer, sync
+
+**Look**:
+One time that a collector reads its system. It says when, from which place, and whether it could see everything. "Gone" is said only after a complete look, or when a person ends a doubt. The look of a product, which the Design System gives it, is the ordinary word.
+_Avoid_: Scan, sync, poll
+
+**Short name**:
+What people call a thing that matters, such as "the forge", with the query that finds it. It can join two entries that are one thing. It stands in the Handbook and goes on when the thing moves. Every other thing has the name of its place.
+_Avoid_: Alias, label, tag
+
+**Area**:
+The part of a world that some work is about. It is what hangs on a short name, or what a query finds that the owner wrote for it. An agent begins there, and may ask for the rest of the world.
+_Avoid_: Scope, project, zone
+
+**Helper**:
+A question to the Map with a name and with blanks to fill in, such as "what changed". It shows the query behind it, when there is one.
+_Avoid_: Tool, macro, saved query
+
 ### Automation
 
 **Automation**:
@@ -113,7 +159,7 @@ _Avoid_: Source, webhook, listener
 ### Identity and the gateway
 
 **Actor**:
-Anything that can act: a person, a launch of a step, an automation, a live data source, or a program outside Loom. A model is no actor, because every act goes through the launch that called it.
+Anything that can act: a person, a launch of a step, an automation, a live data source, a collector, Awareness when it writes the copy of the Map, or a program outside Loom. A model is no actor, because every act goes through the launch that called it.
 _Avoid_: Principal, subject, agent identity
 
 **Chain**:
@@ -121,7 +167,7 @@ The line from one call up to the one who started the work. It answers the questi
 _Avoid_: Delegation, impersonation
 
 **Gateway**:
-The one door for every call that leaves the engine and the Integration Platform. It checks the grant, adds the credential and records the call. The Software Factory has a gateway of its own, for every call that leaves a sandbox.
+The one door for every call that leaves the engine, the Integration Platform and Awareness. It checks the grant, adds the credential and records the call. The Software Factory has a gateway of its own, for every call that leaves a sandbox.
 _Avoid_: Proxy, egress gateway, outside door
 
 **Connector**:
@@ -169,7 +215,7 @@ All that a thread leaves for a person to read: its messages, questions, decision
 _Avoid_: History, log
 
 **State**:
-The structured facts of a thread, kept beside its record: its phase, its status, its branch, its sandbox and its handoffs.
+The structured facts of a thread, kept beside its record: its phase, its status, its branch, its sandbox and its handoffs. The state of a thing in the Map is the ordinary word.
 _Avoid_: Metadata, status
 
 **Store**:
@@ -177,7 +223,7 @@ Where the Software Factory keeps the record and the state of every thread, and t
 _Avoid_: Database, backend
 
 **Backup**:
-A copy of the store in a folder outside the cluster, made each hour. Loom needs it only when the cluster or its disk is gone.
+A copy of the store in a folder outside the cluster, made each hour. Loom needs it only when the cluster or its disk is gone. The backup of an app that the Map shows is the ordinary word.
 _Avoid_: Hourly copy, snapshot
 
 **Handoff**:
@@ -203,7 +249,7 @@ One state of an artifact. It never changes, and it records who made it and why.
 _Avoid_: Version, snapshot
 
 **Kind**:
-What an artifact is about, such as the score of an advisory. A step says the kind when it writes the artifact, and the workflow declares the fields of that kind.
+What something is, out of kinds that were declared with their fields. An artifact has a kind, such as the score of an advisory: a step says it when it writes the artifact, and the workflow declares it. A thing in the Map has one too, such as an app: its collector declares it.
 _Avoid_: Type, class, schema
 
 **Form**:

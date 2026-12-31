@@ -10,7 +10,7 @@ The engine and the Integration Platform are being built, for one person.
 
 Part two, the platform, has begun beside part one: another program can call the engine, and a first version of the Integration Platform runs.
 
-Beside the building, the design goes on. The Software Factory is designed at a high level and has a complete mock. A Design System gives every product of Loom one look, and this mock is the first to wear it.
+Beside the building, the design goes on. The Software Factory is designed at a high level and has a complete mock. A Design System gives every product of Loom one look, and this mock is the first to wear it. Awareness, which tells agents and people what is there in the infrastructure that they work on, is designed at a high level too.
 
 ## The stages
 
@@ -100,3 +100,18 @@ What exists today:
 - [Deep dives](../deep-dives.md). Most of the rest hangs on four of them: the store, the definition of a workflow, the sandbox of Claude Code, and secrets.
 
 The first version is good enough when one real Project ran only in Loom for two weeks.
+
+### Awareness
+
+Tells agents and people what is there, and how to handle it.
+
+- **State:** being designed
+- **Today:** A design at a high level of its first half, the Map, and a mock. No code.
+
+It has two halves. The Map collects what is there now from the outside systems, with the age of each fact and with its past. The Handbook holds what only a person can say: reasons, rules and procedures. One question gets one answer from both. It has no milestone, and when it is built is not decided.
+
+What exists today:
+
+- The design documents: [Awareness](awareness.md) and [the Map](map.md). The Handbook is being designed.
+- [A mock](../mocks/pane-map/) of the Map in the Pane, with invented data.
+- [A research note](../research/the-map.md): what a trial taught, and the sources.

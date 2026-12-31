@@ -2,7 +2,7 @@
 
 This document says what the Pane shows, how a card gets into a panel, and how the agents of a workflow shape what is shown. The picture of this part is in [the Pane diagram](../diagrams/components/pane.png), and the picture of the whole system is in [the architecture diagram](../diagrams/platform-architecture.png).
 
-A mock of one view is in [mocks/pane-advisories](../mocks/pane-advisories/). The words are in the [glossary](../GLOSSARY.md). What an artifact is, and what live data is, is in [artifacts](artifacts.md).
+Two mocks show it: [one view for security advisories](../mocks/pane-advisories/), and [the views of the Map](../mocks/pane-map/). The words are in the [glossary](../GLOSSARY.md). What an artifact is, and what live data is, is in [artifacts](artifacts.md).
 
 ## What the Pane shows
 
@@ -10,7 +10,7 @@ The Pane is the screen of the Integration Platform. It shows views.
 
 - **A view** is an arrangement of panels for one purpose. Its layout is an artifact with revisions. Going back to an earlier layout is rarely needed, so the Pane keeps the history of a layout behind a menu.
 - **A panel** is a group of cards that one rule chose.
-- **A card** shows one revision of an artifact, or live data. A question at a gate is a card too.
+- **A card** shows one revision of an artifact, live data, or an answer of [the Map](map.md). A question at a gate is a card too.
 
 ## How a card gets into a panel
 
@@ -20,7 +20,7 @@ A step writes an artifact and says what kind it is. A panel whose rule names tha
 
 Three things follow.
 
-- **A panel always agrees with the engine.** It shows what the engine holds now, and no card can go out of date.
+- **A panel always agrees with the engine.** It shows what the engine holds now, and no card can go out of date. A [card of the Map](#what-the-map-brings-to-the-pane) shows what the last look found, and says how old that is.
 - **Many runs do not change the view.** A hundred runs write a hundred artifacts. The layout of the view stays as it is.
 - **A single report needs a rule too.** That rule names the one report.
 
@@ -34,11 +34,27 @@ A rule chooses and sorts by three things.
 | Facts about the artifact | Which workflow wrote it, and when |
 | Fields that the workflow declares | The severity |
 
+There is one other kind of rule: it names a question to [the Map](#what-the-map-brings-to-the-pane), and its panel shows the answer.
+
 A rule cannot search freely in the content of artifacts. The fields that a workflow declares are a closed set, so a rule can be checked before it is used.
 
 A panel shows the newest revision of each artifact that its rule chooses.
 
 An artifact of a kind with declared fields has a fixed form, so that the engine can read the fields.
+
+## What the Map brings to the Pane
+
+[The Map](map.md) knows what is there in a world, and the Pane is where people see it.
+
+- **A card of the Map** holds one question to the Map and shows its answer. The rule of its panel names that question, as the rule of a single report names the report.
+- **It is not a live card.** A live card fetches what a system says at this moment, and nothing of it is kept. A card of the Map shows what the last look found, with its age, and it can show the past.
+- **It always shows what is missing.** What could not be seen, and what is doubted, stands on the card as it stands in the answer. A template cannot leave it out.
+- **The texts of the Handbook** stand beside what they are about.
+- **It takes no feedback on its facts.** Its icon gives feedback on the collector that read them.
+
+Loom brings four views of its own for this: an area, a way from here to there, what changed, and what the Map doubts. In each, a person can open the query behind it, change it and ask again. An agent that asks the same question gets the same answer.
+
+When a system can be read by a collector, a card of the Map is the better choice, because others can ask about it too. A live data source is for everything else, such as a number that changes each second.
 
 ## Corrections
 
@@ -58,7 +74,7 @@ A person gives feedback on any artifact that a workflow produced.
 - **One control on a card.** A card offers the feedback that its template names. When the template names none, the card offers plain feedback: a comment in words.
 - **Feedback stays quiet on the screen.** The control is a small icon, not a button with words.
 - **Feedback can point to what backs it up.** A person writes it into the message, and the platform finds it there. A pasted link is found as it is. An artifact is named with `#` and its name, or by the link to it.
-- **A live card takes no feedback.** Its icon gives feedback on its live data source.
+- **A live card takes no feedback.** Its icon gives feedback on its live data source. A card of the Map does the same for its collector.
 
 ## The Pane framework
 
@@ -74,7 +90,7 @@ A template is a narrower version of the Pane framework that serves one purpose. 
 - **A workflow creates and maintains its templates,** through the view tools.
 - **A template is an artifact,** with revisions. A person approves it at a gate before a view can use it.
 
-The platform ships some templates of its own, such as a report, a table and a question.
+The platform ships some templates of its own, such as a report, a table, a question and an answer of the Map.
 
 ## What an agent does
 
@@ -106,4 +122,5 @@ The full list is in [what the Integration Platform asks of the engine](engine-ne
 - **Which revision a message points to.** When a message names an artifact, does it point to the revision that was newest at that moment?
 - **More than one sort of feedback.** Can a template name more than one, and does a card then still show one control?
 - **A link in feedback.** An outside link can show something else tomorrow. Does Loom keep a capture of what the link showed when the feedback was given?
+- **Asking in the Pane.** Where does a person write a question to the Map that no view holds yet, and how does it become a card?
 - **Who may see what.** May a rule choose artifacts of any workflow in the project, and who may open which view?
