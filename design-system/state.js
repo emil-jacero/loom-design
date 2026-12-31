@@ -40,6 +40,9 @@
       + '<circle cx="' + at[15] + '" cy="' + at[16] + '" r="' + at[17] + '" style="fill:' + its.sign + ';stroke:none"/></svg>';
   }
 
+  /* The circle with a word beside it. Only the name is here so far. */
+  function say(state, word, colour) { return ''; }
+
   function write(svg, at) {
     var ring = svg.children[0], sign = svg.children[1], dot = svg.children[2];
     sign.setAttribute('d', line(at)); sign.style.strokeWidth = at[14];
@@ -48,6 +51,7 @@
   }
 
   function set(svg, state) {
+    if (svg.matches('.standing')) return; /* The one with a word is not built yet. */
     var its = known(state), was = svg.dataset.state, turn = turns.get(svg);
     if (was === state) return;
     var from = turn ? turn.at : known(was).at, begun = performance.now(), parts = [].slice.call(svg.children);
@@ -89,5 +93,5 @@
       });
     });
   }
-  window.loomState = { of: of, set: set, mark: mark };
+  window.loomState = { of: of, say: say, set: set, mark: mark };
 })();
