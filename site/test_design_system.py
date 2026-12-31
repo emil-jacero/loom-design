@@ -3310,6 +3310,18 @@ class TheMapOfCards(Circles):
                         was = self.looks(find, n)
                         [self.is_map, self.is_list]['List' in [p['says'] for p in was['switch']['picks'] if p['on'] == 'true']](was)
 
+    def test_an_arrow_past_a_card_takes_the_outside_in_both_columns(self):
+        """5 and 6 stand below two others, and need the ones above those: past 3 the way at the left is as near as the gap, and past 4 the one at the right."""
+        figure, script = self.copy()
+        card = lambda n, after='': '<div class="box" id="c%d" data-after="%s"><b class="name">The card %d</b></div>' % (n, after, n)
+        rows = '<div>%s</div>' * 3 % (card(1) + card(2), card(3) + card(4), card(5, 'c1') + card(6, 'c2'))
+        page = self.product('outside', re.sub(r'(<div class="map">\s*<svg.*?</defs></svg>).*</div>\s*</figure>', lambda m: m[1] + rows + '</div></figure>', figure, flags=re.S) + script)
+        self.browser.open(page, 1280)
+        wires, left, right = self.browser.run("""const box = id => document.getElementById(id).getBoundingClientRect(); return [[...document.querySelectorAll('.map .wire')].map(w => { const r = w.getBoundingClientRect(); return [r.left, r.right] }), box('c3').left, box('c4').right]""")
+        self.assertEqual(len(wires), 2)
+        self.assertLess(min(w[0] for w in wires), left, 'at the left')
+        self.assertGreater(max(w[1] for w in wires), right, 'at the right')
+
     # ---- loom.css, with cards of somebody else
 
     def of_a_product(self, form):
@@ -3674,6 +3686,7 @@ class TheSentences(OnThePage):
     NEW = {
         ('diagram', 'looks'): ['A box with a strong dark frame is stopped, and does not wait for the person.', 'A box with a state has its circle on the upper right corner.'],
         ('diagram', 'behaves'): ['Where no word says what an orange, a pale, a strong or a dashed look means, a key below the diagram does.',
+                                 'An arrow that passes other cards takes the nearest gap. It goes around the outside when that is as near, or when it crosses fewer arrows there.',
                                  'On a phone a map of cards has a switch above it. "Map" shows the arrows. "List" shows the cards below one another, and each says what it needs. It begins with "Map" each time the page opens.',
                                  'A diagram that takes the set of colours shows no states.'],
         ('mermaid', 'looks'): ['A decision is a diamond. A flow begins with a dot and ends with a ring, and an end with a name has a box with that name before the ring.',
