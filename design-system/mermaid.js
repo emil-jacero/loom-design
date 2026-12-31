@@ -68,6 +68,7 @@
     if (stroke) rules.push(parts(its) + usual('stroke') + '{stroke:' + stroke + (width ? ';stroke-width:' + width : '') + '}');
     return its;
   }
+  var START = '.mermaid:where([aria-roledescription^=flowchart]) :is(.node,.node>a)>circle:where([r="7"]:only-of-type';
   /* What has no name in Mermaid: corners, the weight of words, and the marks that a text gives to a box with ":::". */
   var rules = [
     'svg.mermaid{' + tied + '}',
@@ -84,6 +85,9 @@
        class "mermaid", too, so this names the drawing. */
     'svg.mermaid:not([aria-roledescription=kanban]) .cluster-label{font-size:var(--small);font-weight:600}',
     'svg.mermaid:not([aria-roledescription=kanban]) .cluster-label' + usual('fill') + '{fill:var(--muted)}',
+    /* The dot at the start of a flowchart has the colour of the one in a diagram of states. Mermaid gives it the colour of a box, and its
+       black circle another one. */
+    START + '[fill$="_mb)"]){fill:var(--muted)}', START + '[fill$="_mb)"]' + usual('stroke') + '){stroke:var(--muted)}',
     '.mermaid .edgeLabel>rect{stroke:none}',
     '.mermaid .edgeLabel text{font-size:var(--second)}',
     /* A dashed line is an answer, or something that happens only sometimes. So the frame of a loop and the guide lines of a
@@ -108,7 +112,11 @@
     '.mermaid .mindmap-node-label{fill:var(--ink)}'
   ];
   mark('main', 'var(--act-tint)', 'var(--act)', '2px');
+  /* What a part is doing. state.js puts its circle on the corner. */
+  mark('work', 'var(--act-tint)', 'var(--act)', '2px');
   mark('you', '', 'var(--you-edge)', '2px');
+  mark('stopped', '', 'var(--ink-2)', '2px');
+  mark('done');
   var planned = mark('planned', '', 'var(--line)', '1px');
   rules.push(planned + ' text{font-weight:500}', planned + ' text:is(:not([fill]),' + usual('fill') + '){fill:var(--muted)}');
   rules.push(parts(mark('out')) + '[stroke]{stroke-dasharray:5 4}');

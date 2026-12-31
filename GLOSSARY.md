@@ -47,7 +47,7 @@ _Avoid_: User, human, operator
 ### Look
 
 **Design System**:
-How every product of Loom looks and behaves: one style file, one file that gives Mermaid diagrams the same look, the icons and the letters, and a page that describes each part. It stands in the folder [design-system](design-system/). What a view of the Pane is built from is the Pane framework.
+How every product of Loom looks and behaves: one style file, one file that gives Mermaid diagrams the same look, one that draws the state circle, the icons and the letters, and a page that describes each part. It stands in the folder [design-system](design-system/). What a view of the Pane is built from is the Pane framework.
 _Avoid_: Style guide, component library
 
 **Theme**:

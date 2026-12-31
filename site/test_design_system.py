@@ -982,7 +982,7 @@ class OnThePage(unittest.TestCase):
 @unittest.skipUnless(chromium(), 'there is no Chromium')
 class EveryText(OnThePage):
     """The check reads loom.css, and somebody wrote down there on which ground a text stands. This looks at the ground that it has."""
-    TOPICS = ('card', 'status', 'choice', 'way', 'side', 'bar', 'picker', 'finds', 'along', 'files', 'code', 'versions', 'terminal', 'notice', 'graph', 'figures', 'document', 'steps')
+    TOPICS = ('card', 'status', 'choice', 'way', 'side', 'bar', 'picker', 'finds', 'along', 'files', 'code', 'versions', 'terminal', 'notice', 'graph', 'figures', 'document', 'steps', 'state')
 
     def test_it_can_be_read_where_it_stands(self):
         """In every form, on a computer and on a phone, also when it is made pale with opacity."""
@@ -1201,14 +1201,6 @@ class WhatIsReadOnly(OnThePage):
             with self.subTest(part=find):
                 gaps = self.browser.run("const p = document.querySelector(given[0]), r = [...p.children].map(e => e.getBoundingClientRect()); return [Math.round(r[0].top - p.getBoundingClientRect().top), ...r.slice(1).map((x, n) => Math.round(x.top - r[n].bottom))]", find)
                 self.assertEqual(gaps, [0] + [12] * (len(gaps) - 1))
-
-    def test_the_icon_of_a_step_says_how_it_stands(self):
-        self.browser.open(self.PAGE, 1280)
-        was = self.browser.run("return [...document.querySelectorAll('#steps .shown [data-step]')].map(e => { const i = e.querySelector(':scope>svg'); return [e.dataset.step, i.getAttribute('role'), i.getAttribute('aria-label'), i.hasAttribute('aria-hidden')]; })")
-        words = {'done': 'Done', 'now': 'At work', 'later': 'Later', 'asks': 'Needs you', 'dropped': 'Dropped'}
-        self.assertEqual({w[0] for w in was}, set(words))
-        for step, role, label, hidden in was:
-            self.assertEqual((role, label, hidden), ('img', words[step], False))
 
     def test_small_headings_and_a_line_across(self):
         """Level 4, 5 and 6 are as large as the text and strong, and stand closer to what they are about. A line is as pale as every other line."""
@@ -2320,6 +2312,1402 @@ class TheTerminal(SecondUse):
         self.browser.open(self.PAGE, 1280)
         id, title = self.browser.run("const t = document.querySelector('.shown .terminal').closest('.topic'); return [t.id, t.querySelector('h2').textContent]")
         self.says_how(id, title, ('class="sheet framed"', 'class="terminal"', '<header'))
+
+
+class TheGreenInTheCheck(OnACopy):
+    """--done, the green of what is finished. The tick on it has the colour of the sheet, and needs 4.5 to 1."""
+    GREEN = {'light': '#2c8540', 'dark': '#6fbf5a'}
+
+    def green(self, light=None, dark=None):
+        """loom.css, with another green."""
+        found = re.findall(r'--done:\s*light-dark\([^)]*\)', self.css)
+        self.assertEqual(len(found), 1, 'loom.css gives the green of what is finished, --done, %d times in the form light-dark(…)' % len(found))
+        return self.css.replace(found[0], '--done:light-dark(%s,%s)' % (light or self.GREEN['light'], dark or self.GREEN['dark']))
+
+    def test_it_is_the_one_that_was_approved_in_every_theme(self):
+        for (theme, mode), names in design_system.forms(self.css).items():
+            with self.subTest(form=(theme, mode)):
+                self.assertEqual(names.get('done', 'missing').lower(), self.GREEN[mode])
+
+    def test_one_that_is_too_pale_in_light(self):
+        """Also one that misses by a little: a bit more than 4 to 1 on every sheet."""
+        for colour in ('#8fd3a0', '#338d48'):
+            with self.subTest(colour=colour):
+                self.stops(self.green(light=colour), r'--done\b.*\blight\b')
+
+    def test_one_that_is_too_dark_in_dark(self):
+        """The second one misses only in Great grey owl and Blue-green."""
+        for colour in ('#2c5a24', '#589947'):
+            with self.subTest(colour=colour):
+                self.stops(self.green(dark=colour), r'--done\b.*\bdark\b')
+
+    def test_a_name_that_state_js_uses_and_loom_css_does_not_have(self):
+        """The browser would say nothing, and the circle would have no colour."""
+        self.stops(self.green().replace('--done:', '--was-done:'), r'^state\.js\b.*--done\b')
+
+
+class TheWordOfAStateInTheCheck(OnACopy):
+    """The words beside the state circle. Each needs 4.5 to 1 on the ground that it has in colour, or on the sheet."""
+
+    def with_colour(self, name, mode, colour):
+        """loom.css, with another colour for this name in light or in dark, in every theme."""
+        def other(found):
+            two = re.fullmatch(r'light-dark\(([^,]+),([^)]+)\)', found[1]) or (None, found[1], found[1])
+            return '--%s:light-dark(%s,%s)' % (name, *((colour, two[2]) if mode == 'light' else (two[1], colour)))
+        css, count = re.subn(r'--%s:(light-dark\([^)]*\)|#\w+)' % name, other, self.css)
+        self.assertTrue(count, 'loom.css has no --' + name)
+        return css
+
+    def is_held(self, word, ground, change):
+        for mode, colour in (('light', '#9a9a9a'), ('dark', '#6a6a6a')):
+            with self.subTest(word=word, ground=ground, mode=mode):
+                self.stops(self.with_colour(change, mode, colour), r'--%s\b.* on --%s\b.*\b%s\b' % (word, ground, mode))
+
+    def test_the_word_on_what_is_stopped(self):
+        self.is_held('surface', 'ink-2', 'ink-2')
+
+    def test_the_words_of_the_other_four(self):
+        """Guard. The check knew these pairs before."""
+        for word, ground, change in (('muted', 'surface', 'muted'), ('act-text', 'surface', 'act-text'), ('you-ink', 'you', 'you-ink'), ('surface', 'done', 'done')):
+            self.is_held(word, ground, change)
+
+
+# The five states: the word for a screen reader, and the shapes that the person approved (evidence/plan/sign.js of the thread). One line of seven
+# points, how wide it is, one dot with its middle and its radius, and how wide the ring is. Then the names of the colours: the ring inside and its
+# edge, the line, the dot. None is a part that nobody sees.
+POINT = [12] * 14
+STATES = {
+    'planned': ('Planned', POINT, 0, (12, 12, 0), 1.5, ('surface', 'quiet-line', None, None)),
+    'work': ('At work', POINT, 7, (12, 12, 0), 2, ('surface', 'act', 'act', None)),
+    'you': ('Needs you', [9.2, 9.7, 9.2, 5.8, 15, 6, 15, 9.6, 15, 11.6, 12, 11.5, 12, 13.6], 2, (12, 16.8, 1.25), 2, ('you', 'you-edge', 'you-ink', 'you-ink')),
+    'stopped': ('Stopped', [8, 12, 9.3, 12, 10.6, 12, 12, 12, 13.3, 12, 14.6, 12, 16, 12], 2.4, (12, 12, 0), 2, ('ink-2', 'ink-2', 'surface', None)),
+    'done': ('Finished', [7.8, 12.3, 8.8, 13.3, 9.8, 14.3, 10.8, 15.3, 12.6, 13.4, 14.4, 11.4, 16.2, 9.5], 2, (12, 12, 0), 2, ('done', 'done', 'surface', None)),
+}
+# How a circle looks at this moment, whether an attribute or a style says so.
+CIRCLE = SEEN + """
+    const STATES = ['planned', 'work', 'you', 'stopped', 'done'], num = x => Math.round((parseFloat(x) || 0) * 1000) / 1000;
+    const parts = svg => ({ring: svg.querySelectorAll('circle')[0], line: svg.querySelector('path'), dot: svg.querySelectorAll('circle')[1], count: svg.querySelectorAll('*').length});
+    const pale = e => +getComputedStyle(e).opacity * +getComputedStyle(e).strokeOpacity === 0 || getComputedStyle(e).stroke === 'none';
+    /* The numbers of its shapes: 14 for the line, how wide it is, 3 for the dot, 4 for the ring. */
+    const shape = svg => { const p = parts(svg), S = getComputedStyle, r = S(p.ring), l = S(p.line), d = S(p.dot), way = p.line.getAttribute('d') || '';
+      return {kind: way.replace(/[^a-z]/gi, ''), nums: [...(way.match(/-?(?:\\d+\\.?\\d*|\\.\\d+)(?:e-?\\d+)?/gi) || []).map(num), pale(p.line) ? 0 : num(l.strokeWidth), num(d.cx), num(d.cy), num(d.r), num(r.cx), num(r.cy), num(r.r), num(r.strokeWidth)]}; };
+    const colours = svg => { const p = parts(svg), S = getComputedStyle; return [paint(S(p.ring).fill), paint(S(p.ring).stroke), pale(p.line) || num(S(p.line).strokeWidth) < .05 ? null : paint(S(p.line).stroke), num(S(p.dot).r) < .05 ? null : paint(S(p.dot).fill)]; };
+    /* The square that it takes. Of an svg inside another one, the browser gives only the box around its shapes. */
+    const place = svg => { if (!svg.ownerSVGElement) return box(svg); const m = svg.getScreenCTM(), v = svg.viewBox.baseVal, left = m.e + v.x * m.a, top = m.f + v.y * m.d; return {left, top, right: left + v.width * m.a, bottom: top + v.height * m.d}; };
+    const says = svg => { const r = place(svg); return {state: svg.dataset.state, role: svg.getAttribute('role'), label: svg.getAttribute('aria-label'), width: r.right - r.left, height: r.bottom - r.top}; };
+    /* After the page was drawn once more, whoever asked first. */
+    const frame = () => new Promise(done => requestAnimationFrame(() => setTimeout(done)));
+    /* Fills the page with a circle for each state that is named, and gives them back. */
+    const put = states => { document.body.innerHTML = states.map(s => window.loomState.of(s)).join(''); return [...document.querySelectorAll('svg.state')]; };
+    const PAIRS = STATES.flatMap(a => STATES.filter(b => b !== a).map(b => [a, b]));
+"""
+
+
+class Circles(SecondUse):
+    """What the tests of the circle share."""
+    HEAD = '<!DOCTYPE html><html data-theme="forest" data-mode="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">%s<script src="%s"></script></head><body></body></html>'
+
+    def setUp(self):
+        self.addCleanup(self.browser.send, 'Emulation.setEmulatedMedia', features=[])
+
+    def page(self, loom=True):
+        """A page that loads state.js, and also loom.css, or in its place only the names with the colours of Forest, as a document does."""
+        names = design_system.forms((ROOT / 'design-system/loom.css').read_text())['forest', 'light']
+        head = ('<link rel="stylesheet" href="%s">' % (ROOT / 'design-system/loom.css').as_uri() if loom
+                else '<style>:root{%s}</style>' % ''.join('--%s:%s;' % n for n in names.items()))
+        page = self.folder / ('circle-%s.html' % ('loom' if loom else 'bare'))
+        page.write_text(self.HEAD % (head, (ROOT / 'design-system/state.js').as_uri()))
+        self.browser.open(page.as_uri(), 1280)
+
+    def circles(self, script, *given):
+        """Runs a script that gives back None when loomState.of gave it no circles."""
+        got = self.browser.run(CIRCLE + script, *given)
+        self.assertIsNotNone(got, 'loomState.of gives no <svg class="state"> for each state')
+        return got
+
+    def is_state(self, was, state, msg=''):
+        """The shapes at rest are those of this state."""
+        word, points, wide, dot, ring, colours = STATES[state]
+        self.assertEqual(was['kind'], 'MCC', '%s: not one line of seven points' % msg)
+        want = [*points, wide, *dot, 12, 12, 10, ring]
+        self.assertEqual(len(was['nums']), len(want), msg)
+        # Where the dot has no size, nobody sees where it is.
+        wrong = [(n, a, b) for n, (a, b) in enumerate(zip(was['nums'], want)) if abs(a - b) > .05 and not (n in (15, 16) and not dot[2])]
+        self.assertEqual(wrong, [], '%s: it does not have the shapes of "%s" (which number, is, should be)' % (msg, state))
+
+    def is_on_the_way(self, start, end, samples, msg):
+        """Each number stays between where it began and where it goes, so nothing jumps back and nothing starts from somewhere else."""
+        for t, was in samples:
+            self.assertEqual(was['kind'], 'MCC', '%s, after %d ms: not one line of seven points' % (msg, t))
+            off = [(n, x, a, b) for n, (x, a, b) in enumerate(zip(was['nums'], start['nums'], end['nums'], strict=True)) if not min(a, b) - 1 <= x <= max(a, b) + 1]
+            self.assertEqual(off, [], '%s, after %d ms: not on the way (which number, is, from, to)' % (msg, t))
+
+    @staticmethod
+    def differs(a, b):
+        return a['kind'] != b['kind'] or any(abs(x - y) > .02 for x, y in zip(a['nums'], b['nums']))
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheStateCircle(Circles):
+    """state.js on the page of a product: window.loomState.of and .set."""
+
+    def test_each_state_has_its_shapes_and_its_word(self):
+        self.page()
+        was = self.circles("const all = put(STATES); return all.length === 5 ? all.map(e => ({...says(e), ...shape(e), parts: parts(e).count})) : null")
+        for state, one in zip(STATES, was, strict=True):
+            with self.subTest(state=state):
+                self.is_state(one, state)
+                self.assertEqual((one['state'], one['role'], one['label']), (state, 'img', STATES[state][0]))
+                self.assertEqual(one['parts'], 3, 'one ring, one line, one dot')
+
+    def test_its_size(self):
+        """20 px, or what is asked for. Nothing else changes with it."""
+        self.page()
+        was = self.circles("""const sizes = [undefined, 18, 48]; document.body.innerHTML = sizes.map(n => window.loomState.of('you', ...(n ? [n] : []))).join('');
+            const all = [...document.querySelectorAll('svg.state')]; return all.length === 3 ? all.map(e => ({...says(e), ...shape(e)})) : null""")
+        self.assertEqual([(w['width'], w['height']) for w in was], [(20, 20), (18, 18), (48, 48)])
+        for one in was:
+            self.is_state(one, 'you')
+
+    def test_its_colours_in_every_form(self):
+        """Read from the page. A ring is planned or goes on, a full one needs the person, is stopped or is finished."""
+        self.page()
+        looks = self.circles("""document.head.insertAdjacentHTML('beforeend', '<style>*{transition:none!important}</style>'); const all = put(STATES); if (all.length !== 5) return null;
+            const names = ['surface', 'quiet-line', 'act', 'you', 'you-edge', 'you-ink', 'ink-2', 'done']; return inEveryForm(() => ({is: all.map(colours), names: Object.fromEntries(names.map(n => [n, named(n)]))}))""")
+        self.assertEqual(len(looks), 8)
+        for form, was in looks.items():
+            for state, one in zip(STATES, was['is'], strict=True):
+                with self.subTest(form=form, state=state):
+                    self.assertEqual(one, [n and was['names'][n] for n in STATES[state][5]], 'the ring inside, its edge, the line, the dot')
+            with self.subTest(form=form, what='the tick'):
+                green, _, tick, _ = was['is'][4]
+                self.assertEqual(green, TheGreenInTheCheck.GREEN[form.split()[1]])
+                self.assertGreaterEqual(design_system.contrast(tick, green), 4.5)
+
+    def test_a_state_that_it_does_not_know(self):
+        """The error names the five. Also for nothing at all, and for words that every object of the language knows."""
+        self.page()
+        for given in ('finished', 'Done', '', None, 'constructor', 'toString'):
+            with self.subTest(state=given):
+                says = self.browser.run("try { window.loomState.of(given[0]); return null } catch (e) { return String(e.message) }", given)
+                self.assertIsNotNone(says, 'it says nothing')
+                for state in STATES:
+                    self.assertRegex(says, r'\b%s\b' % state)
+
+    def test_a_screen_reader_hears_its_state(self):
+        """What the browser tells a screen reader, also after it has turned into another state."""
+        self.page()
+        heard = lambda: [n['name']['value'] for n in self.browser.send('Accessibility.getFullAXTree')['nodes'] if not n['ignored'] and n['role']['value'] in ('image', 'img')]
+        words = [s[0] for s in STATES.values()]
+        self.circles("return put(STATES).length === 5 || null")
+        self.assertEqual(heard(), words)
+        self.browser.run("const L = [...document.querySelectorAll('svg.state')], S = L.map(e => e.dataset.state); L.forEach((e, i) => window.loomState.set(e, S[(i + 1) % 5])); return new Promise(done => setTimeout(done, 600))")
+        self.assertEqual(heard(), words[1:] + words[:1])
+
+    MOVES = """
+        const wait = given[0], ways = given[1], all = put(ways.map(w => w[0])); if (all.length !== ways.length) return null;
+        await frame(); const start = all.map(shape); let t0 = performance.now(); all.forEach((e, i) => window.loomState.set(e, ways[i][1]));
+        let before = null, after = null;
+        if (wait) { while (performance.now() - t0 < wait) await frame(); before = all.map(shape); all.forEach((e, i) => window.loomState.set(e, ways[i][2])); after = all.map(shape); t0 = performance.now(); }
+        const saw = []; while (performance.now() - t0 < 900) { await frame(); saw.push([performance.now() - t0, all.map(shape)]); }
+        const fresh = put(ways.map(w => w.at(-1))).map(colours); document.body.replaceChildren(...all);
+        return {start, before, after, saw, colours: all.map(colours), fresh, says: all.map(says)}"""
+
+    def moves(self, ways, wait=0):
+        self.page()
+        return self.circles('return (async () => {%s})()' % self.MOVES, wait, ways)
+
+    def test_it_turns_from_each_state_into_each_other(self):
+        """All 20 ways, in one movement of about a third of a second, and at the end it is what it would be from the start."""
+        ways = [(a, b) for a in STATES for b in STATES if a != b]
+        got = self.moves(ways)
+        for n, (a, b) in enumerate(ways):
+            with self.subTest(way='%s to %s' % (a, b)):
+                start, saw = got['start'][n], [(t, L[n]) for t, L in got['saw']]
+                self.is_state(start, a, 'before')
+                end = saw[-1][1]
+                self.is_state(end, b, 'at the end')
+                self.assertEqual(got['colours'][n], got['fresh'][n], 'the colours at the end')
+                self.assertEqual((got['says'][n]['state'], got['says'][n]['label']), (b, STATES[b][0]))
+                between = [t for t, was in saw if self.differs(was, start) and self.differs(was, end)]
+                self.assertGreaterEqual(len(between), 3, 'nothing was seen between the two, so it did not move')
+                moving = [t for t, was in saw if self.differs(was, end)][-1]
+                self.assertTrue(200 <= moving <= 500, 'it still moved after %d ms, and then no more' % moving)
+                self.is_on_the_way(start, end, saw, '%s to %s' % (a, b))
+
+    def test_it_goes_on_from_where_it_is(self):
+        """Another state is asked for in the middle of a movement, soon and late, also the one that it came from."""
+        ways = [(a, b, c) for a in STATES for b in STATES for c in STATES if a != b != c]
+        for wait in (60, 180):
+            got = self.moves(ways, wait)
+            for n, (a, b, c) in enumerate(ways):
+                with self.subTest(way='%s to %s, after %d ms to %s' % (a, b, wait, c)):
+                    before, saw = got['before'][n], [(0, got['after'][n])] + [(t, L[n]) for t, L in got['saw']]
+                    self.assertTrue(self.differs(before, got['start'][n]), 'it had not begun to move')
+                    self.is_state(saw[-1][1], c, 'at the end')
+                    self.assertEqual(got['colours'][n], got['fresh'][n], 'the colours at the end')
+                    self.assertEqual((got['says'][n]['state'], got['says'][n]['label']), (c, STATES[c][0]))
+                    self.is_on_the_way(before, saw[-1][1], saw, 'from the middle')
+
+    def test_the_state_that_it_has_moves_nothing(self):
+        got = self.moves([(s, s) for s in STATES])
+        for n, state in enumerate(STATES):
+            with self.subTest(state=state):
+                self.is_state(got['start'][n], state)
+                self.assertEqual([t for t, L in got['saw'] if self.differs(L[n], got['start'][n])], [])
+
+    def test_less_movement_changes_it_at_once(self):
+        """The computer asks for less movement: by the next drawing of the page it is there, shapes and colours. Also where loom.css is not loaded."""
+        ways = [(a, b) for a in STATES for b in STATES if a != b]
+        for loom in (True, False):
+            self.page(loom)
+            # Asked for after the page has loaded, as when somebody changes it while the page is open.
+            self.browser.send('Emulation.setEmulatedMedia', features=[{'name': 'prefers-reduced-motion', 'value': 'reduce'}])
+            was = self.circles("""return (async () => { const all = put(given[0].map(w => w[0])); if (all.length !== given[0].length) return null; await frame();
+                all.forEach((e, i) => window.loomState.set(e, given[0][i][1])); await frame(); const is = all.map(e => ({...shape(e), ...says(e), colours: colours(e)}));
+                return {is, fresh: put(given[0].map(w => w[1])).map(colours)}; })()""", ways)
+            for (a, b), one, fresh in zip(ways, was['is'], was['fresh'], strict=True):
+                with self.subTest(loom_css=loom, way='%s to %s' % (a, b)):
+                    self.is_state(one, b)
+                    self.assertEqual(one['colours'], fresh)
+                    self.assertEqual((one['state'], one['label']), (b, STATES[b][0]))
+
+    def test_it_needs_no_loom_css_and_works_in_a_tree_of_its_own(self):
+        """A document of the site has only the names of the colours. In a shadow root the styles of the page do not hold."""
+        self.page(loom=False)
+        was = self.circles("""return (async () => { const text = STATES.map(s => window.loomState.of(s)).join(''); document.body.innerHTML = `<div>${text}</div><div></div>`;
+            const tree = document.body.lastElementChild.attachShadow({mode: 'open'}); tree.innerHTML = text; const both = [document.body.firstElementChild, tree].map(r => [...r.querySelectorAll('svg.state')]);
+            if (both.some(L => L.length !== 5)) return null; const look = () => both.map(L => L.map(e => ({...shape(e), ...says(e), colours: colours(e)}))), first = look();
+            for (const L of both) L.forEach((e, i) => window.loomState.set(e, STATES[(i + 1) % 5])); await new Promise(done => setTimeout(done, 700));
+            return {first, then: look(), names: Object.fromEntries(['surface', 'quiet-line', 'act', 'you', 'you-edge', 'you-ink', 'ink-2', 'done'].map(n => [n, named(n)]))}; })()""")
+        names = list(STATES)
+        for when, order in (('first', names), ('then', names[1:] + names[:1])):
+            for where, seen in zip(('in the page', 'in a shadow root'), was[when], strict=True):
+                for state, one in zip(order, seen, strict=True):
+                    with self.subTest(when=when, where=where, state=state):
+                        self.is_state(one, state)
+                        self.assertEqual(one['colours'], [n and was['names'][n] for n in STATES[state][5]])
+                        self.assertEqual((one['width'], one['height']), (20, 20))
+
+    def test_the_file_breaks_no_rule_of_a_page(self):
+        """Guard. It is a plain script for script-src 'self', and names no colour itself."""
+        own = re.sub(r'/\*.*?\*/|(?m:^\s*//.*$)', '', (ROOT / 'design-system/state.js').read_text(), flags=re.S)
+        self.assertEqual(re.findall(r'\bimport\b|\bexport\b|\beval\b|\bFunction\s*\(|https?://(?!www\.w3\.org/)|#(?:[\da-fA-F]{8}|[\da-fA-F]{6}|[\da-fA-F]{3,4})\b|\b(?:rgba?|hsla?|light-dark)\(', own), [])
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheCircleWithAWord(Circles):
+    """The two other forms of the circle: with a word beside it, and with a word in colour. loomState.say gives them, and loomState.set turns them."""
+    BOTH = (False, True)
+    # What the person approved (evidence/round-4/sf-forms.png of the thread), as names of loom.css. In colour: the word, the frame, the ground. Planned
+    # and at work have no ground of their own, so there it is the sheet.
+    IN_COLOUR = {'planned': ('muted', 'quiet-line', 'surface'), 'work': ('act-text', 'act', 'surface'), 'you': ('you-ink', 'you-edge', 'you'),
+                 'stopped': ('surface', 'ink-2', 'ink-2'), 'done': ('surface', 'done', 'done')}
+    WORD = {'planned': 'muted', 'work': 'ink', 'you': 'ink', 'stopped': 'ink', 'done': 'ink'}
+    WITH = """
+        const NAMES = {planned: 'Planned', work: 'At work', you: 'Needs you', stopped: 'Stopped', done: 'Finished'};
+        /* As it stands in the text of a page. Written here, and not by loomState.say, so that each test looks at one thing. */
+        const written = (state, colour, word = NAMES[state]) => { const e = document.createElement('i'); e.textContent = word; const c = window.loomState.of(state, 18);
+          return `<span class="standing"${colour ? ' data-in="colour"' : ''}>${word === NAMES[state] ? c.replace('<svg ', '<svg aria-hidden="true" ') : c}<span>${e.innerHTML}</span></span>`; };
+        const standing = () => [...document.querySelectorAll('.standing')], fill = L => { document.body.innerHTML = L.map(x => `<p>${x}</p>`).join(''); return standing(); };
+        const circle = e => e.querySelector('svg.state'), word = e => e.querySelector(':scope>span');
+        const look = e => { const S = getComputedStyle(e); return {word: getComputedStyle(word(e)).color, ground: S.backgroundColor, frame: S.borderTopColor}; };
+        const is = e => ({word: word(e).textContent, ...says(circle(e)), ...shape(circle(e)), hidden: circle(e).getAttribute('aria-hidden') === 'true', look: look(e)});
+    """
+
+    def script(self, script, *given):
+        return self.browser.run(CIRCLE + self.WITH + script, *given)
+
+    def said(self, *given):
+        """What loomState.say gives for each list of what it is given: how it is built, and what is seen of it."""
+        got = self.script("""document.body.innerHTML = '<div></div>'; const at = document.body.firstChild;
+            return given.map(g => { at.innerHTML = window.loomState.say(...g); const e = at.firstElementChild || document.createElement('b');
+              if (at.childNodes.length !== 1 || !e.matches('span.standing') || e.children.length !== 2 || !e.children[0].matches('svg.state') || !e.children[1].matches('span')) return {text: at.innerHTML};
+              return {own: e.getAttributeNames().sort(), in: e.dataset.in ?? null, inside: e.children[1].children.length, ...is(e)}; })""", *given)
+        for g, one in zip(given, got, strict=True):
+            self.assertIn('word', one, 'loomState.say(%s) gives no <span class="standing"> with a circle and a word, but: %r' % (', '.join(map(repr, g)), one.get('text')))
+        return got
+
+    def test_it_is_a_circle_and_a_word(self):
+        """Each state in both forms, with the name of the state and with a word of its own. The state stands on the circle only."""
+        self.page()
+        given = [(state, word, colour) for state in STATES for word in (None, 'Builds') for colour in self.BOTH]
+        for (state, word, colour), one in zip(given, self.said(*given), strict=True):
+            with self.subTest(state=state, word=word, colour=colour):
+                self.is_state(one, state)
+                self.assertEqual((one['state'], one['word']), (state, word or STATES[state][0]))
+                self.assertEqual((one['width'], one['height']), (18, 18))
+                self.assertEqual((one['own'], one['in']), (['class', 'data-in'], 'colour') if colour else (['class'], None))
+
+    def test_without_a_word_it_says_the_name_of_the_state(self):
+        """Left out, or nothing. An empty badge says nothing to anybody."""
+        self.page()
+        for given in (('you',), ('you', None), ('you', ''), ('you', None, True), ('you', '', True)):
+            with self.subTest(given=given):
+                self.assertEqual(self.said(given)[0]['word'], 'Needs you')
+
+    HARD = 'a < b & <b>c</b> &lt; "d" \'e\''
+
+    def test_a_word_is_text(self):
+        """Nothing in it is read as HTML, when it is made and when it is changed."""
+        self.page()
+        with self.subTest(by='say'):
+            one = self.said(('work', self.HARD, True))[0]
+            self.assertEqual((one['word'], one['inside']), (self.HARD, 0))
+        with self.subTest(by='set'):
+            self.assertEqual(self.script("const [e] = fill([written('work', true)]); window.loomState.set(e, 'done', given[0]); return [word(e).textContent, word(e).children.length]", self.HARD), [self.HARD, 0])
+
+    def test_a_state_that_it_does_not_know(self):
+        """The error names the five, and what stands on the page stays as it is."""
+        self.page()
+        for given in ('finished', '', None, 'constructor'):
+            for by in ('say', 'set'):
+                with self.subTest(state=given, by=by):
+                    says, before, after = self.script("""const [e] = fill([written('work', true, 'Builds')]), before = e.outerHTML; let error = null;
+                        try { given[1] === 'say' ? window.loomState.say(given[0], 'Ships') : window.loomState.set(e, given[0], 'Ships'); } catch (x) { error = String(x.message); }
+                        return [error, before, e.outerHTML]""", given, by)
+                    self.assertIsNotNone(says, 'it says nothing')
+                    for state in STATES:
+                        self.assertRegex(says, r'\b%s\b' % state)
+                    self.assertEqual(after, before)
+
+    def heard(self):
+        """What a screen reader is told of the page, in the order in which it stands there."""
+        nodes = {n['nodeId']: n for n in self.browser.send('Accessibility.getFullAXTree')['nodes']}
+        def walk(n):
+            role = n.get('role', {}).get('value')
+            if not n['ignored'] and role in ('image', 'img', 'StaticText'):
+                return [n['name']['value']]
+            return [w for c in n.get('childIds', ()) if c in nodes for w in walk(nodes[c])]
+        return walk(next(n for n in nodes.values() if 'parentId' not in n))
+
+    def test_a_screen_reader_hears_the_state_once(self):
+        """The name of the state is not said twice. With another word the state is heard, too."""
+        self.page()
+        for word, hears in ((None, ['Needs you']), ('Needs you', ['Needs you']), ('Asks', ['Needs you', 'Asks'])):
+            for colour in self.BOTH:
+                with self.subTest(word=word, colour=colour):
+                    self.said(('you', word, colour))
+                    self.assertEqual(self.heard(), hears)
+
+    def test_a_screen_reader_hears_it_also_after_a_turn(self):
+        """From the name of a state to another word, on to a third state, and back to a name."""
+        self.page()
+        self.script("fill([written('planned', true)])")
+        self.assertEqual(self.heard(), ['Planned'])
+        for state, word, hears in (('work', 'Builds', ['At work', 'Builds']), ('stopped', 'Waits', ['Stopped', 'Waits']), ('done', None, ['Finished']), ('work', 'At work', ['At work']), ('you', None, ['Needs you'])):
+            with self.subTest(state=state, word=word):
+                self.script("window.loomState.set(standing()[0], ...given[0])", [state, word] if word else [state])
+                self.assertEqual(self.heard(), hears)
+
+    def test_its_look_in_every_form(self):
+        """Seen in a picture of the page. In colour, planned and at work have a frame and no ground, and the others are full. Without, there is
+        neither. Each word can be read where it stands, with 4.5 to 1 or more."""
+        self.page()
+        self.script("""document.head.insertAdjacentHTML('beforeend', '<style>*{transition:none!important}</style>');
+            document.body.innerHTML = `<div style="position:absolute;left:0;top:0;width:600px;height:500px;background:var(--surface)">` + STATES.flatMap((s, i) => [false, true].map((c, k) =>
+              `<div style="position:absolute;display:flex;left:${20 + 200 * k}px;top:${20 + 60 * i}px">${written(s, c, 'Builds')}</div>`)).join('') + '</div>'""")
+        names = sorted({n for its in self.IN_COLOUR.values() for n in its} | {'ink'})
+        for theme, mode in FORMS:
+            was = self.script("""const R = document.documentElement; R.dataset.theme = given[0]; R.dataset.mode = given[1]; return {names: Object.fromEntries(given[2].map(n => [n, named(n)])),
+                all: standing().map(e => ({at: box(e), circle: place(circle(e)), word: box(word(e)), paint: paint(look(e).word)}))}""", theme, mode, names)
+            for (state, colour), one in zip([(s, c) for s in STATES for c in self.BOTH], was['all'], strict=True):
+                with self.subTest(form=(theme, mode), state=state, colour=colour):
+                    self.assertGreaterEqual(one['word']['left'] - one['circle']['right'], 3, 'there is no room between the circle and the word')
+                    # One column of the picture, between the circle and the word, where neither of them is: from edge to edge.
+                    top, bottom = round(one['at']['top']), round(one['at']['bottom'])
+                    column = [row[0] for row in self.pixels(int((one['circle']['right'] + one['word']['left']) / 2), top, 1, bottom - top)]
+                    word, frame, ground = [was['names'][n] for n in (self.IN_COLOUR[state] if colour else (self.WORD[state], 'surface', 'surface'))]
+                    self.assertEqual((column[0], column[-1]), (frame, frame), 'the frame, above and below')
+                    self.assertEqual(set(column[3:-3]), {ground}, 'the ground')
+                    self.assertEqual(one['paint'], word, 'the word')
+                    self.assertGreaterEqual(design_system.contrast(one['paint'], column[len(column) // 2]), 4.5)
+
+    def test_it_stands_in_a_line_of_text(self):
+        """The circle comes first, both have the same middle, a frame goes around both, and the words before and after stand in the same line."""
+        self.page()
+        was = self.script("""document.body.innerHTML = [false, true].map(c => `<p>Reads the old pipes ${written('work', c)} since noon</p>`).join('');
+            return standing().map(e => ({at: box(e), circle: place(circle(e)), word: box(word(e)), beside: words(e.parentNode).filter(w => w.text !== 'At work')}))""")
+        middle = lambda r: (r['top'] + r['bottom']) / 2
+        for colour, one in zip(self.BOTH, was, strict=True):
+            with self.subTest(colour=colour):
+                self.assertTrue(3 <= one['word']['left'] - one['circle']['right'] <= 12, 'between the circle and the word: %s px' % (one['word']['left'] - one['circle']['right']))
+                self.assertAlmostEqual(middle(one['circle']), middle(one['word']), delta=1.5)
+                for part in ('circle', 'word'):
+                    for side, sign in (('left', 1), ('top', 1), ('right', -1), ('bottom', -1)):
+                        self.assertGreaterEqual(sign * (one[part][side] - one['at'][side]), 1 if colour else -2, '%s, %s' % (part, side))
+                self.assertEqual(len(one['beside']), 2)
+                for beside in one['beside']:
+                    self.assertAlmostEqual(middle(beside), middle(one['at']), delta=3)
+
+    MOVES = """return (async () => {
+        const [wait, ways] = given, all = fill(ways.map(w => written(w[0], w.at(-1)))); await frame(); const now = () => all.map(is), start = now();
+        let t0 = performance.now(), before = null; all.forEach((e, i) => window.loomState.set(e, ways[i][1])); const called = all.map(e => word(e).textContent);
+        if (wait) { do await frame(); while (performance.now() - t0 < wait); before = now(); all.forEach((e, i) => window.loomState.set(e, ways[i][2])); }
+        const after = now(), saw = []; if (wait) t0 = performance.now();
+        while (performance.now() - t0 < 900) { await frame(); saw.push([performance.now() - t0, now()]); }
+        const fresh = fill(ways.map(w => written(w.at(-2), w.at(-1)))).map(is);
+        return {start, called, before, after, saw, fresh}; })()"""
+
+    def keeps_its_way(self, begun, end, samples):
+        """Each colour that is never see-through stays between where it began and where it goes, so it does not jump."""
+        numbers = lambda c: [float(x) for x in re.findall(r'[\d.]+', c)]
+        for key in ('word', 'ground'):
+            a, b = numbers(begun['look'][key]), numbers(end['look'][key])
+            if len(a) != 3 or len(b) != 3 or not begun['look'][key].startswith('rgb(') or not end['look'][key].startswith('rgb('):
+                continue
+            for t, was in samples:
+                off = [(x, p, q) for x, p, q in zip(numbers(was['look'][key]), a, b) if not min(p, q) - 3 <= x <= max(p, q) + 3]
+                self.assertEqual(off, [], 'the colour of the %s, after %d ms (is, from, to)' % (key, t))
+
+    def test_it_turns_from_each_state_into_each_other(self):
+        """All 20 ways in both forms. The word changes at once, the circle turns, and the colours of the word, its frame and its ground turn over
+        the same third of a second. At the end it is what it would be from the start."""
+        self.page()
+        ways = [(a, b, colour) for a in STATES for b in STATES if a != b for colour in self.BOTH]
+        got = self.script(self.MOVES, 0, ways)
+        for n, (a, b, colour) in enumerate(ways):
+            with self.subTest(way='%s to %s' % (a, b), colour=colour):
+                start, end, saw = got['start'][n], got['fresh'][n], [(t, L[n]) for t, L in got['saw']]
+                self.assertEqual(got['called'][n], STATES[b][0], 'the word, as soon as it was called')
+                last = saw[-1][1]
+                self.is_state(last, b, 'at the end')
+                self.assertEqual({k: last[k] for k in ('word', 'state', 'label', 'hidden', 'look')}, {k: end[k] for k in ('word', 'state', 'label', 'hidden', 'look')})
+                self.assertGreaterEqual(len([t for t, was in saw if self.differs(was, start) and self.differs(was, last)]), 3, 'the circle did not move')
+                self.is_on_the_way(start, last, saw, '%s to %s' % (a, b))
+                for key in ('word', 'ground', 'frame') if colour else ('word',):
+                    was, goes = start['look'][key], end['look'][key]
+                    if was == goes:
+                        continue
+                    self.assertGreaterEqual(len([t for t, s in saw if s['look'][key] not in (was, goes)]), 3, 'the colour of the %s jumped' % key)
+                    turning = [t for t, s in saw if s['look'][key] != goes][-1]
+                    self.assertTrue(200 <= turning <= 500, 'the colour of the %s still turned after %d ms, and then no more' % (key, turning))
+                self.keeps_its_way(start, end, saw)
+        looks = {json.dumps(got['fresh'][n]['look']) for n, (_, _, colour) in enumerate(ways) if colour}
+        self.assertEqual(len(looks), 5, 'in colour, not each state has a look of its own')
+
+    def test_it_goes_on_from_where_it_is(self):
+        """Another state is asked for in the middle, also the one that it came from."""
+        self.page()
+        ways = [(a, b, c, colour) for a in STATES for b in STATES for c in STATES if a != b != c for colour in self.BOTH if colour or a == c]
+        # A few at a time, so that the browser draws often enough.
+        for wait, some in [(wait, ways[i:i + 25]) for wait in (60, 180) for i in range(0, len(ways), 25)]:
+            got = self.script(self.MOVES, wait, some)
+            for n, (a, b, c, colour) in enumerate(some):
+                with self.subTest(way='%s to %s, after %d ms to %s' % (a, b, wait, c), colour=colour):
+                    before, end, saw = got['before'][n], got['fresh'][n], [(0, got['after'][n])] + [(t, L[n]) for t, L in got['saw']]
+                    last = saw[-1][1]
+                    self.assertTrue(self.differs(before, got['start'][n]), 'it had not begun to move')
+                    self.assertEqual(saw[0][1]['word'], STATES[c][0], 'the word, as soon as it was called')
+                    self.is_state(last, c, 'at the end')
+                    self.assertEqual({k: last[k] for k in ('word', 'state', 'label', 'hidden', 'look')}, {k: end[k] for k in ('word', 'state', 'label', 'hidden', 'look')})
+                    self.is_on_the_way(before, last, saw, 'from the middle')
+                    self.keeps_its_way(before, end, saw)
+
+    def test_less_movement_changes_it_at_once(self):
+        """The computer asks for less movement: by the next drawing of the page the circle, the word and all colours are there."""
+        self.page()
+        self.browser.send('Emulation.setEmulatedMedia', features=[{'name': 'prefers-reduced-motion', 'value': 'reduce'}])
+        ways = [(a, b, colour) for a in STATES for b in STATES if a != b for colour in self.BOTH]
+        was = self.script("""return (async () => { const ways = given[0], all = fill(ways.map(w => written(w[0], w[2]))); await frame(); all.forEach((e, i) => window.loomState.set(e, ways[i][1])); await frame();
+            const now = all.map(is); return {now, fresh: fill(ways.map(w => written(w[1], w[2]))).map(is)}; })()""", ways)
+        for (a, b, colour), one, fresh in zip(ways, was['now'], was['fresh'], strict=True):
+            with self.subTest(way='%s to %s' % (a, b), colour=colour):
+                self.is_state(one, b)
+                self.assertEqual({k: one[k] for k in ('word', 'state', 'label', 'hidden', 'look')}, {k: fresh[k] for k in ('word', 'state', 'label', 'hidden', 'look')})
+
+    def test_another_word_for_the_state_that_it_has(self):
+        """The word changes at once, and nothing moves. Without a word it is the name of the state again."""
+        self.page()
+        got = self.script("""return (async () => { const all = fill(STATES.flatMap(s => [written(s, false), written(s, true)])), first = all.map(is), out = [];
+            for (const w of ['Builds', 'Ships', undefined]) { all.forEach(e => window.loomState.set(e, circle(e).dataset.state, w)); const L = [all.map(is)]; await new Promise(done => setTimeout(done, 120)); L.push(all.map(is)); out.push(L); }
+            return {first, out}; })()""")
+        for n, state in enumerate(s for s in STATES for _ in self.BOTH):
+            for word, (now, later) in zip(('Builds', 'Ships', STATES[state][0]), got['out'], strict=True):
+                with self.subTest(state=state, colour=bool(n % 2), word=word):
+                    self.assertEqual(now[n]['word'], word)
+                    for one in (now[n], later[n]):
+                        self.is_state(one, state)
+                        self.assertEqual((one['look'], one['state']), (got['first'][n]['look'], state))
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheTopicStateCircle(Circles):
+    """The part "State circle" on the page of the Design System."""
+    TITLE = 'State circle'
+    # When to use which form, one after the other.
+    GUIDE = ['The circle alone, when the thing beside it has its own name, and there are many.', 'With a word, in a line of a list or of text, where the word helps.',
+             'With a word in colour, once, for the thing that the page or the card is about.', 'Threads and agents keep their status.']
+    TEXTS = {
+        'does': ['It says how a part of the work stands: planned, at work, needs you, stopped or finished.', 'It sits on the corner of a box in a diagram, and stands before a step of a thread.',
+                 'A thread has a status instead, which also says who it waits for.', *GUIDE],
+        'behaves': ['It turns from one state into the next. With less movement it changes at once.', 'It says its state as a word to a screen reader.'],
+        'looks': ['A ring is planned or goes on. A full circle needs the person, is stopped or is finished.',
+                  'Planned is empty. At work has a dot in the colour of the theme. Needs you is orange with a question mark, stopped is dark with a bar, and finished is green with a tick.'],
+    }
+
+    def topic(self, width=1280):
+        """Opens the page, and gives back the id of the part."""
+        self.browser.open(self.PAGE, width)
+        id = self.browser.run("return [...document.querySelectorAll('.topic')].find(t => t.querySelector('h2')?.textContent.trim() === given[0])?.id", self.TITLE)
+        self.assertTrue(id, 'the page has no part "%s"' % self.TITLE)
+        return id
+
+    def test_the_topic_says_how(self):
+        self.says_how(self.topic(), self.TITLE, (r'class="state"', r'data-state', r'state\.js', r'loomState\.of', r'loomState\.set', r'loomState\.say', r'class="standing"', r'data-in="colour"'))
+
+    def test_its_sentences_word_for_word(self):
+        """As the person approved them, and no other."""
+        was = self.browser.run("const t = document.getElementById(given[0]); return Object.fromEntries(['does', 'behaves', 'looks'].map(k => [k, [...t.querySelectorAll(`[data-ui=part-${k}] li`)].map(e => e.textContent.replace(/\\s+/g, ' ').trim())]))", self.topic())
+        self.assertEqual(was, self.TEXTS)
+
+    def test_the_topic_colours_says_what_the_green_is_for(self):
+        page = (design_system.HOME / 'index.html').read_text()
+        row = re.search(r'<h3 class="of">What is finished\.? <span>(.*?)</span></h3><div class="swatches">(.*?)</div>', page)
+        self.assertTrue(row, 'the topic Colours has no row "What is finished"')
+        self.assertEqual(row[1], 'Green, and only for this. The same in every theme.')
+        self.assertEqual(re.findall(r'data-id="([\w-]+)"', row[2]), ['done'])
+
+    def test_every_circle_in_the_page_is_the_one_that_state_js_gives(self):
+        """They are written out in the examples and in the texts to copy, so a change of state.js would leave them behind."""
+        text = html.unescape((design_system.HOME / 'index.html').read_text())
+        written = [re.sub(r' (?:x|y|aria-hidden)="[^"]*"', '', svg, count=3) for svg in re.findall(r'<svg class="state".*?</svg>', text, re.S)]
+        self.assertGreater(len(written), 40)
+        self.page()
+        for svg in sorted(set(written)):
+            state, size = re.search(r'data-state="(\w+)" width="(\d+)"', svg).groups()
+            with self.subTest(state=state, size=size):
+                self.assertEqual(svg, self.browser.run('return window.loomState.of(...given)', state, int(size)))
+
+    def test_without_its_script_a_press_shows_the_state_at_once(self):
+        text, n = re.subn(r'<script defer src="state\.js"></script>\n(?=<|$)', '', (design_system.HOME / 'index.html').read_text())
+        self.assertTrue(n, 'the page does not load state.js')
+        page = self.folder / 'without-state-js.html'
+        page.write_text(text.replace('<head>', '<head><base href="%s/">' % design_system.HOME.as_uri(), 1))
+        self.browser.open(page.as_uri(), 1280)
+        was = self.browser.run(CIRCLE + """if (window.loomState) throw 'state.js is there'; const all = () => [...document.querySelectorAll('#turning>*')].map(e => { const c = e.matches('svg') ? e : e.querySelector('svg'); return {...says(c), ...shape(c), word: e.matches('svg') ? null : e.textContent, high: box(e).bottom - box(e).top}; });
+            const first = all().map(x => x.high); return given.map(s => { document.querySelector(`#states [data-id=${s}]`).click(); return [all(), first]; })""", *STATES)
+        for state, (now, first) in zip(STATES, was, strict=True):
+            with self.subTest(state=state):
+                self.assertEqual([x['high'] for x in now], first, 'the size of the four forms')
+                self.assertEqual([x['word'] for x in now], [None, None, STATES[state][0], STATES[state][0]])
+                for one in now:
+                    self.is_state(one, state)
+
+    def whole(self, find):
+        """The circles as they stand in the text of the page, seen on a page without any script."""
+        text = re.sub(r'<script\b.*?</script>', '', (design_system.HOME / 'index.html').read_text(), flags=re.S)
+        part = re.search(find, text, re.S)
+        self.assertTrue(part, 'the page has no such part')
+        page = self.product('without-a-script', ''.join(re.findall(r'<svg\b[^>]*\bclass="state"[^>]*>.*?</svg>', part[0], re.S)))
+        self.browser.open(page, 1280)
+        return self.browser.run(CIRCLE + "return [...document.querySelectorAll('svg.state')].map(e => ({...shape(e), ...says(e)}))")
+
+    def test_all_five_are_shown_also_without_a_script(self):
+        was = self.whole(r'<section class="topic"[^>]*>\s*<h2>%s</h2>.*?<div class="texts">' % self.TITLE)
+        self.assertEqual({w['state'] for w in was}, set(STATES))
+        for one in was:
+            with self.subTest(state=one['state']):
+                self.is_state(one, one['state'])
+                self.assertEqual((one['role'], one['label']), ('img', STATES[one['state']][0]))
+
+    def test_a_table_shows_the_three_forms_of_the_five_states(self):
+        """In the text of the page, so it is there without a script. A line for each state: the circle, with its word, and with its word in colour."""
+        text = re.sub(r'<script\b.*?</script>', '', (design_system.HOME / 'index.html').read_text(), flags=re.S)
+        part = re.search(r'<section class="topic"[^>]*>\s*<h2>%s</h2>.*?<div class="texts">' % self.TITLE, text, re.S)[0]
+        table = re.search(r'<table\b.*?</table>', part, re.S)
+        self.assertTrue(table, 'the part has no table')
+        self.browser.open(self.product('forms', table[0]), 1280)
+        rows = self.browser.run(CIRCLE + """return [...document.querySelectorAll('tr')].filter(r => r.querySelector('svg.state')).map(r => [...r.querySelectorAll('svg.state')].map(e => { const s = e.closest('.standing');
+            return {...shape(e), ...says(e), seen: there(e), form: s ? s.dataset.in || 'word' : 'alone', word: s && s.querySelector(':scope>span').textContent}; }))""")
+        self.assertEqual([r[0]['state'] for r in rows], list(STATES))
+        for row, (state, (name, *_)) in zip(rows, STATES.items(), strict=True):
+            with self.subTest(state=state):
+                self.assertEqual([(c['form'], c['word'], c['width'], c['seen']) for c in row], [('alone', None, 20, True), ('word', name, 18, True), ('colour', name, 18, True)])
+                for one in row:
+                    self.is_state(one, state)
+
+    def test_a_press_also_turns_the_forms_with_a_word(self):
+        """Both stand in the row of the circle that turns. The table shows each state all the time, so it stays."""
+        id = self.topic()
+        look = CIRCLE + """const top = document.getElementById(given[0]).querySelector('.shown'), all = [...top.querySelectorAll('svg.state')];
+            return {row: all.filter(e => e.closest('#turning')).map(e => { const s = e.closest('.standing'); return [s ? s.dataset.in || 'word' : 'alone', e.dataset.state, s && s.querySelector(':scope>span').textContent]; }),
+              others: all.filter(e => !e.closest('#turning')).map(e => [e.dataset.state, e.closest('.standing')?.textContent])}"""
+        first = self.browser.run(look, id)['others']
+        for state in ('done', 'you', 'planned', 'stopped', 'work'):
+            with self.subTest(state=state):
+                self.press_on('#states [data-id=%s]' % state)
+                time.sleep(.6)
+                was = self.browser.run(look, id)
+                word = STATES[state][0]
+                self.assertEqual({tuple(x) for x in was['row']}, {('alone', state, None), ('word', state, word), ('colour', state, word)})
+                self.assertEqual(was['others'], first)
+
+    def test_a_press_on_each_word_turns_it(self):
+        """With the mouse, and with the keyboard. It is seen to move."""
+        id = self.topic()
+        find = """const top = document.getElementById(given[0]).querySelector('.shown'), word = e => (e.textContent.trim() || e.getAttribute('aria-label') || e.querySelector('[aria-label]')?.getAttribute('aria-label') || '');
+            const button = [...top.querySelectorAll('button,[role=button],[role=radio]')].find(e => word(e) === given[1]); """
+        for how in ('mouse', 'keyboard'):
+            for n, state in enumerate(('done', 'planned', 'work', 'you', 'stopped', 'done')):
+                word = STATES[state][0]
+                with self.subTest(how=how, state=state):
+                    at = self.browser.run(CIRCLE + find + """if (!button) return null; button.scrollIntoView({block: 'center', behavior: 'instant'}); if (given[2] === 'keyboard') button.focus();
+                        const L = [...top.querySelectorAll('svg.state')]; window.watched = {L, was: L.map(e => e.dataset.state), saw: L.map(() => new Set())};
+                        const go = () => { if (window.watched?.L !== L) return; L.forEach((e, i) => window.watched.saw[i].add(JSON.stringify(shape(e)))); requestAnimationFrame(go); }; go();
+                        const r = button.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, document.activeElement === button]""", id, word, how)
+                    self.assertTrue(at, 'nothing to press says "%s"' % word)
+                    if how == 'mouse':
+                        self.browser.press(*at[:2])
+                    else:
+                        self.assertTrue(at[2], 'the keyboard does not reach it')
+                        # A space, as it is typed: a button and a radio both take it.
+                        for does in ('keyDown', 'keyUp'):
+                            self.browser.send('Input.dispatchKeyEvent', type=does, key=' ', code='Space', windowsVirtualKeyCode=32, **({'text': ' '} if does == 'keyDown' else {}))
+                    was = self.browser.run(CIRCLE + """return new Promise(done => setTimeout(done, 700)).then(() => { const {L, was, saw} = window.watched; window.watched = null;
+                        return L.map((e, i) => ({before: was[i], seen: saw[i].size, ...says(e), ...shape(e)})).filter(e => e.before !== e.state); })""")
+                    if n:  # Before the first press it may stand in any state.
+                        self.assertTrue(was, 'no circle has turned')
+                    for one in was:
+                        self.is_state(one, state)
+                        self.assertEqual(one['label'], word)
+                        self.assertGreaterEqual(one['seen'], 4, 'it changed without a movement')
+
+    def test_everything_has_its_place(self):
+        for width in (1280, 390):
+            with self.subTest(width=width):
+                id = self.topic(width)
+                self.assertEqual(self.browser.run(SEEN + "return bad(document.getElementById(given[0]).querySelector('.shown'))", id), [])
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheCircleOnAShape(Circles):
+    """loomState.mark, on a small drawing that is built as Mermaid builds one. test_diagrams.py tries it on what Mermaid itself draws."""
+    SHAPES = {'box': '<rect x="-60" y="-25" width="120" height="50" rx="10"/>', 'diamond': '<polygon points="0,-70 70,0 0,70 -70,0"/>',
+              'hexagon': '<polygon points="-50,-30 50,-30 75,0 50,30 -50,30 -75,0"/>', 'circle': '<circle r="45"/>', 'pill': '<rect x="-60" y="-20" width="120" height="40" rx="20"/>'}
+    DRAW = CIRCLE + """const draw = L => '<svg class="mermaid" width="900" height="400">' + L.map(([kind, inside], n) => `<g transform="translate(${100 + n * 170} 100)"><g class="${kind} done">${inside}</g></g>`).join('') + '</svg>';
+        /* How far the middle of the circle is from the line around the shape, and from the upper right corner of the square around it. */
+        const lies = g => { const c = g.nextElementSibling; if (!c?.matches('svg.state')) return null; const f = g.firstElementChild, m = g.getScreenCTM(), p = place(c), x = (p.left + p.right) / 2 - m.e, y = (p.top + p.bottom) / 2 - m.f, b = f.getBBox();
+          let least = 1e9; for (let i = 0, all = f.getTotalLength(); i <= 400; i++) { const q = f.getPointAtLength(all * i / 400); least = Math.min(least, Math.hypot(q.x - x, q.y - y)); }
+          return {state: c.dataset.state, line: least, corner: Math.max(Math.abs(b.x + b.width - x), Math.abs(b.y - y)), wide: p.right - p.left}; };
+    """
+
+    def test_it_lies_on_the_edge_of_a_shape_without_a_corner(self):
+        """So it never floats beside a diamond. On a box it is at the corner."""
+        self.page()
+        was = self.browser.run(self.DRAW + "document.body.innerHTML = draw(given[0].map(s => ['node', s])); window.loomState.mark(document.body); return [...document.querySelectorAll('.node')].map(lies)", list(self.SHAPES.values()))
+        for shape, one in zip(self.SHAPES, was, strict=True):
+            with self.subTest(shape=shape):
+                self.assertIsNotNone(one, 'it has no circle')
+                self.assertEqual((one['state'], one['wide']), ('done', 20))
+                self.assertLess(one['line'], 8, 'how far the middle of the circle is from the line around the shape')
+                if shape in ('box', 'pill'):
+                    self.assertLess(one['corner'], 5, 'how far it is from the corner')
+
+    def test_a_group_has_it_at_its_corner(self):
+        self.page()
+        was = self.browser.run(self.DRAW + "document.body.innerHTML = draw(['cluster', 'statediagram-cluster'].map(k => [k, given[0]])); window.loomState.mark(document.body); return [...document.querySelectorAll('.done')].map(lies)", self.SHAPES['box'])
+        for one in was:
+            self.assertIsNotNone(one, 'a group has no circle')
+            self.assertLess(one['corner'], 5)
+
+    def test_a_drawing_that_was_hidden_gets_it_at_the_next_call(self):
+        self.page()
+        was = self.browser.run(self.DRAW + """document.body.innerHTML = '<div hidden>' + draw([['node', given[0]]]) + '</div>'; const at = document.body.firstChild, count = () => document.querySelectorAll('svg.state').length;
+            window.loomState.mark(at); const first = count(); at.hidden = false; window.loomState.mark(at); window.loomState.mark(at); return [first, count(), lies(document.querySelector('.node')).corner < 5]""", self.SHAPES['box'])
+        self.assertEqual(was, [0, 1, True])
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheStatesOfADrawing(Circles):
+    """A box that is drawn by hand says how its part stands: its frame, and the circle on its corner."""
+    # What the drawing "How far a work is" tells, as the plan does.
+    WORK = {'Bookings': 'done', 'Calendar': 'work', 'Fees': 'you', 'Doors': 'stopped', 'Mail': 'planned'}
+    BOXES = """const figs = [...document.querySelectorAll('.topic figure.diagram')].filter(f => f.querySelector('svg.drawing')).map(f => ({head: f.previousElementSibling?.textContent || '', drawings: [...f.querySelectorAll('svg.drawing')].filter(there).map(d => ({
+        at: box(d), tall: d.classList.contains('tall'), label: d.getAttribute('aria-label'), circles: d.querySelectorAll('svg.state').length, words: [...d.querySelectorAll('text')].map(t => ({says: t.textContent, ...box(t)})),
+        boxes: [...d.querySelectorAll('.box,.store')].map(b => ({name: b.parentNode.querySelector('.name').textContent, is: b.dataset.is || '', at: box(b), circles: [...b.parentNode.querySelectorAll('svg.state')].map(e => ({...says(e), ...shape(e), at: place(e)}))}))}))}));
+        return {page: document.documentElement.scrollWidth, figs};"""
+
+    def drawings(self, width):
+        self.browser.open(self.PAGE, width)
+        was = self.browser.run(CIRCLE + self.BOXES)
+        self.assertLessEqual(was['page'], width, 'the page is wider than the window')
+        return [(f['head'], d) for f in was['figs'] for d in f['drawings']]
+
+    def how_far(self, width):
+        found = [d for head, d in self.drawings(width) if head.startswith('How far a work is')]
+        self.assertEqual(len(found), 1, 'drawings "How far a work is" in sight at %d px' % width)
+        return found[0]
+
+    def test_how_far_a_work_is_shows_all_five(self):
+        for width in (1280, 390):
+            with self.subTest(width=width):
+                was = self.how_far(width)
+                self.assertEqual(was['tall'], width == 390)
+                self.assertEqual({b['name']: b['is'] for b in was['boxes']}, self.WORK)
+
+    def test_somebody_who_cannot_see_it_hears_that_the_doors_are_stopped(self):
+        self.assertRegex(self.how_far(1280)['label'], r'(?i)\bdoors\b[^,.]*\bstopped\b')
+
+    def test_each_box_with_a_state_has_its_circle_and_no_other_box_has_one(self):
+        """In every drawing by hand on the page. What a drawing is about, what is outside, and a plain box have none."""
+        for width in (1280, 390):
+            seen = set()
+            for head, drawing in self.drawings(width):
+                for one in drawing['boxes']:
+                    with self.subTest(width=width, drawing=head, box=one['name']):
+                        state = one['is'] if one['is'] in STATES else None
+                        self.assertEqual([c['state'] for c in one['circles']], [state] if state else [])
+                        for circle in one['circles']:
+                            self.is_state(circle, state)
+                            self.assertEqual((circle['role'], circle['label']), ('img', STATES[state][0]))
+                            seen.add(state)
+                self.assertEqual(drawing['circles'], sum(len(b['circles']) for b in drawing['boxes']), 'circles that belong to no box: ' + head)
+            self.assertEqual(seen, set(STATES), 'at %d px' % width)
+
+    def test_the_circle_sits_on_the_upper_right_corner_and_covers_no_word(self):
+        """20 px large, whole, and no word of the drawing lies below it."""
+        for width in (1280, 390):
+            was = self.how_far(width)
+            for one in was['boxes']:
+                with self.subTest(width=width, box=one['name']):
+                    self.assertEqual(len(one['circles']), 1)
+                    circle, at = one['circles'][0], one['circles'][0]['at']
+                    self.assertAlmostEqual(circle['width'], 20, delta=.1)
+                    self.assertAlmostEqual(circle['height'], 20, delta=.1)
+                    # The corner is round, so the middle of the circle may lie a little inside of it.
+                    self.assertAlmostEqual((at['left'] + at['right']) / 2, one['at']['right'], delta=5)
+                    self.assertAlmostEqual((at['top'] + at['bottom']) / 2, one['at']['top'], delta=5)
+                    for side, sign in (('left', 1), ('top', 1), ('right', -1), ('bottom', -1)):
+                        self.assertGreaterEqual(sign * (at[side] - was['at'][side]), -.1, 'the drawing cuts it: ' + side)
+                    self.assertEqual([w['says'] for w in was['words'] if w['left'] < at['right'] and w['right'] > at['left'] and w['top'] < at['bottom'] and w['bottom'] > at['top']], [])
+
+    def test_the_circles_stand_in_the_text_of_the_page(self):
+        """Whole, so they show without a script."""
+        text = re.sub(r'<script\b.*?</script>', '', (design_system.HOME / 'index.html').read_text(), flags=re.S)
+        figure = re.search(r'<h3 class="of">How far a work is.*?</figure>', text, re.S)[0]
+        self.browser.open(self.product('drawn', figure), 1280)
+        was = self.browser.run(CIRCLE + "return [...document.querySelectorAll('svg.state')].map(e => ({...shape(e), ...says(e)}))")
+        self.assertEqual(sorted(w['state'] for w in was), sorted([*STATES] * 2), 'one for each box, in the wide form and in the tall one')
+        for one in was:
+            self.is_state(one, one['state'])
+
+    def test_the_frame_of_what_is_stopped_and_of_what_is_finished(self):
+        """In every form. Stopped is strong and dark, and finished looks like a plain box."""
+        shapes = ('<rect class="box" width="140" height="56"%s/>', '<path class="store" d="M0 8a70 8 0 0 1 140 0v46a70 8 0 0 1-140 0z"%s/>')
+        body = ''.join('<g data-what="%s">%s<text class="name" x="70" y="25">Name</text><text class="more" x="70" y="42">more</text></g>' % (mark, shape % (' data-is="%s"' % mark if mark else '')) for shape in shapes for mark in ('', 'stopped', 'done'))
+        self.browser.open(self.product('frames', '<figure class="diagram"><svg class="drawing" width="300" height="100" viewBox="0 0 300 100">%s</svg></figure>' % body), 1280)
+        for form, was in self.browser.run(SEEN + """return inEveryForm(() => { const S = getComputedStyle; return {dark: named('ink-2'), looks: [...document.querySelectorAll('[data-what]')].map(g => { const [s, name, more] = [...g.children].map(e => S(e));
+                return [g.dataset.what, {frame: paint(s.stroke), wide: parseFloat(s.strokeWidth), dash: s.strokeDasharray, ground: paint(s.fill), name: [paint(name.fill), name.fontWeight], more: paint(more.fill)}]; })}; })""").items():
+            for kind, looks in (('box', was['looks'][:3]), ('store', was['looks'][3:])):
+                looks = dict(looks)
+                with self.subTest(form=form, kind=kind, state='stopped'):
+                    self.assertEqual(looks['stopped'], {**looks[''], 'frame': was['dark'], 'wide': 2})
+                    self.assertNotEqual(looks['stopped']['frame'], looks['']['frame'])
+                with self.subTest(form=form, kind=kind, state='done'):
+                    self.assertEqual(looks['done'], looks[''])
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheMapOfCards(Circles):
+    """The map of cards in the part "Diagram": each card says its state, and on a phone a switch shows the cards as a list."""
+    ON_PAGE = '#diagram .shown .diagram .map'
+    # The widths of a window with the switch, and those without it.
+    SWITCH, NO_SWITCH = (360, 390, 820), (821, 1280)
+    LOOK = CIRCLE + """
+        /* An arrow that runs straight down has no width. */
+        const drawn = e => { if (!e.getClientRects().length) return false; for (; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.visibility !== 'visible' || +s.opacity === 0) return false; } return true; };
+        const lines = L => L.filter(there).map(e => e.textContent.trim());
+        const looks = map => { const forms = map.previousElementSibling?.matches('.forms') ? map.previousElementSibling : null, group = forms?.querySelector('.modes');
+          return {page: document.documentElement.scrollWidth, map: box(map), bad: [...bad(map), ...(group && there(group) ? bad(forms) : [])],
+            switch: !group ? null : {there: there(group), role: group.getAttribute('role'), label: group.getAttribute('aria-label'), ...box(group),
+              picks: [...group.children].map(e => ({says: e.textContent.trim(), role: e.getAttribute('role'), on: e.getAttribute('aria-checked')}))},
+            arrows: [...map.querySelectorAll('svg .wire')].filter(drawn).map(e => e.getAttribute('d')),
+            cards: [...map.querySelectorAll('.box')].map(c => { const r = c.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+              return {id: c.id, name: c.querySelector('.name').textContent, after: (c.dataset.after || '').split(' ').filter(Boolean), at: box(c), needs: lines([...c.querySelectorAll('.awaits')]), says: lines([...c.querySelectorAll('.more:not(.awaits)')])}; })}; };
+        const maps = [...document.querySelectorAll(given[0])]; if (!maps.length) throw 'there is no map of cards';
+    """
+
+    def looks(self, find=ON_PAGE, n=0):
+        return self.browser.run(self.LOOK + 'return looks(maps[given[1]])', find, n)
+
+    def test_a_long_word_is_cut_inside_of_its_card(self):
+        """With dots. It makes neither the card nor the page wider."""
+        for width in (360, 390, 1280):
+            self.browser.open(self.PAGE, width)
+            for form in ('map', 'list'):
+                was = self.browser.run(self.LOOK + """const map = maps[0], card = map.querySelector('#part-2'), first = box(card), e = card.querySelector('.standing'); map.dataset.form = given[1]; window.loomState.set(e, 'you', 'Waits for an agent of another part, and for that very long word Donaudampfschifffahrtsgesellschaftskapitaen');
+                    const word = e.lastElementChild, S = getComputedStyle(card); return {wider: document.documentElement.scrollWidth - document.documentElement.clientWidth, room: box(card).right - parseFloat(S.paddingRight) - box(e).right, cut: word.scrollWidth > word.clientWidth, dots: getComputedStyle(word).textOverflow, high: box(e).bottom - box(e).top}""", self.ON_PAGE, form)
+                with self.subTest(width=width, form=form):
+                    self.assertEqual((was['wider'], was['cut'], was['dots'], was['high']), (0, True, 'ellipsis', 26))
+                    self.assertGreaterEqual(was['room'], 0, 'the word runs out of the card')
+
+    def is_map(self, was, switch=True):
+        """The cards beside each other with an arrow from each to the ones that come after it, and nothing that belongs to the list."""
+        self.assertEqual(len(was['arrows']), sum(len(c['after']) for c in was['cards']), 'arrows')
+        self.assertEqual([c['name'] for c in was['cards'] if c['needs']], [], 'cards that say on the map what they need')
+        tops = [round(c['at']['top']) for c in was['cards']]
+        if was['page'] > 360:  # There two cards of the example have no room beside each other, today neither.
+            self.assertLess(len(set(tops)), len(tops), 'no two cards stand beside each other')
+        self.is_whole(was, 'Map' if switch else None)
+
+    def is_list(self, was):
+        """The cards below one another in their order, over the whole width, without an arrow."""
+        self.assertEqual(was['arrows'], [], 'arrows in the list')
+        for one, after in zip(was['cards'], was['cards'][1:]):
+            self.assertLessEqual(one['at']['bottom'], after['at']['top'], '"%s" does not stand below "%s"' % (after['name'], one['name']))
+        for one in was['cards']:
+            self.assertAlmostEqual(one['at']['left'], was['map']['left'], delta=1, msg='"%s" does not begin at the left edge' % one['name'])
+            self.assertAlmostEqual(one['at']['right'], was['map']['right'], delta=1, msg='"%s" does not go to the right edge' % one['name'])
+            self.assertEqual(len(one['needs']), 1 if one['after'] else 0, 'how often "%s" says what it needs' % one['name'])
+        self.is_whole(was, 'List')
+
+    def is_whole(self, was, picked):
+        """Nothing is cut, and the switch says what is shown. Where nothing is picked, there is no switch."""
+        self.assertEqual(was['bad'], [])
+        self.assertEqual(bool(was['switch'] and was['switch']['there']), picked is not None, 'whether there is a switch')
+        if picked:
+            self.assertEqual([p['says'] for p in was['switch']['picks'] if p['on'] == 'true'], [picked], 'what the switch says')
+            self.assertLessEqual(was['switch']['bottom'], was['map']['top'], 'the switch does not stand above the map')
+
+    def pick(self, word, how='mouse', find=ON_PAGE, n=0):
+        """Presses "Map" or "List" as a person does. The keyboard has to be on the switch already."""
+        at = self.browser.run(self.LOOK + """const above = maps[given[1]].previousElementSibling, one = above?.matches('.forms') && [...above.querySelectorAll('[role=radio]')].find(e => e.textContent.trim() === given[2] && there(e)); if (!one) return null;
+            one.scrollIntoView({block: 'center', behavior: 'instant'}); if (given[3] === 'space') one.focus(); const r = one.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]""", find, n, word, how)
+        self.assertTrue(at, 'the map has no switch with "%s"' % word)
+        if how == 'mouse':
+            self.browser.press(*at)
+        elif how == 'finger':
+            self.browser.finger('touchStart', *at)
+            self.browser.finger('touchEnd')
+            time.sleep(.6)
+        else:
+            for does in ('keyDown', 'keyUp'):
+                self.browser.send('Input.dispatchKeyEvent', type=does, key=' ', code='Space', windowsVirtualKeyCode=32, **({'text': ' '} if does == 'keyDown' else {}))
+        # The arrows are drawn again when the cards have moved.
+        self.browser.run('return new Promise(done => setTimeout(done, 200))')
+
+    # ---- the switch, on the page
+
+    def test_up_to_820_px_there_is_a_switch_and_it_begins_with_the_map(self):
+        for width in self.SWITCH:
+            with self.subTest(width=width):
+                self.browser.open(self.PAGE, width)
+                was = self.looks()
+                self.assertTrue(was['switch'], 'no switch stands before the map')
+                self.assertEqual((was['switch']['role'], [(p['role'], p['says']) for p in was['switch']['picks']]), ('radiogroup', [('radio', 'Map'), ('radio', 'List')]))
+                self.assertEqual(was['switch']['label'], 'How the map is shown')
+                self.is_map(was)
+
+    def test_above_820_px_there_is_no_switch_and_always_the_map(self):
+        """Guard: the map of today stays."""
+        for width in self.NO_SWITCH:
+            with self.subTest(width=width):
+                self.browser.open(self.PAGE, width)
+                self.is_map(self.looks(), switch=False)
+
+    def test_list_and_map_again(self):
+        """With the mouse, with a finger and with a space. A second press changes nothing, and "Map" is as it was before, to the last arrow."""
+        for width in self.SWITCH:
+            for how in ('mouse', 'finger', 'space'):
+                with self.subTest(width=width, how=how):
+                    self.browser.open(self.PAGE, width, how == 'finger')
+                    before = self.looks()
+                    for word in ('List', 'List', 'Map', 'Map'):
+                        self.pick(word, how)
+                        was = self.looks()
+                        self.is_list(was) if word == 'List' else self.is_map(was)
+                    # Where the page is scrolled to does not matter.
+                    lies = lambda w: [(c['id'], [round(c['at'][s] - w['map'][s], 1) for s in ('left', 'top', 'right')], c['says']) for c in w['cards']]
+                    self.assertEqual((was['arrows'], lies(was)), (before['arrows'], lies(before)))
+
+    def test_the_arrows_of_the_keyboard_pick_too(self):
+        """From the last button before the switch, the key Tab leads to it."""
+        self.browser.open(self.PAGE, 390)
+        self.assertTrue(self.browser.run(self.LOOK + """const forms = maps[0].previousElementSibling; if (!forms?.matches('.forms')) return false;
+            forms.insertAdjacentHTML('beforebegin', '<button id="before">x</button>'); document.getElementById('before').focus(); return true""", self.ON_PAGE), 'no switch stands before the map')
+        self.browser.key('Tab')
+        self.assertEqual(self.browser.run('return document.activeElement.textContent.trim()'), 'Map')
+        self.browser.run("document.getElementById('before').remove()")
+        for key, holds in (('ArrowRight', self.is_list), ('ArrowLeft', self.is_map), ('ArrowDown', self.is_list)):
+            with self.subTest(key=key):
+                self.browser.key(key)
+                self.browser.run('return new Promise(done => setTimeout(done, 200))')
+                holds(self.looks())
+
+    def test_each_card_of_the_list_says_what_it_needs(self):
+        """The numbers of the cards that it comes after. The first one needs nothing, so it says nothing."""
+        self.browser.open(self.PAGE, 390)
+        self.pick('List')
+        cards = self.looks()['cards']
+        number = {c['id']: re.match(r'\d+', c['name'])[0] for c in cards}
+        self.assertEqual({c['name']: c['needs'] for c in cards}, {c['name']: ['needs ' + ' and '.join(number[id] for id in c['after'])] if c['after'] else [] for c in cards})
+
+    def test_the_list_does_not_stay_in_a_wider_window(self):
+        """Somebody turns the phone. In the wide window there is the map, and in the narrow one the switch says what is shown."""
+        self.browser.open(self.PAGE, 821)
+        fresh = self.looks()
+        self.browser.open(self.PAGE, 820)
+        self.pick('List')
+        for width in (821, 820):
+            self.browser.send('Emulation.setDeviceMetricsOverride', width=width, height=900, deviceScaleFactor=1, mobile=False)
+            self.browser.run('return new Promise(done => setTimeout(done, 200))')
+            was = self.looks()
+            if width == 821:
+                self.is_map(was, switch=False)
+                self.assertEqual(was['arrows'], fresh['arrows'])
+            else:
+                picked = [p['says'] for p in was['switch']['picks'] if p['on'] == 'true']
+                self.is_list(was) if picked == ['List'] else self.is_map(was)
+
+    def test_it_begins_with_the_map_each_time(self):
+        """What was picked is not kept: not when the page is loaded again, and not when it is opened again."""
+        self.browser.open(self.PAGE, 390)
+        self.pick('List')
+        self.is_list(self.looks())
+        self.browser.send('Page.reload')
+        self.browser.hear(lambda m: m.get('method') == 'Page.loadEventFired')
+        self.is_map(self.looks())
+        self.pick('List')
+        self.browser.open(self.PAGE, 390)
+        self.is_map(self.looks())
+
+    # ---- what somebody has who copies it
+
+    def copy(self):
+        """The HTML of the map that the page gives to copy, and its script."""
+        chapter = re.search(r'<section[^>]*id="diagram".*?</section>', (design_system.HOME / 'index.html').read_text(), re.S)[0]
+        text = '\n'.join(t for t in (html.unescape(p) for p in re.findall(r'<pre[^>]*>(.*?)</pre>', chapter, re.S)) if 'class="map"' in t or '<script' in t)
+        figure = [f for f in re.findall(r'<figure class="diagram">.*?</figure>', text, re.S) if 'class="map"' in f]
+        self.assertEqual(len(figure), 1, 'maps to copy')
+        return figure[0], ''.join(re.findall(r'<script>.*?</script>', text, re.S))
+
+    def test_the_html_to_copy_is_that_of_the_page(self):
+        """With the switch."""
+        flat = lambda t: re.sub(r'\s+', ' ', t).replace('> ', '>').replace(' <', '<')
+        text = re.sub(r'<pre\b.*?</pre>', '', (design_system.HOME / 'index.html').read_text(), flags=re.S)
+        shown = [f for f in re.findall(r'<figure class="diagram">.*?</figure>', text, re.S) if 'class="map"' in f]
+        copied = self.copy()[0]
+        self.assertEqual([flat(f) for f in shown], [flat(copied)])
+        self.assertIn('class="forms"', copied)
+
+    def test_each_switch_turns_its_own_map(self):
+        """Two copied maps on one page, with loom.css and the copied script alone. The one is a list, and the other one stays as it is."""
+        figure, script = self.copy()
+        other = re.sub(r'(\bid="|url\(#)([\w-]+)', r'\1\2-b', re.sub(r'data-after="([^"]*)"', lambda m: 'data-after="%s"' % ' '.join(i + '-b' for i in m[1].split()), figure))
+        page = self.product('two-maps', figure + other + script)
+        find = '.map'
+        for how in ('mouse', 'finger', 'space'):
+            with self.subTest(how=how):
+                self.browser.open(page, 390, how == 'finger')
+                for n in (0, 1):
+                    self.is_map(self.looks(find, n))
+                for picks in ((1, 'List'), (0, 'List'), (1, 'Map'), (0, 'Map')):
+                    shown = {n: self.looks(find, n)['switch']['picks'] for n in (0, 1)}
+                    self.pick(picks[1], how, find, picks[0])
+                    self.assertEqual(self.looks(find, 1 - picks[0])['switch']['picks'], shown[1 - picks[0]], 'the other switch has changed, too')
+                    for n in (0, 1):
+                        was = self.looks(find, n)
+                        [self.is_map, self.is_list]['List' in [p['says'] for p in was['switch']['picks'] if p['on'] == 'true']](was)
+
+    # ---- loom.css, with cards of somebody else
+
+    def of_a_product(self, form):
+        """A map without a script, with cards of each kind, many in a row, and a name that is longer than a phone is wide."""
+        card = lambda tag, id, after, name, mark='': '<%s class="box" id="%s"%s%s><b class="name">%s</b><span class="more">2 of 5 pieces</span>%s</%s>' % (
+            tag, id, ' data-after="%s"' % after if after else '', mark, name, '<span class="more awaits">needs %s</span>' % after if after else '', tag.split()[0])
+        rows = [[card('a href="#"', '1', '', 'Bookings', ' data-is="done"')],
+                [card('button type="button"', '2', '1', 'Calendar', ' data-is="work"'), card('div', '3', '1', 'Mail', ' data-is="you"'), card('a href="#"', '4', '1', 'Fees', ' data-is="stopped"'), card('div', '5', '1', 'Laundry', ' data-is="planned"')],
+                [card('div', '6', '2 3', 'The keys, the doors and the lights of the whole house and of the yard')]]
+        picks = ''.join('<button class="mode" role="radio" aria-checked="%s">%s</button>' % (str((word == 'List') == (form == 'list')).lower(), word) for word in ('Map', 'List'))
+        return ('<div class="sheet"><figure class="diagram"><div class="forms"><div class="modes" role="radiogroup" aria-label="How the map is shown">%s</div></div><div class="map"%s><svg><path class="wire" d="M0 0V40H40"/></svg>%s</div></figure></div>'
+                % (picks, ' data-form="%s"' % form if form else '', ''.join('<div>%s</div>' % ''.join(row) for row in rows)))
+
+    def test_the_list_needs_loom_css_alone(self):
+        """data-form="list" says it. A link and a button are as wide as every other card."""
+        page = self.product('listed', self.of_a_product('list'))
+        for width in self.SWITCH:
+            with self.subTest(width=width):
+                self.browser.open(page, width)
+                self.is_list(self.looks('.map'))
+
+    def test_a_wide_window_has_the_map_whatever_is_picked(self):
+        for form in (None, 'map', 'list'):
+            page = self.product('wide', self.of_a_product(form))
+            for width in self.NO_SWITCH:
+                with self.subTest(form=form, width=width):
+                    self.browser.open(page, width)
+                    was = self.looks('.map')
+                    self.assertEqual(len(was['arrows']), 1)
+                    self.assertEqual([c['needs'] for c in was['cards'] if c['needs']], [])
+                    self.assertLess(len({round(c['at']['top']) for c in was['cards']}), len(was['cards']))
+                    self.is_whole(was, None)
+
+    def test_what_a_card_needs_can_be_read(self):
+        """Guard. On the ground of each card, in every form."""
+        self.browser.open(self.product('read', self.of_a_product('list')), 390)
+        for form, was in self.browser.run(self.LOOK + "return inEveryForm(() => [...maps[0].querySelectorAll('.awaits')].map(e => [e.closest('.box').dataset.is || '', there(e), paint(getComputedStyle(e).color), paint(getComputedStyle(e.closest('.box')).backgroundColor)]))", '.map').items():
+            for mark, shown, words, ground in was:
+                with self.subTest(form=form, mark=mark):
+                    self.assertTrue(shown, 'it is not shown')
+                    self.assertGreaterEqual(design_system.contrast(words, ground), 4.5)
+
+    # ---- the state of a card
+
+    CARDS = {'Bookings': ('done', 'Shipped'), 'Calendar': ('you', 'Needs you'), 'Mail': ('work', 'Builds'), 'Fees': ('planned', 'Planned')}
+
+    def test_each_card_has_its_state_as_a_word_in_colour_below_its_name(self):
+        """On the map and in the list, and nowhere else in the card: no circle on its corner, and no second time as a plain line."""
+        for width, word in ((1280, None), (390, None), (390, 'List')):
+            self.browser.open(self.PAGE, width)
+            if word:
+                self.pick(word)
+            was = self.browser.run(self.LOOK + """return [...maps[0].querySelectorAll('.box')].map(c => { const s = c.querySelector('.standing'), e = s?.querySelector(':scope>svg.state'), w = s?.querySelector(':scope>span');
+                return {name: c.querySelector('.name').textContent, title: box(c.querySelector('.name')), text: words(c).map(x => x.text), circles: c.querySelectorAll('svg.state').length, many: c.querySelectorAll('.standing').length,
+                  one: e && w && {in: s.dataset.in, word: w.textContent, lines: words(w)[0]?.lines, at: box(s), end: words(w)[0]?.right, next: s.previousElementSibling?.className, hushed: e.getAttribute('aria-hidden') === 'true', ...says(e), ...shape(e)}}; })""", self.ON_PAGE)
+            self.assertEqual([re.sub(r'^\d+ · ', '', c['name']) for c in was], [*self.CARDS])
+            for card, (state, name) in zip(was, self.CARDS.values()):
+                with self.subTest(width=width, form=word or 'Map', card=card['name']):
+                    self.assertEqual((card['many'], card['circles']), (1, 1), 'words with a circle, and circles, in the card')
+                    one = card['one']
+                    self.assertEqual((one['in'], one['word'], one['state'], one['next']), ('colour', name, state, 'name'))
+                    self.is_state(one, state)
+                    self.assertEqual((one['width'], one['label'], one['hushed']), (18, STATES[state][0], name == STATES[state][0]))
+                    self.assertEqual(sum(name in t for t in card['text']), 1, 'how often the card says it: %s' % card['text'])
+                    self.assertGreaterEqual(one['at']['top'], card['title']['bottom'] - 1, 'it does not stand below the name')
+                    self.assertAlmostEqual(one['at']['left'], card['title']['left'], delta=1, msg='it does not begin where the name begins')
+                    self.assertEqual(one['lines'], 1)
+                    self.assertLessEqual(one['at']['right'] - one['end'], 16, 'it is wider than its word')
+
+    def test_the_state_of_a_card_stands_in_the_text_of_the_page(self):
+        """So it is there without a script."""
+        text = re.sub(r'<script\b.*?</script>|<pre\b.*?</pre>', '', (design_system.HOME / 'index.html').read_text(), flags=re.S)
+        figure = [f for f in re.findall(r'<figure class="diagram">.*?</figure>', text, re.S) if 'class="map"' in f]
+        self.assertEqual(len(figure), 1)
+        self.browser.open(self.product('map-alone', figure[0]), 1280)
+        was = self.browser.run(CIRCLE + "return [...document.querySelectorAll('.map .box .standing svg.state')].map(e => ({...shape(e), ...says(e), seen: there(e)}))")
+        self.assertEqual([(w['state'], w['seen']) for w in was], [(state, True) for state, _ in self.CARDS.values()])
+        for one in was:
+            self.is_state(one, one['state'])
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheStepsOfAThread(Circles):
+    """The part "Steps": before each step stands the circle of its state. A dropped one keeps its crossed circle."""
+    # data-step, and the state of its circle. A dropped step has none.
+    STEPS = {'done': 'done', 'now': 'work', 'asks': 'you', 'later': 'planned', 'dropped': None}
+    LOOK = CIRCLE + """const each = from => [...from.querySelectorAll('[data-step]')].map(li => { const all = [...li.children].filter(e => e.matches('svg')), e = all[0], w = words(li.querySelector(':scope>span'))[0];
+        return {step: li.dataset.step, name: w.text, many: all.length, own: !!e?.matches('svg.state'), role: e?.getAttribute('role') ?? null, label: e?.getAttribute('aria-label') ?? null, hushed: !!e?.closest('[aria-hidden=true]'), lines: e?.innerHTML,
+          at: e && box(e), seen: !!e && there(e), words: {left: w.left, top: w.top, high: (w.bottom - w.top) / w.lines}, ...(e?.matches('svg.state') ? {...says(e), ...shape(e)} : {})}; }); """
+
+    def is_step(self, was):
+        """One sign, and the right one, which says the state to somebody who cannot see it."""
+        state = self.STEPS[was['step']]
+        self.assertEqual((was['many'], was['seen'], was['hushed'], was['role']), (1, True, False, 'img'), 'how many signs stand before the step, whether they are seen and heard')
+        if not state:
+            self.assertFalse(was['own'], 'a dropped step has the circle of a state')
+            self.assertEqual(was['label'], 'Dropped')
+            self.assertEqual(sorted(lines_of(was['lines'])), sorted(lines_of(design_system.shapes('circle-slash'))))
+            return
+        self.assertTrue(was['own'], 'it has no circle of a state')
+        self.assertEqual((was['state'], was['label']), (state, STATES[state][0]))
+        self.is_state(was, state)
+
+    def test_each_step_has_the_circle_of_its_state(self):
+        """18 px, beside the first line of its words, and it covers none."""
+        for width in (1280, 390):
+            self.browser.open(self.PAGE, width)
+            steps = self.browser.run(self.LOOK + "return each(document.querySelector('#steps .shown'))")
+            self.assertEqual({s['step'] for s in steps}, set(self.STEPS))
+            for one in steps:
+                with self.subTest(width=width, step=one['name']):
+                    self.is_step(one)
+                    at = one['at']
+                    self.assertEqual((at['right'] - at['left'], at['bottom'] - at['top']), (18, 18))
+                    self.assertLess(at['right'], one['words']['left'])
+                    self.assertAlmostEqual((at['top'] + at['bottom']) / 2, one['words']['top'] + one['words']['high'] / 2, delta=1.5, msg='it does not stand beside the first line')
+            with self.subTest(width=width):
+                self.assertEqual(self.browser.run(SEEN + "return bad(document.querySelector('#steps .shown'))"), [])
+
+    def test_its_colours_in_every_form(self):
+        """The list has colours for its icons. The circle keeps its own."""
+        self.browser.open(self.PAGE, 1280)
+        looks = self.browser.run(CIRCLE + """const names = ['surface', 'quiet-line', 'act', 'you', 'you-edge', 'you-ink', 'ink-2', 'done']; document.head.insertAdjacentHTML('beforeend', '<style>*{transition:none!important}</style>');
+            return inEveryForm(() => ({is: [...document.querySelectorAll('#steps .shown svg.state')].map(e => [e.dataset.state, colours(e)]), names: Object.fromEntries(names.map(n => [n, named(n)]))}))""")
+        for form, was in looks.items():
+            with self.subTest(form=form):
+                self.assertEqual({state for state, _ in was['is']}, set(STATES) - {'stopped'})
+                for state, one in was['is']:
+                    self.assertEqual(one, [n and was['names'][n] for n in STATES[state][5]], 'the ring inside, its edge, the line, the dot of "%s"' % state)
+
+    def test_the_circles_stand_in_the_text_of_the_page(self):
+        """So they are there without a script."""
+        text = re.sub(r'<script\b.*?</script>|<pre\b.*?</pre>', '', (design_system.HOME / 'index.html').read_text(), flags=re.S)
+        part = re.search(r'<section class="topic"[^>]*id="steps".*?<div class="texts">', text, re.S)[0]
+        self.browser.open(self.product('steps-alone', re.search(r'<ul class="steps">.*</ul>', part, re.S)[0]), 1280)
+        steps = [s for s in self.browser.run(self.LOOK + "return each(document.body)") if s['step'] != 'dropped']  # An icon is put in by the script.
+        self.assertEqual({s['step'] for s in steps}, set(self.STEPS) - {'dropped'})
+        for one in steps:
+            with self.subTest(step=one['name']):
+                self.is_step(one)
+
+    def test_the_html_to_copy_says_which_circle_a_step_has(self):
+        """And no icon for a step any more, but for a dropped one."""
+        self.browser.open(self.PAGE, 1280)
+        says = self.browser.run("return document.querySelector('#steps .how pre').textContent")
+        for step, state in self.STEPS.items():
+            self.assertRegex(says, r'\b%s\b' % step)
+            if state:
+                self.assertIn('%s (%s)' % (step, state), says)
+        for word in ('Finished', 'At work', 'Needs you', 'Planned', 'Dropped'):
+            self.assertRegex(says, r'\b%s\b' % word)
+        self.assertRegex(says, r'class="state"|loomState\.of')
+        self.assertIn('circle-slash', says)
+        self.assertNotRegex(says, r'circle-check|\bicon circle\b(?!-)|\(circle\)|loader|message-circle-question|\bDone\b|\bLater\b')
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheRoomOfALine(SecondUse):
+    """A line of "What needs you" from 821 to 1100 px: the status below the name, the button at the right. Above and below that it is as it was."""
+    # A computer, a window just wider than a phone, and a phone.
+    WIDE, BETWEEN, NARROW = (1101, 1280), (821, 900, 1000, 1100), (820, 390)
+    SIGN = '<svg width="%d" height="%d" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/></svg>'
+    LINE = '<div class="need"><div><h3>%s</h3><small>%s</small>%s</div><span class="status" data-level="%s" data-by="you">' + SIGN % (16, 16) + '<span class="phase">%s</span> <span class="cut">%s</span></span>%s</div>'
+    BUTTON = '<button class="button clear">' + SIGN % (18, 18) + '%s</button>'
+    # One that is short, one that waits for a review and so has a link, one that was answered, and one with a long name.
+    LINES = ''.join(map(LINE.__mod__, (
+        ('What does it cost?', 'Fees', '', 'need', 'Idea', 'Needs you', BUTTON % 'Answer'),
+        ('Must a neighbour say why they refuse a swap?', 'Swap a booking with a neighbour', '', 'blocked', 'Build', 'Blocked by you', '<a class="button clear" href="#">' + SIGN % (18, 18) + 'Review</a>'),
+        ('Who may see the notes to the caretaker?', 'Notifications', '<span class="said">' + SIGN % (18, 18) + '<span><b>Answered</b> Only the caretaker</span></span>', 'need', 'Verify', 'Needs you', BUTTON % 'Change'),
+        ('Two tenants press Book for the same hour, and the first one gets it: what does the second one see, and who tells them about it?', 'Two tenants can book the same hour in the laundry and in the sauna', '', 'need', 'Build', 'Needs you', BUTTON % 'Answer'))))
+
+    def lines(self):
+        """Each line of the window, from its own left upper corner."""
+        return self.browser.run(SEEN + """return [...document.querySelectorAll('.need')].filter(there).map(n => { const o = box(n), at = e => { const r = box(e); return {left: r.left - o.left, right: r.right - o.left, top: r.top - o.top, bottom: r.bottom - o.top, middle: (r.top + r.bottom) / 2 - o.top}; };
+            return {name: n.querySelector('h3').textContent, wide: o.right - o.left, high: o.bottom - o.top, words: at(n.querySelector(':scope>div')), status: at(n.querySelector('.status')), button: at(n.querySelector('.button')), bad: bad(n)}; })""")
+
+    def is_between(self, one):
+        words, status, button = one['words'], one['status'], one['button']
+        self.assertGreaterEqual(status['top'], words['bottom'], 'the status does not stand below the words')
+        self.assertAlmostEqual(status['left'], words['left'], delta=1, msg='the status does not begin where the name begins')
+        self.assertLess(words['right'], button['left'], 'the button does not stand beside the words')
+        self.assertLess(status['right'], button['left'])
+        self.assertAlmostEqual(button['right'], one['wide'] - 28, delta=1, msg='the button does not stand at the right edge')
+        self.assertAlmostEqual(button['middle'], one['high'] / 2, delta=2, msg='the button does not stand in the middle of the line')
+
+    def is_wide(self, one):
+        """Words, status and button beside each other, in columns that are 236 and 112 px wide."""
+        words, status, button = one['words'], one['status'], one['button']
+        for part in (words, status, button):
+            self.assertAlmostEqual(part['middle'], one['high'] / 2, delta=1.5)
+        self.assertEqual([round(x) for x in (words['left'], status['left'] - words['right'], button['left'] - status['left'], one['wide'] - button['right'])], [28, 20, 256, 28])
+
+    def is_narrow(self, one):
+        """The words over the whole width, and below them the status at the left and the button at the right."""
+        words, status, button = one['words'], one['status'], one['button']
+        self.assertEqual([round(x) for x in (words['left'], one['wide'] - words['right'], status['left'], one['wide'] - button['right'])], [16] * 4)
+        self.assertGreaterEqual(min(status['top'], button['top']), words['bottom'])
+        self.assertAlmostEqual(status['middle'], button['middle'], delta=1.5)
+
+    def looks(self, address, prepare=''):
+        for widths, holds in ((self.BETWEEN, self.is_between), (self.WIDE, self.is_wide), (self.NARROW, self.is_narrow)):
+            for width in widths:
+                self.browser.open(address, width)
+                if prepare:
+                    self.assertTrue(self.browser.run(prepare, self.LINES))
+                lines = self.lines()
+                self.assertTrue(lines, 'the page has no line of "What needs you"')
+                for one in lines:
+                    with self.subTest(width=width, line=one['name'][:40]):
+                        self.assertEqual(one['bad'], [])
+                        holds(one)
+                yield width, lines
+
+    def test_on_the_page_of_the_design_system(self):
+        for _ in self.looks(self.PAGE):
+            pass
+
+    def test_lines_of_a_product(self):
+        """Also an answered one, a link in place of a button, and a name of several lines."""
+        for _, lines in self.looks(self.product('lines', '<section class="needs"><header><h2>4 things need you</h2></header>%s</section>' % self.LINES)):
+            self.assertEqual(len(lines), 4)
+
+    def test_on_home_the_name_has_370_px_or_more(self):
+        """In the mock, where the side takes its room, and in a browser whose scrollbar takes none. The mock has its own copy of loom.css, so
+        it is right only after design_system.py --copy."""
+        self.browser.send('Emulation.setScrollbarsHidden', hidden=True)
+        self.addCleanup(self.browser.send, 'Emulation.setScrollbarsHidden', hidden=False)
+        for width, lines in self.looks((ROOT / MOCK).as_uri(), "const home = document.querySelector('.needs'); home?.insertAdjacentHTML('beforeend', given[0]); return !!home"):
+            self.assertEqual(len(lines), 4)
+            if width in self.BETWEEN:
+                for one in lines:
+                    with self.subTest(width=width, line=one['name'][:40]):
+                        self.assertGreaterEqual(one['words']['right'] - one['words']['left'], 370)
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheKeyOfADiagram(SecondUse):
+    """A key can also show an orange, a pale, a strong and a dashed frame, and a dashed line."""
+    MARKS = {'you': 'needs you', 'planned': 'planned', 'stopped': 'stopped', 'out': 'outside of the house', 'later': 'only sometimes'}
+    SET = ('blue', 'green', 'violet', 'olive', 'pink')
+    KEY = '<ul class="key">%s%s</ul>' % (''.join('<li data-is="%s">%s</li>' % x for x in MARKS.items()), ''.join('<li data-colour="%s">the board</li>' % x for x in SET))
+    # The same marks on a box and on an arrow that are drawn by hand.
+    DRAWN = '<svg class="drawing" width="300" height="60" viewBox="0 0 300 60">%s<path class="wire" data-is="later" d="M0 50H300"/></svg>' % ''.join('<rect class="box" x="%d" y="5" width="50" height="30" data-is="%s"/>' % (5 + 60 * n, x) for n, x in enumerate(('you', 'planned', 'stopped', 'out')))
+
+    def samples(self):
+        """What stands before the words of each line of the key, as a list of rows of colours, by its mark."""
+        out = {}
+        for mark, *at in self.browser.run("""return [...document.querySelectorAll('.key li')].map(li => { const r = document.createRange(); r.selectNodeContents(li); const l = li.getBoundingClientRect(), w = r.getClientRects()[0];
+                return [li.dataset.is || li.dataset.colour, Math.floor(l.left), Math.floor(l.top), Math.floor(w.left) - Math.floor(l.left) - 1, Math.ceil(l.height), (w.top + w.bottom) / 2 - Math.floor(l.top)]; })"""):
+            out[mark] = self.pixels(*at[:4]), at[4]
+        return out
+
+    def key(self, body=None, width=1280):
+        self.browser.open(self.product('key', '<div class="sheet"><figure class="diagram">%s%s</figure></div>' % (self.DRAWN, body or self.KEY)), width)
+
+    @staticmethod
+    def runs(row, colour):
+        """How long each piece of a row is that has this colour."""
+        return [len(x) for x in re.findall('x+', ''.join('x' if c == colour else ' ' for c in row))]
+
+    def is_sample(self, mark, sample, like):
+        rows, middle = sample
+        ground, frame = like['surface'], like[mark]
+        painted = [n for n, row in enumerate(rows) if set(row) != {ground}]
+        self.assertTrue(painted, 'nothing stands before the words')
+        top, bottom = painted[0], painted[-1]
+        self.assertAlmostEqual((top + bottom + 1) / 2, middle, delta=2, msg='it does not stand beside its words')
+        across = self.runs(rows[(top + bottom) // 2], frame)
+        if mark == 'later':
+            self.assertLessEqual(bottom - top + 1, 2, 'it is no line')
+            self.assertGreaterEqual(len(self.runs(rows[top], frame)), 2, 'it is not dashed, or has not the colour of an arrow')
+            return
+        self.assertGreaterEqual(bottom - top + 1, 12, 'it is no box')
+        edge = self.runs(rows[top], frame)
+        self.assertTrue(edge, 'its frame has not the colour of such a box: %s, and not %s' % (frame, sorted({c for row in rows for c in row} - {ground})[:6]))
+        if mark == 'out':
+            self.assertGreaterEqual(len(edge), 2, 'its frame is not dashed')
+        else:
+            self.assertEqual(len(edge), 1, 'its frame has gaps')
+            self.assertEqual(across, [1, 1] if mark == 'planned' else [2, 2], 'how wide its frame is, at the left and at the right')
+        inside = rows[(top + bottom) // 2][[n for n, c in enumerate(rows[top]) if c != ground][0] + 6]
+        self.assertIn(inside, (ground, like['list']), 'inside it has not the ground of a box')
+
+    LIKE = SEEN + """const S = getComputedStyle, of = s => paint(S(document.querySelector(`.drawing ${s}`)).stroke);
+        return {surface: named('surface'), list: named('list'), later: of('.wire'), ...Object.fromEntries(['you', 'planned', 'stopped', 'out'].map(m => [m, of(`.box[data-is=${m}]`)]))}"""
+
+    def test_each_sample_looks_like_what_it_stands_for(self):
+        """In every form: a frame in the colour of such a box, 2 px wide when it is orange or strong, and a dashed line in the colour of an arrow."""
+        self.key()
+        for theme, mode in FORMS:
+            self.browser.run("Object.assign(document.documentElement.dataset, {theme: given[0], mode: given[1]})", theme, mode)
+            like, samples = self.browser.run(self.LIKE), self.samples()
+            for mark in self.MARKS:
+                with self.subTest(form=theme + ' ' + mode, mark=mark):
+                    self.is_sample(mark, samples[mark], like)
+
+    def test_no_two_samples_look_the_same(self):
+        """The five new ones, and the five colours."""
+        self.key()
+        looks = {}
+        for mark, (rows, _) in self.samples().items():
+            looks.setdefault(json.dumps([row[:20] for row in rows]), []).append(mark)
+        self.assertEqual([same for same in looks.values() if len(same) > 1], [])
+        self.assertEqual(len(looks), 10)
+
+    def test_a_sample_beside_long_words_on_a_phone(self):
+        """It is as large as beside a short word, and nothing sticks out."""
+        long = 'what somebody outside of the house looks after, and what we therefore cannot change by ourselves'
+        self.key(width=390)
+        short = self.samples()
+        self.key(re.sub(r'(<li data-is="\w+">)[^<]*', r'\1' + long, self.KEY), 390)
+        self.assertEqual(self.browser.run(SEEN + "return bad(document.querySelector('.key'))"), [])
+        size = lambda rows: (sum(set(row) != {rows[0][0]} for row in rows), sum(len(set(c)) > 1 for c in zip(*rows)))
+        after = self.samples()
+        for mark in self.MARKS:
+            with self.subTest(mark=mark):
+                self.assertGreater(min(size(short[mark][0])), 0, 'nothing stands before the words')
+                self.assertEqual(size(after[mark][0]), size(short[mark][0]), 'how high and how wide it is')
+
+    def test_the_text_to_copy_has_a_key_with_each(self):
+        self.browser.open(self.PAGE, 1280)
+        copied = '\n'.join(self.browser.run("return [...document.querySelectorAll('#diagram .how pre')].map(e => e.textContent)"))
+        keys = ''.join(re.findall(r'<ul class="key">.*?</ul>', copied, re.S))
+        for mark in ('planned', 'stopped'):
+            self.assertIn('<li data-is="%s">%s</li>' % (mark, mark), keys)
+        self.assertEqual({mark for mark, says in re.findall(r'<li data-is="(\w+)">([^<]*)</li>', keys) if says.strip()}, set(self.MARKS))
+
+    def test_the_example_with_the_set_of_colours_shows_no_states(self):
+        """Guard. As the page says it."""
+        page = re.sub(r'<pre\b.*?</pre>', '', (design_system.HOME / 'index.html').read_text(), flags=re.S)
+        coloured = [f for f in re.findall(r'<figure class="diagram">.*?</figure>', page, re.S) if 'data-colour=' in f]
+        self.assertTrue(coloured)
+        for figure in coloured:
+            self.assertNotRegex(figure, r'class="state"|data-is="(?:planned|work|you|stopped|done)"')
+
+
+class TheFreeIcons(unittest.TestCase):
+    """Only the steps had "circle" and "circle-check". They have the circle of a state now, so both are free."""
+
+    def setUp(self):
+        self.page = (design_system.HOME / 'index.html').read_text()
+        part = re.search(r'<section class="topic" id="icons".*?</section>', self.page, re.S)[0]
+        self.groups = {title: re.findall(r'<li data-ui="icon" data-id="([\w-]+)">.*?</b>(?:<small>(.*?)</small>)?</li>', body, re.S) for title, body in re.findall(r'<h3 class="of">(.*?)</h3>(.*?)</div>', part, re.S)}
+        self.free = [icons for title, icons in self.groups.items() if title.startswith('Free.')][0]
+
+    def test_circle_and_circle_check_are_among_the_free_ones(self):
+        """Without a meaning, once, and in the order of the letters."""
+        for name in ('circle', 'circle-check'):
+            with self.subTest(icon=name):
+                self.assertEqual([(title.split('.')[0], means) for title, icons in self.groups.items() for icon, means in icons if icon == name], [('Free', '')])
+        names = [name for name, _ in self.free]
+        self.assertEqual(names, sorted(names))
+
+    def test_a_free_icon_stands_nowhere_else_on_the_page(self):
+        used = re.findall(r'data-icon="([\w-]+)"', self.page) + re.findall(r'\(icon ([\w-]+)', self.page)
+        self.assertEqual([name for name, _ in self.free + [('circle', ''), ('circle-check', '')] if used.count(name) > 1], [])
+
+
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheSentences(OnThePage):
+    """What the parts Diagram, Mermaid, Steps and "What needs you" say about the open looks, word for word as the person approved it. "State circle" has its own test above."""
+    NEW = {
+        ('diagram', 'looks'): ['A box with a strong dark frame is stopped, and does not wait for the person.', 'A box with a state has its circle on the upper right corner.'],
+        ('diagram', 'behaves'): ['Where no word says what an orange, a pale, a strong or a dashed look means, a key below the diagram does.',
+                                 'On a phone a map of cards has a switch above it. "Map" shows the arrows. "List" shows the cards below one another, and each says what it needs. It begins with "Map" each time the page opens.',
+                                 'A diagram that takes the set of colours shows no states.'],
+        ('mermaid', 'looks'): ['A decision is a diamond. A flow begins with a dot and ends with a ring, and an end with a name has a box with that name before the ring.',
+                               'and :::planned that it is planned. :::work says that it is at work, :::stopped that it is stopped, and :::done that it is finished. These three, :::you and :::planned also give the circle of the state.',
+                               'In a document a key is a sentence below the diagram.'],
+        ('mermaid', 'advice'): ['Ask with a few words, because a diamond grows with them.'],
+        ('steps', 'looks'): ['Each step has the circle of its state. A dropped one has a crossed circle.'],
+        ('needs', 'looks'): ['Up to 1100 px the status of a line stands below its words, and on a phone the button, too.'],
+    }
+    GONE = ['Each step has the icon of how it stands', 'They are those of the status, but for done and later', 'On a phone the status and the button of a line stand below its words.']
+
+    def says(self, topic, part):
+        return self.browser.run("return [...document.querySelectorAll(`#${given[0]} [data-ui=part-${given[1]}] li`)].map(e => e.textContent.replace(/\\s+/g, ' ').trim())", topic, part)
+
+    def test_each_one_stands_in_its_part_once(self):
+        self.browser.open(self.PAGE, 1280)
+        for (topic, part), sentences in self.NEW.items():
+            says = ' '.join(self.says(topic, part))
+            for sentence in sentences:
+                with self.subTest(topic=topic, part=part, sentence=sentence):
+                    self.assertEqual(says.count(sentence), 1)
+
+    def test_what_they_replace_is_gone(self):
+        self.browser.open(self.PAGE, 1280)
+        page = self.browser.run("return document.body.textContent.replace(/\\s+/g, ' ')")
+        for sentence in self.GONE:
+            with self.subTest(sentence=sentence):
+                self.assertNotIn(sentence, page)
+
+    def test_the_marks_stand_as_code(self):
+        """As the marks that were there before."""
+        self.browser.open(self.PAGE, 1280)
+        code = self.browser.run("return [...document.querySelectorAll('#mermaid [data-ui=part-looks] code')].map(e => e.textContent)")
+        self.assertEqual({':::' + state for state in STATES} - set(code), set())
 
 
 class TheColours(unittest.TestCase):

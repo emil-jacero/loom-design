@@ -37,7 +37,7 @@ flowchart LR
     P -->|revise| S
     P -->|approve| R["research"]
     R -->|done| W["write"]
-    W -->|done| D(["deliver"])
+    W -->|done| D["deliver"] --> E@{shape: fr-circ, label: " "}
 ```
 
 Three rules keep this safe.
@@ -77,12 +77,12 @@ This is the deep research workflow, unrolled. The loop is gone, and its three pa
 ```mermaid
 flowchart LR
     S1["scope, visit 1"] --> P1{"plan, visit 1"}
-    P1 -->|approve| R1["research"] --> W1["write"] --> D(["deliver"])
+    P1 -->|approve| R1["research"] --> W1["write"] --> D["deliver"] --> E@{shape: fr-circ, label: " "}
     P1 -->|revise| S2["scope, visit 2"] --> P2{"plan, visit 2"}
     P2 -->|approve| R2["research"] --> W2["write"] --> D
     P2 -->|revise| S3["scope, visit 3"] --> P3{"plan, visit 3"}
     P3 -->|approve| R3["research"] --> W3["write"] --> D
-    P3 -->|"revise: cap reached"| A(["abandon"])
+    P3 -->|"revise: cap reached"| A["abandon"] --> E
 ```
 
 Four steps became twelve nodes. The steps after the loop appear three times, because a run that revised twice is in another state than a run that revised never.
@@ -126,7 +126,7 @@ It ran on a real finished run of deep research, and on a new run of the stub wor
 
 ```mermaid
 flowchart LR
-    Q(["the question"])
+    B@{shape: sm-circ, label: " "} --> Q["the question"]
     S1["scope, visit 1"]
     P1{"plan: revise"}
     S2["scope, visit 2"]

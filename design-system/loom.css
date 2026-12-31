@@ -32,6 +32,8 @@
   /* Status. Orange is only for what needs the person, red only for an error. */
   --you:#f6b638; --you-ink:#2b1c04; --you-line:light-dark(#bd7c08,#c98f2a); --you-edge:light-dark(#bd7c08,#f6b638); --you-text:light-dark(#7a4e00,#f7c45e);
   --error:light-dark(#ab2a22,#e5887b); --error-ink:light-dark(#fff,#2a0f0a);
+  /* Green is only for what is finished. */
+  --done:light-dark(#2c8540,#6fbf5a);
 
   /* Types of work. */
   --bug:light-dark(#e4e2f1,#38365a); --bug-ink:light-dark(#4d4590,#c9c5f0);
@@ -267,6 +269,18 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 .card:has(>.status[data-level=need][data-by=you]){--outline:var(--you-line)}
 .card:has(>.status[data-level=blocked][data-by=you]){--outline:var(--you-edge)}
 .card:has(>.status[data-level=blocked][data-by=error]){--outline:var(--error)}
+
+/* ---------- state circle ---------- */
+/* The circle is drawn by state.js. Here is the word beside it. It takes its look from the circle, so the two always say the same. */
+.standing{display:inline-flex;vertical-align:middle;align-items:center;gap:7px;max-width:100%;font-size:var(--second);line-height:20px;font-weight:600;color:var(--ink);white-space:nowrap}
+.standing>svg{flex:none}
+.standing>span{overflow:hidden;text-overflow:ellipsis}
+.standing:has(>[data-state=planned]){color:var(--muted)}
+.standing[data-in=colour]{height:26px;padding:0 12px 0 4px;border:1.5px solid var(--quiet-line);border-radius:13px;background:var(--surface)}
+.standing[data-in=colour]:has(>[data-state=work]){border-color:var(--act);color:var(--act-text)}
+.standing[data-in=colour]:has(>[data-state=you]){border-color:var(--you-edge);background:var(--you);color:var(--you-ink)}
+.standing[data-in=colour]:has(>[data-state=stopped]){border-color:var(--ink-2);background:var(--ink-2);color:var(--surface)}
+.standing[data-in=colour]:has(>[data-state=done]){border-color:var(--done);background:var(--done);color:var(--surface)}
 
 /* ---------- list of threads ---------- */
 /* Threads below one another. A press on one opens it beside the list. The open one lies on the colour of a card, with a bar at its left edge. */
@@ -512,16 +526,16 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 /* What the steps of a thread are, and how each of them stands. A step can hold steps. */
 .steps{display:grid;gap:8px}
 .steps li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px 10px;line-height:20px;font-weight:600}
+/* The circle of a step has its own colours. This is for the crossed circle of a dropped one. */
 .steps svg{margin-top:1px;color:var(--muted)}
 .steps small{display:inline-block;width:100%;font-size:var(--second);font-weight:400;color:var(--muted)}
 .steps .steps{grid-column:2}
 .steps .steps li{font-weight:400}
-.steps [data-step=now]>svg{color:var(--ink)}
 .steps .steps [data-step=now]{font-weight:600}
 .steps li:is([data-step=later],[data-step=dropped]){font-weight:400;color:var(--muted)}
 .steps [data-step=dropped]>span{text-decoration:line-through}
 /* Orange, because this one waits for the person. */
-.steps [data-step=asks]>:is(svg,span){color:var(--you-text)}
+.steps [data-step=asks]>span{color:var(--you-text)}
 
 /* ---------- notice ---------- */
 /* A line above the page: something goes on, or something failed. It goes by itself when that is over. */
@@ -593,6 +607,12 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .need h3{font-size:var(--body);line-height:20px;font-weight:600}
 .need small{display:block;margin-top:2px;font-size:var(--second);line-height:18px;color:var(--muted)}
 .need>.status{justify-self:start}
+/* In a window that is a little wider than a phone the status stands below the words, so that they have room. */
+@media (min-width:821px) and (max-width:1100px){
+  .need{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
+  .need>.status{grid-area:2/1}
+  .need>.button{grid-area:1/2/span 2}
+}
 /* What the person picked for it, and did not send yet. */
 .said{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:var(--second);line-height:20px;color:var(--ink-2)}
 @media (max-width:820px){
@@ -829,10 +849,11 @@ header>.heading{margin-bottom:0}
 /* The words on an arrow lie on the colour of what is behind them, so that the line does not run through them. */
 .diagram .drawing .word{paint-order:stroke;stroke:var(--surface);stroke-width:6px;stroke-linejoin:round}
 .diagram .drawing .word[data-on=group]{stroke:var(--strip)}
-/* What the diagram is about, what is at work, what needs the person, what is planned, and what is outside. */
+/* What the diagram is about, what is at work, what needs the person, what is stopped, what is planned, and what is outside. What is finished has the frame of a plain box. */
 .diagram .drawing :is(.box,.store):is([data-is=main],[data-is=work]){fill:var(--act-tint);stroke:var(--act);stroke-width:2}
 .diagram .drawing :is([data-is=main],[data-is=work],[data-colour])~.more{fill:var(--ink-2)}
 .diagram .drawing :is(.box,.store)[data-is=you]{stroke:var(--you-edge);stroke-width:2}
+.diagram .drawing :is(.box,.store)[data-is=stopped]{stroke:var(--ink-2);stroke-width:2}
 .diagram .drawing :is(.box,.store)[data-is=planned]{stroke:var(--line);stroke-width:1}
 .diagram .drawing [data-is=planned]~.name{fill:var(--muted);font-weight:500}
 .diagram .drawing :is(.box,.store)[data-is=out]{stroke-dasharray:5 4}
@@ -844,10 +865,16 @@ header>.heading{margin-bottom:0}
 .diagram [data-colour=olive]{--colour:var(--d-olive);--colour-fill:var(--d-olive-fill)}
 .diagram [data-colour=pink]{--colour:var(--d-pink);--colour-fill:var(--d-pink-fill)}
 .diagram .drawing :is(.box,.store)[data-colour]{fill:var(--colour-fill);stroke:var(--colour)}
-/* What each colour means. */
+/* What each colour or each look means. */
 .diagram .key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:var(--second);line-height:20px;color:var(--ink-2)}
 .diagram .key li{display:flex;align-items:center;gap:7px}
-.diagram .key li::before{content:"";width:14px;height:14px;border:1.5px solid var(--colour);border-radius:4px;background:var(--colour-fill)}
+.diagram .key li::before{content:"";flex:none;width:14px;height:14px;border:1.5px solid var(--colour);border-radius:4px;background:var(--colour-fill)}
+.diagram .key li[data-is]::before{border:1.5px solid var(--quiet-line);background:var(--list)}
+.diagram .key li[data-is=you]::before{border:2px solid var(--you-edge)}
+.diagram .key li[data-is=stopped]::before{border:2px solid var(--ink-2)}
+.diagram .key li[data-is=planned]::before{border:1px solid var(--line)}
+.diagram .key li[data-is=out]::before{border-style:dashed}
+.diagram .key li[data-is=later]::before{width:22px;height:0;border:0;border-top:1.5px dashed var(--muted);border-radius:0;background:none}
 /* What Mermaid draws, and its text for as long as it is not drawn. */
 .diagram .drawn{width:100%}
 .diagram .drawn>svg{display:block;margin:0 auto}
@@ -862,13 +889,25 @@ header>.heading{margin-bottom:0}
 .diagram .map{position:relative;display:grid;gap:56px;width:100%}
 .diagram .map>div{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
 .diagram .map>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.diagram .map .box{position:relative;display:grid;gap:2px;align-content:center;flex:1 1 140px;max-width:220px;min-width:0;padding:10px 14px;border:1.5px solid var(--quiet-line);border-radius:var(--round-2);background:var(--list);text-align:start;overflow-wrap:anywhere}
+.diagram .map .box{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;align-content:center;flex:1 1 140px;max-width:220px;min-width:0;padding:10px 14px;border:1.5px solid var(--quiet-line);border-radius:var(--round-2);background:var(--list);text-align:start;overflow-wrap:anywhere}
 .diagram .map .name{font-size:var(--body);line-height:20px;font-weight:600;color:var(--ink)}
 .diagram .map .more{font-size:var(--small);line-height:17px;color:var(--muted)}
 .diagram .map .box:is([data-is=main],[data-is=work]){background:var(--act-tint);border:2px solid var(--act)}
 .diagram .map .box:is([data-is=main],[data-is=work],[data-colour]) .more{color:var(--ink-2)}
 .diagram .map .box[data-is=you]{border:2px solid var(--you-edge)}
+.diagram .map .box[data-is=stopped]{border:2px solid var(--ink-2)}
 .diagram .map .box[data-is=planned]{border:1px solid var(--line)}
 .diagram .map .box[data-is=planned] .name{color:var(--muted);font-weight:500}
 .diagram .map .box[data-is=out]{border-style:dashed}
 .diagram .map .box[data-colour]{background:var(--colour-fill);border-color:var(--colour)}
+.diagram .map .standing{justify-self:start;margin:4px 0 5px}
+/* On a phone a switch above the map also shows its cards as a list, without the arrows. Then each card says what it needs. */
+.diagram .forms,.diagram .map .awaits{display:none}
+@media (max-width:820px){
+  .diagram .forms{display:block;width:100%}
+  .diagram .map[data-form=list]{gap:16px}
+  .diagram .map[data-form=list]>svg{display:none}
+  .diagram .map[data-form=list]>div{flex-flow:column;gap:16px}
+  .diagram .map[data-form=list] .box{flex:none;width:100%;max-width:none}
+  .diagram .map[data-form=list] .awaits{display:block}
+}
