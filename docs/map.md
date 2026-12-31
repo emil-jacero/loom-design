@@ -193,7 +193,7 @@ RETURN n, way
 
 The Map can catch a wrong name. It cannot catch a wrong thought. The query above asks how the forge is reached from the internet, and it begins at the public addresses. Begun at the names in DNS it would look just as good. But an app that is open to the internet and has no name would then be missing, and the answer would be "there is none". That is why the usual questions come as helpers.
 
-The query also follows every link that says who passes a call on to whom. A load balancer does that, and so does a server, when an app listens at the address of the server itself. So a server has the link `SENDS_TO` to such an app, beside the link that says what runs on it. When a system shows that an app runs on a server with a public address, and does not say whether it listens there, the way is not known. The helper then names that server and that app in the third part of the answer.
+The query also follows every link that says who passes a call on to whom. A load balancer does that, and so does a server, when an app listens at the address of the server itself. So a server has the link `SENDS_TO` to such an app, beside the link that says what runs on it. When a system shows that an app runs on a server with a public address, and does not say whether it listens there, the way is not known. The third part of the answer then names that server and that app, with the helper and without it.
 
 ### Helpers
 
@@ -220,7 +220,7 @@ An answer has four parts.
 | --- | --- |
 | **1. What was found** | The things and the links |
 | **2. Source and age** | For each fact: the system that gave it, when it was last seen, and from which place in the network was looked |
-| **3. What is missing or doubted** | Every listing that the question touches and that could not be read, with the time since when. Everything in it that is doubted. Every loose end that it meets, and every short name in it that finds nothing or too much. What the Handbook could not place or not judge |
+| **3. What is missing or doubted** | Every listing that the question touches and that could not be read, with the time since when. Everything in it that is doubted. Every loose end that it meets, and every short name in it that finds nothing or too much. What the Handbook could not place or not judge. Every place where a link that the question follows can be missing, because the system does not say whether it is there |
 | **4. The texts of the Handbook** | Each one beside the thing or the kind that it is about. Those about the whole world stand apart |
 
 **An empty first part means "there is none" only when the third part is empty too.** Otherwise it means "none was seen". A question touches a listing when something that it asks for could stand in it. Also "there is none" is only as good as the looks: [some holes](#in-which-ways-a-look-can-be-wrong) are not noticed.
