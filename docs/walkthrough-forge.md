@@ -50,9 +50,9 @@ The Map has looked at the world for some weeks. In the Handbook stand eight text
 
 ## Step 1: the agent begins
 
-The person says "move the forge to `south`". The work is about the area `forge`, so the agent gets the overview of that area before its first question. From the Map come the app, its volume with the backup, its public name, and the cluster. From the Handbook come the rule that comes always, then the two rules above, and then the other texts as titles, with their number.
+The person says "move the forge to `south`". The work is about two areas: the forge, and the cluster `south` where it shall go. So the agent gets the overview of both before its first question. From the Map come the app, its volume with the backup, its public name, and both clusters. From the Handbook come the rule that comes always, then the two rules above, then any rule about `south`, and then the other texts as titles, with their number.
 
-**Verdict: hole.** Awareness can make the overview. No part says who asks for it. A run of the engine does not say which world and which area it is about, and nothing puts the overview into the context of its first step. In the Software Factory the Project names the world, and not the area.
+**Verdict: hole.** Awareness can make the overview. No part says who asks for it. A run of the engine does not say which world and which areas it is about, and nothing puts the overview into the context of its first step. In the Software Factory the Project names the world, and not the areas.
 
 ## Step 2: how is the forge reached from the internet?
 
@@ -83,7 +83,7 @@ Two things are not simple here.
 
 ## Step 5: the person says yes
 
-The person opens the change in the Pane, on a phone, and sees one sentence, what it is about, and beside it the rule that it is an exception to. They say yes, and Loom merges.
+The person opens the change in the Pane, on a phone, and sees one sentence, what it is about, and beside it the rule that it is an exception to. The change holds no other file. They say yes, and Loom merges.
 
 While the run waits at a gate, this works: the yes is the answer of the gate, for exactly this change. But nobody wants the forge to wait for a sentence. The run goes on, and may have ended when the yes comes, a day later.
 
@@ -99,7 +99,7 @@ The Map sees that the repo has a new commit, and the Handbook reads its texts ag
 
 The agent opens the procedure for moving a volume. It shows when it last worked: in spring. The third step is wrong, because the copy needs a flag that was not needed then. The agent does it right, and all goes well.
 
-It then does two things. It proposes the corrected step, as in step 4. And it leaves a note of use: this text, as it is now proposed, worked today. When the person has merged the change, the procedure shows that it worked today, in the new words.
+It then does two things. It proposes the corrected step, as in step 4. And it leaves two notes of use: the text that counts now was wrong today, and the proposed one worked. So the next agent is warned at once. When the person has merged the change, the procedure shows that it worked today, in the new words.
 
 To do the move itself, the agent writes to the infrastructure. That is no part of Awareness.
 
@@ -127,7 +127,7 @@ Had `front` stayed and only got its limit, nothing would tell that the reason no
 
 The cluster `south` fails, and with it the forge. The Handbook repo and most repos of the world stand on that forge. Loom is down too.
 
-The person opens the [copy](map.md#when-everything-is-down) on a phone. It holds the short names, what was there, and the texts of the Handbook, with the procedure for bringing the forge back. That procedure shows "nobody has followed this yet", so the person goes slowly.
+The person opens the [copy](map.md#when-everything-is-down) on a phone. It holds the short names, what was there, and the texts of the Handbook, with the procedure for bringing the forge back. That procedure shows "no use known", so the person goes slowly.
 
 **Verdict: holds, because of the copy.** "The texts are in git" would not have been enough. When git itself is what failed, only the copy and the clones of people are left.
 
@@ -135,7 +135,7 @@ The person opens the [copy](map.md#when-everything-is-down) on a phone. It holds
 
 | Nr | Hole or gap | Shows in | Size | What became of it |
 | --- | --- | --- | --- | --- |
-| 1 | Nobody says which world and area a run is about, and nothing puts the overview into its context | Step 1 | Large | Asked of the engine, in [the list of needs](engine-needs.md#what-awareness-asks) |
+| 1 | Nobody says which world and areas a run is about, and nothing puts the overview into its context | Step 1 | Large | Asked of the engine, in [the list of needs](engine-needs.md#what-awareness-asks) |
 | 2 | An agent that comes upon a text needs the leave to propose it, in a repo that nobody knew before | Step 4 | Medium | Open in [subject 55](../deep-dives.md#55-how-an-agent-proposes-a-text-of-the-handbook) |
 | 3 | A yes that comes when no run waits for it | Step 5 | Medium | Open in the same subject |
 | 4 | Which repo makes a thing is often not known | Step 4 | Small | Closed: then the text stands in the Handbook repo |

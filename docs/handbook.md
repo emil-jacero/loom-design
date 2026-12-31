@@ -28,7 +28,7 @@ The test for a sentence: **take away everything that a system can be asked. If n
 
 So a text may name the state that it speaks of, but nobody looks that state up there. The Map stands beside it and says how it is now. This also holds for facts that never change.
 
-Two more things are left out of every text: the settings that stand in the files of a repo, and passwords or keys.
+Two more things are left out of every text: what the files of a repo already say, such as a setting, and passwords or keys.
 
 ## Five kinds of texts
 
@@ -36,7 +36,7 @@ Two more things are left out of every text: the settings that stand in the files
 | --- | --- | --- |
 | **Short name** | What people call a thing that matters, and [how the Map finds it](map.md#what-a-thing-is-called) | "The forge" is the app that answers at `git.example.org`. |
 | **Rule** | What must be so, or must never be done | What is open to the internet must limit its calls. |
-| **Reason** | Why something is as it is, what it is for, or what else only a person knows about it | The load balancer `front` may go without a limit on calls until the new firewall is there. This breaks the rule above. |
+| **Reason** | Why something is as it is, what it is for, or what else only a person knows about it | The load balancer of the site `store` may go without a limit on calls until the new firewall is there. This breaks the rule above. |
 | **Procedure** | How something is done safely, from its first step to its last | Moving a volume: stop the app, copy, compare, start it in the new place, and only then delete the old one. |
 | **Trap** | What surprised somebody in this world, and what no system tells | The shop shows the old price for an hour after a change. Seen on version 3 of the shop. |
 
@@ -65,7 +65,7 @@ A thing can be made anew in another place. Each system then gives it a new id, a
 A short name holds a query, in the language of the Map, that finds the thing:
 
 ```cypher
-(:App)-[:SERVES]->(:Name {name: 'git.example.org'})
+(t:App)-[:SERVES]->(:Name {name: 'git.example.org'})
 ```
 
 - **It must find exactly one thing.** When it finds none, or several, the Map says so. During a move that is right: for a time there are two, and the texts stand beside both.
@@ -86,20 +86,22 @@ A pattern is written in the language of the Map, and the words beside it say the
 (t:LoadBalancer)-[:HAS]->(:Address {public: true})
 ```
 
-So a rule about public load balancers also holds for the one that is made tomorrow. That is the test between the first two rows: a text that will hold for the next one too is about a group. A pattern with a kind, a link or a field that the Map does not know is refused. The slip is seen when the text is proposed, and not later as a rule that never shows up.
+So a rule about public load balancers also holds for the one that is made tomorrow. That is the test between the first two rows: a text that will hold for the next one too is about a group. A pattern with a kind, a link or a field that the Map does not know is refused. The Pane shows that on a proposed text, beside what the pattern finds today. Somebody who merges without Loom learns it afterwards, from the list of [texts that cannot be placed](#how-a-text-stays-true).
 
 A thing is whatever the Map holds, also a repo or a program. A text about an act is about the thing that is acted on: "never restart the shop by day" is about the shop. When the Map does not hold the thing, the text is about the thing that it belongs to, such as the app for one of its settings.
 
 ## The neighbours
 
-A sentence has one home. When it is found in the wrong one, somebody proposes to move it to the right one, into the Handbook or out of it, and the old place points there. So a rule in a README becomes a text.
+A sentence has one home. When it is found in the wrong one, somebody proposes to move it to the right one, into the Handbook or out of it. The old place points there, where it can be changed. So a rule in a README becomes a text.
 
 | Neighbour | What belongs there, and not in the Handbook |
 | --- | --- |
 | The Map | What a system can be asked |
 | The files of a repo | The settings themselves |
-| Documents about code | How one works in a repo: how its files are written and what is meant by them, how they are tested, reviewed and committed |
+| Documents about code | How one works in a repo: how its files are written and what their parts do, how they are tested, reviewed and committed. Why a setting has its value is a reason, and no part of this |
 | The instructions that a person gives their agents | How that person wants agents to work, such as when they may be asked. They go with the person from world to world |
+| The monitoring | How busy, how slow or how full something is |
+| A list of things to do | What is still to be done. A text says what holds, and Loom watches no date in it |
 | A workflow | What is demanded of the results of this one workflow |
 | Decision records | Why something was chosen on a day. They are not changed later. The Handbook says what holds now, and can point to them |
 | [Lessons](../GLOSSARY.md#feedback-loop) | What feedback taught one workflow. Only that workflow reads them |
@@ -115,6 +117,8 @@ A sentence has one home. When it is found in the wrong one, somebody proposes to
 **Everything else stands in the Handbook repo of the world:** texts about things that no repo makes or several do, texts about a group of things, short names and saved queries, and texts on the whole world. It is also the place when nobody knows which repo makes a thing, because most systems do not tell. The text can move later.
 
 This has a price: a rule about a group of things is not read by somebody who works in a single repo without Loom.
+
+**A text can tell an attacker where the hole is.** "This entrance has no limit, on purpose" is such a text. So when more people can read a repo than belong to the world, as with a public one, its texts stand in the Handbook repo. That holds for a proposal too, because others can read it before anybody has said yes. The Handbook repo is as sensitive as the Map.
 
 A repo belongs to one world only. So a text cannot reach another world.
 
@@ -149,9 +153,11 @@ flowchart LR
 
 Until the merge no other agent sees the text. Every agent of the world reads the Handbook, so a wrong text, or one that a web page has planted, would do most harm here.
 
-In the Pane, a person sees the new and the changed texts of a change on their own, and not hidden between its other files. A yes there is the [leave for this one merge](identity-and-the-gateway.md#leave-during-a-run), of exactly what the person saw, and Loom merges.
+In the Pane, a person sees the new and the changed texts of a change first and on their own. When the change holds other files too, the Pane says so and shows them below, because a merge cannot be split: the yes is for all of it. The yes is the [leave for this one merge](identity-and-the-gateway.md#leave-during-a-run), and Loom merges. This is designed for a change that a run waits for. What merges after a later yes is [open](#open-questions).
 
-The Handbook shows with each text who said yes and when. When Loom merged with the account of an agent, that is the person who gave the leave, and not the account. The Handbook cannot see whether that person read the text. Where agents may merge by themselves, a text can reach the main branch with no yes of a person. It counts, because git alone says what counts, and it shows that no person stands behind it. Whether agents may do that is decided by the owner of the world, in the rights of the repo.
+The Handbook shows with each text who said yes and when. It takes that from git. When Loom merges, the merge names the person who gave the leave, as [each commit of an agent names its person](identity-and-the-gateway.md#whose-name-the-world-sees). The Handbook cannot see whether that person read the text.
+
+**Where agents may merge by themselves,** a text can reach the main branch with no yes of a person. It counts, because git alone says what counts, and it shows the account of the agent and no person. An agent that works with the person's own credential, as at the start on one computer, looks like the person in git, and so also in the Handbook. An account of its own for the agent ends that. Whether agents may merge is decided by the owner of the world, in the rights of the repo.
 
 ## How a text is read
 
@@ -160,7 +166,9 @@ The Handbook shows with each text who said yes and when. When Loom merged with t
 1. the rules that a person has marked to come always,
 2. the nearest rules: about a thing in the area of the work, then about a group that something in it belongs to, then about the whole world,
 3. with each rule, the reasons that allow something to break it,
-4. the titles of everything else that is about the area.
+4. the titles of everything else that is about the area or the whole world.
+
+Work can be about more than one area. The move of an app is about the app, and about the place where it goes.
 
 The owner of the world sets how long this may be. Rules that do not fit any more come as titles, and the overview always says how many. The marked rules come in any case, also when they alone are longer than that. So it is best to mark few.
 
@@ -168,13 +176,15 @@ Every title can be opened, and an agent can ask for more at any time.
 
 **In an answer** the texts stand beside the thing that they are about, and those about the whole world stand apart. They are the fourth part of [an answer of the Map](map.md#an-answer). A person in the Pane sees the same as an agent. When a run asks, the texts are kept with the answer, so a replay shows what the run has read.
 
+Rules, their exceptions and traps come in full, and reasons and procedures as titles to open. Each text stands there once, also when it is about many things in the answer.
+
 > **How is the forge reached from the internet?**
 >
 > | From the Map | From the Handbook |
 > | --- | --- |
-> | The name `git.example.org` | **Rule:** Only the web page may be public. *One reason, to open* |
+> | The name `git.example.org` | |
 > | The address `203.0.113.20` and the load balancer `front`. Limit on calls: empty. Seen 2 minutes ago | **Rule:** What is open to the internet must limit its calls |
-> | The entrance `web` of the cluster `north`, and the app `forge`, version 14.2 | **Trap:** The first call after a restart takes a minute. Seen on version 14.1 |
+> | The entrance `web` of the cluster `north`, and the app `forge`, version 14.2 | **Rule:** Only the web page may be public. *One reason, to open*<br>**Trap:** The first call after a restart takes a minute. Seen on version 14.1 |
 
 **Loom does not compare the two sides.** In the example nothing says that the rule and the load balancer do not agree, or that the trap was seen on an older version. The reader sees both and decides, as with the age of a fact.
 
@@ -186,15 +196,17 @@ Two texts that contradict each other are both shown, for the same reason.
 | --- | --- |
 | A thing that a text names is [gone](map.md#what-it-says-about-a-thing) from the Map | The text says so, with the time, and is listed in the Pane. It is not changed |
 | The Map could not look, or doubts | The text says that instead. It is not listed |
-| A short name finds nothing, or too much | It is listed in the Pane, with what the Map doubts |
-| Somebody followed a procedure | They say whether it was right. The procedure shows when it last worked |
-| Nobody ever followed it | It shows that too. For a procedure after a disaster this is a fair warning |
+| A text cannot be placed: its short name finds nothing, or its pattern uses a kind, a link or a field that the Map does not know, or does not know any more | It is listed in the Pane. The overview and every answer say how many rules cannot be placed, and give their titles. So "no rule" never looks the same as "a rule got lost" |
+| The Map cannot say whether a thing fits a pattern, because the system did not report the field | The text stands beside the thing, and says that this is not known |
+| A reason names a rule that is gone | The reason says so |
+| Somebody followed a procedure | They say whether it was right. The procedure shows when it last worked, and also when it was wrong since then |
+| No use is known | It shows that too. For a procedure after a disaster this is a fair warning |
 | A trap was seen on another version than the one that runs now | Both versions stand in the answer, with no mark |
 | Somebody sees that a text is wrong | They propose a new one, and a person merges it |
 
 Loom does not search for wrong texts, and it asks nobody to read them again after some time.
 
-**A note of use** says who followed the procedure, when, whether it was right, and exactly which text it was. It is [an act of its own](identity-and-the-gateway.md#asking-the-map), which a grant can allow or not. So a procedure whose words were changed after its last use says that too. An agent that corrects a step and follows the corrected one leaves its note on the text that it proposes, and the note counts from the merge on.
+**A note of use** says who followed the procedure, when, whether it was right, and exactly which text it was. It is [an act of its own](identity-and-the-gateway.md#asking-the-map), which a grant can allow or not. So a procedure whose words were changed after its last use says that too. An agent that corrects a step and follows the corrected one leaves its note on the text that it proposes, and that note counts from the merge on. On the text that counts now, it notes that it was wrong. What was wrong stands in the proposal and not in the note, because every agent reads a note and nobody has approved it.
 
 The notes are the only thing of the Handbook that cannot be made again from git. Else each use of a procedure would be a change that somebody has to approve. When the notes are lost, a procedure shows "no use known", and nothing else is missing.
 
@@ -231,8 +243,8 @@ What an agent can do at all is decided by its [grants](identity-and-the-gateway.
 
 ## Open questions
 
-- **The leave to propose.** An agent comes upon a reason in the middle of its work, for a repo that nobody named before. Does every workflow get the leave to open a change in each repo of the world, or does it hand the text to a part that has that leave?
-- **A yes that no run waits for.** A gate belongs to a run. Who merges when the yes comes a day after the run has ended? Until that is designed, the person merges where the repo lives. Both questions are [subject 55](../deep-dives.md#55-how-an-agent-proposes-a-text-of-the-handbook) of the deep dives.
+- **The leave to propose.** An agent comes upon a reason in the middle of its work, for a repo that nobody named before the run. Does every workflow get the leave to open a change in each repo of the world, or does it hand the text to a part that has that leave?
+- **A yes that no run waits for.** A gate belongs to a run. Who merges when the yes comes a day after the run has ended? Until that is designed, the person merges where the repo lives. In that time the next agent does not see the proposal, and may ask and propose the same again. Both questions are [subject 55](../deep-dives.md#55-how-an-agent-proposes-a-text-of-the-handbook) of the deep dives.
 - **What happens with a text** when its repo is given up, or goes to another world?
 
 These belong to the change that builds the Handbook:

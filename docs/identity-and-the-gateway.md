@@ -269,9 +269,11 @@ The check of a trigger, the fetch of a live data source and the look of a collec
 | The record | The journal of the run | The record of the project | The record of the world |
 | The reply | Kept as a capture | Not kept | Not kept. The Map keeps the chosen fields |
 
+[The Handbook](handbook.md#where-the-texts-stand) reads the repos of its world in the same way as a collector: it is an actor, it works for the person who set it up, and its grant holds acts of reading only.
+
 ### Asking the Map
 
-The other way round, [the Map](map.md) is asked by steps, by agents outside and by people. For a step it is like an outside system: the question goes through the gateway, and the answer is kept as a capture. Three things differ.
+The other way round, [the Map](map.md) is asked by steps, by agents outside and by people. For a step it is like an outside system: the question goes through the gateway, and the answer is kept as a capture. Four things differ.
 
 - **The grant names a world.** A step asks about the worlds that its grant names, and the query cannot name another one.
 - **No credential is added.** The gateway tells Awareness who asks and for whom, and Awareness believes the gateway.

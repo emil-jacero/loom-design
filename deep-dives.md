@@ -489,7 +489,7 @@ Awareness only reads. How an agent changes infrastructure, who gives leave for i
 
 ### 55. How an agent proposes a text of the Handbook
 
-An agent comes upon a reason or a trap in the middle of other work. Two things are not designed. The first is its leave: a grant is set before the run, and nobody knows before in which repo the text belongs. The second is the yes: a gate belongs to a run, and the yes may come a day after the run has ended. Find out whether every workflow gets a wide grant, or hands the text to a part that has one, and which part merges after a late yes.
+An agent comes upon a reason or a trap in the middle of other work. Two things are not designed. The first is its leave: a grant is set before the run, and nobody knows before in which repo the text belongs. The second is the yes: a gate belongs to a run, and the yes may come a day after the run has ended. Until then no other agent sees the proposal, so the same text may be proposed twice. Find out whether every workflow gets a wide grant, or hands the text to a part that has one, and which part merges after a late yes.
 
 - **Source:** [The walk-through of the forge](docs/walkthrough-forge.md), steps 4 and 5
 - **Hangs together with:** [42](#42-identity-who-acts-for-whom-and-with-what-leave)

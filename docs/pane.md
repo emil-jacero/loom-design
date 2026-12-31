@@ -52,7 +52,7 @@ An artifact of a kind with declared fields has a fixed form, so that the engine 
 
 Loom brings four views of its own for this: an area, a way from here to there, what changed, and what the Map doubts. In each, a person can open the query behind it, change it and ask again. An agent that asks the same question gets the same answer.
 
-**For the Handbook** the Pane does two things more. It shows the new and changed texts of a change on their own, so that a person can read them and [say yes there](handbook.md#how-a-text-comes-to-count). And it lists the texts whose thing is gone.
+**For the Handbook** the Pane does two things more. It shows the new and changed texts of a change first, with any other files below, so that a person can read them and [say yes there](handbook.md#how-a-text-comes-to-count). And it lists the texts whose thing is gone, and those that cannot be placed.
 
 When a system can be read by a collector, a card of the Map is the better choice, because others can ask about it too. A live data source is for everything else, such as a number that changes each second.
 

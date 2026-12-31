@@ -214,7 +214,7 @@ An answer has four parts.
 | **1. What was found** | The things and the links |
 | **2. Source and age** | For each fact: the system that gave it, and when it was last seen |
 | **3. What is missing or doubted** | Every listing that the question touches and that could not be read, with the time since when. Everything in it that is doubted |
-| **4. The texts of the Handbook** | Each one beside the thing or the kind that it is about. Those about the whole world stand apart |
+| **4. The texts of the Handbook** | Each one beside the thing or the group of things that it is about. Those about the whole world stand apart |
 
 **An empty first part means "there is none" only when the third part is empty too.** Otherwise it means "none was seen".
 
@@ -282,8 +282,8 @@ What each person inside one world may see is not designed. There is room for it 
 
 The worst hour is when the infrastructure is down, and Loom with it. So the Map writes a **copy** to a place outside, in two forms.
 
-- **Text.** Files that open on a phone with nothing installed, in the order of the short names, with one part for all the rest.
-- **The database.** The `loom` command answers questions from it, in Cypher and with the helpers, also about the past. The texts and short names of the Handbook are in it.
+- **Text.** Files that open on a phone with nothing installed, in the order of the short names, with one part for all the rest. The texts of the Handbook stand beside what they are about, and those about the whole world come first.
+- **The database.** The `loom` command answers questions from it, in Cypher and with the helpers, also about the past. The texts, the short names and the notes of use of the Handbook are in it.
 
 Each copy says when it was made. It holds no password and no key, but it is a plan of the whole world. It is as sensitive as the Map itself, and the owner chooses its place with that in mind.
 

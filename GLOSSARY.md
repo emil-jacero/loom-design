@@ -131,7 +131,7 @@ A text of the Handbook about something that surprised somebody in this world, an
 _Avoid_: Gotcha, known issue, lesson
 
 **Note of use**:
-What somebody says who has followed a procedure: that it worked, or what was wrong. It is kept in Awareness and not in git.
+What somebody says who has followed a procedure: that it worked, or that it was wrong. It is kept in Awareness and not in git. What was wrong stands in the proposal of a better text.
 _Avoid_: Feedback, review, rating
 
 **Thing**:

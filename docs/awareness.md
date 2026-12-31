@@ -27,7 +27,7 @@ How fast a fact changes does not matter. A port that has been the same for years
 | The sentence | Its place |
 | --- | --- |
 | The forge runs in the cluster `north`, in version 14.2. | The Map |
-| The forge must stay in the cluster `north`, because the other one is only for trials. | The Handbook: a rule, and a reason beside it. That it runs in `north` today is the Map's |
+| The forge must never run in the cloud, because its data has to stay in the house. | The Handbook: a rule, and a reason beside it. Where it runs today is the Map's |
 | The load balancer has no limit on calls. | The Map |
 | What is open to the internet must limit its calls. | The Handbook |
 | What people here mean by "the forge". | The Handbook: a [short name](map.md#what-a-thing-is-called), with a query that finds the thing |
@@ -80,7 +80,7 @@ So a wall stands around a world, and none around an area. An agent that repairs 
 | A step of a run | Asks through the [gateway](identity-and-the-gateway.md), with a grant for one world. The answer is kept as a [capture](artifacts.md) of the run |
 | An agent of [the Software Factory](software-factory.md) | Asks through the gateway of its own sandbox, for the world that its Project names |
 | [The Pane](pane.md) | Shows people the answers, the areas and what the Map doubts |
-| The gateway | Lets the collectors read, and nothing more. It is the one part of Loom that Awareness needs |
+| The gateway | Lets the collectors read the outside systems, and the Handbook its repos, and nothing more. It is the one part of Loom that Awareness needs |
 
 **Awareness changes nothing in the world.** It has no act that writes to an outside system. No password and no key stands in it.
 
