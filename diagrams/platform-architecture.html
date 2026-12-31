@@ -13,7 +13,7 @@
    The size of a stage is set on its page as --sw and --sh, in stage pixels.
    The look is a Nordic forest: a warm ground and one colour for each area.
    Spruce green is the Loom engine, lake blue the Integration Platform, tawny owl brown the Lab,
-   heather the Software Factory, cloudberry amber the feedback loop. Dashed lichen grey is outside Loom.
+   heather the Software Factory, bilberry blue Awareness, cloudberry amber the feedback loop. Dashed lichen grey is outside Loom.
    Every named part leads with an icon tile in the colour of its area. */
 :root {
   color-scheme: light;
@@ -30,6 +30,7 @@
   --ip: #22667a;   --ip-tint: #e2edef;
   --lb: #8a5a2e;   --lb-tint: #f2e6d6;
   --sf: #7b4b6d;   --sf-tint: #f2e7ee;
+  --aw: #4a5290;   --aw-tint: #e7e8f2;
   --loop: #9a5c06; --loop-line: #d08a1c; --loop-tint: #fcefd3;
   --ext: #8f8878;
   --accent: var(--ip); --accent-tint: var(--ip-tint);
@@ -50,6 +51,7 @@
     --ip: #80c3d3;   --ip-tint: #12232a;
     --lb: #d8a874;   --lb-tint: #271d13;
     --sf: #cf9cc2;   --sf-tint: #271b24;
+    --aw: #aab2ea;   --aw-tint: #1b1d2e;
     --loop: #f2b75c; --loop-line: #c98a2a; --loop-tint: #2c2010;
     --ext: #8a8070;
     --accent: var(--ip); --accent-tint: var(--ip-tint); --engine-tint: var(--en-tint);
@@ -62,6 +64,7 @@
   --box-line: #463a2e; --wire: #cdbfa8;
   --en: #8cc3a0; --en-tint: #16231b; --ip: #80c3d3; --ip-tint: #12232a;
   --lb: #d8a874; --lb-tint: #271d13; --sf: #cf9cc2; --sf-tint: #271b24;
+  --aw: #aab2ea; --aw-tint: #1b1d2e;
   --loop: #f2b75c; --loop-line: #c98a2a; --loop-tint: #2c2010; --ext: #8a8070; --shadow: none;
   --accent: var(--ip); --accent-tint: var(--ip-tint); --engine-tint: var(--en-tint);
 }
@@ -83,6 +86,7 @@ a { color: var(--accent); }
 .page[data-area="lb"] { --page: var(--lb); }
 .page[data-area="loop"] { --page: var(--loop); }
 .page[data-area="sf"] { --page: var(--sf); }
+.page[data-area="aw"] { --page: var(--aw); }
 
 /* Tabs: one for each diagram */
 .tabs {
@@ -257,6 +261,8 @@ a.b.band:hover, a.b.band:focus-visible { box-shadow: 0 0 0 10px color-mix(in srg
 .kernel h2, .zone.engine > h2 { color: var(--en); }
 .zone.lab  { background: var(--lb-tint); border: 2px solid var(--lb); }
 .zone.lab > h2 { color: var(--lb); }
+.zone.aw { background: var(--aw-tint); border: 2px solid var(--aw); }
+.zone.aw > h2 { color: var(--aw); }
 .zone.ext.sf { background: var(--sf-tint); border: 1.5px dashed var(--sf); }
 .zone.ext.sf > h2 { color: var(--sf); }
 .zone.ext.sf .chips li { border-color: color-mix(in srgb, var(--sf) 40%, transparent); }
@@ -267,6 +273,7 @@ a.b.band:hover, a.b.band:focus-visible { box-shadow: 0 0 0 10px color-mix(in srg
 .sw.ip { background: var(--ip-tint); border: 2px solid var(--ip); }
 .sw.lb { background: var(--lb-tint); border: 2px solid var(--lb); }
 .sw.sf { background: var(--sf-tint); border: 1.5px dashed var(--sf); }
+.sw.aw { background: var(--aw-tint); border: 2px solid var(--aw); }
 .sw.ds { border-color: var(--ext); }
 
 /* Icons: each named part leads with a tile in the colour of its area. */
@@ -318,6 +325,7 @@ h2 .ic svg { width: 26px; height: 26px; }
   <a href="#feedback-loop">Feedback loop</a>
   <a href="#gateway-and-secrets">Gateway and secrets</a>
   <a href="#lab">Lab</a>
+  <a href="#awareness">Awareness</a>
   <a href="#platform-service">Platform service</a>
   <a href="#automation">Automation and triggers</a>
   <a href="#live-data-sources">Live data sources</a>
@@ -332,18 +340,19 @@ h2 .ic svg { width: 26px; height: 26px; }
   </defs>
 </svg>
 <main>
-  <!-- Overview: a stage of 1920 x 1510 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
-  <section class="page" id="p-overview" data-title="Loom architecture overview" data-w="1920" data-h="1510" style="--sw:1920;--sh:1510">
+  <!-- Overview: a stage of 1920 x 1810 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-overview" data-title="Loom architecture overview" data-w="1920" data-h="1810" style="--sw:1920;--sh:1810">
     <div class="top">
       <div>
         <h1>Loom architecture</h1>
-        <p>The Loom engine runs workflows and records every run. The Integration Platform is built on it, and connects the outside world, the runs and the people. The Software Factory stands beside them, with a store of its own.</p>
+        <p>The Loom engine runs workflows and records every run. The Integration Platform is built on it, and connects the outside world, the runs and the people. The Software Factory stands beside them, with a store of its own. Awareness tells all of them what is there in the world that they work in.</p>
       <p class="hint">Click a part to open its diagram, or use the tabs at the top.</p>
       </div>
       <ul class="legend">
         <li><span class="sw en"></span>Loom engine</li>
         <li><span class="sw ip"></span>Integration Platform</li>
         <li><span class="sw lb"></span>Lab</li>
+        <li><span class="sw aw"></span>Awareness</li>
         <li><span class="sw sf"></span>Software Factory</li>
         <li><span class="sw lp"></span>Feedback loop</li>
         <li><span class="sw ds"></span>Outside Loom</li>
@@ -355,7 +364,7 @@ h2 .ic svg { width: 26px; height: 26px; }
         <div class="fit">
           <div class="stage">
 
-          <section class="b zone ext" style="--x:60;--y:20;--w:220;--h:1460">
+          <section class="b zone ext" style="--x:60;--y:20;--w:220;--h:1770">
             <h2>Outside world</h2>
             <p>Systems that Loom does not own.</p>
           </section>
@@ -489,7 +498,28 @@ h2 .ic svg { width: 26px; height: 26px; }
             <p>Replays real or made-up cases to test a change before it ships.</p>
           </a>
 
-          <svg class="wires" viewBox="0 0 1920 1510" role="img" aria-label="Arrows: Outside world to Live data sources (data); Live data sources to Pane (live data); Outside world to Automation (events); Automation to Run (starts a run); Connections to Gateway (connections); Artifacts to Pane (artifacts and open gates); Pane to Feedback store (gate answers and feedback); Pane to People (views, questions); People to Pane (answers, feedback); People to Software Factory (also work in); Run to Gateway (calls); Gateway to Outside world (outside calls); Secrets to Gateway (credentials); Workflow to Run (one version runs); Run to Artifacts (writes); Feedback store to Artifacts (about); Feedback store to Distiller (raw feedback); Distiller to Recall (writes); Recall to Workflow (guides); Loom engine to Insight (recorded runs); Experiment to Loom engine (better version); Insight to Experiment (findings).">
+          <a class="b zone aw" href="#awareness" aria-label="Awareness: open its diagram" style="--x:400;--y:1540;--w:1460;--h:250">
+            <h2>Awareness</h2>
+            <p>What agents and people know about the infrastructure of a world and the software on it. It reads, and it changes nothing.</p>
+          </a>
+          <a class="b box" href="#awareness" aria-label="Collectors: open the diagram Awareness" style="--x:430;--y:1640;--w:305;--h:125">
+            <h3>Collectors</h3>
+            <p>One for each kind of outside system. They look every few minutes, or when somebody asks.</p>
+          </a>
+          <a class="b box" href="#awareness" aria-label="Map: open the diagram Awareness" style="--x:795;--y:1640;--w:305;--h:125">
+            <h3>Map</h3>
+            <p>What is there: things, links and their past. Each fact says from where it is, and how old.</p>
+          </a>
+          <a class="b box" href="#awareness" aria-label="One question, one answer: open the diagram Awareness" style="--x:1160;--y:1640;--w:305;--h:125">
+            <h3>One question, one answer</h3>
+            <p>The same for agents and people. It says what could not be seen.</p>
+          </a>
+          <a class="b box" href="#awareness" aria-label="Handbook: open the diagram Awareness" style="--x:1525;--y:1640;--w:305;--h:125">
+            <h3>Handbook</h3>
+            <p>Why it is so, and how to handle it. Texts in git that a person approved.</p>
+          </a>
+
+          <svg class="wires" viewBox="0 0 1920 1810" role="img" aria-label="Arrows: Outside world to Live data sources (data); Live data sources to Pane (live data); Outside world to Automation (events); Automation to Run (starts a run); Connections to Gateway (connections); Artifacts to Pane (artifacts and open gates); Pane to Feedback store (gate answers and feedback); Pane to People (views, questions); People to Pane (answers, feedback); People to Software Factory (also work in); Run to Gateway (calls); Gateway to Outside world (outside calls); Secrets to Gateway (credentials); Workflow to Run (one version runs); Run to Artifacts (writes); Feedback store to Artifacts (about); Feedback store to Distiller (raw feedback); Distiller to Recall (writes); Recall to Workflow (guides); Loom engine to Insight (recorded runs); Experiment to Loom engine (better version); Insight to Experiment (findings); Awareness to Gateway (reads only); Awareness to Loom engine (answers for a step); Awareness to People and to Software Factory (answers); Collectors to Map (facts); Map to One question, one answer (facts); Handbook to One question, one answer (texts).">
             <path d="M280 290 L430 290" marker-end="url(#ah)"/>
             <text x="355" y="282" text-anchor="middle">data</text>
             <path class="dash" d="M700 290 L760 290" marker-end="url(#ah)"/>
@@ -535,11 +565,24 @@ h2 .ic svg { width: 26px; height: 26px; }
             <text x="1568" y="1277" text-anchor="middle">better version</text>
             <path d="M1740 1140 L1740 1210" marker-end="url(#ah)"/>
             <text x="1751" y="1179">findings</text>
+            <path d="M415 1540 L415 1035 L430 1035" marker-end="url(#ah)"/>
+            <text x="426" y="1515">reads only</text>
+            <path d="M1100 1540 L1100 1480" marker-end="url(#ah)"/>
+            <text x="1112" y="1515">answers for a step</text>
+            <path d="M1860 1590 L1892 1590 L1892 340 L1860 340" marker-end="url(#ah)"/>
+            <path d="M1892 635 L1860 635" marker-end="url(#ah)"/>
+            <text x="1880" y="824" text-anchor="end">answers, for people in the Pane</text>
+            <path d="M735 1702 L795 1702" marker-end="url(#ah)"/>
+            <text x="765" y="1694" text-anchor="middle">facts</text>
+            <path d="M1100 1702 L1160 1702" marker-end="url(#ah)"/>
+            <text x="1130" y="1694" text-anchor="middle">facts</text>
+            <path d="M1525 1702 L1465 1702" marker-end="url(#ah)"/>
+            <text x="1495" y="1694" text-anchor="middle">texts</text>
           </svg>
           </div>
         </div>
       </div>
-      <figcaption>The Platform service is always on, so it can work when no run is running. A trigger starts a run, on a schedule or on an outside event. A step reaches the outside only through the gateway, which adds the credentials. The run writes artifacts, and the Pane shows them to people, next to live data from outside. What people answer and say about artifacts goes back into the engine, where it becomes lessons for the next run.</figcaption>
+      <figcaption>The Platform service is always on, so it can work when no run is running. A trigger starts a run, on a schedule or on an outside event. A step reaches the outside only through the gateway, which adds the credentials. The run writes artifacts, and the Pane shows them to people, next to live data from outside. What people answer and say about artifacts goes back into the engine, where it becomes lessons for the next run. Awareness reads the outside systems through the same gateway, and answers agents and people alike.</figcaption>
     </figure>
   </section>
 
@@ -1098,6 +1141,111 @@ h2 .ic svg { width: 26px; height: 26px; }
         </div>
       </div>
       <figcaption>The Lab steps outside the workflow. It reads recorded runs and their feedback, tries a change on those same runs, and scores the result. What scores better becomes a new version of the workflow.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Awareness: a stage of 1760 x 860 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-awareness" data-area="aw" data-title="Awareness in Loom" data-w="1760" data-h="860" style="--sw:1760;--sh:860" hidden>
+    <div class="top">
+      <div>
+        <h1>Awareness</h1>
+        <p>How agents and people know the world that they work in. The Map says what is there, the Handbook says why it is so and how to handle it, and one answer holds both.</p>
+      </div>
+      <ul class="legend">
+        <li><span class="sw aw"></span>Awareness</li>
+        <li><span class="sw en"></span>The Loom engine</li>
+        <li><span class="sw ds"></span>Outside Loom</li>
+      </ul>
+    </div>
+
+    <figure>
+      <div class="scroll">
+        <div class="fit">
+          <div class="stage">
+
+          <section class="b zone ext" style="--x:40;--y:20;--w:230;--h:400">
+            <h2>Outside world</h2>
+            <p>Systems that can be asked what is there.</p>
+            <ul class="chips" style="margin-top:28px"><li>Clusters</li><li>Accounts at a cloud</li><li>Networks and DNS</li><li>Repos</li><li>Later others, such as customers</li></ul>
+          </section>
+          <section class="b zone engine" style="--x:365;--y:20;--w:270;--h:290">
+            <h2>Loom engine</h2>
+          </section>
+          <div class="b box" style="--x:385;--y:100;--w:230;--h:190">
+            <h3>Gateway</h3>
+            <p>The one door to the outside. It lets a collector read, and refuses every act that would change something. It adds the credential.</p>
+          </div>
+          <section class="b zone aw" style="--x:730;--y:20;--w:650;--h:820">
+            <h2>Awareness</h2>
+          </section>
+          <div class="b box" style="--x:750;--y:100;--w:270;--h:190">
+            <h3>Collectors</h3>
+            <p>One for each kind of system. A look reads everything, every few minutes. It says from where it looked, and whether it saw all.</p>
+          </div>
+          <div class="b box" style="--x:1090;--y:100;--w:270;--h:190">
+            <h3>Map</h3>
+            <p>What is there: things, links, and how they were before. One database for each world. Only collectors write to it.</p>
+          </div>
+          <div class="b box" style="--x:750;--y:370;--w:610;--h:200">
+            <h3>One question, one answer</h3>
+            <p>Asked in Cypher, or with a helper. The world and the time stand beside the question.</p>
+            <dl>
+              <dt>1</dt><dd>What was found</dd>
+              <dt>2</dt><dd>The source and the age of each fact</dd>
+              <dt>3</dt><dd>What could not be seen, or is doubted</dd>
+              <dt>4</dt><dd>The texts of the Handbook, beside what they are about</dd>
+            </dl>
+          </div>
+          <div class="b box" style="--x:750;--y:650;--w:270;--h:170">
+            <h3>Short names</h3>
+            <p>What people call a thing that matters, with a query that finds it. A part of the Handbook.</p>
+          </div>
+          <div class="b box" style="--x:1090;--y:650;--w:270;--h:170">
+            <h3>Handbook</h3>
+            <p>What only a person can say: reasons, rules, procedures. Texts in git. It is not compared with the Map.</p>
+          </div>
+          <div class="b box ext" style="--x:1490;--y:100;--w:230;--h:190">
+            <h3>The copy</h3>
+            <p>Text, and the database, at a place outside. For the hour when Loom is down.</p>
+          </div>
+          <section class="b zone ext" style="--x:1490;--y:350;--w:230;--h:240">
+            <h2>Who asks</h2>
+            <ul class="chips" style="margin-top:12px"><li>A step of a run</li><li>An agent of the Software Factory</li><li>People, in the Pane</li></ul>
+          </section>
+          <div class="b box people" style="--x:1490;--y:650;--w:230;--h:170">
+            <svg viewBox="0 0 64 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="14" cy="9" r="6"/><path d="M3 32c0-7 5-11 11-11s11 4 11 11"/><circle cx="46" cy="9" r="6"/><path d="M35 32c0-7 5-11 11-11s11 4 11 11"/></svg>
+            <h3>People</h3>
+            <p>They write texts, and approve those that an agent proposes.</p>
+          </div>
+
+          <svg class="wires" viewBox="0 0 1760 860" role="img" aria-label="Arrows: Collectors to Gateway (reads); Gateway to Outside world (credential added); Collectors to Map (things and links); Map to One question, one answer (facts); Handbook to One question, one answer (texts); Short names to One question, one answer (names); One question, one answer to Collectors (look now); Who asks to One question, one answer (question); One question, one answer to Who asks (answer); Map to The copy (after a look); People to Handbook (write, approve).">
+            <path d="M750 195 L615 195" marker-end="url(#ah)"/>
+            <text x="690" y="187" text-anchor="middle">reads</text>
+            <path d="M385 195 L270 195" marker-end="url(#ah)"/>
+            <text x="318" y="187" text-anchor="middle">reads only</text>
+            <path d="M1020 195 L1090 195" marker-end="url(#ah)"/>
+            <text x="1055" y="187" text-anchor="middle">facts</text>
+            <path d="M1225 290 L1225 370" marker-end="url(#ah)"/>
+            <text x="1237" y="335">facts</text>
+            <path class="dash" d="M885 370 L885 290" marker-end="url(#ah)"/>
+            <text x="897" y="335">look now</text>
+            <path d="M885 650 L885 570" marker-end="url(#ah)"/>
+            <text x="897" y="615">names</text>
+            <path d="M1225 650 L1225 570" marker-end="url(#ah)"/>
+            <text x="1237" y="615">texts</text>
+            <path d="M1490 440 L1360 440" marker-end="url(#ah)"/>
+            <text x="1436" y="432" text-anchor="middle">question</text>
+            <path d="M1360 510 L1490 510" marker-end="url(#ah)"/>
+            <text x="1436" y="502" text-anchor="middle">answer</text>
+            <path class="dash" d="M1360 195 L1490 195" marker-end="url(#ah)"/>
+            <text x="1436" y="187" text-anchor="middle">is copied</text>
+            <path d="M1490 735 L1360 735" marker-end="url(#ah)"/>
+            <text x="1436" y="727" text-anchor="middle">write, approve</text>
+          </svg>
+          </div>
+        </div>
+      </div>
+      <figcaption>Who knows a fact decides where it belongs: what a system can be asked is in the Map, and what only a person can say is in the Handbook. An answer holds both, side by side, and Loom does not compare them. A fact that could not be looked at grows old and says so. Awareness changes nothing in the outside world. See <code>docs/awareness.md</code> and <code>docs/map.md</code>.</figcaption>
     </figure>
   </section>
 
@@ -1721,6 +1869,8 @@ h2 .ic svg { width: 26px; height: 26px; }
     grid: '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/>',
     template: '<rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 2.5"/><path d="M7 8h10M7 12h6"/>',
     check: '<path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6h8M12 12h8M12 18h8"/>',
+    map: '<path d="M9 4 3 6.5v13.5L9 17l6 3 6-2.5V4l-6 2.5z"/><path d="M9 4v13M15 6.5V20"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/>',
     livecard: '<rect x="3" y="5" width="18" height="14" rx="2" stroke-dasharray="3 2.5"/><path d="M6 13h3l2-4 2 7 2-3h3"/>'
   };
   var NAMES = {
@@ -1747,6 +1897,8 @@ h2 .ic svg { width: 26px; height: 26px; }
     'Not an artifact': 'ban', 'A reference that can change': 'swap', 'Forms of an artifact': 'shapes', 'Also artifacts': 'layers',
     'Platform service': 'server', 'Fetches live data': 'pulse', 'Keeps time and listens': 'clock', 'Tells people': 'bell', 'Serves the Pane': 'pane', 'Artifacts, gates and feedback': 'box',
     'Triggers': 'bell', 'Schedule trigger': 'clock', 'Event trigger': 'signal', 'What an automation binds': 'clip',
+    'Awareness': 'compass', 'Collectors': 'funnel', 'Map': 'map', 'Handbook': 'book', 'One question, one answer': 'msg', 'Short names': 'tag',
+    'The copy': 'archive', 'Who asks': 'pointer', 'An agent of the Software Factory': 'factory',
     'Project': 'shapes', 'Thread': 'route', 'Page': 'pane', 'Loom server': 'server', 'Supervisor': 'eye', 'Workflows': 'flow',
     'Store': 'book', 'Backup': 'archive', 'Sandbox of a thread': 'bot', 'Sandbox of another thread': 'bot',
     'Sandbox of the editor': 'code', 'Sandbox of the GitHub sync': 'link',
@@ -1763,6 +1915,7 @@ h2 .ic svg { width: 26px; height: 26px; }
     if (c.contains('engine') || c.contains('kernel')) return '--en';
     if (c.contains('lab')) return '--lb';
     if (c.contains('sf')) return '--sf';
+    if (c.contains('aw')) return '--aw';
     if (c.contains('ext')) return '--ext';
     return '--page';
   }
