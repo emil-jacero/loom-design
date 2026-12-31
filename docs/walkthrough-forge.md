@@ -50,7 +50,7 @@ The Map has looked at the world for some weeks. In the Handbook stand eight text
 
 ## Step 1: the agent begins
 
-The person says "move the forge to `south`". The work is about two areas: the forge, and the cluster `south` where it shall go. So the agent gets the overview of both before its first question. From the Map come the app, its volume with the backup, its public name, and both clusters. From the Handbook come the rule that comes always, then the two rules above, then any rule about `south`, and then the other texts as titles, with their number.
+The person says "move the forge to `south`". The work is about two areas: the forge, and the cluster `south` where it shall go. So the agent gets the overview of both before its first question. From the Map come the app, its volume with the backup, its public name, and both clusters. From the Handbook come the rule that comes always, then the rule about the web page and any rule about `south`, then the rule on limits, and then the other texts as titles, with their number.
 
 **Verdict: hole.** Awareness can make the overview. No part says who asks for it. A run of the engine does not say which world and which areas it is about, and nothing puts the overview into the context of its first step. In the Software Factory the Project names the world, and not the areas.
 
@@ -58,7 +58,7 @@ The person says "move the forge to `south`". The work is about two areas: the fo
 
 The agent takes the helper "the way" and gets the answer that stands in [the Map](map.md#how-is-the-forge-reached-from-the-internet): name, address, load balancer, entrance, app, each with its source and its age. Nothing was missing or doubted.
 
-Beside the load balancer stands the rule on limits. The agent did not know that there is such a rule, and did not ask for it. It came because the load balancer in the answer fits the pattern of the text.
+Beside the load balancer stands the rule on limits. The agent read it at the start as one of several. Now it stands beside the one thing that it is about, because this load balancer fits the pattern of the text. Nobody had to ask for it.
 
 **Verdict: holds.**
 
@@ -135,7 +135,7 @@ The person opens the [copy](map.md#when-everything-is-down) on a phone. It holds
 
 | Nr | Hole or gap | Shows in | Size | What became of it |
 | --- | --- | --- | --- | --- |
-| 1 | Nobody says which world and areas a run is about, and nothing puts the overview into its context | Step 1 | Large | Asked of the engine, in [the list of needs](engine-needs.md#what-awareness-asks) |
+| 1 | Nobody says which world and areas a run is about, and nothing puts the overview into its context | Step 1 | Large | Asked of the engine, in [the list of needs](engine-needs.md#what-awareness-asks). For the Software Factory it is [open](handbook.md#open-questions) |
 | 2 | An agent that comes upon a text needs the leave to propose it, in a repo that nobody knew before | Step 4 | Medium | Open in [subject 55](../deep-dives.md#55-how-an-agent-proposes-a-text-of-the-handbook) |
 | 3 | A yes that comes when no run waits for it | Step 5 | Medium | Open in the same subject |
 | 4 | Which repo makes a thing is often not known | Step 4 | Small | Closed: then the text stands in the Handbook repo |

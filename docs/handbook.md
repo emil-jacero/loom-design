@@ -153,11 +153,11 @@ flowchart LR
 
 Until the merge no other agent sees the text. Every agent of the world reads the Handbook, so a wrong text, or one that a web page has planted, would do most harm here.
 
-In the Pane, a person sees the new and the changed texts of a change first and on their own. When the change holds other files too, the Pane says so and shows them below, because a merge cannot be split: the yes is for all of it. The yes is the [leave for this one merge](identity-and-the-gateway.md#leave-during-a-run), and Loom merges. This is designed for a change that a run waits for. What merges after a later yes is [open](#open-questions).
+In the Pane, a person sees the new, the changed and the removed texts of a change first and on their own. When the change holds other files too, the Pane says so and shows them below, because a merge cannot be split: the yes is for all of it. The yes is the [leave for this one merge](identity-and-the-gateway.md#leave-during-a-run), and Loom merges. This is designed for a change that a run waits for. What merges after a later yes is [open](#open-questions).
 
-The Handbook shows with each text who said yes and when. It takes that from git. When Loom merges, the merge names the person who gave the leave, as [each commit of an agent names its person](identity-and-the-gateway.md#whose-name-the-world-sees). The Handbook cannot see whether that person read the text.
+The Handbook shows with each text who said yes and when. It takes that from git. When Loom merges, a line of the merge says who gave the yes. That is not always the person [for whom the agent works](identity-and-the-gateway.md#whose-name-the-world-sees), who is named too. Such a line is a claim, and the proof is in the records of Loom and of the place where the repo lives. The Handbook cannot see whether that person read the text.
 
-**Where agents may merge by themselves,** a text can reach the main branch with no yes of a person. It counts, because git alone says what counts, and it shows the account of the agent and no person. An agent that works with the person's own credential, as at the start on one computer, looks like the person in git, and so also in the Handbook. An account of its own for the agent ends that. Whether agents may merge is decided by the owner of the world, in the rights of the repo.
+**A merge without a person.** Inside Loom a merge needs the [leave of a person](identity-and-the-gateway.md#leave-during-a-run). But an agent outside of Loom may have the right to merge by itself. Then a text reaches the main branch with no yes. It counts, because git alone says what counts, and the Handbook shows the account that merged. When that agent works with the person's own credential, it is the account of the person, and nobody can tell the two apart. Who may merge in a repo is decided by the owner of the world.
 
 ## How a text is read
 
@@ -172,11 +172,11 @@ Work can be about more than one area. The move of an app is about the app, and a
 
 The owner of the world sets how long this may be. Rules that do not fit any more come as titles, and the overview always says how many. The marked rules come in any case, also when they alone are longer than that. So it is best to mark few.
 
-Every title can be opened, and an agent can ask for more at any time.
+Every title can be opened, an agent can ask for more at any time, and the texts can be searched by their words.
 
 **In an answer** the texts stand beside the thing that they are about, and those about the whole world stand apart. They are the fourth part of [an answer of the Map](map.md#an-answer). A person in the Pane sees the same as an agent. When a run asks, the texts are kept with the answer, so a replay shows what the run has read.
 
-Rules, their exceptions and traps come in full, and reasons and procedures as titles to open. Each text stands there once, also when it is about many things in the answer.
+Rules, their exceptions and traps come in full, and reasons and procedures as titles to open. A text about a group stands there once, also when many things in the answer belong to that group.
 
 > **How is the forge reached from the internet?**
 >
@@ -196,8 +196,8 @@ Two texts that contradict each other are both shown, for the same reason.
 | --- | --- |
 | A thing that a text names is [gone](map.md#what-it-says-about-a-thing) from the Map | The text says so, with the time, and is listed in the Pane. It is not changed |
 | The Map could not look, or doubts | The text says that instead. It is not listed |
-| A text cannot be placed: its short name finds nothing, or its pattern uses a kind, a link or a field that the Map does not know, or does not know any more | It is listed in the Pane. The overview and every answer say how many rules cannot be placed, and give their titles. So "no rule" never looks the same as "a rule got lost" |
-| The Map cannot say whether a thing fits a pattern, because the system did not report the field | The text stands beside the thing, and says that this is not known |
+| A text cannot be placed: its short name finds nothing although the thing that it found last is still there, or its pattern uses a kind, a link or a field that the Map does not know, or does not know any more | It is listed in the Pane. The overview and every answer say how many rules cannot be placed, and give their titles. So a rule that got lost does not look like "no rule" |
+| The Map cannot say whether a thing fits a pattern, because the system did not report the field, or the collector does not read it | The text stands beside the thing, and says that this is not known |
 | A reason names a rule that is gone | The reason says so |
 | Somebody followed a procedure | They say whether it was right. The procedure shows when it last worked, and also when it was wrong since then |
 | No use is known | It shows that too. For a procedure after a disaster this is a fair warning |
@@ -208,20 +208,20 @@ Loom does not search for wrong texts, and it asks nobody to read them again afte
 
 **A note of use** says who followed the procedure, when, whether it was right, and exactly which text it was. It is [an act of its own](identity-and-the-gateway.md#asking-the-map), which a grant can allow or not. So a procedure whose words were changed after its last use says that too. An agent that corrects a step and follows the corrected one leaves its note on the text that it proposes, and that note counts from the merge on. On the text that counts now, it notes that it was wrong. What was wrong stands in the proposal and not in the note, because every agent reads a note and nobody has approved it.
 
-The notes are the only thing of the Handbook that cannot be made again from git. Else each use of a procedure would be a change that somebody has to approve. When the notes are lost, a procedure shows "no use known", and nothing else is missing.
+The notes are the only thing of the Handbook that cannot be made again from git. Else each use of a procedure would be a change that somebody has to approve. When the notes are lost, a procedure shows "no use known", also one that was found wrong and not yet corrected. Nothing else is missing.
 
 ## When a part fails
 
 | What fails | What is left |
 | --- | --- |
 | A repo cannot be read | The last copy of its texts, with its age |
-| The Map | The texts can be found by their words. Which things fit a pattern, and what is gone, cannot be said |
-| The index | It is made again from git. Until then the Map answers without texts |
+| The Map | The texts can be found by their words. Which things fit a pattern, and what is gone, cannot be said. New texts are not read until it is back |
+| The index | It is made again from git. Until then the Map answers without texts, and each answer says that they are missing |
 | All of Loom | The texts in git, and in the [copy](map.md#when-everything-is-down) that the Map writes to a place outside |
 
 ## How a Handbook begins
 
-It begins empty, and grows with the work. When the owner of the world says so, an agent goes through one repo and proposes its texts as one change. What the Map knows is taken out of them on the way.
+It begins empty, and grows with the work. When the owner of the world says so, an agent goes through one repo and proposes its texts, as one change there and one in the Handbook repo. What the Map knows is taken out of them on the way.
 
 One repo at a time, because a yes is worth something only for what a person can read.
 
@@ -243,8 +243,9 @@ What an agent can do at all is decided by its [grants](identity-and-the-gateway.
 
 ## Open questions
 
+- **Who asks for the overview?** Awareness can make it, and no part asks for it at the start of a work. For a run it is [asked of the engine](engine-needs.md#what-awareness-asks). For a thread of the Software Factory it is open.
 - **The leave to propose.** An agent comes upon a reason in the middle of its work, for a repo that nobody named before the run. Does every workflow get the leave to open a change in each repo of the world, or does it hand the text to a part that has that leave?
-- **A yes that no run waits for.** A gate belongs to a run. Who merges when the yes comes a day after the run has ended? Until that is designed, the person merges where the repo lives. In that time the next agent does not see the proposal, and may ask and propose the same again. Both questions are [subject 55](../deep-dives.md#55-how-an-agent-proposes-a-text-of-the-handbook) of the deep dives.
+- **A yes that no run waits for.** A gate belongs to a run. Who merges when the yes comes a day after the run has ended? Until that is designed, the person merges where the repo lives. In that time the next agent does not see the proposal, and may ask and propose the same again. The leave and the late yes are [subject 55](../deep-dives.md#55-how-an-agent-proposes-a-text-of-the-handbook) of the deep dives.
 - **What happens with a text** when its repo is given up, or goes to another world?
 
 These belong to the change that builds the Handbook:

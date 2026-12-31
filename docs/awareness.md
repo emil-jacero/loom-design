@@ -95,7 +95,7 @@ So a wall stands around a world, and none around an area. An agent that repairs 
 | One collector | Its facts grow old, and say so |
 | The gateway, or the engine that it stands in | The whole Map grows old, and says so. Questions are still answered |
 | The Map | The [copy](map.md#when-everything-is-down), and the texts of the Handbook |
-| The Handbook | The facts, without the texts beside them |
+| The Handbook | The facts, without the texts beside them. Each answer says that they are missing |
 | All of Loom | The copy of the Map, and the texts in git |
 
 ## Not in this design

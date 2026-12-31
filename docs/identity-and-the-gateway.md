@@ -67,7 +67,7 @@ The kernel gives every actor inside Loom its name. It does not have to find out 
 | A run, and a run inside a run | The kernel | The id of the run. |
 | A launch | The kernel, at the moment it starts the launch | Its place: the run, the step, the visit, the launch. |
 | An automation, a live data source | The Platform service, with the person who made it | Its place in the project. |
-| A [collector](map.md#collectors) | [Awareness](awareness.md), with the person who set it up | Its place in the world. |
+| A [collector](map.md#collectors), and [the Handbook](handbook.md) when it reads its repos | [Awareness](awareness.md), with the person who set it up | Its place in the world. |
 | A program or an agent outside Loom | The install, when a person lets it in | A name that the person chose, and the person. |
 
 A model is no actor. A model chooses, but every act goes through the launch that called it.
