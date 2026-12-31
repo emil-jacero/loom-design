@@ -526,16 +526,16 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 /* What the steps of a thread are, and how each of them stands. A step can hold steps. */
 .steps{display:grid;gap:8px}
 .steps li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px 10px;line-height:20px;font-weight:600}
+/* The circle of a step has its own colours. This is for the crossed circle of a dropped one. */
 .steps svg{margin-top:1px;color:var(--muted)}
 .steps small{display:inline-block;width:100%;font-size:var(--second);font-weight:400;color:var(--muted)}
 .steps .steps{grid-column:2}
 .steps .steps li{font-weight:400}
-.steps [data-step=now]>svg{color:var(--ink)}
 .steps .steps [data-step=now]{font-weight:600}
 .steps li:is([data-step=later],[data-step=dropped]){font-weight:400;color:var(--muted)}
 .steps [data-step=dropped]>span{text-decoration:line-through}
 /* Orange, because this one waits for the person. */
-.steps [data-step=asks]>:is(svg,span){color:var(--you-text)}
+.steps [data-step=asks]>span{color:var(--you-text)}
 
 /* ---------- notice ---------- */
 /* A line above the page: something goes on, or something failed. It goes by itself when that is over. */
@@ -607,6 +607,12 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .need h3{font-size:var(--body);line-height:20px;font-weight:600}
 .need small{display:block;margin-top:2px;font-size:var(--second);line-height:18px;color:var(--muted)}
 .need>.status{justify-self:start}
+/* In a window that is a little wider than a phone the status stands below the words, so that they have room. */
+@media (min-width:821px) and (max-width:1100px){
+  .need{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
+  .need>.status{grid-area:2/1}
+  .need>.button{grid-area:1/2/span 2}
+}
 /* What the person picked for it, and did not send yet. */
 .said{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:var(--second);line-height:20px;color:var(--ink-2)}
 @media (max-width:820px){
@@ -859,10 +865,16 @@ header>.heading{margin-bottom:0}
 .diagram [data-colour=olive]{--colour:var(--d-olive);--colour-fill:var(--d-olive-fill)}
 .diagram [data-colour=pink]{--colour:var(--d-pink);--colour-fill:var(--d-pink-fill)}
 .diagram .drawing :is(.box,.store)[data-colour]{fill:var(--colour-fill);stroke:var(--colour)}
-/* What each colour means. */
+/* What each colour or each look means. */
 .diagram .key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:var(--second);line-height:20px;color:var(--ink-2)}
 .diagram .key li{display:flex;align-items:center;gap:7px}
-.diagram .key li::before{content:"";width:14px;height:14px;border:1.5px solid var(--colour);border-radius:4px;background:var(--colour-fill)}
+.diagram .key li::before{content:"";flex:none;width:14px;height:14px;border:1.5px solid var(--colour);border-radius:4px;background:var(--colour-fill)}
+.diagram .key li[data-is]::before{border:1.5px solid var(--quiet-line);background:var(--list)}
+.diagram .key li[data-is=you]::before{border:2px solid var(--you-edge)}
+.diagram .key li[data-is=stopped]::before{border:2px solid var(--ink-2)}
+.diagram .key li[data-is=planned]::before{border:1px solid var(--line)}
+.diagram .key li[data-is=out]::before{border-style:dashed}
+.diagram .key li[data-is=later]::before{width:22px;height:0;border:0;border-top:1.5px dashed var(--muted);border-radius:0;background:none}
 /* What Mermaid draws, and its text for as long as it is not drawn. */
 .diagram .drawn{width:100%}
 .diagram .drawn>svg{display:block;margin:0 auto}
