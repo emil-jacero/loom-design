@@ -1,0 +1,8 @@
+{
+  "product": "The Integration Platform",
+  "title": "The Pane: the Map",
+  "text": "Four views on what is there now: an area, a way, what changed and what is doubted. Each fact has its source and its age, and the query can be changed.",
+  "picture": "pictures/area-light.png",
+  "picture_dark": "pictures/area-dark.png",
+  "alt": "The area of an app, drawn as boxes and arrows, with a list below it"
+}

@@ -106,11 +106,12 @@ The first version is good enough when one real Project ran only in Loom for two 
 Tells agents and people what is there, and how to handle it.
 
 - **State:** being designed
-- **Today:** A design at a high level of its first half, the Map. No code.
+- **Today:** A design at a high level of its first half, the Map, and a mock. No code.
 
 It has two halves. The Map collects what is there now from the outside systems, with the age of each fact and with its past. The Handbook holds what only a person can say: reasons, rules and procedures. One question gets one answer from both. It has no milestone, and when it is built is not decided.
 
 What exists today:
 
 - The design documents: [Awareness](awareness.md) and [the Map](map.md). The Handbook is being designed.
+- [A mock](../mocks/pane-map/) of the Map in the Pane, with invented data.
 - [A research note](../research/the-map.md): what a trial taught, and the sources.

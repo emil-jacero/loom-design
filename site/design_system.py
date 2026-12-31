@@ -17,7 +17,7 @@ import base64, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HOME = ROOT / 'design-system'
 # Where the copies stand. The page of the Design System reads loom.css itself, and holds only the icons that it shows.
-COPIES = {'mocks/factory-complete/index.html': ('loom.css', 'icons'), 'design-system/index.html': ('icons',)}
+COPIES = {'mocks/factory-complete/index.html': ('loom.css', 'icons'), 'mocks/pane-map/index.html': ('loom.css', 'icons'), 'design-system/index.html': ('icons',)}
 MARKS = {'loom.css': ('/* loom.css: begin', '/* loom.css: end */'), 'icons': ('/* icons: begin', '/* icons: end */')}
 
 # A text, and the grounds that it stands on. Each pair needs 4.5 to 1, in every theme, light and dark.

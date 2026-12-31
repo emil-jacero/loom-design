@@ -2,7 +2,7 @@
 
 This document says what the Pane shows, how a card gets into a panel, and how the agents of a workflow shape what is shown. The picture of this part is in [the Pane diagram](../diagrams/components/pane.png), and the picture of the whole system is in [the architecture diagram](../diagrams/platform-architecture.png).
 
-A mock of one view is in [mocks/pane-advisories](../mocks/pane-advisories/). The words are in the [glossary](../GLOSSARY.md). What an artifact is, and what live data is, is in [artifacts](artifacts.md).
+Two mocks show it: [one view for security advisories](../mocks/pane-advisories/), and [the views of the Map](../mocks/pane-map/). The words are in the [glossary](../GLOSSARY.md). What an artifact is, and what live data is, is in [artifacts](artifacts.md).
 
 ## What the Pane shows
 
