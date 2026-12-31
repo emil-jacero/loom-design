@@ -91,7 +91,7 @@ The engine needs no clock, no open door to the outside for events, no screens, a
 
 ## What Awareness asks
 
-[Awareness](awareness.md) is a part of its own beside the engine. It needs little from it, and no milestone holds these needs yet.
+[Awareness](awareness.md) is a part of its own beside the engine. It needs little from it. Some of it is planned in a milestone already, and the rest stands in none.
 
 | Need | From | Today |
 | --- | --- | --- |
