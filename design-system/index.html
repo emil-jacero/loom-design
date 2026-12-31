@@ -1345,17 +1345,18 @@ The icon says how the step stands, for somebody who cannot see it: role="img" an
     </figure>
     <h3 class="of">Where the parts of a large work are. A map of cards</h3>
     <figure class="diagram">
+      <div class="forms"><div class="modes" role="radiogroup" aria-label="How the map is shown"><button class="mode" role="radio" aria-checked="true">Map</button><button class="mode" role="radio" aria-checked="false">List</button></div></div>
       <div class="map">
         <svg aria-hidden="true"><defs><marker id="map-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0 8 4 0 8z"/></marker></defs></svg>
         <div>
-          <a class="box" href="#diagram" id="part-1" data-done><b class="name">1 · Bookings</b><span class="more">✓ Out</span><span class="more">3 of 3 pieces</span></a>
+          <a class="box" href="#diagram" id="part-1" data-is="done"><b class="name">1 · Bookings</b><span class="standing" data-in="colour"><svg class="state" data-state="done" width="18" height="18" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Finished"><circle cx="12" cy="12" r="10" style="fill:var(--done);stroke:var(--done);stroke-width:2"/><path d="M7.8 12.3C8.8 13.3 9.8 14.3 10.8 15.3C12.6 13.4 14.4 11.4 16.2 9.5" style="fill:none;stroke:var(--surface);stroke-width:2"/><circle cx="12" cy="12" r="0" style="fill:var(--surface);stroke:none"/></svg><span>Shipped</span></span><span class="more">3 of 3 pieces</span></a>
         </div>
         <div>
-          <a class="box" href="#diagram" id="part-2" data-after="part-1" data-is="you"><b class="name">2 · Calendar</b><span class="more">Needs you</span><span class="more">Two open questions</span><span class="more">1 of 4 pieces</span></a>
-          <a class="box" href="#diagram" id="part-3" data-after="part-1" data-is="work"><b class="name">3 · Mail</b><span class="more">Builds</span><span class="more">An agent is on it</span><span class="more">2 of 5 pieces</span></a>
+          <a class="box" href="#diagram" id="part-2" data-after="part-1" data-is="you"><b class="name">2 · Calendar</b><span class="standing" data-in="colour"><svg class="state" data-state="you" width="18" height="18" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" role="img" aria-label="Needs you"><circle cx="12" cy="12" r="10" style="fill:var(--you);stroke:var(--you-edge);stroke-width:2"/><path d="M9.2 9.7C9.2 5.8 15 6 15 9.6C15 11.6 12 11.5 12 13.6" style="fill:none;stroke:var(--you-ink);stroke-width:2"/><circle cx="12" cy="16.8" r="1.25" style="fill:var(--you-ink);stroke:none"/></svg><span>Needs you</span></span><span class="more">Two open questions</span><span class="more">1 of 4 pieces</span><span class="more awaits">needs 1</span></a>
+          <a class="box" href="#diagram" id="part-3" data-after="part-1" data-is="work"><b class="name">3 · Mail</b><span class="standing" data-in="colour"><svg class="state" data-state="work" width="18" height="18" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="At work"><circle cx="12" cy="12" r="10" style="fill:var(--surface);stroke:var(--act);stroke-width:2"/><path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" style="fill:none;stroke:var(--act);stroke-width:7"/><circle cx="12" cy="12" r="0" style="fill:var(--act);stroke:none"/></svg><span>Builds</span></span><span class="more">An agent is on it</span><span class="more">2 of 5 pieces</span><span class="more awaits">needs 1</span></a>
         </div>
         <div>
-          <div class="box" id="part-4" data-after="part-2 part-3" data-is="planned"><b class="name">4 · Fees</b><span class="more">Planned</span></div>
+          <div class="box" id="part-4" data-after="part-2 part-3" data-is="planned"><b class="name">4 · Fees</b><span class="standing" data-in="colour"><svg class="state" data-state="planned" width="18" height="18" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" role="img" aria-label="Planned"><circle cx="12" cy="12" r="10" style="fill:var(--surface);stroke:var(--quiet-line);stroke-width:1.5"/><path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" style="fill:none;stroke:var(--quiet-line);stroke-width:0"/><circle cx="12" cy="12" r="0" style="fill:var(--quiet-line);stroke:none"/></svg><span>Planned</span></span><span class="more awaits">needs 2 and 3</span></div>
         </div>
       </div>
     </figure>
@@ -1449,17 +1450,18 @@ The icon says how the step stands, for somebody who cannot see it: role="img" an
       &lt;/svg&gt;
       &lt;ul class="key"&gt;&lt;li data-colour="blue"&gt;the board&lt;/li&gt;&lt;li data-colour="green"&gt;the caretaker&lt;/li&gt;&lt;li data-colour="violet"&gt;the office&lt;/li&gt;&lt;li data-colour="olive"&gt;the accountant&lt;/li&gt;&lt;li data-colour="pink"&gt;the locksmith&lt;/li&gt;&lt;/ul&gt;
     &lt;/figure&gt;</pre><pre>    &lt;figure class="diagram"&gt;
+      &lt;div class="forms"&gt;&lt;div class="modes" role="radiogroup" aria-label="How the map is shown"&gt;&lt;button class="mode" role="radio" aria-checked="true"&gt;Map&lt;/button&gt;&lt;button class="mode" role="radio" aria-checked="false"&gt;List&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
       &lt;div class="map"&gt;
         &lt;svg aria-hidden="true"&gt;&lt;defs&gt;&lt;marker id="map-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"&gt;&lt;path class="tip" d="M0 0 8 4 0 8z"/&gt;&lt;/marker&gt;&lt;/defs&gt;&lt;/svg&gt;
         &lt;div&gt;
-          &lt;a class="box" href="#diagram" id="part-1" data-done&gt;&lt;b class="name"&gt;1 · Bookings&lt;/b&gt;&lt;span class="more"&gt;✓ Out&lt;/span&gt;&lt;span class="more"&gt;3 of 3 pieces&lt;/span&gt;&lt;/a&gt;
+          &lt;a class="box" href="#diagram" id="part-1" data-is="done"&gt;&lt;b class="name"&gt;1 · Bookings&lt;/b&gt;&lt;span class="standing" data-in="colour"&gt;&lt;svg class="state" data-state="done" width="18" height="18" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Finished"&gt;&lt;circle cx="12" cy="12" r="10" style="fill:var(--done);stroke:var(--done);stroke-width:2"/&gt;&lt;path d="M7.8 12.3C8.8 13.3 9.8 14.3 10.8 15.3C12.6 13.4 14.4 11.4 16.2 9.5" style="fill:none;stroke:var(--surface);stroke-width:2"/&gt;&lt;circle cx="12" cy="12" r="0" style="fill:var(--surface);stroke:none"/&gt;&lt;/svg&gt;&lt;span&gt;Shipped&lt;/span&gt;&lt;/span&gt;&lt;span class="more"&gt;3 of 3 pieces&lt;/span&gt;&lt;/a&gt;
         &lt;/div&gt;
         &lt;div&gt;
-          &lt;a class="box" href="#diagram" id="part-2" data-after="part-1" data-is="you"&gt;&lt;b class="name"&gt;2 · Calendar&lt;/b&gt;&lt;span class="more"&gt;Needs you&lt;/span&gt;&lt;span class="more"&gt;Two open questions&lt;/span&gt;&lt;span class="more"&gt;1 of 4 pieces&lt;/span&gt;&lt;/a&gt;
-          &lt;a class="box" href="#diagram" id="part-3" data-after="part-1" data-is="work"&gt;&lt;b class="name"&gt;3 · Mail&lt;/b&gt;&lt;span class="more"&gt;Builds&lt;/span&gt;&lt;span class="more"&gt;An agent is on it&lt;/span&gt;&lt;span class="more"&gt;2 of 5 pieces&lt;/span&gt;&lt;/a&gt;
+          &lt;a class="box" href="#diagram" id="part-2" data-after="part-1" data-is="you"&gt;&lt;b class="name"&gt;2 · Calendar&lt;/b&gt;&lt;span class="standing" data-in="colour"&gt;&lt;svg class="state" data-state="you" width="18" height="18" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" role="img" aria-label="Needs you"&gt;&lt;circle cx="12" cy="12" r="10" style="fill:var(--you);stroke:var(--you-edge);stroke-width:2"/&gt;&lt;path d="M9.2 9.7C9.2 5.8 15 6 15 9.6C15 11.6 12 11.5 12 13.6" style="fill:none;stroke:var(--you-ink);stroke-width:2"/&gt;&lt;circle cx="12" cy="16.8" r="1.25" style="fill:var(--you-ink);stroke:none"/&gt;&lt;/svg&gt;&lt;span&gt;Needs you&lt;/span&gt;&lt;/span&gt;&lt;span class="more"&gt;Two open questions&lt;/span&gt;&lt;span class="more"&gt;1 of 4 pieces&lt;/span&gt;&lt;span class="more awaits"&gt;needs 1&lt;/span&gt;&lt;/a&gt;
+          &lt;a class="box" href="#diagram" id="part-3" data-after="part-1" data-is="work"&gt;&lt;b class="name"&gt;3 · Mail&lt;/b&gt;&lt;span class="standing" data-in="colour"&gt;&lt;svg class="state" data-state="work" width="18" height="18" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="At work"&gt;&lt;circle cx="12" cy="12" r="10" style="fill:var(--surface);stroke:var(--act);stroke-width:2"/&gt;&lt;path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" style="fill:none;stroke:var(--act);stroke-width:7"/&gt;&lt;circle cx="12" cy="12" r="0" style="fill:var(--act);stroke:none"/&gt;&lt;/svg&gt;&lt;span&gt;Builds&lt;/span&gt;&lt;/span&gt;&lt;span class="more"&gt;An agent is on it&lt;/span&gt;&lt;span class="more"&gt;2 of 5 pieces&lt;/span&gt;&lt;span class="more awaits"&gt;needs 1&lt;/span&gt;&lt;/a&gt;
         &lt;/div&gt;
         &lt;div&gt;
-          &lt;div class="box" id="part-4" data-after="part-2 part-3" data-is="planned"&gt;&lt;b class="name"&gt;4 · Fees&lt;/b&gt;&lt;span class="more"&gt;Planned&lt;/span&gt;&lt;/div&gt;
+          &lt;div class="box" id="part-4" data-after="part-2 part-3" data-is="planned"&gt;&lt;b class="name"&gt;4 · Fees&lt;/b&gt;&lt;span class="standing" data-in="colour"&gt;&lt;svg class="state" data-state="planned" width="18" height="18" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" role="img" aria-label="Planned"&gt;&lt;circle cx="12" cy="12" r="10" style="fill:var(--surface);stroke:var(--quiet-line);stroke-width:1.5"/&gt;&lt;path d="M12 12C12 12 12 12 12 12C12 12 12 12 12 12" style="fill:none;stroke:var(--quiet-line);stroke-width:0"/&gt;&lt;circle cx="12" cy="12" r="0" style="fill:var(--quiet-line);stroke:none"/&gt;&lt;/svg&gt;&lt;span&gt;Planned&lt;/span&gt;&lt;/span&gt;&lt;span class="more awaits"&gt;needs 2 and 3&lt;/span&gt;&lt;/div&gt;
         &lt;/div&gt;
       &lt;/div&gt;
     &lt;/figure&gt;
@@ -1480,7 +1482,7 @@ for (const map of document.querySelectorAll('.diagram .map')) {
       const free = x =&gt; between.every(c =&gt; x &lt; c.left - 7 || x &gt; c.right + 7);
       const way = x =&gt; Math.abs(x - a.middle) + Math.abs(x - b.middle);
       const lane = between.length ? [a.middle, b.middle, ...between.flatMap(c =&gt; [c.left - 11, c.right + 11])].filter(free).sort((x, y) =&gt; way(x) - way(y))[0] : b.middle;
-      arrows.push({ card, a, b, up, between, lane, on: 'done' in before.dataset });
+      arrows.push({ card, a, b, up, between, lane, on: 'done' in before.dataset || before.dataset.is === 'done' });
     }
     for (const { card, a, b, up, between, lane, on } of arrows) {
       /* Arrows of one colour meet at the card. Those of two colours end beside each other, each on the side that it comes from. */
@@ -1517,12 +1519,20 @@ for (const map of document.querySelectorAll('.diagram .map')) {
   /* What the script draws itself is no change. */
   new MutationObserver(L =&gt; { if (L.every(c =&gt; svg.contains(c.target))) return; if (L.some(c =&gt; c.type === 'childList')) watch(); draw(); }).observe(map, { subtree: true, childList: true, attributes: true });
   watch();
+  /* The switch between the map and the list, on a phone. */
+  const forms = map.previousElementSibling;
+  if (forms?.matches('.forms')) forms.addEventListener('click', e =&gt; {
+    const b = e.target.closest('[role=radio]'); if (!b) return;
+    for (const x of b.parentElement.children) x.setAttribute('aria-checked', x === b);
+    map.dataset.form = b === b.parentElement.lastElementChild ? 'list' : 'map';
+  });
 }
 &lt;/script&gt;</pre><pre>A mark stands on the box or the store: data-is="main", "work", "you", "planned", "stopped", "done" or "out", or data-colour="blue", "green", "violet", "olive" or "pink".
 On an arrow stands data-is="on", for the colour of the theme, or "later", for a dashed line. Words that lie on a group have data-on="group".
 The id of the marker is another one in each drawing of a page. A wide drawing is at most 760 px wide, and a tall one 310 px. All of it stands in an element with the class diagram.
 The set of colours has the names --d-blue for a line and --d-blue-fill for a ground, and so on.
-In a map each row is a div. A card is a div, a link or a button, with the same marks. data-after names the cards it comes after, with a space between them, and data-done stands on one that is finished.</pre></details>
+In a map each row is a div. A card is a div, a link or a button, with the same marks. data-after names the cards it comes after, with a space between them, and the arrows of one that is finished have the colour of the theme. A finished one with another mark has data-done.
+The switch of a map stands right before it, in an element with the class forms. It shows up to 820 px, and "List" sets data-form="list" on the map. What a card needs stands in it with the class awaits, and shows only in the list.</pre></details>
 <script>
 /* The arrows of each map of cards. They are drawn again when a card changes its size, its place or its marks. */
 for (const map of document.querySelectorAll('.diagram .map')) {
@@ -1540,7 +1550,7 @@ for (const map of document.querySelectorAll('.diagram .map')) {
       const free = x => between.every(c => x < c.left - 7 || x > c.right + 7);
       const way = x => Math.abs(x - a.middle) + Math.abs(x - b.middle);
       const lane = between.length ? [a.middle, b.middle, ...between.flatMap(c => [c.left - 11, c.right + 11])].filter(free).sort((x, y) => way(x) - way(y))[0] : b.middle;
-      arrows.push({ card, a, b, up, between, lane, on: 'done' in before.dataset });
+      arrows.push({ card, a, b, up, between, lane, on: 'done' in before.dataset || before.dataset.is === 'done' });
     }
     for (const { card, a, b, up, between, lane, on } of arrows) {
       /* Arrows of one colour meet at the card. Those of two colours end beside each other, each on the side that it comes from. */
@@ -1577,6 +1587,13 @@ for (const map of document.querySelectorAll('.diagram .map')) {
   /* What the script draws itself is no change. */
   new MutationObserver(L => { if (L.every(c => svg.contains(c.target))) return; if (L.some(c => c.type === 'childList')) watch(); draw(); }).observe(map, { subtree: true, childList: true, attributes: true });
   watch();
+  /* The switch between the map and the list, on a phone. */
+  const forms = map.previousElementSibling;
+  if (forms?.matches('.forms')) forms.addEventListener('click', e => {
+    const b = e.target.closest('[role=radio]'); if (!b) return;
+    for (const x of b.parentElement.children) x.setAttribute('aria-checked', x === b);
+    map.dataset.form = b === b.parentElement.lastElementChild ? 'list' : 'map';
+  });
 }
 </script>
 </section>
