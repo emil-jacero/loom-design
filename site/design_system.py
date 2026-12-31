@@ -25,7 +25,7 @@ READ = {
     'ink': 'ground surface list cards strip quiet-tint act-tint', 'ink-2': 'ground surface list cards strip quiet-tint act-tint', 'muted': 'ground surface list cards strip quiet-tint',
     'act-text': 'ground surface list cards act-tint', 'act-ink': 'act', 'quiet-ink': 'quiet',
     'you-text': 'ground surface list cards strip', 'you-ink': 'you', 'error': 'ground surface list cards strip error-tint', 'error-ink': 'error',
-    'surface': 'muted', 'nav': 'side', 'nav-on': 'side nav-ground', 'logo-ink': 'logo', 'count-ink': 'count',
+    'surface': 'muted done', 'nav': 'side', 'nav-on': 'side nav-ground', 'logo-ink': 'logo', 'count-ink': 'count',
     'code-keyword': 'surface list', 'code-text': 'surface list', 'code-number': 'surface list',
     'bug-ink': 'bug', 'enhancement-ink': 'enhancement', 'docs-ink': 'docs', 'debt-ink': 'debt',
 }
@@ -34,7 +34,9 @@ SET = ('blue', 'green', 'violet', 'olive', 'pink')
 for own in ('ink', 'ink-2'):
     READ[own] += ''.join(' d-%s-fill' % name for name in SET)
 # An outline, or the fill of something to press, and what it lies on. Each pair needs 2.5 to 1.
-SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards list strip surface', 'error': 'cards surface', 'ink-2': 'surface', 'act': 'ground surface list cards'}
+SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards list strip surface', 'error': 'cards surface', 'ink-2': 'surface', 'act': 'ground surface list cards',
+       # The ring of the state circle lies on a box, on a sheet or on the page.
+       'done': 'ground surface list cards'}
 # The words on the finished bar of a gantt.
 READ['ink'] += ' quiet'
 SEE.update({'d-' + name: 'ground surface' for name in SET})
@@ -279,10 +281,15 @@ def mermaid_names():
     return tied | {n for n in re.findall(r'var\(--([\w-]+)\)', js) if not n.startswith('mermaid-')}
 
 
+def state_names():
+    """The names of loom.css that state.js uses."""
+    return set(re.findall(r'var\(--([\w-]+)\)', re.sub(r'/\*.*?\*/', '', (HOME / 'state.js').read_text(), flags=re.S)))
+
+
 def unknown(css):
-    """A line for each name in mermaid.js that loom.css does not have. The browser would say nothing, and Mermaid would take a colour of its own."""
+    """A line for each name in mermaid.js and state.js that loom.css does not have. The browser would say nothing, and take another colour or none."""
     has = set(re.findall(r'--([\w-]+)\s*:', re.sub(r'/\*.*?\*/', '', css, flags=re.S)))
-    return ['mermaid.js: loom.css has no name --%s' % n for n in sorted(mermaid_names() - has)]
+    return ['%s: loom.css has no name --%s' % (file, n) for file, names in (('mermaid.js', mermaid_names()), ('state.js', state_names())) for n in sorted(names - has)]
 
 
 def wrong():

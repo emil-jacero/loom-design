@@ -40,6 +40,8 @@
   /* Status. Orange is only for what needs the person, red only for an error. */
   --you:#f6b638; --you-ink:#2b1c04; --you-line:light-dark(#bd7c08,#c98f2a); --you-edge:light-dark(#bd7c08,#f6b638); --you-text:light-dark(#7a4e00,#f7c45e);
   --error:light-dark(#ab2a22,#e5887b); --error-ink:light-dark(#fff,#2a0f0a);
+  /* Green is only for what is finished. */
+  --done:light-dark(#2c8540,#6fbf5a);
 
   /* Types of work. */
   --bug:light-dark(#e4e2f1,#38365a); --bug-ink:light-dark(#4d4590,#c9c5f0);
@@ -837,10 +839,11 @@ header>.heading{margin-bottom:0}
 /* The words on an arrow lie on the colour of what is behind them, so that the line does not run through them. */
 .diagram .drawing .word{paint-order:stroke;stroke:var(--surface);stroke-width:6px;stroke-linejoin:round}
 .diagram .drawing .word[data-on=group]{stroke:var(--strip)}
-/* What the diagram is about, what is at work, what needs the person, what is planned, and what is outside. */
+/* What the diagram is about, what is at work, what needs the person, what is stopped, what is planned, and what is outside. What is finished has the frame of a plain box. */
 .diagram .drawing :is(.box,.store):is([data-is=main],[data-is=work]){fill:var(--act-tint);stroke:var(--act);stroke-width:2}
 .diagram .drawing :is([data-is=main],[data-is=work],[data-colour])~.more{fill:var(--ink-2)}
 .diagram .drawing :is(.box,.store)[data-is=you]{stroke:var(--you-edge);stroke-width:2}
+.diagram .drawing :is(.box,.store)[data-is=stopped]{stroke:var(--ink-2);stroke-width:2}
 .diagram .drawing :is(.box,.store)[data-is=planned]{stroke:var(--line);stroke-width:1}
 .diagram .drawing [data-is=planned]~.name{fill:var(--muted);font-weight:500}
 .diagram .drawing :is(.box,.store)[data-is=out]{stroke-dasharray:5 4}

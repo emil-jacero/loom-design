@@ -1,8 +1,68 @@
-/* state.js: the circle that says how a part of the work stands. Only the names are here so far. */
+/* state.js: the circle that says how a part of the work stands.
+
+     loomState.of(state, size)   the text of the circle, an <svg>. The size is 20 when none is given
+     loomState.set(svg, state)   turns a circle into another state. In the middle of a turn it goes on from where it is
+
+   The states are planned, work, you, stopped and done. The <svg> can also stand in the HTML of a page, so that it shows without this
+   file. Every state has the same three parts, one ring, one line of seven points and one dot, so each can turn into each other one.
+   A line without a width and a dot without a size are not seen.
+
+   Nothing here is a colour. The circle holds names of loom.css on itself, so it also has its colours in a drawing of Mermaid, in a tree
+   of its own (shadow root), and in a document of the site, which does not load loom.css. */
 (function () {
   'use strict';
-  window.loomState = {
-    of: function (state, size) { return ''; },
-    set: function (svg, state) {}
+  /* The numbers of a state: seven points and the width of the line, the middle and the size of the dot, the width of the ring.
+     Then its colours: the ground, the ring, and the sign on it. */
+  var states = {
+    planned: { says: 'Planned', at: [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 0, 12, 12, 0, 1.5], ground: 'var(--surface)', ring: 'var(--quiet-line)', sign: 'var(--quiet-line)' },
+    /* The dot is the line: seven times the same point, 7 wide, with round ends. */
+    work: { says: 'At work', at: [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 7, 12, 12, 0, 2], ground: 'var(--surface)', ring: 'var(--act)', sign: 'var(--act)' },
+    you: { says: 'Needs you', at: [9.2, 9.7, 9.2, 5.8, 15, 6, 15, 9.6, 15, 11.6, 12, 11.5, 12, 13.6, 2, 12, 16.8, 1.25, 2], ground: 'var(--you)', ring: 'var(--you-edge)', sign: 'var(--you-ink)' },
+    stopped: { says: 'Stopped', at: [8, 12, 9.3, 12, 10.6, 12, 12, 12, 13.3, 12, 14.6, 12, 16, 12, 2.4, 12, 12, 0, 2], ground: 'var(--ink-2)', ring: 'var(--ink-2)', sign: 'var(--surface)' },
+    done: { says: 'Finished', at: [7.8, 12.3, 8.8, 13.3, 9.8, 14.3, 10.8, 15.3, 12.6, 13.4, 14.4, 11.4, 16.2, 9.5, 2, 12, 12, 0, 2], ground: 'var(--done)', ring: 'var(--done)', sign: 'var(--surface)' }
   };
+  var LASTS = 350, turns = new WeakMap(), still = matchMedia('(prefers-reduced-motion:reduce)');
+
+  function known(state) {
+    if (!Object.prototype.hasOwnProperty.call(states, state)) throw new Error('loomState: there is no state "' + state + '". The states are ' + Object.keys(states).join(', ') + '.');
+    return states[state];
+  }
+  function line(at) { return 'M' + at.slice(0, 2).join(' ') + 'C' + at.slice(2, 8).join(' ') + 'C' + at.slice(8, 14).join(' '); }
+
+  function of(state, size) {
+    var its = known(state), at = its.at, wide = size || 20;
+    /* The colours and the widths are styles, because the styles of a Mermaid drawing are stronger than an attribute. */
+    return '<svg class="state" data-state="' + state + '" width="' + wide + '" height="' + wide + '" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="' + its.says + '">'
+      + '<circle cx="12" cy="12" r="10" style="fill:' + its.ground + ';stroke:' + its.ring + ';stroke-width:' + at[18] + '"/>'
+      + '<path d="' + line(at) + '" style="fill:none;stroke:' + its.sign + ';stroke-width:' + at[14] + '"/>'
+      + '<circle cx="' + at[15] + '" cy="' + at[16] + '" r="' + at[17] + '" style="fill:' + its.sign + ';stroke:none"/></svg>';
+  }
+
+  function write(svg, at) {
+    var ring = svg.children[0], sign = svg.children[1], dot = svg.children[2];
+    sign.setAttribute('d', line(at)); sign.style.strokeWidth = at[14];
+    dot.setAttribute('cx', at[15]); dot.setAttribute('cy', at[16]); dot.setAttribute('r', at[17]);
+    ring.style.strokeWidth = at[18];
+  }
+
+  function set(svg, state) {
+    var its = known(state), was = svg.dataset.state, turn = turns.get(svg);
+    if (was === state) return;
+    var from = turn ? turn.at : known(was).at, begun = performance.now(), parts = [].slice.call(svg.children);
+    if (turn) cancelAnimationFrame(turn.next);
+    svg.dataset.state = state; svg.setAttribute('aria-label', its.says);
+    /* The browser turns the colours, over the same time and in the same way as the shapes below. */
+    parts.forEach(function (part) { part.style.transition = still.matches ? 'none' : 'fill ' + LASTS + 'ms cubic-bezier(.215,.61,.355,1),stroke ' + LASTS + 'ms cubic-bezier(.215,.61,.355,1)'; });
+    parts[0].style.fill = its.ground; parts[0].style.stroke = its.ring; parts[1].style.stroke = parts[2].style.fill = its.sign;
+    turn = { at: from, next: 0 }; turns.set(svg, turn);
+    (function step() {
+      var gone = still.matches ? 1 : Math.min(1, (performance.now() - begun) / LASTS), far = 1 - Math.pow(1 - gone, 3);
+      turn.at = gone < 1 ? its.at.map(function (to, n) { return from[n] + (to - from[n]) * far; }) : its.at;
+      write(svg, turn.at);
+      if (gone < 1) turn.next = requestAnimationFrame(step);
+      else { turns.delete(svg); parts.forEach(function (part) { part.style.transition = ''; }); }
+    })();
+  }
+
+  window.loomState = { of: of, set: set };
 })();
