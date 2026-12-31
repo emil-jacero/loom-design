@@ -69,11 +69,11 @@ An arrangement of panels for one purpose.
 _Avoid_: Page, dashboard, screen
 
 **Panel**:
-A group of cards that one rule chose. The rule chooses and sorts artifacts by their kind, by facts about them, and by the fields that their workflow declares.
+A group of cards that one rule chose. The rule chooses and sorts artifacts by their kind, by facts about them, and by the fields that their workflow declares. Or it names one question to the Map.
 _Avoid_: Section, widget, list
 
 **Card**:
-One drawn item in a panel. It shows one revision of an artifact, or live data.
+One drawn item in a panel. It shows one revision of an artifact, live data, or the answer to one question to the Map.
 _Avoid_: Tile, widget
 
 **Live card**:

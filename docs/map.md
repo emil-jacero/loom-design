@@ -111,7 +111,8 @@ A new kind of outside system needs a collector, and a connection with a connecto
 - A person asks which customers a server serves. Nobody wrote a line of code for that question:
 
 ```cypher
-MATCH (c:Customer)-[:HAS_SHOP_AT]->(:Name)<-[:SERVES]-(:App)-[:RUNS_ON]->(:Server {name: 'server-3'})
+MATCH (c:Customer)-[:HAS_SHOP_AT]->(:Name)
+      <-[:SERVES]-(:App)-[:RUNS_ON]->(:Server {name: 'server-3'})
 RETURN c
 ```
 

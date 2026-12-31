@@ -132,7 +132,7 @@ The other threads build against the two names `takes` and `gives`. How a file re
 {"kind": "launch", "name": "run/r-3fa91c/step/build/visit/2/launch/1", "for": {"kind": "person", "name": "local"}}
 ```
 
-- `kind` is `person`, `launch`, `automation`, `live-data` or `program`.
+- `kind` is `person`, `launch`, `automation`, `live-data` or `program`. When [Awareness](awareness.md) is built, `collector` joins them.
 - `for` is the start of the chain. It is left out when the actor is the start itself.
 - With one person on one computer, the person has the name `local`.
 - A run keeps this form as `started_by`. A run inside a run also keeps the visit that started it, as `parent`.

@@ -277,6 +277,7 @@ The sandboxes and the gateway come from [Agent Substrate](https://github.com/age
 - **Only the gateway holds logins,** also for the GitHub sync. So there is one place to guard, and one place to test.
 - **Loom makes a backup of the store each hour,** in a folder outside the cluster that the person chooses. It is for the day when the whole cluster is deleted or a disk breaks. Then at most an hour is lost. A crash or a restart does not need it. The logins are not in it. Bringing the backup back is a test.
 - **The server knows from the sandbox who speaks,** which Project and which thread. It does not take the word of an agent for it.
+- **An agent can ask what is there in the world of its Project.** A Project can name a world of [Awareness](awareness.md). Its agents then ask the Map and the Handbook of that world through the gateway, and of no other world. A Project without one works as before.
 - **The Project as files is a folder that Loom makes:** `repos/`, `threads/` and `documents/`. What an agent may do and spend does not stand in it, because an agent could change it there.
 
 ### Several Claude accounts

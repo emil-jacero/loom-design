@@ -75,6 +75,7 @@ The engine can start a run today. The advisory is outside data that the run read
 The run rates the advisory. It reads what the team runs, from an inventory system, to say which services are affected. It writes the score as an artifact, with the reason. A program decides whether the score needs a person. If it does, the run waits at a gate.
 
 - **Recall, gates, the journal and the budget** exist in the engine.
+- **What the team runs** is what [the Map](map.md) knows, since Awareness was designed on 2026-12-31. The step can ask it in place of an inventory system.
 - **The read of the inventory** is an outside call of a step. It goes through the gateway, which adds the credential and can make the capture.
 
 **Verdict: holds, research open.** The gateway and the secrets are research. Until they exist, a tool makes its own capture and holds its own credential, as the engine does today.
