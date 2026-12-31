@@ -317,7 +317,8 @@ ADVICE = {
     'diagram': ('Words smaller than 12.5 px are hard to read, on a phone above all.',
                 'A drawing by hand that is at most 310 px wide needs no second one for a phone.'),
     'mermaid': ('A flowchart from top to bottom fits a phone better than one from left to right.',
-                'A colour of your own does not follow the theme. Look at it in light and in dark, or take a mark such as :::main instead.'),
+                'A colour of your own does not follow the theme. Look at it in light and in dark, or take a mark such as :::main instead.',
+                'Ask with a few words, because a diamond grows with them.'),
 }
 # Everything else for the whole diagram that Mermaid takes in its init line.
 FOR_THE_WHOLE_TOO = {name: '%%{init: ' + json.dumps(what) + '}%%\n' for name, what in {
@@ -1664,7 +1665,7 @@ class AMapOfCards(Diagrams):
 
 
 class TheAdvice(unittest.TestCase):
-    """The four sentences that the person said yes to, word for word. They stand apart from the rules, and below them."""
+    """The sentences that the person said yes to, word for word. They stand apart from the rules, and below them."""
     def test_each_chapter_has_its_sentences_and_no_other(self):
         for chapter, sentences in ADVICE.items():
             with self.subTest(chapter=chapter):
@@ -2722,8 +2723,7 @@ class TheChapterMermaid(Diagrams):
         prose = SAW['light']['written']['prose']
         # In the prose, the end of one rule and the beginning of the next stand together without a space.
         each = '\n'.join([prose, *SAW['light']['chapter']['rules']['mermaid']])
-        # The words for :::work, :::stopped and :::done come with the other sentences.
-        for mark in ('main', 'out', 'you', 'planned', *COLOURS):
+        for mark in ('main', 'out', *STATES, *COLOURS):
             self.assertRegex(each, r':::%s\b' % mark)
         for word in ('init', 'direction'):
             self.assertRegex(prose, r'(?i)\b%s' % word)
