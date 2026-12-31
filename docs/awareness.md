@@ -2,7 +2,7 @@
 
 This document says how the agents and the people of Loom know the world that they work in. **Awareness** is the part of Loom that holds this knowledge, and it has two halves: the Map says what is there, and the Handbook says why it is so and how to handle it. The picture of this part is in [the Awareness diagram](../diagrams/components/awareness.png), and the picture of the whole system is in [the architecture diagram](../diagrams/platform-architecture.png).
 
-The words are in the [glossary](../GLOSSARY.md). The first half has a document of its own: [the Map](map.md). The Handbook gets one too, and this document says only what its place is. All examples here are invented. Nothing of this is built.
+The words are in the [glossary](../GLOSSARY.md). Each half has a document of its own: [the Map](map.md) and [the Handbook](handbook.md). One case through both is in [the walk-through of the forge](walkthrough-forge.md). All examples here are invented. Nothing of this is built.
 
 ## Why it is there
 
@@ -16,7 +16,7 @@ With Awareness the agent asks once, and gets what is there now beside what a per
 
 | | The Map | The Handbook |
 | --- | --- | --- |
-| It says | What is there, how it is set, and what hangs together | Why it is so, what must never be done, how something is done safely |
+| It says | What is there, how it is set, and what hangs together | Why it is so, what must never be done, how something is done safely, what surprised somebody |
 | It is filled by | [Collectors](map.md#collectors), and nobody else | People, and agents whose text a person approves |
 | It is kept in | A database, with its past | Texts in git |
 | It is wrong when | A collector could not see something | The world changes and nobody corrects the text |
@@ -27,10 +27,12 @@ How fast a fact changes does not matter. A port that has been the same for years
 | The sentence | Its place |
 | --- | --- |
 | The forge runs in the cluster `north`, in version 14.2. | The Map |
-| The forge must stay in the cluster `north`, because the other one is only for trials. | The Handbook. That it runs in `north` today is the Map's |
+| The forge must stay in the cluster `north`, because the other one is only for trials. | The Handbook: a rule, and a reason beside it. That it runs in `north` today is the Map's |
 | The load balancer has no limit on calls. | The Map |
 | What is open to the internet must limit its calls. | The Handbook |
 | What people here mean by "the forge". | The Handbook: a [short name](map.md#what-a-thing-is-called), with a query that finds the thing |
+
+Not every sentence that only a person can say belongs in the Handbook. How one works in a repo stands in that repo, and what feedback taught a workflow is a lesson. [The neighbours of the Handbook](handbook.md#the-neighbours) lists them all.
 
 What belongs in neither: a password or a key, and what goes on in a run or a thread, which stands in their own records.
 
@@ -59,7 +61,7 @@ Nobody has to ask the two halves apart. An answer holds the facts from the Map, 
 - **Loom does not compare the two halves.** A rule says that every public load balancer limits its calls, and the Map shows one with no limit. Both stand in the answer, one beside the other. The reader draws the conclusion.
 - **The age is shown, and nothing follows from it.** Awareness states no rule for what an agent does with an old fact. Whoever reads the answer can ask for a look now.
 
-**At the start of its work** an agent gets an overview of its area: what is there, from the Map, and what it has to know, from the Handbook. After that it asks.
+**At the start of its work** an agent gets an overview of its area: what is there, from the Map, and what it has to know, from the Handbook: the [nearest rules](handbook.md#how-a-text-is-read) in full, and the rest as titles. After that it asks.
 
 ## Worlds and areas
 
