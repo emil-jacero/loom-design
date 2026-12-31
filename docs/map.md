@@ -179,7 +179,7 @@ A list in the Pane shows all of this in one place: what is doubted, loose ends, 
 
 A question has three parts.
 
-1. **The world.** The one who asks picks it, out of those that their grant names. It is never a part of the query, so no query can reach another world.
+1. **The world.** The one who asks picks it, out of those that they may ask about. The grant of a step names one. It is never a part of the query, so no query can reach another world.
 2. **The time:** now, an earlier time, or all that lies between two times. It stands beside the query, so the same query asks about today and about last Tuesday.
 3. **A query in Cypher,** or a helper with its blanks filled in.
 
@@ -220,10 +220,10 @@ An answer has four parts.
 | --- | --- |
 | **1. What was found** | The things and the links |
 | **2. Source and age** | For each fact: the system that gave it, when it was last seen, and from which place in the network was looked |
-| **3. What is missing or doubted** | Every listing that the question touches and that could not be read, with the time since when. Everything in it that is doubted. Every loose end that it meets, and every short name in it that finds nothing or too much. What the Handbook could not place or not judge. Every place where a link that the question follows can be missing, because the system does not say whether it is there |
-| **4. The texts of the Handbook** | Each one beside the thing or the kind that it is about. Those about the whole world stand apart |
+| **3. What is missing or doubted** | Every listing that the question touches and that could not be read, with the time since when. Everything in it that is doubted. Every loose end that it meets, and every short name in it that finds nothing or too much. Every place where a link that the question follows can be missing, because the system does not say whether it is there. Every field that the question asks for and that was not reported or not read, when something is left out because of it, and how many things and links that are |
+| **4. The texts of the Handbook** | Each one beside the thing or the group of things that it is about. Those about the whole world stand apart. The rules that the Handbook [cannot place](handbook.md#texts-that-cannot-be-placed), with their number and titles, and where it does not know whether a text fits. When the Handbook cannot give its texts, it says so |
 
-**An empty first part means "there is none" only when the third part is empty too.** Otherwise it means "none was seen". A question touches a listing when something that it asks for could stand in it. Also "there is none" is only as good as the looks: [some holes](#in-which-ways-a-look-can-be-wrong) are not noticed.
+**An empty first part means "there is none" only when the third part is empty too.** Otherwise it means "none was seen". What the Handbook cannot place does not count here, because it says nothing about what is there. A question touches a listing when something that it asks for could stand in it. Also "there is none" is only as good as the looks: [some holes](#in-which-ways-a-look-can-be-wrong) are not noticed.
 
 Loom does not compare the texts with the facts. They stand beside each other, and the reader draws the conclusion.
 
@@ -251,7 +251,7 @@ So the links decide where an area ends, and not a number of steps. On one server
 
 Each state of a thing and of a link is kept with the time from when to when it was seen like that. A look that finds nothing new adds nothing but its own time.
 
-- **A question about an earlier time** gets the answer that the Map would have given then, with what could not be seen then.
+- **A question about an earlier time** gets the answer that the Map would have given then, with what could not be seen then. The texts beside it are [those that count now](handbook.md#how-a-text-is-read).
 - **A change lies between two looks,** and the Map gives both times: "between 14:05 and 14:10".
 - **Nothing is deleted unless the owner sets a time.** Then the states that ended before that time go. What is there now always stays.
 - **What is no longer collected keeps its past.** From then on the field says "not read".
@@ -292,16 +292,16 @@ What each person inside one world may see is not designed. There is room for it 
 
 The worst hour is when the infrastructure is down, and Loom with it. So the Map writes a **copy** to a place outside, in two forms. The copy leaves through the gateway like every other call, with a grant for that one place.
 
-- **Text.** Files that open on a phone with nothing installed, in the order of the short names, with one part for all the rest.
-- **The database.** It is one file, also when PostgreSQL holds the Map, so nothing else has to run. The `loom` command answers questions from it, in Cypher and with the helpers, also about the past. The texts and short names of the Handbook are in it.
+- **Text.** Files that open on a phone with nothing installed, in the order of the short names, with one part for all the rest. The texts of the Handbook stand beside what they are about, and those about the whole world come first. A procedure says there when it last worked.
+- **The database.** It is one file, also when PostgreSQL holds the Map, so nothing else has to run. The `loom` command answers questions from it, in Cypher and with the helpers, also about the past. The texts, the short names and the notes of use of the Handbook are in it.
 
 Each copy says when it was made. It holds no password and no key, but it is a plan of the whole world. It is as sensitive as the Map itself, and the owner chooses its place with that in mind.
 
 | What fails | What is left |
 | --- | --- |
 | One outside system, or its collector | Its facts grow old, and the answer says so. Everything else goes on |
-| The gateway | All facts grow old, and say so. Questions are still answered |
-| The Handbook | Answers without texts. Short names still work with the last queries that were read |
+| The gateway | All facts grow old, and say so. People in the Pane still get answers. A step or an agent whose question passes through it does not |
+| The Handbook | Answers without texts, and each one says so. Short names still work with the last queries that were read |
 | The Map | The copy. An agent can also read an outside system itself, through the gateway, when it has a grant |
 | All of Loom | The copy |
 
@@ -325,7 +325,7 @@ Every look was made from the cluster `north`.
 
 **Missing or doubted:** the site `lab` could not be looked at since Friday, 18:05. A way that leads through it would not show here.
 
-**From the Handbook:** beside the load balancer, "What is open to the internet must limit its calls." Beside the forge, "Only the web page may be public."
+**From the Handbook:** beside the load balancer, "What is open to the internet must limit its calls." Beside the forge, "Only the web page may be public", with a reason to open, and a trap: "The first call after a restart takes a minute. Seen on version 14.1." And one rule cannot be placed: "A volume with data of customers must be encrypted."
 
 **How it came together:** DNS holds the first two, and the cloud the second and the third. The cluster holds the last two, and the id of the third. DNS and the cloud meet at the address. The load balancer of the cloud and the entrance of the cluster are joined because the cluster holds the id of the load balancer. No name was compared.
 

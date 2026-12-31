@@ -107,8 +107,32 @@ The half of Awareness that holds what the outside systems of a world can be aske
 _Avoid_: Inventory, CMDB, graph, catalog
 
 **Handbook**:
-The half of Awareness that holds what only a person can say about a world: reasons, rules, procedures and short names. Its texts stand in git, and a person approves each one.
+The half of Awareness that holds what only a person can say about a world. It is made of small texts of five kinds: short names, rules, reasons, procedures and traps. They stand in git, and a merge by a person is the yes.
 _Avoid_: Wiki, runbook, documentation
+
+**Handbook repo**:
+The one repo of a world for the texts that belong to no other repo, such as those about a group of things or about the whole world.
+_Avoid_: Docs repo, wiki
+
+**Rule**:
+A text of the Handbook that says what must be so, or must never be done. It is a text and no lock: what an agent can do is decided by its grants. The rule of a [panel](#pane) is something else: it chooses which cards the panel shows.
+_Avoid_: Policy, constraint, guardrail
+
+**Reason**:
+A text of the Handbook that says why something is as it is, or what it is for. "On purpose" is enough. A reason that allows something to break a rule names that rule. It says what holds now, and a decision record says why something was chosen on a day.
+_Avoid_: Rationale, decision
+
+**Procedure**:
+A text of the Handbook that says how something is done safely, from the first step to the last. It shows when it last worked.
+_Avoid_: Runbook, playbook, how-to
+
+**Trap**:
+A text of the Handbook about something that surprised somebody in this world, and that no system tells. When it is about a program, it says on which version it was seen.
+_Avoid_: Gotcha, known issue, lesson
+
+**Note of use**:
+What somebody says who has followed a procedure: that it worked, or that it was wrong. It is kept in Awareness and not in git. What was wrong stands in the proposal of a better text.
+_Avoid_: Feedback, review, rating
 
 **Thing**:
 One entry of the Map: a server, an app, a volume, an address, a name in DNS. It has a kind and fields.
@@ -159,7 +183,7 @@ _Avoid_: Source, webhook, listener
 ### Identity and the gateway
 
 **Actor**:
-Anything that can act: a person, a launch of a step, an automation, a live data source, a collector, Awareness when it writes the copy of the Map, or a program outside Loom. A model is no actor, because every act goes through the launch that called it.
+Anything that can act: a person, a launch of a step, an automation, a live data source, a collector, Awareness when it writes the copy of the Map or reads the texts of the Handbook, or a program outside Loom. A model is no actor, because every act goes through the launch that called it.
 _Avoid_: Principal, subject, agent identity
 
 **Chain**:
@@ -249,7 +273,7 @@ One state of an artifact. It never changes, and it records who made it and why.
 _Avoid_: Version, snapshot
 
 **Kind**:
-What something is, out of kinds that were declared with their fields. An artifact has a kind, such as the score of an advisory: a step says it when it writes the artifact, and the workflow declares it. A thing in the Map has one too, such as an app: its collector declares it.
+What something is, out of a list that was set before. An artifact has a kind, such as the score of an advisory: a step says it when it writes the artifact, and the workflow declares it. A thing in the Map has one too, such as an app: its collector declares it. A text of the Handbook is of one of five kinds, which are fixed and have no fields.
 _Avoid_: Type, class, schema
 
 **Form**:
