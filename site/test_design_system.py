@@ -164,7 +164,7 @@ class OnACopy(unittest.TestCase):
         self.addCleanup(held.cleanup)
         self.root = pathlib.Path(held.name)
         shutil.copytree(ROOT / 'design-system', self.root / 'design-system')
-        for file in ('site/design_system.py', MOCK):
+        for file in ('site/design_system.py', *design_system.COPIES):
             (self.root / file).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / file, self.root / file)
         self.css = (ROOT / 'design-system/loom.css').read_text()

@@ -103,7 +103,7 @@ All the infrastructure and software that belong together, such as the network of
 _Avoid_: Environment, tenant, estate
 
 **Map**:
-The half of Awareness that holds what the outside systems of a world can be asked: things, the links between them, and their past. Each fact says from where it is and when it was last seen. Only collectors write to it.
+The half of Awareness that holds what the outside systems of a world can be asked: things, the links between them, and their past. Each fact says from where it is and when it was last seen. Only collectors bring facts into it.
 _Avoid_: Inventory, CMDB, graph, catalog
 
 **Handbook**:
@@ -123,19 +123,19 @@ The code that reads one kind of outside system and turns what it shows into thin
 _Avoid_: Scanner, crawler, importer, sync
 
 **Look**:
-One time that a collector reads its system. It says when, from which place, and whether it could see everything. "Gone" is said only after a complete look. The look of a product, which the Design System gives it, is the ordinary word.
+One time that a collector reads its system. It says when, from which place, and whether it could see everything. "Gone" is said only after a complete look, or when a person ends a doubt. The look of a product, which the Design System gives it, is the ordinary word.
 _Avoid_: Scan, sync, poll
 
 **Short name**:
-What people call a thing that matters, such as "the forge", with the query that finds it. It stands in the Handbook and goes on when the thing moves. Every other thing has the name of its place.
+What people call a thing that matters, such as "the forge", with the query that finds it. It can join two entries that are one thing. It stands in the Handbook and goes on when the thing moves. Every other thing has the name of its place.
 _Avoid_: Alias, label, tag
 
 **Area**:
-The part of a world that some work is about. It is what hangs on a short name, or what a saved query finds. An agent begins there, and may ask for the rest of the world.
+The part of a world that some work is about. It is what hangs on a short name, or what a query finds that the owner wrote for it. An agent begins there, and may ask for the rest of the world.
 _Avoid_: Scope, project, zone
 
 **Helper**:
-A question to the Map with a name and with blanks to fill in, such as "what changed". It shows the query behind it.
+A question to the Map with a name and with blanks to fill in, such as "what changed". It shows the query behind it. Only "look now" has none.
 _Avoid_: Tool, macro, saved query
 
 ### Automation
@@ -159,7 +159,7 @@ _Avoid_: Source, webhook, listener
 ### Identity and the gateway
 
 **Actor**:
-Anything that can act: a person, a launch of a step, an automation, a live data source, a collector, or a program outside Loom. A model is no actor, because every act goes through the launch that called it.
+Anything that can act: a person, a launch of a step, an automation, a live data source, a collector, Awareness when it writes the copy of the Map, or a program outside Loom. A model is no actor, because every act goes through the launch that called it.
 _Avoid_: Principal, subject, agent identity
 
 **Chain**:
