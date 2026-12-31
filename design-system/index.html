@@ -1363,7 +1363,7 @@ The circle says its state by itself: Finished, At work, Planned, Needs you. The 
   </div>
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>It shows what has a place: an overview, layers, a before and after. It is drawn by hand.</li><li>A map of cards is for what changes by itself, such as the parts of a large work. Its cards hold more lines than a box, and can be pressed.</li><li>What follows an order, such as a flow, a sequence or states, is for <a class="link" href="#mermaid">Mermaid</a>.</li><li>A box is a thing, with its name and what it does. A store is a thing that keeps something. A group is what belongs together.</li></ul></div>
-    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A diagram stands on a sheet.</li><li>It follows the theme by itself.</li><li>One that is wider than a phone is drawn a second time, tall. Only that one shows as soon as the wide one does not fit.</li><li>It is quiet, until at least two kinds of things have to be told apart, and place, groups and words do not do it. Then it takes the set of colours: blue, green, violet, olive and pink, in this order. Each means one thing, and a key or a name says what. Nothing in that diagram has the colour of the theme.</li><li>A diagram that takes the set of colours shows no states.</li><li>Where no word says what an orange, a pale, a strong or a dashed look means, a key below the diagram does.</li><li>On a phone a map of cards has a switch above it. "Map" shows the arrows. "List" shows the cards below one another, and each says what it needs. It begins with "Map" each time the page opens.</li></ul></div>
+    <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A diagram stands on a sheet.</li><li>It follows the theme by itself.</li><li>One that is wider than a phone is drawn a second time, tall. Only that one shows as soon as the wide one does not fit.</li><li>It is quiet, until at least two kinds of things have to be told apart, and place, groups and words do not do it. Then it takes the set of colours: blue, green, violet, olive and pink, in this order. Each means one thing, and a key or a name says what. Nothing in that diagram has the colour of the theme.</li><li>A diagram that takes the set of colours shows no states.</li><li>Where no word says what an orange, a pale, a strong or a dashed look means, a key below the diagram does.</li><li>An arrow that passes other cards takes the nearest gap. It goes around the outside when that is as near, or when it crosses fewer arrows there.</li><li>On a phone a map of cards has a switch above it. "Map" shows the arrows. "List" shows the cards below one another, and each says what it needs. It begins with "Map" each time the page opens.</li></ul></div>
     <div data-ui="part-looks"><h3>How it looks</h3><ul><li>A box in the colour of the theme is what the diagram is about, or a part that is at work.</li><li>A box with an orange frame needs the person.</li><li>A box with a strong dark frame is stopped, and does not wait for the person.</li><li>A pale box with grey words is planned.</li><li>A box with a state has its circle on the upper right corner.</li><li>A box with a dashed frame is outside of what the diagram is about. What is outside stands outside of the group.</li><li>Arrows are grey, and straight with round corners. One in the colour of the theme says that what it comes from is finished, so the next one can go on.</li><li>A dashed line is an answer that comes back, or something that happens only sometimes.</li></ul></div>
   </div>
   <div data-ui="part-advice" class="advice"><h3>Advice</h3><ul><li>Words smaller than 12.5 px are hard to read, on a phone above all.</li><li>A drawing by hand that is at most 310 px wide needs no second one for a phone.</li></ul></div>
@@ -1476,12 +1476,14 @@ for (const map of document.querySelectorAll('.diagram .map')) {
       const before = cards.find(c =&gt; c.id === id);
       if (!before || before === card) continue;
       const a = lies.get(before), b = lies.get(card), up = b.bottom &lt;= a.top;
-      /* The cards that lie in the rows between. The arrow goes around them, on the shortest way. */
+      /* The cards that lie in the rows between. The arrow goes around them, on the shortest way, and around the outside where two are as short.
+         It does not count what it crosses: a map with many arrows needs more than this. */
       const from = up ? b.bottom : a.bottom, to = up ? a.top : b.top;
       const between = cards.map(c =&gt; lies.get(c)).filter(c =&gt; c !== a &amp;&amp; c !== b &amp;&amp; c.bottom &gt; from &amp;&amp; c.top &lt; to);
       const free = x =&gt; between.every(c =&gt; x &lt; c.left - 7 || x &gt; c.right + 7);
       const way = x =&gt; Math.abs(x - a.middle) + Math.abs(x - b.middle);
-      const lane = between.length ? [a.middle, b.middle, ...between.flatMap(c =&gt; [c.left - 11, c.right + 11])].filter(free).sort((x, y) =&gt; way(x) - way(y))[0] : b.middle;
+      const out = x =&gt; Math.abs(x - at.width / 2);
+      const lane = between.length ? [a.middle, b.middle, ...between.flatMap(c =&gt; [c.left - 11, c.right + 11])].filter(free).sort((x, y) =&gt; Math.round(way(x) - way(y)) || out(y) - out(x))[0] : b.middle;
       arrows.push({ card, a, b, up, between, lane, on: 'done' in before.dataset || before.dataset.is === 'done' });
     }
     for (const { card, a, b, up, between, lane, on } of arrows) {
@@ -1547,12 +1549,14 @@ for (const map of document.querySelectorAll('.diagram .map')) {
       const before = cards.find(c => c.id === id);
       if (!before || before === card) continue;
       const a = lies.get(before), b = lies.get(card), up = b.bottom <= a.top;
-      /* The cards that lie in the rows between. The arrow goes around them, on the shortest way. */
+      /* The cards that lie in the rows between. The arrow goes around them, on the shortest way, and around the outside where two are as short.
+         It does not count what it crosses: a map with many arrows needs more than this. */
       const from = up ? b.bottom : a.bottom, to = up ? a.top : b.top;
       const between = cards.map(c => lies.get(c)).filter(c => c !== a && c !== b && c.bottom > from && c.top < to);
       const free = x => between.every(c => x < c.left - 7 || x > c.right + 7);
       const way = x => Math.abs(x - a.middle) + Math.abs(x - b.middle);
-      const lane = between.length ? [a.middle, b.middle, ...between.flatMap(c => [c.left - 11, c.right + 11])].filter(free).sort((x, y) => way(x) - way(y))[0] : b.middle;
+      const out = x => Math.abs(x - at.width / 2);
+      const lane = between.length ? [a.middle, b.middle, ...between.flatMap(c => [c.left - 11, c.right + 11])].filter(free).sort((x, y) => Math.round(way(x) - way(y)) || out(y) - out(x))[0] : b.middle;
       arrows.push({ card, a, b, up, between, lane, on: 'done' in before.dataset || before.dataset.is === 'done' });
     }
     for (const { card, a, b, up, between, lane, on } of arrows) {
