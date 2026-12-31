@@ -3052,6 +3052,278 @@ class TheStatesOfADrawing(Circles):
                     self.assertEqual(looks['done'], looks[''])
 
 
+@unittest.skipUnless(chromium(), 'there is no Chromium')
+class TheMapOfCards(Circles):
+    """The map of cards in the part "Diagram": each card says its state, and on a phone a switch shows the cards as a list."""
+    ON_PAGE = '#diagram .shown .diagram .map'
+    # The widths of a window with the switch, and those without it.
+    SWITCH, NO_SWITCH = (360, 390, 820), (821, 1280)
+    LOOK = CIRCLE + """
+        /* An arrow that runs straight down has no width. */
+        const drawn = e => { if (!e.getClientRects().length) return false; for (; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.visibility !== 'visible' || +s.opacity === 0) return false; } return true; };
+        const lines = L => L.filter(there).map(e => e.textContent.trim());
+        const looks = map => { const forms = map.previousElementSibling?.matches('.forms') ? map.previousElementSibling : null, group = forms?.querySelector('.modes');
+          return {page: document.documentElement.scrollWidth, map: box(map), bad: [...bad(map), ...(group && there(group) ? bad(forms) : [])],
+            switch: !group ? null : {there: there(group), role: group.getAttribute('role'), label: group.getAttribute('aria-label'), ...box(group),
+              picks: [...group.children].map(e => ({says: e.textContent.trim(), role: e.getAttribute('role'), on: e.getAttribute('aria-checked')}))},
+            arrows: [...map.querySelectorAll('svg .wire')].filter(drawn).map(e => e.getAttribute('d')),
+            cards: [...map.querySelectorAll('.box')].map(c => { const r = c.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+              return {id: c.id, name: c.querySelector('.name').textContent, after: (c.dataset.after || '').split(' ').filter(Boolean), at: box(c), needs: lines([...c.querySelectorAll('.awaits')]), says: lines([...c.querySelectorAll('.more:not(.awaits)')])}; })}; };
+        const maps = [...document.querySelectorAll(given[0])]; if (!maps.length) throw 'there is no map of cards';
+    """
+
+    def looks(self, find=ON_PAGE, n=0):
+        return self.browser.run(self.LOOK + 'return looks(maps[given[1]])', find, n)
+
+    def is_map(self, was, switch=True):
+        """The cards beside each other with an arrow from each to the ones that come after it, and nothing that belongs to the list."""
+        self.assertEqual(len(was['arrows']), sum(len(c['after']) for c in was['cards']), 'arrows')
+        self.assertEqual([c['name'] for c in was['cards'] if c['needs']], [], 'cards that say on the map what they need')
+        tops = [round(c['at']['top']) for c in was['cards']]
+        if was['page'] > 360:  # There two cards of the example have no room beside each other, today neither.
+            self.assertLess(len(set(tops)), len(tops), 'no two cards stand beside each other')
+        self.is_whole(was, 'Map' if switch else None)
+
+    def is_list(self, was):
+        """The cards below one another in their order, over the whole width, without an arrow."""
+        self.assertEqual(was['arrows'], [], 'arrows in the list')
+        for one, after in zip(was['cards'], was['cards'][1:]):
+            self.assertLessEqual(one['at']['bottom'], after['at']['top'], '"%s" does not stand below "%s"' % (after['name'], one['name']))
+        for one in was['cards']:
+            self.assertAlmostEqual(one['at']['left'], was['map']['left'], delta=1, msg='"%s" does not begin at the left edge' % one['name'])
+            self.assertAlmostEqual(one['at']['right'], was['map']['right'], delta=1, msg='"%s" does not go to the right edge' % one['name'])
+            self.assertEqual(len(one['needs']), 1 if one['after'] else 0, 'how often "%s" says what it needs' % one['name'])
+        self.is_whole(was, 'List')
+
+    def is_whole(self, was, picked):
+        """Nothing is cut, and the switch says what is shown. Where nothing is picked, there is no switch."""
+        self.assertEqual(was['bad'], [])
+        self.assertEqual(bool(was['switch'] and was['switch']['there']), picked is not None, 'whether there is a switch')
+        if picked:
+            self.assertEqual([p['says'] for p in was['switch']['picks'] if p['on'] == 'true'], [picked], 'what the switch says')
+            self.assertLessEqual(was['switch']['bottom'], was['map']['top'], 'the switch does not stand above the map')
+
+    def pick(self, word, how='mouse', find=ON_PAGE, n=0):
+        """Presses "Map" or "List" as a person does. The keyboard has to be on the switch already."""
+        at = self.browser.run(self.LOOK + """const above = maps[given[1]].previousElementSibling, one = above?.matches('.forms') && [...above.querySelectorAll('[role=radio]')].find(e => e.textContent.trim() === given[2] && there(e)); if (!one) return null;
+            one.scrollIntoView({block: 'center', behavior: 'instant'}); if (given[3] === 'space') one.focus(); const r = one.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]""", find, n, word, how)
+        self.assertTrue(at, 'the map has no switch with "%s"' % word)
+        if how == 'mouse':
+            self.browser.press(*at)
+        elif how == 'finger':
+            self.browser.finger('touchStart', *at)
+            self.browser.finger('touchEnd')
+            time.sleep(.6)
+        else:
+            for does in ('keyDown', 'keyUp'):
+                self.browser.send('Input.dispatchKeyEvent', type=does, key=' ', code='Space', windowsVirtualKeyCode=32, **({'text': ' '} if does == 'keyDown' else {}))
+        # The arrows are drawn again when the cards have moved.
+        self.browser.run('return new Promise(done => setTimeout(done, 200))')
+
+    # ---- the switch, on the page
+
+    def test_up_to_820_px_there_is_a_switch_and_it_begins_with_the_map(self):
+        for width in self.SWITCH:
+            with self.subTest(width=width):
+                self.browser.open(self.PAGE, width)
+                was = self.looks()
+                self.assertTrue(was['switch'], 'no switch stands before the map')
+                self.assertEqual((was['switch']['role'], [(p['role'], p['says']) for p in was['switch']['picks']]), ('radiogroup', [('radio', 'Map'), ('radio', 'List')]))
+                self.assertEqual(was['switch']['label'], 'How the map is shown')
+                self.is_map(was)
+
+    def test_above_820_px_there_is_no_switch_and_always_the_map(self):
+        """Guard: the map of today stays."""
+        for width in self.NO_SWITCH:
+            with self.subTest(width=width):
+                self.browser.open(self.PAGE, width)
+                self.is_map(self.looks(), switch=False)
+
+    def test_list_and_map_again(self):
+        """With the mouse, with a finger and with a space. A second press changes nothing, and "Map" is as it was before, to the last arrow."""
+        for width in self.SWITCH:
+            for how in ('mouse', 'finger', 'space'):
+                with self.subTest(width=width, how=how):
+                    self.browser.open(self.PAGE, width, how == 'finger')
+                    before = self.looks()
+                    for word in ('List', 'List', 'Map', 'Map'):
+                        self.pick(word, how)
+                        was = self.looks()
+                        self.is_list(was) if word == 'List' else self.is_map(was)
+                    # Where the page is scrolled to does not matter.
+                    lies = lambda w: [(c['id'], [round(c['at'][s] - w['map'][s], 1) for s in ('left', 'top', 'right')], c['says']) for c in w['cards']]
+                    self.assertEqual((was['arrows'], lies(was)), (before['arrows'], lies(before)))
+
+    def test_the_arrows_of_the_keyboard_pick_too(self):
+        """From the last button before the switch, the key Tab leads to it."""
+        self.browser.open(self.PAGE, 390)
+        self.assertTrue(self.browser.run(self.LOOK + """const forms = maps[0].previousElementSibling; if (!forms?.matches('.forms')) return false;
+            forms.insertAdjacentHTML('beforebegin', '<button id="before">x</button>'); document.getElementById('before').focus(); return true""", self.ON_PAGE), 'no switch stands before the map')
+        self.browser.key('Tab')
+        self.assertEqual(self.browser.run('return document.activeElement.textContent.trim()'), 'Map')
+        self.browser.run("document.getElementById('before').remove()")
+        for key, holds in (('ArrowRight', self.is_list), ('ArrowLeft', self.is_map), ('ArrowDown', self.is_list)):
+            with self.subTest(key=key):
+                self.browser.key(key)
+                self.browser.run('return new Promise(done => setTimeout(done, 200))')
+                holds(self.looks())
+
+    def test_each_card_of_the_list_says_what_it_needs(self):
+        """The numbers of the cards that it comes after. The first one needs nothing, so it says nothing."""
+        self.browser.open(self.PAGE, 390)
+        self.pick('List')
+        cards = self.looks()['cards']
+        number = {c['id']: re.match(r'\d+', c['name'])[0] for c in cards}
+        self.assertEqual({c['name']: c['needs'] for c in cards}, {c['name']: ['needs ' + ' and '.join(number[id] for id in c['after'])] if c['after'] else [] for c in cards})
+
+    def test_the_list_does_not_stay_in_a_wider_window(self):
+        """Somebody turns the phone. In the wide window there is the map, and in the narrow one the switch says what is shown."""
+        self.browser.open(self.PAGE, 821)
+        fresh = self.looks()
+        self.browser.open(self.PAGE, 820)
+        self.pick('List')
+        for width in (821, 820):
+            self.browser.send('Emulation.setDeviceMetricsOverride', width=width, height=900, deviceScaleFactor=1, mobile=False)
+            self.browser.run('return new Promise(done => setTimeout(done, 200))')
+            was = self.looks()
+            if width == 821:
+                self.is_map(was, switch=False)
+                self.assertEqual(was['arrows'], fresh['arrows'])
+            else:
+                picked = [p['says'] for p in was['switch']['picks'] if p['on'] == 'true']
+                self.is_list(was) if picked == ['List'] else self.is_map(was)
+
+    def test_it_begins_with_the_map_each_time(self):
+        """What was picked is not kept: not when the page is loaded again, and not when it is opened again."""
+        self.browser.open(self.PAGE, 390)
+        self.pick('List')
+        self.is_list(self.looks())
+        self.browser.send('Page.reload')
+        self.browser.hear(lambda m: m.get('method') == 'Page.loadEventFired')
+        self.is_map(self.looks())
+        self.pick('List')
+        self.browser.open(self.PAGE, 390)
+        self.is_map(self.looks())
+
+    # ---- what somebody has who copies it
+
+    def copy(self):
+        """The HTML of the map that the page gives to copy, and its script."""
+        chapter = re.search(r'<section[^>]*id="diagram".*?</section>', (design_system.HOME / 'index.html').read_text(), re.S)[0]
+        text = '\n'.join(t for t in (html.unescape(p) for p in re.findall(r'<pre[^>]*>(.*?)</pre>', chapter, re.S)) if 'class="map"' in t or '<script' in t)
+        figure = [f for f in re.findall(r'<figure class="diagram">.*?</figure>', text, re.S) if 'class="map"' in f]
+        self.assertEqual(len(figure), 1, 'maps to copy')
+        return figure[0], ''.join(re.findall(r'<script>.*?</script>', text, re.S))
+
+    def test_the_html_to_copy_is_that_of_the_page(self):
+        """With the switch."""
+        flat = lambda t: re.sub(r'\s+', ' ', t).replace('> ', '>').replace(' <', '<')
+        text = re.sub(r'<pre\b.*?</pre>', '', (design_system.HOME / 'index.html').read_text(), flags=re.S)
+        shown = [f for f in re.findall(r'<figure class="diagram">.*?</figure>', text, re.S) if 'class="map"' in f]
+        copied = self.copy()[0]
+        self.assertEqual([flat(f) for f in shown], [flat(copied)])
+        self.assertIn('class="forms"', copied)
+
+    def test_each_switch_turns_its_own_map(self):
+        """Two copied maps on one page, with loom.css and the copied script alone. The one is a list, and the other one stays as it is."""
+        figure, script = self.copy()
+        other = re.sub(r'(\bid="|url\(#)([\w-]+)', r'\1\2-b', re.sub(r'data-after="([^"]*)"', lambda m: 'data-after="%s"' % ' '.join(i + '-b' for i in m[1].split()), figure))
+        page = self.product('two-maps', figure + other + script)
+        find = '.map'
+        for how in ('mouse', 'finger', 'space'):
+            with self.subTest(how=how):
+                self.browser.open(page, 390, how == 'finger')
+                for n in (0, 1):
+                    self.is_map(self.looks(find, n))
+                for picks in ((1, 'List'), (0, 'List'), (1, 'Map'), (0, 'Map')):
+                    shown = {n: self.looks(find, n)['switch']['picks'] for n in (0, 1)}
+                    self.pick(picks[1], how, find, picks[0])
+                    self.assertEqual(self.looks(find, 1 - picks[0])['switch']['picks'], shown[1 - picks[0]], 'the other switch has changed, too')
+                    for n in (0, 1):
+                        was = self.looks(find, n)
+                        [self.is_map, self.is_list]['List' in [p['says'] for p in was['switch']['picks'] if p['on'] == 'true']](was)
+
+    # ---- loom.css, with cards of somebody else
+
+    def of_a_product(self, form):
+        """A map without a script, with cards of each kind, many in a row, and a name that is longer than a phone is wide."""
+        card = lambda tag, id, after, name, mark='': '<%s class="box" id="%s"%s%s><b class="name">%s</b><span class="more">2 of 5 pieces</span>%s</%s>' % (
+            tag, id, ' data-after="%s"' % after if after else '', mark, name, '<span class="more awaits">needs %s</span>' % after if after else '', tag.split()[0])
+        rows = [[card('a href="#"', '1', '', 'Bookings', ' data-is="done"')],
+                [card('button type="button"', '2', '1', 'Calendar', ' data-is="work"'), card('div', '3', '1', 'Mail', ' data-is="you"'), card('a href="#"', '4', '1', 'Fees', ' data-is="stopped"'), card('div', '5', '1', 'Laundry', ' data-is="planned"')],
+                [card('div', '6', '2 3', 'The keys, the doors and the lights of the whole house and of the yard')]]
+        picks = ''.join('<button class="mode" role="radio" aria-checked="%s">%s</button>' % (str((word == 'List') == (form == 'list')).lower(), word) for word in ('Map', 'List'))
+        return ('<div class="sheet"><figure class="diagram"><div class="forms"><div class="modes" role="radiogroup" aria-label="How the map is shown">%s</div></div><div class="map"%s><svg><path class="wire" d="M0 0V40H40"/></svg>%s</div></figure></div>'
+                % (picks, ' data-form="%s"' % form if form else '', ''.join('<div>%s</div>' % ''.join(row) for row in rows)))
+
+    def test_the_list_needs_loom_css_alone(self):
+        """data-form="list" says it. A link and a button are as wide as every other card."""
+        page = self.product('listed', self.of_a_product('list'))
+        for width in self.SWITCH:
+            with self.subTest(width=width):
+                self.browser.open(page, width)
+                self.is_list(self.looks('.map'))
+
+    def test_a_wide_window_has_the_map_whatever_is_picked(self):
+        for form in (None, 'map', 'list'):
+            page = self.product('wide', self.of_a_product(form))
+            for width in self.NO_SWITCH:
+                with self.subTest(form=form, width=width):
+                    self.browser.open(page, width)
+                    was = self.looks('.map')
+                    self.assertEqual(len(was['arrows']), 1)
+                    self.assertEqual([c['needs'] for c in was['cards'] if c['needs']], [])
+                    self.assertLess(len({round(c['at']['top']) for c in was['cards']}), len(was['cards']))
+                    self.is_whole(was, None)
+
+    def test_what_a_card_needs_can_be_read(self):
+        """Guard. On the ground of each card, in every form."""
+        self.browser.open(self.product('read', self.of_a_product('list')), 390)
+        for form, was in self.browser.run(self.LOOK + "return inEveryForm(() => [...maps[0].querySelectorAll('.awaits')].map(e => [e.closest('.box').dataset.is || '', there(e), paint(getComputedStyle(e).color), paint(getComputedStyle(e.closest('.box')).backgroundColor)]))", '.map').items():
+            for mark, shown, words, ground in was:
+                with self.subTest(form=form, mark=mark):
+                    self.assertTrue(shown, 'it is not shown')
+                    self.assertGreaterEqual(design_system.contrast(words, ground), 4.5)
+
+    # ---- the state of a card
+
+    CARDS = {'Bookings': ('done', 'Shipped'), 'Calendar': ('you', 'Needs you'), 'Mail': ('work', 'Builds'), 'Fees': ('planned', 'Planned')}
+
+    def test_each_card_has_its_state_as_a_word_in_colour_below_its_name(self):
+        """On the map and in the list, and nowhere else in the card: no circle on its corner, and no second time as a plain line."""
+        for width, word in ((1280, None), (390, None), (390, 'List')):
+            self.browser.open(self.PAGE, width)
+            if word:
+                self.pick(word)
+            was = self.browser.run(self.LOOK + """return [...maps[0].querySelectorAll('.box')].map(c => { const s = c.querySelector('.standing'), e = s?.querySelector(':scope>svg.state'), w = s?.querySelector(':scope>span');
+                return {name: c.querySelector('.name').textContent, title: box(c.querySelector('.name')), text: words(c).map(x => x.text), circles: c.querySelectorAll('svg.state').length, many: c.querySelectorAll('.standing').length,
+                  one: e && w && {in: s.dataset.in, word: w.textContent, lines: words(w)[0]?.lines, at: box(s), end: words(w)[0]?.right, next: s.previousElementSibling?.className, hushed: e.getAttribute('aria-hidden') === 'true', ...says(e), ...shape(e)}}; })""", self.ON_PAGE)
+            self.assertEqual([re.sub(r'^\d+ · ', '', c['name']) for c in was], [*self.CARDS])
+            for card, (state, name) in zip(was, self.CARDS.values()):
+                with self.subTest(width=width, form=word or 'Map', card=card['name']):
+                    self.assertEqual((card['many'], card['circles']), (1, 1), 'words with a circle, and circles, in the card')
+                    one = card['one']
+                    self.assertEqual((one['in'], one['word'], one['state'], one['next']), ('colour', name, state, 'name'))
+                    self.is_state(one, state)
+                    self.assertEqual((one['width'], one['label'], one['hushed']), (18, STATES[state][0], name == STATES[state][0]))
+                    self.assertEqual(sum(name in t for t in card['text']), 1, 'how often the card says it: %s' % card['text'])
+                    self.assertGreaterEqual(one['at']['top'], card['title']['bottom'] - 1, 'it does not stand below the name')
+                    self.assertAlmostEqual(one['at']['left'], card['title']['left'], delta=1, msg='it does not begin where the name begins')
+                    self.assertEqual(one['lines'], 1)
+                    self.assertLessEqual(one['at']['right'] - one['end'], 16, 'it is wider than its word')
+
+    def test_the_state_of_a_card_stands_in_the_text_of_the_page(self):
+        """So it is there without a script."""
+        text = re.sub(r'<script\b.*?</script>|<pre\b.*?</pre>', '', (design_system.HOME / 'index.html').read_text(), flags=re.S)
+        figure = [f for f in re.findall(r'<figure class="diagram">.*?</figure>', text, re.S) if 'class="map"' in f]
+        self.assertEqual(len(figure), 1)
+        self.browser.open(self.product('map-alone', figure[0]), 1280)
+        was = self.browser.run(CIRCLE + "return [...document.querySelectorAll('.map .box .standing svg.state')].map(e => ({...shape(e), ...says(e), seen: there(e)}))")
+        self.assertEqual([(w['state'], w['seen']) for w in was], [(state, True) for state, _ in self.CARDS.values()])
+        for one in was:
+            self.is_state(one, one['state'])
+
+
 class TheColours(unittest.TestCase):
     def test_each_one_is_shown(self):
         """The topic Colours has every colour that loom.css names."""

@@ -263,11 +263,11 @@
       cards: cards.map(function (c) {
         c.scrollIntoView({ block: 'center' });
         var b = c.getBoundingClientRect(), hit = map.ownerDocument.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
-        return { id: c.id, tag: c.tagName, after: (c.dataset.after || '').split(/\s+/).filter(Boolean), done: 'done' in c.dataset, is: c.dataset.is || '',
+        return { id: c.id, tag: c.tagName, after: (c.dataset.after || '').split(/\s+/).filter(Boolean), done: 'done' in c.dataset || c.dataset.is === 'done', is: c.dataset.is || '',
           names: c.querySelectorAll('.name').length, broken: broken(c), reached: !!hit && c.contains(hit),
-          out: [].slice.call(c.querySelectorAll('.name,.more')).filter(function (e) { var w = e.getBoundingClientRect(); return w.left < b.left || w.right > b.right + .5 || w.top < b.top || w.bottom > b.bottom + .5; }).length };
+          out: [].slice.call(c.querySelectorAll('.name,.more,.standing')).filter(visible).filter(function (e) { var w = e.getBoundingClientRect(); return w.left < b.left || w.right > b.right + .5 || w.top < b.top || w.bottom > b.bottom + .5; }).length };
       }).map(function (seen, i) { seen.at = at(cards[i].getBoundingClientRect()); return seen; }),
-      wires: [].slice.call(map.querySelectorAll('svg .wire')).map(function (w) {
+      wires: [].slice.call(map.querySelectorAll('svg .wire')).filter(visible).map(function (w) {
         var long = w.getTotalLength(), m = w.getScreenCTM(), slant = 0, put = function (n) { var p = w.getPointAtLength(n).matrixTransform(m); return [p.x, p.y]; };
         for (var n = 0; n + 1 <= long; n++) { var a = put(n), b = put(n + 1); if (Math.abs(a[0] - b[0]) > .05 && Math.abs(a[1] - b[1]) > .05) slant++; }
         var tip = /#([^"')]+)/.exec(w.getAttribute('marker-end') || ''), head = tip && map.ownerDocument.getElementById(tip[1]);
@@ -292,7 +292,7 @@
         await wait(150);
         out.forms[theme + ' ' + mode] = lies(map);
       }
-      for (var width of [390, 1280]) { f.style.width = width + 'px'; await wait(500); out.widths[width] = lies(map); }
+      for (var width of [360, 390, 820, 821, 1280]) { f.style.width = width + 'px'; await wait(500); out.widths[width] = lies(map); }
     }
     close(f);
     return out;
@@ -303,13 +303,19 @@
     var f = await open(at), d = f.contentDocument, map = d.querySelector('.map'), out = null;
     if (map) {
       var cards = [].slice.call(map.querySelectorAll('.box')), last = cards[cards.length - 1];
+      // The switch above the map. Where there is none, nothing changes, and the test says so.
+      var pick = function (word) { [].slice.call(d.querySelectorAll('.forms [role=radio]')).filter(function (e) { return e.textContent.trim() === word; }).forEach(function (e) { e.click(); }); };
       var change = {
         start: function () { },
         'a card gets more lines': function () { for (var i = 0; i < 3; i++) { var line = d.createElement('span'); line.className = 'more'; line.textContent = 'one more line'; cards[0].append(line); } },
         'a card is moved': function () { last.style.position = 'relative'; last.style.left = '14px'; last.style.top = '20px'; },
         'two cards change places': function () { var here = d.createComment(''); cards[0].replaceWith(here); last.replaceWith(cards[0]); here.replaceWith(last); },
-        'what was finished is not, and the other way round': function () { cards.forEach(function (c) { c.toggleAttribute('data-done'); }); },
+        'what was finished is not, and the other way round': function () {
+          cards.forEach(function (c) { var by = c.dataset.is === 'done', was = by || 'done' in c.dataset; if (by) delete c.dataset.is; c.toggleAttribute('data-done', !was); });
+        },
         'the window gets narrow': function () { f.style.width = '390px'; },
+        'the list is picked': function () { pick('List'); },
+        'the map is picked again': function () { pick('Map'); },
         'the window gets wide again': function () { f.style.width = '1280px'; }
       };
       await d.fonts.ready;
@@ -851,7 +857,7 @@
     saw.failed = {};
     for (var page of await (await fetch('/site/test-failures.json')).json()) saw.failed[page.at] = await failed(page.at, page.drawn);
     saw.live = await live();
-    saw.copied = await copied('/map.html', ['start', 'a card gets more lines', 'a card is moved', 'two cards change places', 'what was finished is not, and the other way round', 'the window gets narrow', 'the window gets wide again']);
+    saw.copied = await copied('/map.html', ['start', 'a card gets more lines', 'a card is moved', 'two cards change places', 'what was finished is not, and the other way round', 'the window gets narrow', 'the list is picked', 'the map is picked again', 'the window gets wide again']);
     saw.unknown = await copied('/map-unknown.html', ['start', 'a card gets more lines']);
     saw.maps = await maps();
     saw.script = await script();

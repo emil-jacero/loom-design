@@ -35,6 +35,8 @@ FLOWCHART = '''flowchart TB
   C -.->|"a note"| K["Caretaker"]:::out
 '''
 MARKS = ('main', 'work', 'you', 'planned', 'out')
+# The two that came with the circle.
+AT_REST = ('stopped', 'done')
 # A card of a map, and what it is made of. A link or a button can be pressed.
 CARDS = {'card': 'div', 'link': 'a href="#"', 'button': 'button type="button"'}
 COLOURS = ('blue', 'green', 'violet', 'olive', 'pink')
@@ -649,13 +651,13 @@ def by_hand():
     words = '<text class="name" x="70" y="25">Name</text><text class="more" x="70" y="42">more</text>'
     out = []
     for kind, shape in shapes.items():
-        for mark in ['', *(' data-is="%s"' % m for m in (*MARKS, 'stopped', 'done')), *(' data-colour="%s"' % c for c in COLOURS)]:
+        for mark in ['', *(' data-is="%s"' % m for m in (*MARKS, *AT_REST)), *(' data-colour="%s"' % c for c in COLOURS)]:
             name = (kind + ' ' + mark.partition('"')[2].rstrip('"')).strip()
             out.append('<g data-test="%s">%s%s</g>' % (name, shape % mark, words))
     for mark in ('', 'on', 'later'):
         out.append('<g data-test="%s"><path class="wire" d="M0 0H90"%s/></g>' % (('wire ' + mark).strip(), ' data-is="%s"' % mark if mark else ''))
     cards = ''.join('<%s class="box" data-card="%s"%s><b class="name">Name</b><span class="more">more</span></%s>' % (tag, (kind + ' ' + mark).strip(), ' data-%s="%s"' % ('colour' if mark in COLOURS else 'is', mark) if mark else '', tag.split()[0])
-                    for kind, tag in CARDS.items() for mark in ('', *MARKS, *COLOURS))
+                    for kind, tag in CARDS.items() for mark in ('', *MARKS, *AT_REST, *COLOURS))
     drawing = '<svg class="drawing%s" id="%s" width="%d" height="60" viewBox="0 0 %d 60">%s</svg>'
     return ('<svg class="drawing" width="300" height="100" viewBox="0 0 300 100"><defs><marker id="one-tip"><path data-part="tip" class="tip" d="M0 0 8 4 0 8z"/></marker></defs>'.join(['<figure class="diagram">', ''])
             + '<rect data-part="group" class="group" width="200" height="90"/><rect data-part="box" class="box" width="90" height="40"/><path data-part="wire" class="wire" marker-end="url(#one-tip)" d="M0 50H90"/>'
@@ -700,6 +702,9 @@ def of_other_people():
                                               [card('bc', 'Year', 'ba b1'), card('bd', 'Sum', 'b2 bb')]]
     maps['arrows in a row, and on from there'] = [[card('na', 'Bookings', extra=' data-done'), card('nb', 'Calendar', 'na'), card('nc', 'Mail', 'nb')], [card('nd', 'Fees', 'nb nc'), card('ne', 'Year', 'na')]]
     maps['an arrow in a row past another card'] = [[card('oc', 'Mail', 'oa'), card('ob', 'Calendar'), card('oa', 'Bookings', extra=' data-done')], [card('od', 'Fees', 'oc ob')]]
+    # A card is finished when its mark says so, and also when data-done does, or both. One that is stopped is not.
+    maps['finished by its mark'] = [[card('fa', 'Bookings', extra=' data-is="done"'), card('fb', 'Calendar', extra=' data-is="stopped"')], [card('fc', 'Mail', 'fa'), card('fd', 'Fees', 'fb')],
+                                    [card('fe', 'Year', 'fc', extra=' data-is="done" data-done'), card('ff', 'Sum', 'fd')], [card('fg', 'Laundry', 'fe ff')]]
     return ''.join('<div class="sheet"><figure class="diagram"><div class="map" data-test="%s">%s%s</div></figure></div>'
                    % (html.escape(name), re.sub(r'(\bid="|url\(#)([\w-]+)', r'\g<1>\g<2>-%d' % i, tips[0]), ''.join('<div>%s</div>' % ''.join(row) for row in rows))
                    for i, (name, rows) in enumerate(maps.items())) + ''.join(script)
@@ -716,7 +721,7 @@ def for_diagrams():
 def outside_of_a_diagram():
     """Every class of that part, on elements that do not stand in a diagram."""
     part = re.sub(r'/\*.*?\*/', '', for_diagrams()[1], flags=re.S)
-    marks = [*(' data-is="%s"' % m for m in (*MARKS, 'on', 'later')), *(' data-colour="%s"' % c for c in COLOURS), ' data-on="group"', '']
+    marks = [*(' data-is="%s"' % m for m in (*MARKS, *AT_REST, 'on', 'later')), *(' data-colour="%s"' % c for c in COLOURS), ' data-on="group"', '']
     names = sorted(set(re.findall(r'\.([a-zA-Z][\w-]*)', re.sub(r'\{[^{}]*\}', '{}', part))) - {'diagram'})
     shapes = ''.join('<g>%s<text class="name" x="9" y="20">Name</text><text class="more" x="9" y="40">more</text></g>' % shape % m for m in marks
                      for shape in ('<rect class="box" width="90" height="50"%s/>', '<path class="store" d="M0 0H90V50H0z"%s/>'))
@@ -1519,7 +1524,10 @@ class AMapOfCards(Diagrams):
         self.assertEqual(seen['wrong'], [], 'mistakes of the script')
         for step, lies in seen['steps'].items():
             with self.subTest(after=step):
-                self.right(lies, step)
+                if step == 'the list is picked':
+                    self.assertEqual(lies['wires'], [], 'arrows in the list')
+                else:
+                    self.right(lies, step)
 
     def test_the_changes_did_change_the_map(self):
         steps = list(self.there('copied')['steps'].values())
@@ -1629,9 +1637,17 @@ class AMapOfCards(Diagrams):
                 self.assertEqual({colour(planned[w]['colour']) for w in ('name', 'more')}, {names['muted'].lower()}, 'the words of what is planned')
                 self.assertEqual([m for m in ('', *MARKS) if seen[(kind + ' ' + m).strip()]['style'] == 'dashed'], ['out'], 'dashed frames, %s in %s' % (kind, where))
 
+    def test_a_stopped_card_has_a_strong_dark_frame_and_a_finished_one_a_plain_one(self):
+        for where, names, seen in self.cards():
+            for kind in CARDS:
+                plain, stopped, done = (seen[(kind + ' ' + mark).strip()] for mark in ('', *AT_REST))
+                with self.subTest(card=kind, where=where):
+                    self.assertEqual({**stopped, 'frame': colour(stopped['frame'])}, {**plain, 'frame': names['ink-2'].lower(), 'width': 2})
+                    self.assertEqual(done, plain)
+
     def test_a_card_that_can_be_pressed_looks_like_one_that_cannot(self):
         for where, names, seen in self.cards():
-            for mark in ('', *MARKS):
+            for mark in ('', *MARKS, *AT_REST):
                 card, link, button = (seen[(kind + ' ' + mark).strip()] for kind in CARDS)
                 self.assertGreater(card['corner'], 0, 'the corners')
                 self.assertTrue(card['below'], 'the second line stands beside the name')
