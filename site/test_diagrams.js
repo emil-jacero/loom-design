@@ -96,6 +96,61 @@
       };
     });
   }
+  // The circles that say how a part stands: what each one says, its numbers and its colours, in the order of STATES in test_design_system.py.
+  // null is a part that nobody sees.
+  function signs(svg) {
+    return [].slice.call(svg.querySelectorAll('svg.state')).map(function (c) {
+      var rounds = c.querySelectorAll('circle'), line = c.querySelector('path'), css = getComputedStyle, out = { state: c.dataset.state, role: c.getAttribute('role'), label: c.getAttribute('aria-label') };
+      if (rounds.length !== 2 || !line) return out;
+      var ring = css(rounds[0]), way = css(line), dot = css(rounds[1]), wide = way.stroke === 'none' ? 0 : parseFloat(way.strokeWidth), size = parseFloat(dot.r);
+      out.numbers = (line.getAttribute('d').match(/-?[\d.]+/g) || []).map(Number).concat(wide, parseFloat(dot.cx), parseFloat(dot.cy), size, parseFloat(ring.strokeWidth));
+      out.colours = [ring.fill, ring.stroke, wide ? way.stroke : null, size ? dot.fill : null];
+      out.solid = [].concat.apply([], [ring, way, dot].map(function (s) { return [s.opacity, s.fillOpacity, s.strokeOpacity].map(Number); }));
+      out.dash = [ring.strokeDasharray, way.strokeDasharray];
+      return out;
+    });
+  }
+  // Where the circles of a drawing lie, and its boxes, in the measure of the drawing itself. null for one without circles and without a box
+  // that has the mark of a state. "hidden" says how many of nine points of a circle something else covers or cuts off.
+  function corners(svg) {
+    var STATE = ['planned', 'work', 'you', 'stopped', 'done'], circles = [].slice.call(svg.querySelectorAll('svg.state')), nodes = [].slice.call(svg.querySelectorAll('.node'));
+    if (!circles.length && !nodes.some(function (n) { return STATE.some(function (s) { return n.classList.contains(s); }); })) return null;
+    var view = svg.viewBox.baseVal, root = svg.getRootNode();
+    var here = function (r) {
+      var all = svg.getBoundingClientRect(), one = view.width / all.width;
+      return { left: (r.left - all.left) * one, top: (r.top - all.top) * one, right: (r.right - all.left) * one, bottom: (r.bottom - all.top) * one };
+    };
+    var words = [].slice.call(svg.querySelectorAll('text')).filter(function (t) { return t.textContent.trim() && !t.closest('svg.state'); });
+    return {
+      boxes: nodes.map(function (n) {
+        n.scrollIntoView({ block: 'center', inline: 'center' });
+        // The box itself, without a circle that stands in it.
+        var its = [].slice.call(n.querySelectorAll('rect,path,polygon,circle,ellipse')).filter(function (e) { return !e.closest('svg.state,defs,marker'); }).map(function (e) { return e.getBoundingClientRect(); }).filter(function (r) { return r.width > 0 && r.height > 0; });
+        var side = function (name, most) { return most.apply(null, its.map(function (r) { return r[name]; })); }, r = { left: side('left', Math.min), top: side('top', Math.min), right: side('right', Math.max), bottom: side('bottom', Math.max) };
+        // Whether something of the box is seen in the very corner on its left, above and below. A box with round corners has nothing there.
+        var in_it = 1.5 * svg.getBoundingClientRect().width / view.width;
+        var square = [r.top + in_it, r.bottom - in_it].filter(function (y) { var hit = its.length && root.elementFromPoint(r.left + in_it, y); return !!hit && n.contains(hit); }).length;
+        return { id: n.dataset.id, at: here(r), square: square };
+      }),
+      circles: circles.map(function (c) {
+        c.scrollIntoView({ block: 'center', inline: 'center' });
+        var style = c.getAttribute('style'), m = c.getScreenCTM(), x = m.e + 12 * m.a, y = m.f + 12 * m.d, hidden = 0;
+        c.style.setProperty('pointer-events', 'all', 'important');
+        for (var n = 0; n < 9; n++) {
+          var hit = root.elementFromPoint(x + (n < 8 ? 9.5 * m.a * Math.cos(n * Math.PI / 4) : 0), y + (n < 8 ? 9.5 * m.d * Math.sin(n * Math.PI / 4) : 0));
+          if (!hit || !c.contains(hit)) hidden++;
+        }
+        if (style === null) c.removeAttribute('style'); else c.setAttribute('style', style);
+        // The words that lie below it. It is round, and reaches 11 of its 24 parts from its middle. The highest letters of a word begin a
+        // fifth below the top of its line.
+        var under = words.filter(function (t) {
+          var b = t.getBoundingClientRect();
+          return Math.hypot(Math.max(b.left - x, 0, x - b.right), Math.max(b.top + b.height / 5 - y, 0, y - b.bottom)) < 11 * m.a;
+        }).map(function (t) { return t.textContent.trim(); });
+        return { state: c.dataset.state, at: here({ left: m.e, top: m.f, right: m.e + 24 * m.a, bottom: m.f + 24 * m.d }), hidden: hidden, words: under };
+      })
+    };
+  }
   // How wide each box is in its own drawing, before that is made smaller to fit.
   function widths(svg) {
     var out = {};
@@ -514,6 +569,17 @@
     return out;
   }
 
+  // A page with a diagram of each kind that has the marks of the states. It waits for as many drawings as there should be.
+  async function marked(at, count) {
+    var f = await open(at), d = f.contentDocument, drawings = function () { return all(d, DRAWN); };
+    await until(function () { return drawings().length >= count; }, 15000);
+    await d.fonts.ready;
+    await wait(500);
+    var out = { state: !!f.contentWindow.loomState, drawings: drawings().map(function (svg) { return { look: look(svg), signs: signs(svg), corners: corners(svg) }; }) };
+    close(f);
+    return out;
+  }
+
   // The text of a document, in both modes: the look around the diagrams.
   function around(d) {
     return ['body', '.doc h1', '.doc p', '.site', '.site .brand'].map(function (c) {
@@ -543,6 +609,7 @@
       if (i < 2) out.around.push(around(d));
       out.flows.forEach(function (x) { x.forms.push(x.see()); });
     }
+    flows.forEach(function (x, i) { out.flows[i].signs = signs(x.svg); out.flows[i].corners = corners(x.svg); });
     f.style.width = '390px';
     await wait(300);
     out.phone = { page: d.documentElement.scrollWidth, screen: f.clientWidth, drawings: drawn.map(placed) };
@@ -613,7 +680,7 @@
         var at = document.createElement('div').attachShadow({ mode: 'open' }), its = { times: 0, svg: function () { return at.querySelector('svg'); } };
         var draws = async function (how) {
           open++;
-          try { at.innerHTML = '<style>' + loomMermaid.look + '</style>' + (await mermaid.render('test-' + i, texts[i], how)).svg; its.times++; its.grounds = its.along = null; } finally { open--; }
+          try { at.innerHTML = '<style>' + loomMermaid.look + '</style>' + (await mermaid.render('test-' + i, texts[i], how)).svg; loomState.mark(its.svg()); its.times++; its.grounds = its.along = null; } finally { open--; }
         };
         // As wide as the text of a document at most.
         at.host.style.width = '900px';
@@ -633,12 +700,15 @@
           s.grounds = s.grounds || grounds(svg);
           // The words of a gantt can begin on one ground and end on another one.
           if (svg.getAttribute('aria-roledescription') === 'gantt') s.along = s.along || grounds(svg, 17);
-          return Object.assign(s.see(), { read: read(svg, s.grounds), along: s.along && read(svg, s.along), times: s.times, sheet: [css.backgroundColor, css.boxShadow] });
+          return Object.assign(s.see(), { read: read(svg, s.grounds), along: s.along && read(svg, s.along), times: s.times, signs: signs(svg), sheet: [css.backgroundColor, css.boxShadow] });
         });
       }
       out.places = seen.map(function (s) { return placed(s.svg()); });
       out.boxes = seen.map(function (s) { return widths(s.svg()); });
       out.shorter = seen.map(function (s) { return shorter(s.svg()); });
+      out.corners = seen.map(function (s) { return corners(s.svg()); });
+      // Each drawing is marked once more. Nothing in it may change.
+      out.twice = seen.map(function (s) { var svg = s.svg(), was = svg.innerHTML; loomState.mark(svg); return svg.innerHTML === was; });
     } catch (e) { out.sorry = String(e && e.stack || e); }
     window.saw = out;
   }
@@ -791,6 +861,8 @@
     saw.alone = await itself('/alone.html');
     saw.painted = await itself('/painted.html');
     saw.gives = await itself('/how.html');
+    saw.marked = {};
+    for (var its of await (await fetch('/site/test-marked.json')).json()) saw.marked[its.at] = await marked(its.at, its.count);
     saw.changing = {};
     for (var one of await (await fetch('/site/test-changing.json')).json()) saw.changing[one.page] = await changing(one);
     saw.plain = await plain();

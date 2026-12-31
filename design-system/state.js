@@ -2,6 +2,7 @@
 
      loomState.of(state, size)   the text of the circle, an <svg>. The size is 20 when none is given
      loomState.set(svg, state)   turns a circle into another state. In the middle of a turn it goes on from where it is
+     loomState.mark(drawing)     puts the circle on each box of a Mermaid drawing that has one of the marks. It is not built yet
 
    The states are planned, work, you, stopped and done. The <svg> can also stand in the HTML of a page, so that it shows without this
    file. Every state has the same three parts, one ring, one line of seven points and one dot, so each can turn into each other one.
@@ -64,5 +65,7 @@
     })();
   }
 
-  window.loomState = { of: of, set: set };
+  function mark() {}
+
+  window.loomState = { of: of, set: set, mark: mark };
 })();
