@@ -3,7 +3,7 @@
    The page index.html beside this file shows each part, and says what it does, how it behaves and how it looks.
    Two attributes steer it, on the root of a page or on a part of one:
 
-     data-theme   great-grey-owl (also when it is missing), tawny-owl, blue-green, forest
+     data-theme   great-grey-owl (also when it is missing), tawny-owl, blue-green, forest, graphite
      data-mode    light, dark. When it is missing, the computer decides.
 
    A value with a light and a dark form is written light-dark(<light>, <dark>).
@@ -32,7 +32,7 @@
   /* Status. Orange is only for what needs the person, red only for an error. */
   --you:#f6b638; --you-ink:#2b1c04; --you-line:light-dark(#bd7c08,#c98f2a); --you-edge:light-dark(#bd7c08,#f6b638); --you-text:light-dark(#7a4e00,#f7c45e);
   --error:light-dark(#ab2a22,#e5887b); --error-ink:light-dark(#fff,#2a0f0a);
-  /* Green is only for what is finished. */
+  /* Green is only for what is finished, and for what is healthy. */
   --done:light-dark(#2c8540,#6fbf5a);
 
   /* Types of work. */
@@ -85,6 +85,13 @@
   --act:light-dark(#7b4b6d,#cf9cc2); --act-ink:light-dark(#fff,#271b24); --act-tint:light-dark(#f2e7ee,#33232f); --act-text:light-dark(#6a3d5d,#dcb3d1);
   --quiet:light-dark(#ece5d8,#41362b); --quiet-ink:light-dark(#51463a,#cfc1ad); --quiet-line:light-dark(#897f72,#908373); --quiet-tint:light-dark(#ebe3d3,#352c23); --error-tint:light-dark(#f6e5de,#372821);
   --nav:light-dark(#6f6355,#a89a87); --nav-on:light-dark(#2a231b,#f0e7d9); --nav-ground:light-dark(#fffcf5,#2a231b); --nav-line:light-dark(#ddd0bc,#4a3d30); --side-line:light-dark(#ddd0bc,#4a3d30); --logo:light-dark(#7b4b6d,#cf9cc2); --logo-ink:light-dark(#fff,#271b24); --count:light-dark(#2a231b,#f0e7d9); --count-ink:light-dark(#f4eee3,#16120e);
+}
+/* Graphite */
+[data-theme=graphite]{
+  --ground:light-dark(#f5f5f4,#131314); --side:light-dark(#1b1c1e,#0c0c0d); --list:light-dark(#ededec,#19191b); --surface:light-dark(#ffffff,#202023); --cards:light-dark(#e8e8e6,#2a2a2e); --strip:light-dark(#f0f0ee,#26262a); --ink:light-dark(#18181a,#f1f1ef); --ink-2:light-dark(#3f4044,#cdcdca); --muted:light-dark(#5f6065,#a3a3a2); --line:light-dark(#d6d6d3,#3b3b40); --hair:light-dark(#e4e4e1,#2f2f33);
+  --act:light-dark(#26272b,#ececea); --act-ink:light-dark(#fff,#17171a); --act-tint:light-dark(#e4e5e8,#35363b); --act-text:light-dark(#26272b,#f1f1ef);
+  --quiet:light-dark(#dfdfdc,#3a3a3f); --quiet-ink:light-dark(#3f4044,#cdcdca); --quiet-line:light-dark(#7e7f83,#8b8b8c); --quiet-tint:light-dark(#ebebe9,#2f2f34); --error-tint:light-dark(#f7e8e6,#38292a);
+  --nav:light-dark(#b9babd,#a5a5a6); --nav-on:light-dark(#fff,#f1f1ef); --nav-ground:light-dark(#38393d,#29292d); --nav-line:light-dark(transparent,#3b3b40); --side-line:light-dark(#1b1c1e,#2a2a2e); --logo:light-dark(#f5f5f4,#ececea); --logo-ink:light-dark(#1b1c1e,#131314); --count:light-dark(#f5f5f4,#ececea); --count-ink:light-dark(#1b1c1e,#131314);
 }
 
 /* ---------- the page ---------- */
@@ -276,11 +283,13 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 .standing>svg{flex:none}
 .standing>span{overflow:hidden;text-overflow:ellipsis}
 .standing:has(>[data-state=planned]){color:var(--muted)}
+.standing:has(>[data-state=error]){color:var(--error)}
 .standing[data-in=colour]{height:26px;padding:0 12px 0 4px;border:1.5px solid var(--quiet-line);border-radius:13px;background:var(--surface)}
 .standing[data-in=colour]:has(>[data-state=work]){border-color:var(--act);color:var(--act-text)}
 .standing[data-in=colour]:has(>[data-state=you]){border-color:var(--you-edge);background:var(--you);color:var(--you-ink)}
 .standing[data-in=colour]:has(>[data-state=stopped]){border-color:var(--ink-2);background:var(--ink-2);color:var(--surface)}
 .standing[data-in=colour]:has(>[data-state=done]){border-color:var(--done);background:var(--done);color:var(--surface)}
+.standing[data-in=colour]:has(>[data-state=error]){border-color:var(--error);background:var(--error);color:var(--error-ink)}
 
 /* ---------- list of threads ---------- */
 /* Threads below one another. A press on one opens it beside the list. The open one lies on the colour of a card, with a bar at its left edge. */
