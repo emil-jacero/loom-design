@@ -70,7 +70,7 @@ A short name holds a query, in the language of the Map, that finds the thing:
 
 - **It must find exactly one thing.** When it finds none, or several, the Map says so. During a move that is right: for a time there are two, and the texts stand beside both.
 - **It can join two entries on purpose,** when one machine stands in the Map twice and a person knows that it is one.
-- **An area can have a name too.** By itself, an [area](map.md#areas) is what hangs on a short name. Where that is not right, a saved query takes its place, and it stands beside the short names.
+- **An area can have a name too.** By itself, an [area](map.md#areas) is what hangs on a short name. Where that is not right, the owner writes a query for it, which stands beside the short names.
 
 ## What a text is about
 
@@ -114,7 +114,7 @@ A sentence has one home. When it is found in the wrong one, somebody proposes to
 
 **A text stands in the repo that makes the thing,** which is the one from where the thing is made or changed. A text about a repo stands in that repo. A setting and its reason then change together, and somebody who works in that repo without Loom reads both.
 
-**Everything else stands in the Handbook repo of the world:** texts about things that no repo makes or several do, texts about a group of things, short names and saved queries, and texts on the whole world. It is also the place when nobody knows which repo makes a thing, because most systems do not tell. The text can move later.
+**Everything else stands in the Handbook repo of the world:** texts about things that no repo makes or several do, texts about a group of things, short names and the queries for areas, and texts on the whole world. It is also the place when nobody knows which repo makes a thing, because most systems do not tell. The text can move later.
 
 This has a price: a rule about a group of things is not read by somebody who works in a single repo without Loom.
 

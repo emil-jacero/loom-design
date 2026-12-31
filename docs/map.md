@@ -2,11 +2,11 @@
 
 This document says how Loom knows what is there now: the infrastructure of a world, the software on it, and how the parts hang together. The Map collects this from the outside systems, and shows each fact with its source and its age. It is one of the two parts of [Awareness](awareness.md). The other part is the Handbook, which holds what only a person can say.
 
-The words are in the [glossary](../GLOSSARY.md). What a trial taught, and the sources behind the choices, are in the research note [the Map](../research/the-map.md). All examples here are invented. Nothing of this is built.
+The words are in the [glossary](../GLOSSARY.md). What a trial taught, and the sources behind the choices, are in the research note [the Map](../research/the-map.md). A [mock](../mocks/pane-map/) shows the Map in the Pane, with the same examples. All examples here are invented. Nothing of this is built.
 
 ## In short
 
-- **Only collectors write to the Map.** Nobody types into it. What a person has to say about a thing stands in the Handbook.
+- **Only collectors bring facts into the Map.** Nobody types one in. What a person has to say about a thing stands in the Handbook. A person can do one thing here: end a [doubt](#when-the-map-doubts).
 - **Every fact says from where it is and when it was last seen.** The Map shows the age, and gives no rule for what a reader does with it.
 - **An answer says what could not be seen.** "There is none" and "I could not look" are never the same answer.
 - **The Map is asked in Cypher, for reading only,** by agents and by people, and both get the same answer.
@@ -29,7 +29,7 @@ flowchart LR
 
 **Things and links.** A thing is anything that an outside system can be asked about: a server, a cluster, an app, a volume, a load balancer, a repo, a certificate. A link says how two things hang together, such as "runs on" or "sends to". Things and links have fields, such as the version of an app or the limit of a load balancer.
 
-**Every kind is declared.** Each thing has a kind, such as `App`. Each collector declares the kinds, the links and the fields that it gives. A name that nobody declared does not exist in the Map, and a question that uses one is refused.
+**Every kind is declared.** Each thing has a kind, such as `App`. Each collector declares the kinds, the links and the fields that it gives. A name that nobody declared does not exist in the Map, and a question that uses one is refused. The one field that comes from elsewhere is the [short name](#what-a-thing-is-called).
 
 **The world is a thing too,** so that a text of the Handbook can be about the whole of it.
 
@@ -39,9 +39,10 @@ Everything has the name of its place: its kind, where it is, and what it is call
 
 What matters to a person gets a **short name** as well, such as `forge`. A short name stands in the Handbook, with a query that finds the thing.
 
-- **The query must find exactly one thing.** When it finds none, or several, the Map says so.
-- **A short name can join entries.** One machine can stand in the Map twice, because two systems show it and neither says that it is the same. A person who knows that can write a short name that joins the two on purpose.
-- **After a move the short name goes on.** Its query still fits, or a person changes it. The past of both places is then the past of the forge.
+- **The query must find exactly one thing,** unless the short name says that it joins several. When it finds none, or more than it should, the Map says so.
+- **A short name can join entries on purpose.** One machine can stand in the Map twice, because two systems show it and neither says that it is the same. A person who knows that can write a short name for both.
+- **A thing can have several short names.** People call it what they call it.
+- **After a move the short name goes on.** Its query still fits, or a person changes it. The Map keeps which thing the name found at which time, so the past of both places is then the past of the forge.
 - **Loom never guesses.** A new thing that looks like one that is gone is a new thing, until a person says otherwise.
 
 In a question, the thing that a short name finds has the field `called`. No collector gives that field: the Map takes it from the Handbook.
@@ -51,9 +52,9 @@ In a question, the thing that a short name finds has the field `called`. No coll
 Two things from two systems are linked for one of two reasons:
 
 1. **One system holds the id of the thing in the other.** A cluster knows which volume of the cloud it uses.
-2. **Both point at the same address in the same place.** An address is a thing of its own, and so is a name in DNS. The name points at the address, and a load balancer has it. That is where the two meet.
+2. **Both point at the same address in the same network.** An address is a thing of its own, and so is a name in DNS. The name points at the address, and a load balancer has it. That is where the two meet.
 
-**An address counts together with its place.** The same private address can be in use at every site.
+**An address counts together with the network in which it is unique.** The same private address can be in use at every site. Sites that share one network share its addresses.
 
 **Things are never joined because their names are alike.** Two apps with one name in two clusters are two apps.
 
@@ -67,7 +68,7 @@ A **collector** knows one kind of outside system, and turns what the system show
 
 | A collector declares | Why |
 | --- | --- |
-| The kind of system that it reads | So that it can be given a connection |
+| The kind of system that it reads | So that it can be given a connection, or several, such as one for each cluster |
 | The kinds, links and fields that it gives | So that a question can be checked before it is asked |
 | The kinds that it knows of and does not read | So that a hole is known as a hole |
 | For each kind of link, whether an [area](#areas) goes on across it | So that an area ends somewhere |
@@ -97,7 +98,7 @@ Every read goes through the [gateway](identity-and-the-gateway.md), like every o
 
 - **The collector is the actor.** It works for the person who set it up. A look that somebody asked for also names who asked.
 - **Its grant holds acts of reading only,** set when the collector is given a connection, and approved by a person. The gateway refuses every other act.
-- **It holds no credential,** and nothing in the Map holds one.
+- **It holds no credential,** and nothing in the Map holds one. A few systems want each call signed with a secret by the caller itself. A collector gets no such secret. It can read them only when the gateway itself can sign the call, and that is [still open](identity-and-the-gateway.md#what-this-design-does-not-solve).
 - **The replies are not kept.** For a step of a run, the gateway keeps each reply as a [capture](artifacts.md). For a collector it records the call, and the Map keeps the chosen fields. Else every password in a reply would be kept after all.
 
 ### A new kind of system
@@ -125,7 +126,7 @@ RETURN c
 | **There,** with the time | The last look showed it |
 | **Could not look,** since when | The last look at its listing failed or was cut short. The last known state stands there, and grows old |
 | **Doubted,** since when | The look seemed complete and did not show it, and the Map has a reason not to believe that |
-| **Gone,** since when | A complete look did not show it, and there is no reason for doubt |
+| **Gone,** since when | A complete look did not show it, and there is no reason for doubt, or a person ended the doubt |
 
 Only "gone" says that the thing is no longer there.
 
@@ -144,7 +145,7 @@ Where a system tells how old its own knowledge is, both times are shown: when th
 
 ### When the Map doubts
 
-- **A system suddenly shows much less than before.** A login that lost a right looks just like that. The things stay, marked as doubted. The mark ends when a later look shows them again, or when a person says that they are gone. How much is "much less" is set by the owner.
+- **A system suddenly shows much less than before.** A login that lost a right looks just like that. The things stay, marked as doubted. The mark ends when a later look shows them again, or when a person says that they are gone. They say it in the Pane, and the Map keeps who said so, and when. How much is "much less" is set by the owner.
 - **A system does not tell whether its list was complete.** What is missing then is doubted, and not gone.
 
 **When two systems contradict each other, both stand in the answer,** each with its source and its age. The Map picks no winner, because each system is sure of itself.
@@ -168,7 +169,7 @@ The [trial](../research/the-map.md#how-a-look-can-be-wrong) met these ways. The 
 
 ### What the Map doubts
 
-A list in the Pane shows all of this in one place: what is doubted, loose ends, systems that contradict each other, kinds that nobody reads, listings that could not be read, and short names that find nothing or too much. A person opens it when they like. The Map sends no message for each new line.
+A list in the Pane shows all of this in one place: what is doubted, loose ends, systems that contradict each other, kinds that nobody reads, listings that could not be read, and short names that find nothing or too much. A person opens it when they like. The Map sends no message for each new line. Whether a line can start an automation, which then tells somebody, is an open question of the [triggers](automation.md#open-questions).
 
 ## How the Map is asked
 
@@ -187,7 +188,7 @@ WHERE (a)-[:SERVES]->(n)
 RETURN way
 ```
 
-**A question is refused** when it would change something, or when it names a kind, a link or a field that is not declared. The refusal names what is near: "There is no kind `Loadbalancers`. Did you mean `LoadBalancer`?" So a slip in a name is an error, and never an empty answer that looks like "there is none".
+**A question is refused** when it would change something, or when it names a kind, a link or a field that is not declared. The refusal names what is near: "There is no kind `Loadbalancers`. Did you mean `LoadBalancer`?" So a slip in a name is an error, and never an empty answer that looks like "there is none". When it names a kind that a collector knows of and does not read, the refusal says that. A field like that is no reason to refuse: the answer says "not read".
 
 The Map can catch a wrong name. It cannot catch a wrong thought. Without its third line, the query above finds a way to every app behind the same load balancer, also to one that does not answer to `git.example.org`. It is a good query, for another question. That is why the usual questions come as helpers.
 
@@ -197,7 +198,7 @@ A **helper** is a question with a name and with blanks. It shows the query behin
 
 | Helper | It answers |
 | --- | --- |
-| The way | How does one get from here to there? |
+| The way | How does one get from here to there? From the internet, it begins with the public names that the thing answers to |
 | What hangs on it | What belongs to this thing, and what needs it? |
 | What changed | What is new, gone or different between two times, in the world or in an area? |
 | What is doubted | What does the Map not trust, in the world or in an area? |
@@ -216,7 +217,7 @@ An answer has four parts.
 | **3. What is missing or doubted** | Every listing that the question touches and that could not be read, with the time since when. Everything in it that is doubted |
 | **4. The texts of the Handbook** | Each one beside the thing or the group of things that it is about. Those about the whole world stand apart. It also says when the texts could not be read, and which rules cannot be placed |
 
-**An empty first part means "there is none" only when the third part is empty too.** Otherwise it means "none was seen".
+**An empty first part means "there is none" only when the third part is empty too.** Otherwise it means "none was seen". Also "there is none" is only as good as the looks: [some holes](#in-which-ways-a-look-can-be-wrong) are not noticed.
 
 Loom does not compare the texts with the facts. They stand beside each other, and the reader draws the conclusion.
 
@@ -227,7 +228,7 @@ People and agents ask in the same way and get the same four parts. The Pane draw
 An **area** is the part of a world that some work is about. An agent gets the area of its work at the start, and can ask for everything else in the world. An area is a place to begin, and no wall.
 
 - **By itself, an area is what hangs on a short name.** The Map follows the links from there. For each kind of link, its collector has declared whether the area goes on, ends with the next thing, or stops before it.
-- **A saved query can take its place,** where that takes in too much or too little, or where there is no one thing to begin with, as in "all DNS servers". It stands in the Handbook beside the short names.
+- **The owner can write a query for an area instead,** where that takes in too much or too little, or where there is no one thing to begin with, as in "all DNS servers". The query stands in the Handbook beside the short names.
 
 | From the forge | Its area |
 | --- | --- |
@@ -245,6 +246,7 @@ Each state of a thing and of a link is kept with the time from when to when it w
 - **A question about an earlier time** gets the answer that the Map would have given then, with what could not be seen then.
 - **A change lies between two looks,** and the Map gives both times: "between 14:05 and 14:10".
 - **Nothing is deleted unless the owner sets a time.** Then the states that ended before that time go. What is there now always stays.
+- **What is no longer collected keeps its past.** From then on the field says "not read".
 
 ## Whose decision it is
 
@@ -254,9 +256,9 @@ Each state of a thing and of a link is kept with the time from when to when it w
 | How often the Map looks | Everything, every few minutes |
 | What is collected about people, and what of it is shown | That their devices exist and what they may reach, and not when they were there |
 | How long the past is kept | Without end |
-| When less is "much less" | A value that the change which builds it chooses |
+| When less is "much less" | A value that is chosen when the Map is built |
 | Who may ask, and who may ask for a look | Everyone who works in the world |
-| Where the copies lie | A person has to name a place |
+| Where the copies lie, and how often they are made | A person has to name a place |
 
 The Map can collect everything that a system shows, also about people. When were they at home, and when did their phone last connect? Such facts, with a past, are a record of a life. The Map does not forbid them. It leaves them out until the owner of the world asks for them.
 
@@ -280,7 +282,7 @@ What each person inside one world may see is not designed. There is room for it 
 
 ## When everything is down
 
-The worst hour is when the infrastructure is down, and Loom with it. So the Map writes a **copy** to a place outside, in two forms.
+The worst hour is when the infrastructure is down, and Loom with it. So the Map writes a **copy** to a place outside, in two forms. The copy leaves through the gateway like every other call, with a grant for that one place.
 
 - **Text.** Files that open on a phone with nothing installed, in the order of the short names, with one part for all the rest. The texts of the Handbook stand beside what they are about, and those about the whole world come first. A procedure says there when it last worked.
 - **The database.** The `loom` command answers questions from it, in Cypher and with the helpers, also about the past. The texts, the short names and the notes of use of the Handbook are in it.
@@ -308,14 +310,14 @@ An agent will move the forge to another cluster. It takes the helper "the way", 
 | Name `git.example.org` | DNS | 09:28 |
 | Address `203.0.113.20`, public | DNS and the cloud, both | 09:28 |
 | Load balancer `front`, open on port 443. Limit on calls: empty | The cloud | 09:28 |
-| Entrance `web` of the cluster `north` | The cluster `north` | 09:29 |
+| Entrance `web` of the cluster `north`, which lets calls from outside in to its apps | The cluster `north` | 09:29 |
 | App `forge`, version 14.2 | The cluster `north` | 09:29 |
 
 **Missing or doubted:** nothing.
 
 **From the Handbook:** beside the load balancer, "What is open to the internet must limit its calls." Beside the forge, "Only the web page may be public."
 
-**How it came together:** DNS holds the first two, the cloud the second and the third, and the cluster the last three. DNS and the cloud meet at the address. The load balancer of the cloud and the entrance of the cluster are joined because the cluster holds the id of the load balancer. No name was compared.
+**How it came together:** DNS holds the first two, and the cloud the second and the third. The cluster holds the last two, and the id of the third. DNS and the cloud meet at the address. The load balancer of the cloud and the entrance of the cluster are joined because the cluster holds the id of the load balancer. No name was compared.
 
 The agent sees a rule and a fact that do not fit together. Loom does not say so. Then it changes the query, and asks for all that is open on `front`:
 
@@ -326,7 +328,7 @@ RETURN b.open_ports, a
 
 ### Which DNS servers answer at which site?
 
-A person wants to replace an old DNS server, and asks which servers each site hands out to its devices, and which of them answer:
+A person wants to replace an old DNS server, and asks which servers each site hands out to its devices, and which of them answer. The network system of each site knows what it hands out. A collector for DNS asks each server whether it answers. How it reaches them is one of the [open questions](#open-questions). No helper fits, so the person writes the query:
 
 ```cypher
 MATCH (s:Site)-[:HANDS_OUT]->(:Address)<-[:HAS]-(d:DnsServer)
@@ -354,7 +356,12 @@ The person asks for the helper "what changed", between Friday 18:00 and now, in 
 | The app `forge` went from version 14.1 to 14.2 | Monday, 08:10 and 08:15 |
 | All network devices of the site `store` were reported as off in one look, and as on in the next | Sunday, 03:20 and 03:30 |
 
-**Missing or doubted:** the site `lab` could not be looked at for most of this time. What changed there is not known.
+**Missing or doubted:**
+
+- The site `lab` could not be looked at for most of this time. What changed there is not known.
+- Six storage buckets are doubted since Monday, 08:00. The cloud showed 14 before, and 8 since then.
+
+The six buckets are not in the list of what changed, because the Map does not believe yet that they are gone. A login that lost a right would look the same.
 
 Seven new things are one line, because they hang together. The Map knows that `front` lets in one more address. It does not know who opened it, or why. When a text of the Handbook gives the reason, it stands beside the line.
 
@@ -371,5 +378,6 @@ The site `store` shows two sides of looking at intervals. This time a look fell 
 - **The past in Cypher.** Can the translation be given only the rows that were true at the chosen time? Nobody was found who does it, and it was not tried. If it does not work, the past is asked through helpers only.
 - **The edge of doubt.** Is one number for each system enough to tell "much less" from an ordinary clean-up?
 - **Things that live for a minute.** A cluster makes and ends many of them. Should their past be cleaned sooner than that of others?
+- **Systems that are asked in other ways.** The gateway passes on web calls. A DNS server and some network devices are asked differently. How does a collector reach them?
 - **Several places to look from.** What runs at a site that Loom does not reach, and how does it get its way through the gateway?
 - **A kind that two collectors give.** Two kinds of clouds both have load balancers. Who keeps the fields of such a kind in common?

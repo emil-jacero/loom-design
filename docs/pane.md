@@ -2,7 +2,7 @@
 
 This document says what the Pane shows, how a card gets into a panel, and how the agents of a workflow shape what is shown. The picture of this part is in [the Pane diagram](../diagrams/components/pane.png), and the picture of the whole system is in [the architecture diagram](../diagrams/platform-architecture.png).
 
-A mock of one view is in [mocks/pane-advisories](../mocks/pane-advisories/). The words are in the [glossary](../GLOSSARY.md). What an artifact is, and what live data is, is in [artifacts](artifacts.md).
+Two mocks show it: [one view for security advisories](../mocks/pane-advisories/), and [the views of the Map](../mocks/pane-map/). The words are in the [glossary](../GLOSSARY.md). What an artifact is, and what live data is, is in [artifacts](artifacts.md).
 
 ## What the Pane shows
 
@@ -20,7 +20,7 @@ A step writes an artifact and says what kind it is. A panel whose rule names tha
 
 Three things follow.
 
-- **A panel always agrees with the engine.** It shows what the engine holds now, and no card can go out of date.
+- **A panel always agrees with the engine.** It shows what the engine holds now, and no card can go out of date. A [card of the Map](#what-the-map-brings-to-the-pane) shows what the last look found, and says how old that is.
 - **Many runs do not change the view.** A hundred runs write a hundred artifacts. The layout of the view stays as it is.
 - **A single report needs a rule too.** That rule names the one report.
 
@@ -33,6 +33,8 @@ A rule chooses and sorts by three things.
 | The kind of the artifact | Scores of advisories |
 | Facts about the artifact | Which workflow wrote it, and when |
 | Fields that the workflow declares | The severity |
+
+There is one other kind of rule: it names a question to [the Map](#what-the-map-brings-to-the-pane), and its panel shows the answer.
 
 A rule cannot search freely in the content of artifacts. The fields that a workflow declares are a closed set, so a rule can be checked before it is used.
 
