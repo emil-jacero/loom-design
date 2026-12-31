@@ -72,6 +72,7 @@ Every subject of Loom that somebody has to look into before it is designed or bu
 - [52. Cypher over an ordinary database, also about the past](#52-cypher-over-an-ordinary-database-also-about-the-past)
 - [53. Looking from several places](#53-looking-from-several-places)
 - [54. Changing infrastructure through Loom](#54-changing-infrastructure-through-loom)
+- [55. How an agent proposes a text of the Handbook](#55-how-an-agent-proposes-a-text-of-the-handbook)
 
 **Settled**
 
@@ -486,6 +487,14 @@ Awareness only reads. How an agent changes infrastructure, who gives leave for i
 - **Source:** [Awareness](docs/awareness.md#not-in-this-design)
 - **Added:** 2026-12-31
 
+### 55. How an agent proposes a text of the Handbook
+
+An agent comes upon a reason or a trap in the middle of other work. Two things are not designed. The first is its leave: a grant is set before the run, and nobody knows before in which repo the text belongs. The second is the yes: a gate belongs to a run, and the yes may come a day after the run has ended. Until then no other agent sees the proposal, so the same text may be proposed twice. Find out whether every workflow gets a wide grant, or hands the text to a part that has one, and which part merges after a late yes.
+
+- **Source:** [The walk-through of the forge](docs/walkthrough-forge.md), steps 4 and 5
+- **Hangs together with:** [42](#42-identity-who-acts-for-whom-and-with-what-leave)
+- **Added:** 2026-12-31
+
 ## Settled
 
 ### 17. Look and feel, and a Design System
@@ -506,6 +515,7 @@ A smaller question stands in the document that it belongs to, under "Open questi
 - [Artifacts](docs/artifacts.md#open-questions)
 - [Awareness](docs/awareness.md#open-questions)
 - [The Map](docs/map.md#open-questions)
+- [The Handbook](docs/handbook.md#open-questions)
 - [Identity and the gateway](docs/identity-and-the-gateway.md#open-questions)
 - [What the Integration Platform asks of the engine](docs/engine-needs.md#open-questions)
 - [The walk-through](docs/walkthrough-advisories.md#open-questions)

@@ -14,7 +14,7 @@ The engine already has one piece of this. Its proxy for model calls knows which 
 | --- | --- |
 | Kernel | The program of the engine that starts every step and keeps the record. |
 | Launch | One start of a step by the kernel. Each launch has its own sandbox. |
-| Actor | Anything that can act: a person, a launch, an automation, a live data source, a collector, Awareness when it writes its copy, a program outside Loom. |
+| Actor | Anything that can act: a person, a launch, an automation, a live data source, a collector, Awareness when it writes its copy or reads the texts of the Handbook, a program outside Loom. |
 | Chain | The line from one call up to the one who started the work. It answers "for whom". |
 | Credential | A secret that an outside system accepts: an API key, an access token. |
 | Gateway | The one door for every call that leaves the engine, the Integration Platform and Awareness. It checks the grant, adds the credential and records the call. |
@@ -67,7 +67,7 @@ The kernel gives every actor inside Loom its name. It does not have to find out 
 | A run, and a run inside a run | The kernel | The id of the run. |
 | A launch | The kernel, at the moment it starts the launch | Its place: the run, the step, the visit, the launch. |
 | An automation, a live data source | The Platform service, with the person who made it | Its place in the project. |
-| A [collector](map.md#collectors), and Awareness itself when it writes the [copy](map.md#when-everything-is-down) of the Map | [Awareness](awareness.md), with the person who set it up | Its place in the world. |
+| A [collector](map.md#collectors), [the Handbook](handbook.md) when it reads its repos, and Awareness itself when it writes the [copy](map.md#when-everything-is-down) of the Map | [Awareness](awareness.md), with the person who set it up | Its place in the world. |
 | A program or an agent outside Loom | The install, when a person lets it in | A name that the person chose, and the person. |
 
 A model is no actor. A model chooses, but every act goes through the launch that called it.
@@ -269,15 +269,18 @@ The check of a trigger, the fetch of a live data source and the look of a collec
 | The record | The journal of the run | The record of the project | The record of the world |
 | The reply | Kept as a capture | Not kept | Not kept. The Map keeps the chosen fields |
 
+[The Handbook](handbook.md#where-the-texts-stand) reads the repos of its world in the same way as a collector: it is an actor, it works for the person who set it up, and its grant holds acts of reading only.
+
 **The copy of the Map** is the one call of Awareness that writes. It goes to the place that a person named, with a grant for that place alone. Awareness is the actor, and works for that person.
 
 ### Asking the Map
 
-The other way round, [the Map](map.md) is asked by steps, by agents outside and by people. For a step it is like an outside system: the question goes through the gateway, and the answer is kept as a capture. Three things differ.
+The other way round, [the Map](map.md) is asked by steps, by agents outside and by people. For a step it is like an outside system: the question goes through the gateway, and the answer is kept as a capture. Four things differ.
 
-- **The grant names a world.** A step asks about the worlds that its grant names, and the query cannot name another one.
+- **The grant names a world.** A step asks about that world only, and the query cannot name another one.
 - **No credential is added.** The gateway tells Awareness who asks and for whom, and Awareness believes the gateway.
 - **A look now is an act of its own.** A grant can allow questions without it, because a look makes calls to outside systems.
+- **A note of use is an act of its own too.** With it, whoever followed a procedure of [the Handbook](handbook.md#notes-of-use) says whether it was right. It is the only thing that an agent can leave in Awareness.
 
 ## Where code runs
 

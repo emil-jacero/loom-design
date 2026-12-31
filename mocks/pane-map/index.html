@@ -1081,7 +1081,7 @@ const T = {
   front: { kind: 'LoadBalancer', name: 'front', from: ['The cloud'], at: '09:28', place: 'in the cloud', ends: 'Other apps share it.', fields: { 'Open ports': '443', 'Limit on calls': EMPTY },
     told: 'What is open to the internet must limit its calls.' },
   web: { kind: 'Entrance', name: 'web', from: ['The cluster north'], at: '09:29', place: 'in the cluster north', ends: 'Other apps share it.', fields: { 'Load balancer': 'front, by its id' } },
-  forge: { kind: 'App', name: 'forge', from: ['The cluster north'], at: '09:29', place: 'in the cluster north', short: "MATCH (a:App {name: 'forge', cluster: 'north'})\nRETURN a", fields: { Version: '14.2' },
+  forge: { kind: 'App', name: 'forge', from: ['The cluster north'], at: '09:29', place: 'in the cluster north', short: "MATCH (a:App)-[:SERVES]->(:Name {name: 'git.example.org'})\nRETURN a", fields: { Version: '14.2' },
     told: 'Only the web page may be public.' },
   cluster: { kind: 'Cluster', name: 'north', from: ['The cluster north'], at: '09:29', place: 'in the cloud', ends: 'Not everything else in it belongs to the forge.', fields: { Servers: '3' } },
   server: { kind: 'Server', name: 'server-4', from: ['The cluster north', 'The cloud'], both: 1, at: '09:28', place: 'in the cloud', ends: 'Not everything else on it belongs to the forge.', fields: { Memory: '16 GB', 'In use since': NOT_REPORTED } },

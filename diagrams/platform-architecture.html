@@ -516,7 +516,7 @@ h2 .ic svg { width: 26px; height: 26px; }
           </a>
           <a class="b box" href="#awareness" aria-label="Handbook: open the diagram Awareness" style="--x:1525;--y:1640;--w:305;--h:125">
             <h3>Handbook</h3>
-            <p>Why it is so, and how to handle it. Texts in git that a person approved.</p>
+            <p>Why it is so, and how to handle it. Small texts in git that a person merged.</p>
           </a>
 
           <svg class="wires" viewBox="0 0 1920 1810" role="img" aria-label="Arrows: Outside world to Live data sources (data); Live data sources to Pane (live data); Outside world to Automation (events); Automation to Run (starts a run); Connections to Gateway (connections); Artifacts to Pane (artifacts and open gates); Pane to Feedback store (gate answers and feedback); Pane to People (views, questions); People to Pane (answers, feedback); People to Software Factory (also work in); Run to Gateway (calls); Gateway to Outside world (outside calls); Secrets to Gateway (credentials); Workflow to Run (one version runs); Run to Artifacts (writes); Feedback store to Artifacts (about); Feedback store to Distiller (raw feedback); Distiller to Recall (writes); Recall to Workflow (guides); Loom engine to Insight (recorded runs); Experiment to Loom engine (better version); Insight to Experiment (findings); Awareness to Gateway (reads only); Awareness to Loom engine (answers for a step); Awareness to People and to Software Factory (answers); Collectors to Map (facts); Map to One question, one answer (facts); Handbook to One question, one answer (texts).">
@@ -1149,8 +1149,8 @@ h2 .ic svg { width: 26px; height: 26px; }
     </figure>
   </section>
 
-  <!-- Awareness: a stage of 1760 x 860 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
-  <section class="page" id="p-awareness" data-area="aw" data-title="Awareness in Loom" data-w="1760" data-h="860" style="--sw:1760;--sh:860" hidden>
+  <!-- Awareness: a stage of 1760 x 930 pixels. A box is placed with x, y, w and h. The arrows are in the SVG at the end of the stage. -->
+  <section class="page" id="p-awareness" data-area="aw" data-title="Awareness in Loom" data-w="1760" data-h="930" style="--sw:1760;--sh:930" hidden>
     <div class="top">
       <div>
         <h1>Awareness</h1>
@@ -1178,9 +1178,9 @@ h2 .ic svg { width: 26px; height: 26px; }
           </section>
           <div class="b box" style="--x:385;--y:100;--w:230;--h:190">
             <h3>Gateway</h3>
-            <p>The one door to the outside. It lets a collector read, and the copy out to its one place. Every other act it refuses. It adds the credential.</p>
+            <p>The one door to the outside. It lets collectors and the Handbook read, and the copy out to its one place. From Awareness it lets nothing else pass. It adds the credential.</p>
           </div>
-          <section class="b zone aw" style="--x:730;--y:20;--w:650;--h:820">
+          <section class="b zone aw" style="--x:730;--y:20;--w:650;--h:825">
             <h2>Awareness</h2>
           </section>
           <div class="b box" style="--x:750;--y:100;--w:270;--h:190">
@@ -1201,13 +1201,14 @@ h2 .ic svg { width: 26px; height: 26px; }
               <dt>4</dt><dd>The texts of the Handbook, beside what they are about</dd>
             </dl>
           </div>
-          <div class="b box" style="--x:750;--y:650;--w:270;--h:170">
-            <h3>Short names</h3>
-            <p>What people call a thing that matters, with a query that finds it. A part of the Handbook.</p>
-          </div>
-          <div class="b box" style="--x:1090;--y:650;--w:270;--h:170">
+          <div class="b box" style="--x:750;--y:650;--w:610;--h:175">
             <h3>Handbook</h3>
-            <p>What only a person can say: reasons, rules, procedures. Texts in git. It is not compared with the Map.</p>
+            <p>What only a person can say. Small texts, gathered from the repos, each about a thing, a group of things or the whole world. It is not compared with the Map.</p>
+            <ul class="chips row"><li>short name</li><li>rule</li><li>reason</li><li>procedure</li><li>trap</li></ul>
+          </div>
+          <div class="b box ext" style="--x:365;--y:650;--w:270;--h:175">
+            <h3>Repos of the world</h3>
+            <p>A text stands in the repo that makes the thing, and all others in one Handbook repo. The gateway lets the Handbook read them.</p>
           </div>
           <div class="b box ext" style="--x:1490;--y:100;--w:230;--h:190">
             <h3>The copy</h3>
@@ -1220,10 +1221,10 @@ h2 .ic svg { width: 26px; height: 26px; }
           <div class="b box people" style="--x:1490;--y:650;--w:230;--h:170">
             <svg viewBox="0 0 64 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="14" cy="9" r="6"/><path d="M3 32c0-7 5-11 11-11s11 4 11 11"/><circle cx="46" cy="9" r="6"/><path d="M35 32c0-7 5-11 11-11s11 4 11 11"/></svg>
             <h3>People</h3>
-            <p>They write texts, and approve those that an agent proposes.</p>
+            <p>They write texts too. The merge by a person is the yes.</p>
           </div>
 
-          <svg class="wires" viewBox="0 0 1760 860" role="img" aria-label="Arrows: Collectors to Gateway (reads); Gateway to Outside world (credential added); Collectors to Map (things and links); Map to One question, one answer (facts); Handbook to One question, one answer (texts); Short names to One question, one answer (names); One question, one answer to Collectors (look now); Who asks to One question, one answer (question); One question, one answer to Who asks (answer); Map to The copy (is copied); People to Handbook (write, approve).">
+          <svg class="wires" viewBox="0 0 1760 930" role="img" aria-label="Arrows: Collectors to Gateway (reads); Gateway to Outside world (credential added); Collectors to Map (things and links); Map to One question, one answer (facts); Handbook to One question, one answer (short names, and texts); Repos of the world to Handbook (texts); Who asks to Handbook (it worked); One question, one answer to Collectors (look now); Who asks to One question, one answer (question); One question, one answer to Who asks (answer); Map to The copy (is copied); People to Repos of the world (agents and people propose a text, and a person merges it).">
             <path d="M750 195 L615 195" marker-end="url(#ah)"/>
             <text x="690" y="187" text-anchor="middle">reads</text>
             <path d="M385 195 L270 195" marker-end="url(#ah)"/>
@@ -1235,7 +1236,7 @@ h2 .ic svg { width: 26px; height: 26px; }
             <path class="dash" d="M885 370 L885 290" marker-end="url(#ah)"/>
             <text x="897" y="335">look now</text>
             <path d="M885 650 L885 570" marker-end="url(#ah)"/>
-            <text x="897" y="615">names</text>
+            <text x="897" y="615">short names</text>
             <path d="M1225 650 L1225 570" marker-end="url(#ah)"/>
             <text x="1237" y="615">texts</text>
             <path d="M1490 440 L1360 440" marker-end="url(#ah)"/>
@@ -1244,13 +1245,18 @@ h2 .ic svg { width: 26px; height: 26px; }
             <text x="1436" y="502" text-anchor="middle">answer</text>
             <path class="dash" d="M1360 195 L1490 195" marker-end="url(#ah)"/>
             <text x="1436" y="187" text-anchor="middle">is copied</text>
-            <path d="M1490 735 L1360 735" marker-end="url(#ah)"/>
-            <text x="1436" y="727" text-anchor="middle">write, approve</text>
+            <path d="M635 735 L750 735" marker-end="url(#ah)"/>
+            <text x="692" y="727" text-anchor="middle">texts</text>
+            <path class="dash" d="M1520 590 L1520 620 L1425 620 L1425 700 L1360 700" marker-end="url(#ah)"/>
+            <text x="1436" y="612">it worked</text>
+            <path d="M1605 820 L1605 880 L500 880 L500 825" marker-end="url(#ah)"/>
+            <path d="M1720 470 L1742 470 L1742 880 L1605 880"/>
+            <text x="1055" y="872" text-anchor="middle">agents and people propose a text, and a person merges it</text>
           </svg>
           </div>
         </div>
       </div>
-      <figcaption>Who knows a fact decides where it belongs: what a system can be asked is in the Map, and what only a person can say is in the Handbook. An answer holds both, side by side, and Loom does not compare them. A fact that could not be looked at grows old and says so. Awareness changes nothing in the outside world. A step and an agent ask through a gateway too, which is not drawn here. See <code>docs/awareness.md</code> and <code>docs/map.md</code>.</figcaption>
+      <figcaption>Who knows a fact decides where it belongs: what a system can be asked is in the Map, and what only a person can say is in the Handbook. An answer holds both, side by side, and Loom does not compare them. A fact that could not be looked at grows old and says so. Awareness changes nothing in the outside world: a new text is a change in a repo, like any other. A step and an agent ask through a gateway too, which is not drawn here. See <code>docs/awareness.md</code>, <code>docs/map.md</code> and <code>docs/handbook.md</code>.</figcaption>
     </figure>
   </section>
 
@@ -1902,7 +1908,7 @@ h2 .ic svg { width: 26px; height: 26px; }
     'Not an artifact': 'ban', 'Forms of an artifact': 'shapes', 'Also artifacts': 'layers',
     'Platform service': 'server', 'Fetches live data': 'pulse', 'Keeps time and listens': 'clock', 'Tells people': 'bell', 'Serves the Pane': 'pane', 'Artifacts, gates and feedback': 'box',
     'Triggers': 'bell', 'Schedule trigger': 'clock', 'Event trigger': 'signal', 'What an automation binds': 'clip',
-    'Awareness': 'compass', 'Collectors': 'funnel', 'Map': 'map', 'Handbook': 'book', 'One question, one answer': 'msg', 'Short names': 'tag',
+    'Awareness': 'compass', 'Collectors': 'funnel', 'Map': 'map', 'Handbook': 'book', 'One question, one answer': 'msg', 'Repos of the world': 'code',
     'The copy': 'archive', 'Who asks': 'pointer', 'An agent of the Software Factory': 'factory',
     'Project': 'shapes', 'Thread': 'route', 'Page': 'pane', 'Loom server': 'server', 'Supervisor': 'eye', 'Workflows': 'flow',
     'Store': 'book', 'Backup': 'archive', 'Sandbox of a thread': 'bot', 'Sandbox of another thread': 'bot',
