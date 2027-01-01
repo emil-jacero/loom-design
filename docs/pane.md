@@ -2,7 +2,7 @@
 
 This document says what the Pane shows, how a card gets into a panel, and how the agents of a workflow shape what is shown. The picture of this part is in [the Pane diagram](../diagrams/components/pane.png), and the picture of the whole system is in [the architecture diagram](../diagrams/platform-architecture.png).
 
-Three mocks show it: [one view for security advisories](../mocks/pane-advisories/), [the views of the Map](../mocks/pane-map/), and [the pages of the Handbook](../mocks/pane-handbook/). The words are in the [glossary](../GLOSSARY.md). What an artifact is, and what live data is, is in [artifacts](artifacts.md).
+A [mock](../mocks/pane-advisories/) shows one view, for security advisories. The words are in the [glossary](../GLOSSARY.md). What an artifact is, and what live data is, is in [artifacts](artifacts.md).
 
 ## What the Pane shows
 
@@ -54,7 +54,7 @@ An artifact of a kind with declared fields has a fixed form, so that the engine 
 
 Loom brings four views of its own for this: an area, a way from here to there, what changed, and what the Map doubts. In each, a person can open the query behind it, change it and ask again. An agent that asks the same question gets the same answer.
 
-**For the Handbook** the Pane does three things more, and [a mock](../mocks/pane-handbook/) shows them. It shows the new, the changed and the removed texts of a change first, with any other files below, so that a person can read them and [say yes there](handbook.md#how-a-text-comes-to-count). And it lists the texts whose thing is gone, those that cannot be placed, and the reasons whose rule is gone. And who followed a procedure says there whether it was right.
+**For the Handbook** the Pane does three things more. It shows the new, the changed and the removed texts of a change first, with any other files below, so that a person can read them and [say yes there](handbook.md#how-a-text-comes-to-count). And it lists the texts whose thing is gone, those that cannot be placed, and the reasons whose rule is gone. And who followed a procedure says there whether it was right.
 
 When a system can be read by a collector, a card of the Map is the better choice, because others can ask about it too. A live data source is for everything else, such as a number that changes each second.
 
