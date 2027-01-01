@@ -2908,11 +2908,13 @@ class TheTopicStateCircle(Circles):
         self.assertEqual(was, self.TEXTS)
 
     def test_in_graphite_a_link_in_a_text_has_a_line(self):
-        """Its colour is nearly the one of the text around it, in light and in dark."""
+        """Its colour is nearly the one of the text around it, in light and in dark. One that stands alone needs no line."""
         self.browser.open(self.PAGE, 1280)
         lines = self.browser.run("""const R = document.documentElement, e = document.createElement('div'); e.className = 'document'; e.innerHTML = '<p>Words and <a href="#">a link</a>.</p>'; document.body.append(e);
-            return ['great-grey-owl', 'graphite'].map(t => { R.dataset.theme = t; return getComputedStyle(e.querySelector('a')).textDecorationLine; })""")
-        self.assertEqual(lines, ['none', 'underline'])
+            const p = document.createElement('p'); p.innerHTML = 'Words and <a class="link" href="#">a link</a>.'; document.body.append(p);
+            const inside = [e.querySelector('a'), p.querySelector('a'), ...document.querySelectorAll('[data-ui=part-does] li .link')], alone = [...document.querySelectorAll('nav.contents .link')];
+            return ['great-grey-owl', 'graphite'].map(t => { R.dataset.theme = t; return [inside, alone].map(L => [L.length > 2, ...new Set(L.map(x => getComputedStyle(x).textDecorationLine))]); })""")
+        self.assertEqual(lines, [[[True, 'none'], [True, 'none']], [[True, 'underline'], [True, 'none']]])
 
     def test_the_topic_colours_says_what_the_green_is_for(self):
         """For what is finished, and for what is healthy. For nothing else."""
