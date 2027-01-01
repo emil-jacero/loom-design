@@ -2,7 +2,7 @@
 // On /look.html it opens the pages one after the other. On /tree.html it is the page that draws in trees of its own, on /alone.html
 // one that has Mermaid and nothing of Loom, on /painted.html it reads one from the pixels, and on /how.html it tries what mermaid.js gives.
 (function () {
-  var THEMES = ['great-grey-owl', 'tawny-owl', 'blue-green', 'forest'];
+  var THEMES = ['great-grey-owl', 'tawny-owl', 'blue-green', 'forest', 'graphite'];
   function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   async function until(find, ms) {
     for (var end = Date.now() + ms; ; await wait(50)) {
