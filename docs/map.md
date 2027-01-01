@@ -2,7 +2,7 @@
 
 This document says how Loom knows what is there now: the infrastructure of a world, the software on it, and how the parts hang together. The Map collects this from the outside systems, and shows each fact with its source and its age. It is one of the two parts of [Awareness](awareness.md). The other part is the Handbook, which holds what only a person can say.
 
-The words are in the [glossary](../GLOSSARY.md). What a trial taught, and the sources behind the choices, are in the research note [the Map](../research/the-map.md). A [mock](../mocks/pane-map/) shows the Map in the Pane, with the same examples. All examples here are invented. Nothing of this is built.
+The words are in the [glossary](../GLOSSARY.md). What a trial taught, and the sources behind the choices, are in the research note [the Map](../research/the-map.md). All examples here are invented. Nothing of this is built.
 
 ## In short
 

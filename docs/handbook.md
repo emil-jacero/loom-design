@@ -2,7 +2,7 @@
 
 This document says how Loom keeps what only a person can say about a world: why something is so, what must never be done, how something is done safely. The Handbook is one of the two halves of [Awareness](awareness.md). The other half is [the Map](map.md), which holds what the outside systems can be asked.
 
-The words are in the [glossary](../GLOSSARY.md). The reasons and the sources are in the research note [Where the reasons of a world stand](../research/handbook.md). One case through both parts is in [the walk-through of the forge](walkthrough-forge.md). A [mock](../mocks/pane-handbook/) shows the Handbook in the Pane. All examples here are invented. Nothing of this is built.
+The words are in the [glossary](../GLOSSARY.md). The reasons and the sources are in the research note [Where the reasons of a world stand](../research/handbook.md). One case through both parts is in [the walk-through of the forge](walkthrough-forge.md). All examples here are invented. Nothing of this is built.
 
 ## In short
 
