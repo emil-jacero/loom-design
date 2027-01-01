@@ -1852,9 +1852,10 @@ class EachKind(Diagrams):
             with self.subTest(kind=name):
                 for theme, mode, names, seen in self.forms(which, name):
                     self.assertTrue(seen['look'], 'nothing is drawn')
-                    # In Graphite the colour of the theme is a grey, and Mermaid mixes the same one for a word of a quadrant. So nothing can be told there.
-                    act = {names['act'].lower(), names['act-tint'].lower()} if theme != 'graphite' else set()
-                    self.assertEqual([m['words'] or m['is_a'] or m['tag'] for m in seen['look'] if {colour(m['fill']), colour(m['stroke'])} & act], [], 'in the colour of the theme, %s, %s' % (theme, mode))
+                    # In dark Graphite the colour of the theme is the grey that Mermaid mixes for a word of a quadrant. So nothing can be told of that one word.
+                    act = {names['act'].lower(), names['act-tint'].lower()}
+                    same = {'Second'} if (theme, mode, name) == ('graphite', 'dark', 'quadrant') else set()
+                    self.assertEqual([m['words'] or m['is_a'] or m['tag'] for m in seen['look'] if {colour(m['fill']), colour(m['stroke'])} & act and m['words'] not in same], [], 'in the colour of the theme, %s, %s' % (theme, mode))
                     self.assertEqual([m['words'] for m in seen['look'] if m['tag'] == 'text' and m['stroke']], [], 'words with a line around them')
 
     def test_a_short_box_is_only_as_wide_as_its_words(self):

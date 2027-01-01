@@ -1,6 +1,6 @@
 // The light and dark switch of the site, at the end of the header. The choice is kept.
 // The diagram page makes a switch of its own. The build moves that one into the header, so this script is not loaded there.
-// The root of the page holds it in data-theme. The Design System has its four themes there, so on its page it stands in data-mode.
+// The root of the page holds it in data-theme. The Design System has its five themes there, so on its page it stands in data-mode.
 (function () {
   var root = document.documentElement;
   var holds = document.currentScript.dataset.holds || 'theme';

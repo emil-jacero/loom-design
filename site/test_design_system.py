@@ -2397,7 +2397,7 @@ CIRCLE = SEEN + """
     const dashed = ring => { const L = (getComputedStyle(ring).strokeDasharray.match(/[\\d.]+/g) || []).map(Number); return (L.length % 2 ? [...L, ...L] : L).some((x, i) => i % 2 && x > .05); };
     /* The numbers of its shapes: 14 for the line, how wide it is, 3 for the dot, 4 for the ring. */
     const shape = svg => { const p = parts(svg), S = getComputedStyle, r = S(p.ring), l = S(p.line), d = S(p.dot), way = p.line.getAttribute('d') || '';
-      return {kind: way.replace(/[^a-z]/gi, ''), dashed: dashed(p.ring), nums: [...(way.match(/-?(?:\\d+\\.?\\d*|\\.\\d+)(?:e-?\\d+)?/gi) || []).map(num), pale(p.line) ? 0 : num(l.strokeWidth), num(d.cx), num(d.cy), num(d.r), num(r.cx), num(r.cy), num(r.r), num(r.strokeWidth)]}; };
+      return {kind: way.replace(/[^a-z]/gi, ''), dashed: dashed(p.ring), gap: Number((r.strokeDasharray.match(/[\\d.]+/g) || [])[1]) || 0, nums: [...(way.match(/-?(?:\\d+\\.?\\d*|\\.\\d+)(?:e-?\\d+)?/gi) || []).map(num), pale(p.line) ? 0 : num(l.strokeWidth), num(d.cx), num(d.cy), num(d.r), num(r.cx), num(r.cy), num(r.r), num(r.strokeWidth)]}; };
     const colours = svg => { const p = parts(svg), S = getComputedStyle; return [paint(S(p.ring).fill), paint(S(p.ring).stroke), pale(p.line) || num(S(p.line).strokeWidth) < .05 ? null : paint(S(p.line).stroke), num(S(p.dot).r) < .05 ? null : paint(S(p.dot).fill)]; };
     /* The square that it takes. Of an svg inside another one, the browser gives only the box around its shapes. */
     const place = svg => { if (!svg.ownerSVGElement) return box(svg); const m = svg.getScreenCTM(), v = svg.viewBox.baseVal, left = m.e + v.x * m.a, top = m.f + v.y * m.d; return {left, top, right: left + v.width * m.a, bottom: top + v.height * m.d}; };
@@ -2565,6 +2565,15 @@ class TheStateCircle(Circles):
                 moving = [t for t, was in saw if self.differs(was, end)][-1]
                 self.assertTrue(200 <= moving <= 500, 'it still moved after %d ms, and then no more' % moving)
                 self.is_on_the_way(start, end, saw, '%s to %s' % (a, b))
+                if 'unknown' in (a, b):
+                    self.assertGreaterEqual(len([t for t, was in saw if .1 < was['gap'] < 2.9]), 3, 'the gaps of the ring jumped')
+
+    def test_only_five_states_mark_a_box_of_a_drawing(self):
+        """The other two tell of something that runs. A box with such a class, for whatever reason, gets no circle."""
+        self.page()
+        got = self.circles("""document.body.innerHTML = '<svg class="mermaid" width="800" height="60">' + STATES.map((s, i) => `<g class="node ${s}"><rect x="${i * 100 + 10}" y="20" width="80" height="30"/></g>`).join('') + '</svg>';
+            window.loomState.mark(document.body); return [...document.querySelectorAll('svg.state')].map(e => e.dataset.state)""")
+        self.assertEqual(got, list(IN_A_DIAGRAM))
 
     def test_it_goes_on_from_where_it_is(self):
         """Another state is asked for in the middle of a movement, soon and late, also the one that it came from."""
@@ -2872,19 +2881,15 @@ class TheTopicStateCircle(Circles):
     # When to use which form, one after the other.
     GUIDE = ['The circle alone, when the thing beside it has its own name, and there are many.', 'With a word, in a line of a list or of text, where the word helps.',
              'With a word in colour, once, for the thing that the page or the card is about.', 'Threads and agents keep their status.']
-    # The sentences that the person approved, and that stay as they are.
-    KEPT = {
-        'does': ['It sits on the corner of a box in a diagram, and stands before a step of a thread.',
-                 'A thread has a status instead, which also says who it waits for.', *GUIDE],
+    # All that it says. The second sentence, the first of how it looks and the last one came with the two states for something that runs.
+    TEXTS = {
+        'does': ['It says how a part of the work stands: planned, at work, needs you, stopped or finished.',
+                 'For something that runs it also says that something is wrong, or that its state is not known. Then finished also means healthy.',
+                 'It sits on the corner of a box in a diagram, and stands before a step of a thread.', 'A thread has a status instead, which also says who it waits for.', *GUIDE],
         'behaves': ['It turns from one state into the next. With less movement it changes at once.', 'It says its state as a word to a screen reader.'],
-        'looks': [],
-    }
-    # What each part has to say, also about the two new states. Their sentences were not approved word for word.
-    SAYS = {
-        'does': ('planned', 'at work', 'needs you', 'stopped', 'finished', 'wrong|error', 'not known'),
-        'behaves': (),
-        'looks': ('Planned is empty', 'At work has a dot in the colour of the theme', 'Needs you is orange with a question mark', 'stopped is dark with a bar',
-                  'finished is green with a tick', r'\bred\b[^.]*exclamation mark', r'(?:not known[^.]*\bdashed|\bdashed[^.]*not known)'),
+        'looks': ['A ring is planned or goes on, and one with gaps is not known. A full circle needs the person, is stopped, is finished or is wrong.',
+                  'Planned is empty. At work has a dot in the colour of the theme. Needs you is orange with a question mark, stopped is dark with a bar, and finished is green with a tick.',
+                  'What is wrong is red with an exclamation mark. Not known has a dashed ring and nothing in it, so it never looks like planned.'],
     }
 
     def topic(self, width=1280):
@@ -2897,14 +2902,17 @@ class TheTopicStateCircle(Circles):
     def test_the_topic_says_how(self):
         self.says_how(self.topic(), self.TITLE, (r'class="state"', r'data-state', r'state\.js', r'loomState\.of', r'loomState\.set', r'loomState\.say', r'class="standing"', r'data-in="colour"'))
 
-    def test_its_sentences(self):
-        """Those that the person approved stay word for word, and the others tell of the new states."""
+    def test_its_sentences_word_for_word(self):
+        """These, and no other."""
         was = self.browser.run("const t = document.getElementById(given[0]); return Object.fromEntries(['does', 'behaves', 'looks'].map(k => [k, [...t.querySelectorAll(`[data-ui=part-${k}] li`)].map(e => e.textContent.replace(/\\s+/g, ' ').trim())]))", self.topic())
-        for part, sentences in was.items():
-            with self.subTest(part=part):
-                self.assertEqual([s for s in sentences if s in self.KEPT[part]], self.KEPT[part])
-                for says in self.SAYS[part]:
-                    self.assertRegex(' '.join(sentences), '(?i)' + says)
+        self.assertEqual(was, self.TEXTS)
+
+    def test_in_graphite_a_link_in_a_text_has_a_line(self):
+        """Its colour is nearly the one of the text around it, in light and in dark."""
+        self.browser.open(self.PAGE, 1280)
+        lines = self.browser.run("""const R = document.documentElement, e = document.createElement('div'); e.className = 'document'; e.innerHTML = '<p>Words and <a href="#">a link</a>.</p>'; document.body.append(e);
+            return ['great-grey-owl', 'graphite'].map(t => { R.dataset.theme = t; return getComputedStyle(e.querySelector('a')).textDecorationLine; })""")
+        self.assertEqual(lines, ['none', 'underline'])
 
     def test_the_topic_colours_says_what_the_green_is_for(self):
         """For what is finished, and for what is healthy. For nothing else."""

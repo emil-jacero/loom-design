@@ -528,6 +528,8 @@ textarea.field{display:block;height:auto;min-height:64px;padding:7px 11px;resize
 .document li::marker{color:var(--muted)}
 .document a{color:var(--act-text);font-weight:500}
 .document a:hover{text-decoration:underline;text-underline-offset:3px}
+/* Graphite has no colour for a link that differs from the text around it, so there the line is always seen. */
+[data-theme=graphite] .document a{text-decoration:underline;text-underline-offset:3px}
 .document code{padding:1px 5px;border-radius:5px;background:var(--quiet-tint);font-size:var(--second)}
 .document pre{padding:12px 14px;overflow:auto;border-radius:var(--round-2);background:var(--list);font-size:var(--second);line-height:20px;overflow-wrap:normal}
 .document pre code{padding:0;background:none}
