@@ -24,19 +24,19 @@ MARKS = {'loom.css': ('/* loom.css: begin', '/* loom.css: end */'), 'icons': ('/
 
 # A text, and the grounds that it stands on. Each pair needs 4.5 to 1, in every theme, light and dark.
 READ = {
-    'ink': 'ground surface list cards strip quiet-tint act-tint', 'ink-2': 'ground surface list cards strip quiet-tint act-tint', 'muted': 'ground surface list cards strip quiet-tint',
+    'ink': 'ground surface list cards strip quiet-tint act-tint permit', 'ink-2': 'ground surface list cards strip quiet-tint act-tint', 'muted': 'ground surface list cards strip quiet-tint',
     'act-text': 'ground surface list cards act-tint', 'act-ink': 'act', 'quiet-ink': 'quiet',
     'you-text': 'ground surface list cards strip', 'you-ink': 'you', 'error': 'ground surface list cards strip error-tint', 'error-ink': 'error',
     'surface': 'muted done ink-2', 'nav': 'side', 'nav-on': 'side nav-ground', 'logo-ink': 'logo', 'count-ink': 'count',
     'code-keyword': 'surface list', 'code-text': 'surface list', 'code-number': 'surface list',
-    'bug-ink': 'bug', 'enhancement-ink': 'enhancement', 'docs-ink': 'docs', 'debt-ink': 'debt',
+    'permit-ink': 'permit', 'bug-ink': 'bug', 'enhancement-ink': 'enhancement', 'docs-ink': 'docs', 'debt-ink': 'debt',
 }
 # The set of colours for diagrams. Words stand on each fill, and each frame lies on a sheet or on the page.
 SET = ('blue', 'green', 'violet', 'olive', 'pink')
 for own in ('ink', 'ink-2'):
     READ[own] += ''.join(' d-%s-fill' % name for name in SET)
 # An outline, or the fill of something to press, and what it lies on. Each pair needs 2.5 to 1.
-SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards list strip surface', 'error': 'cards surface', 'ink-2': 'surface', 'act': 'ground surface list cards',
+SEE = {'you-line': 'cards surface', 'you-edge': 'cards', 'quiet-line': 'cards list strip surface quiet-tint', 'permit-line': 'surface ground', 'error': 'cards surface', 'ink-2': 'surface', 'act': 'ground surface list cards',
        # The ring of the state circle lies on a box, on a sheet or on the page.
        'done': 'ground surface list cards'}
 # The words on the finished bar of a gantt.
@@ -71,7 +71,8 @@ TEXTS = {
     '.notice': 'quiet-tint', '.notice[data-by=error]': 'error-tint',
     'a.card h3 svg': 'surface', '.finds [role=option] b': 'surface quiet-tint', '.terminal': 'terminal',
     '.cards>header span': 'cards', '.card': 'surface', '.about': 'surface', '.about b': 'surface', '.tags': 'surface',
-    '.tick': 'act', '.choice small': 'surface', '.choice em': 'surface', '.choice:disabled': 'surface', '.choice:disabled:hover': 'surface',
+    '.tick': 'act', '.choice small': 'quiet-tint', '.choice:is([aria-pressed=true],[aria-checked=true]) small': 'act-tint', '.choice em': 'surface', '.choice:is([aria-pressed=true],[aria-checked=true]) :is(.key,.box)': 'act',
+    '.choice:disabled': 'surface', '.choice:disabled:hover': 'surface',
     '.theme small': 'surface', '.menu .mode': 'surface', '.mode': 'surface', '.menu .mode[aria-checked=true]': 'surface', '.mode[aria-checked=true]': 'surface',
     # The words of a drawing have a fill and no colour, so site/test_diagrams.py measures them.
     '.diagram .key': 'surface', '.diagram pre.mermaid': 'surface', '.diagram .map .name': 'list act-tint', '.diagram .map .more': 'list',
