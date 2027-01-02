@@ -18,7 +18,7 @@ An agent asks with a **request**. There are eight kinds.
 | --- | --- | --- | --- |
 | **Answer** | A question, with choices or a field for free words | One choice, several, or own words | The picks and the words |
 | **Pick between designs** | Two or more pictures or pages side by side | One of them | Which one |
-| **Review** | What is to be reviewed, at one revision, and a way to open it | "Approve" or "Give feedback" | The verdict and the feedback |
+| **Review** | What is to be reviewed, at one revision, and a way to open it | "Approve", "Give feedback", or "Approve with feedback", as [the Software Factory](software-factory.md#reviews) says | The verdict and the feedback |
 | **Merge** | The repo, the change, and how its checks stand | "Merge it", which acts at once, or "Not yet" | That it is merged, or what is missing |
 | **Work by hand** | The steps, one by one | "Done", with how it went, or "I cannot do this" | How it went |
 | **Command** | The exact command, and where it can run | Run it on a connected computer, or run it by hand | What the command printed |
@@ -48,14 +48,14 @@ Every request is of one of two sorts. The agent says which.
 
 The [mock](../mocks/inbox/) shows the Inbox with each kind of request. It has two modes.
 
-- **"Needs you"** holds every request that is open, from all Projects and automations. It carries their number, which is also beside the word "Inbox" in the navigation.
-- **"For you"** holds what the person may want to see: [news and notes](#news-and-notes), and threads that stand still because of an agent or of something outside, which the person cannot change. It has no number. A thread that stands still because of an error is no such case: it comes to "Needs you".
+- **"Needs you"** holds every request that is open, from all Projects and automations. It carries the number of those that the person can answer now, which is also beside the word "Inbox" in the navigation.
+- **"For you"** holds what the person may want to see: [news and notes](#news-and-notes), and threads that stand still for a reason that the person cannot change, such as an agent, something outside, or a fresh start after a crash. It has no number. When the cause is an error, Loom asks the person what to do, and that request stands in "Needs you" and counts.
 
 ![The mode "For you", with news, notes, and a thread that stands still](../mocks/inbox/pictures/for-you.png)
 
 In both, the threads stand on the left and the opened one on the right. A run of an automation stands there like a thread. Threads that are blocked come first. On a phone the list fills the screen, and a press opens one thread.
 
-**Only "Blocked by you" reaches the person when Loom is not open,** as a notification. A request of the other sort does so at the moment when it turns into this one.
+**Only "Blocked by you" reaches the person when Loom is not open,** as a notification. A request that "Waits for you" sends one only when it turns into "Blocked by you".
 
 A thread has the same list for itself, under the same name "Needs you".
 
@@ -64,13 +64,13 @@ A thread has the same list for itself, under the same name "Needs you".
 A request is drawn as a card. All cards are built alike.
 
 - **At the top** stands whether the agent stands still or goes on, and since when.
-- **Then the question, and what one needs to know to answer it:** what is so today, and why it matters. Pictures stand here too.
+- **Then the question, and what one needs to know to answer it:** what is so today, and why it matters. The person has not seen the plan or the reports of the agent. So this is in plain words, and names things and never an id. Pictures stand here too, above the choices, so that the person sees them first.
 - **Then the choices.** Each says what it leads to. The one that the agent recommends is marked. The reason for it, and what speaks for and against each choice, stay folded until the person opens them.
 - **At the lower end one field for words.** With a pick, the words are a note. Without a pick, they are an answer in the person's own words.
 - **Beside it "Ask back".** It sends the words as a question to the agent. The card then waits for the agent and is not counted. The explanation is added to the card above the choices, and the card is counted again.
 - **And "Skip".** The agent works out the rest by itself, and a note can go along.
 
-**Words alone are never a yes, and a skip is never a yes.** A leave, a review and a merge need the press that says so. An agent that was skipped there does not have the leave, the approval or the merge. It looks for a way without it, or asks again with something new.
+**Words alone are never a yes, and a skip is never a yes.** A leave, a review and a merge need the press that says so. With only words, their card stays open: the words can go to the agent as a question back, and not as an answer. When the person skips such a card, the agent does not have the leave, the approval or the merge. It looks for a way without it, or asks again with something new.
 
 ## What becomes of an answer
 
@@ -78,11 +78,11 @@ A request is drawn as a card. All cards are built alike.
 
 **What is sent is never changed.** A person who changes their mind answers the same card again. The new answer replaces the old one, both stay readable, and the agent hears of it. What it has to do again is its work to find out.
 
-**The first answer counts.** The same card can be open on the computer and on the phone. When one has sent its answer, the other shows that answer.
+**Between two devices, the first answer counts.** The same card can be open on the computer and on the phone. When one has sent its answer, the other shows that answer. An answer that the other one sends without having seen it does not count as a change of mind: the card shows both, and the person can then replace the first.
 
 **An agent can take a request back or replace it,** and gives a reason. It then leaves the Inbox, and the thread keeps it with the reason.
 
-**The answer goes to the thread and not to the agent.** An agent can end while its question is open. The fresh agent that takes over sees the question as open, and gets the answer.
+**The answer goes to the thread, or to the run, and not to the agent.** An agent can end while its question is open. The fresh agent that takes over sees the question as open, and gets the answer.
 
 ## One question, from the agent to the answer and back
 
@@ -112,7 +112,9 @@ sequenceDiagram
 
 Messages checks each request before the person sees it. When a part is missing, the request goes back to the agent, which hears what is missing.
 
-- **Every request** has its kind, its sort, the thread or run that it belongs to, a title, what is so today, and why it matters.
+A request belongs to a thread or to a run. One that Loom itself asks can belong to something else, such as a Claude account.
+
+- **Every request** has its kind, its sort, what it belongs to, a title, what is so today, and why it matters.
 - **One that waits** also says before what it is needed.
 - **Every choice** says what it leads to, and a recommendation has a reason. An agent does not have to recommend anything.
 - **Each kind has parts of its own:** a review its revision, a merge its repo and its checks, work by hand its steps, a command its exact words and the places where it can run, a secret its name and what it is for, and a leave the exact act.
@@ -140,7 +142,7 @@ The value of a secret goes from the field straight into the store of secrets. It
 Both stand in "For you". Neither waits for the person.
 
 - **News** tells what happened and asks for nothing, such as "The calendar is ready". It has a title, a text and perhaps pictures. What the person has not opened yet has a mark.
-- **A note** is a small improvement that an agent found on the way and did not make. The person can choose: fix it now, later in this thread, or keep it as debt. The choice holds at once, because no answer hangs on it. [The Software Factory](software-factory.md#notes-on-the-way) says where notes come from. A note that is still open when its thread ends becomes debt by itself.
+- **A note** is a small improvement that came up on the way and was not made. The person can choose: fix it now, later in this thread, or keep it as debt. The choice holds at once, because no answer hangs on it. [The Software Factory](software-factory.md#notes-on-the-way) says where notes come from. A note that is still open when its thread ends becomes debt by itself.
 
 ## Its place in Loom
 
@@ -168,10 +170,10 @@ Each thing is kept in one place, and that place is right when another one shows 
 | What a message shows | The artifact, at the revision that the message names |
 | The value of a secret | The store of secrets |
 | A leave | The grant that the gateway checks. The answer in the record says where it came from |
-| The status of a thread | The Software Factory, which works it out from the open requests |
+| The status of a thread | The Software Factory, which works it out from the open requests and from what its agents do |
 | What was picked and not sent | Messages, for this person, until it is sent |
 
-**What an agent can do** is ask, explain, replace a request, take one back, tell news, and leave a note. It cannot answer a request, and it cannot mark something as read. What a person skipped or asked back reaches it as exactly that, and never as an empty answer.
+**What an agent of Loom can do** is ask, explain, replace a request, take one back, tell news, and leave a note. It cannot answer a request, and it cannot mark something as read. A program outside Loom can answer a gate when a person gave it that right, as [the way in](identity-and-the-gateway.md#the-way-in) says. The request then closes. What a person skipped or asked back reaches it as exactly that, and never as an empty answer.
 
 **No agent says who it is.** The product that runs the agent tells Messages which thread or run is asking. An agent of the Software Factory reads the messages of its own Project and of no other.
 
@@ -194,4 +196,7 @@ Each thing is kept in one place, and that place is right when another one shows 
 - **"Always" for an automation.** A leave can hold for a whole Project. Whether it can hold for one automation is not decided.
 - **Where Messages runs,** when a person uses only one of the two products, and on one computer.
 - **How long news stays** in "For you".
+- **Who notices that an agent can do nothing more,** so that "Waits for you" turns into "Blocked by you": the agent, or Loom?
+- **A new answer that comes too late,** to a gate that is closed or a merge that is done. The act cannot be taken back. What does the card then offer?
+- **A thread that is dropped** while requests are open. What becomes of them?
 - **How to notice empty words.** A second agent that does not know the work could read each question first. It costs more and takes longer, and it can be added without changing anything else.

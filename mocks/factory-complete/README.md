@@ -12,8 +12,8 @@ The two Projects, their repos and all numbers are invented. The page keeps every
 | Press the card | The card gives way, and its details open at the right: the status, the way of the thread, and the time of the agent and of the person apart from each other. |
 | Press "Open the thread", then "Let time pass" | At the top stands the way of the thread: what is used, what is estimated, and when it needs the person. Below it the thread stands in chapters, one for each phase of the workflow. A finished chapter closes itself. |
 | Press "Open the handoff" | A fresh agent takes over at each phase. The page shows what it was given, and what it asked the agent before it. |
-| Open "Waits for you" | All open questions in one place. The one that stops the work comes first. |
-| Pick an answer and send it | The status changes from "Blocked by you" to "Needs you", and then to "Working". |
+| Open "Needs you" | All open questions in one place. The one that stops the work comes first. |
+| Pick an answer and send it | The status changes from "Blocked by you" to "Waits for you", and then to "Working". |
 | Press "Let time pass" and open the review | With no comment there is "Approve". With a comment there are "Give feedback", which sends the thread back to its phase Fix, and "Approve with feedback", which keeps the comment for later. |
 | Press one of them, then "Send 1 answer" | A review is an answer like the others, and goes out with them. Until then it can be changed. |
 | Press "Merge" | The person presses it, and the card moves to Done. The last handoff goes to the Project: what to remember, and the way back. |
@@ -63,11 +63,11 @@ Every part of a screen that a description needs has a name in the attribute `dat
 
 ## What the mock does not show
 
-- How a question and a message look in the end. They have the colours and the letters of the Design System, and a design of their own comes later.
+- The Inbox and the cards as they are designed since 2027-01-02, with the mode "For you", the field for a note, "Ask back" and "Skip". The [mock of the Inbox](../inbox/) shows them. The Inbox here is the one from before.
 - Several people. The design is for one person.
 - Large work in several parts. At first it is several threads with lines between them.
 - A screen for artifacts. Documents show in their thread.
 - The moment when the person approves a plan. The threads that are past it say so, and the plan opens from the thread.
 - What the switches under "An agent asks before" change. They can be pressed, and the agents of the mock ask all the same.
 - How a draft becomes an issue on GitHub.
-- A phone in full. The Inbox, "Waits for you", the review and the bar at the lower edge that leads to the pages are made for one. The other screens fit on it, but nobody has designed how they are used there. The documents of a thread cannot be opened on it.
+- A phone in full. The Inbox, "Needs you", the review and the bar at the lower edge that leads to the pages are made for one. The other screens fit on it, but nobody has designed how they are used there. The documents of a thread cannot be opened on it.

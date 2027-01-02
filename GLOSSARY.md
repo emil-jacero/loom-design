@@ -19,7 +19,7 @@ The product that starts runs on a schedule or on an outside event, and shows the
 _Avoid_: Frontend, portal
 
 **Platform service**:
-The one part of the Integration Platform that is always on. It keeps time and listens for the triggers, fetches for the live data sources, serves the Pane, and tells people that a gate is open.
+The one part of the Integration Platform that is always on. It keeps time and listens for the triggers, fetches for the live data sources, serves the Pane, and hands each open gate to Messages.
 _Avoid_: Platform, loom-platform, server, backend
 
 **Software Factory**:
@@ -77,7 +77,7 @@ A group of cards that one rule chose. The rule chooses and sorts artifacts by th
 _Avoid_: Section, widget, list
 
 **Card**:
-One drawn item in a panel. It shows one revision of an artifact, live data, or the answer to one question to the Map.
+One drawn item in a panel. It shows one revision of an artifact, live data, or the answer to one question to the Map. In the Inbox, a card shows one request.
 _Avoid_: Tile, widget
 
 **Live card**:
@@ -169,7 +169,7 @@ _Avoid_: Tool, macro, saved query
 ### Messages
 
 **Inbox**:
-The one screen where a person sees what agents ask and tell, from all of Loom. It has two modes: "Needs you" holds every open request, and "For you" holds news, notes, and threads that stand still for a reason that the person cannot change.
+The one screen where a person sees what agents ask and tell, from all of Loom. It has two modes: "Needs you" holds every open request and carries their number, and "For you" holds news, notes, and threads that stand still for a reason that the person cannot change.
 _Avoid_: Queue, notification centre
 
 **Request**:
@@ -177,15 +177,15 @@ What an agent asks of a person: an answer, a pick between designs, a review, a m
 _Avoid_: Prompt, ticket, action item
 
 **Leave**:
-The permission of a person for one act of an agent, for once, for this thread, or always in this Project. Loom keeps it as a grant.
+The permission of a person for one act of an agent, for once, for this thread or run, or always in this Project. Loom keeps it as a grant.
 _Avoid_: Permission, approval
 
 **News**:
-A message that tells what happened and asks for nothing.
+A message that tells what happened and asks for nothing. The web API of the engine also calls its stream of events news.
 _Avoid_: Update, notification, report
 
 **Note**:
-A small improvement that an agent found on the way and did not make. The person chooses whether it is fixed now, later in the same thread, or kept as debt. The words that a person adds to an answer are a note too, in the ordinary sense.
+A small improvement that came up on the way and was not made. The person chooses whether it is fixed now, later in the same thread, or kept as debt. The words that a person adds to an answer are a note too, in the ordinary sense.
 _Avoid_: Idea, suggestion, finding
 
 ### Automation
@@ -269,11 +269,11 @@ The structured facts of a thread, kept beside its record: its phase, its status,
 _Avoid_: Metadata, status
 
 **Store**:
-Where the Software Factory keeps the record and the state of every thread, and the documents. It belongs to the Software Factory, and not to the engine.
+Where the Software Factory keeps the state of every thread, and the documents. The messages and the answers stand in Messages. It belongs to the Software Factory, and not to the engine.
 _Avoid_: Database, backend
 
 **Backup**:
-A copy of the store in a folder outside the cluster, made each hour. Loom needs it only when the cluster or its disk is gone. The backup of an app that the Map shows is the ordinary word.
+A copy of the store and of the record of Messages in a folder outside the cluster, made each hour. Loom needs it only when the cluster or its disk is gone. The backup of an app that the Map shows is the ordinary word.
 _Avoid_: Hourly copy, snapshot
 
 **Handoff**:

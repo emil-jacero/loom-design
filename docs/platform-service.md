@@ -18,8 +18,8 @@ It is a part of the Integration Platform. It is not a part of the engine, and it
 | --- | --- | --- |
 | Keeps time and listens | At a set time, or when an outside event arrives, it starts a run. It remembers what it has seen, so the same event does not start two runs. | [Automation](automation.md) and its triggers |
 | Fetches live data | When a view needs live data, it fetches for the live data source. Nothing it fetches is stored. | Live data sources |
-| Serves the Pane | It hands the Pane its views, the artifacts and the open gates, and takes gate answers and feedback back to the engine. It passes the questions of a card to [the Map](map.md), and the answers back. | The Pane |
-| Tells people | It sends a message to a person when a run waits at a gate. | People |
+| Serves the Pane | It hands the Pane its views, the artifacts and the open gates, and takes the answers of gates and feedback back to the engine. It passes the questions of a card to [the Map](map.md), and the answers back. | The Pane |
+| Asks people | When a run waits at a gate, it makes a request of it for [Messages](messages.md), and the person finds it in the Inbox. It passes the answer on to the engine, and takes the request back when the gate closes in another way. | People |
 
 ## What it leaves to the engine
 

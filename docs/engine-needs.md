@@ -87,7 +87,7 @@ These needs are not settled, because the question behind each one is on [the lis
 
 ## What the Integration Platform does not ask
 
-The engine needs no clock, no open door to the outside for events, no screens, and no way to send messages to people. The Platform service does all four.
+The engine needs no clock, no open door to the outside for events, no screens, and no way to send messages to people. The Platform service does the first three, and hands an open gate to [Messages](messages.md), which reaches the person.
 
 ## What Awareness asks
 

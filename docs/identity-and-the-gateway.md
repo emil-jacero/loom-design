@@ -219,7 +219,7 @@ For a workflow of the engine that goes from a feature to a pull request, the gra
 
 Some acts need the leave of a person at the moment they happen: a merge, a release, a message to a customer. Such an act is a gate.
 
-The answer of the gate is kept as a grant with four fields: who gave it, for which act, for which exact thing, and until when. The exact thing is, for a merge, the commit that the person saw. The gateway checks this grant like any other. The model does not judge whether the person's words covered the act.
+The answer of the gate is kept as a grant with four fields: who gave it, for which act, for which exact thing, and until when. How long a leave can last is in [Messages](messages.md#leave): once, for this thread or run, or always in this Project. The exact thing is, for a merge, the commit that the person saw. The gateway checks this grant like any other. The model does not judge whether the person's words covered the act.
 
 ## Whose name the world sees
 
@@ -365,7 +365,6 @@ These needs add to [what the Integration Platform asks of the engine](engine-nee
 - **Who owns a connection:** a person, a project, or the agent itself?
 - **Who may add a connector.** Is a connector an artifact that a person approves before the gateway uses it, as a template is?
 - **A new version of a workflow.** Is the owner of a connection asked again when the workflow that uses it changes?
-- **How long leave from a gate lives:** one act, one run or one thread?
 - **Which acts need a gate,** and who sets that: the author of the workflow, the owner of the connection, or both?
 - **A team.** For whom does a run work when a second person answers its gate?
 - **Text from outside.** The gateway knows which launches have read text that nobody in Loom wrote. Should such a launch make no outward act without a gate?

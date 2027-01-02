@@ -3551,10 +3551,10 @@ class TheRoomOfALine(SecondUse):
     BUTTON = '<button class="button clear">' + SIGN % (18, 18) + '%s</button>'
     # One that is short, one that waits for a review and so has a link, one that was answered, and one with a long name.
     LINES = ''.join(map(LINE.__mod__, (
-        ('What does it cost?', 'Fees', '', 'need', 'Idea', 'Needs you', BUTTON % 'Answer'),
+        ('What does it cost?', 'Fees', '', 'need', 'Idea', 'Waits for you', BUTTON % 'Answer'),
         ('Must a neighbour say why they refuse a swap?', 'Swap a booking with a neighbour', '', 'blocked', 'Build', 'Blocked by you', '<a class="button clear" href="#">' + SIGN % (18, 18) + 'Review</a>'),
-        ('Who may see the notes to the caretaker?', 'Notifications', '<span class="said">' + SIGN % (18, 18) + '<span><b>Answered</b> Only the caretaker</span></span>', 'need', 'Verify', 'Needs you', BUTTON % 'Change'),
-        ('Two tenants press Book for the same hour, and the first one gets it: what does the second one see, and who tells them about it?', 'Two tenants can book the same hour in the laundry and in the sauna', '', 'need', 'Build', 'Needs you', BUTTON % 'Answer'))))
+        ('Who may see the notes to the caretaker?', 'Notifications', '<span class="said">' + SIGN % (18, 18) + '<span><b>Answered</b> Only the caretaker</span></span>', 'need', 'Verify', 'Waits for you', BUTTON % 'Change'),
+        ('Two tenants press Book for the same hour, and the first one gets it: what does the second one see, and who tells them about it?', 'Two tenants can book the same hour in the laundry and in the sauna', '', 'need', 'Build', 'Waits for you', BUTTON % 'Answer'))))
 
     def lines(self):
         """Each line of the window, from its own left upper corner."""

@@ -17,7 +17,7 @@ Work on software is spread over many repos, sessions and folders. Agents work fa
 
 - **Its agents are Claude Code,** which is not changed. Each one works in a **sandbox** of its own: a closed place, from which it reaches only what Loom lets it reach.
 - **It runs on Kubernetes,** also on one computer.
-- **It keeps its threads and documents in a store of its own.** That store inherits the artifact system of the Loom engine and refines it. The Software Factory is not built on the engine, because Kubernetes and several Projects are what the engine cannot do yet. An agent that is built on the engine may join much later.
+- **It keeps its threads and documents in a store of its own.** That store inherits the artifact system of the Loom engine and refines it. The Software Factory is not built on the engine, because Kubernetes and several Projects are what the engine cannot do yet. An agent that is built on the engine may join much later. What agents ask and the person answers stands beside it, in the record of [Messages](messages.md).
 - **It learned from three things:** the board from GitHub Projects, the questions and reviews from [Plannotator](https://github.com/backnotprop/plannotator), and the way of a thread from [Towpath](https://github.com/emil-jacero/towpath) and [Idea to Code](https://github.com/emil-jacero/idea-to-code).
 
 ## A day with it
@@ -39,7 +39,7 @@ An invented Project, a booking app for a shared laundry room:
 A model forgets, and the record does not. So nothing that matters may live only in the head of one agent.
 
 - **Any session can be stopped, and a fresh agent goes on without loss.** This holds for a crash, for a limit, and for the end of a phase. At most one step is done again. A step is one thing that an agent does, such as a change of a file or a run of the tests.
-- **Loom stands between the agent and the person.** It keeps every message, every question with its answer, every decision, and all debt that the work found.
+- **Loom stands between the agent and the person.** It keeps every message, every question with its answer, every decision, and all debt that the work found. [Messages](messages.md), a part that all of Loom shares, carries what an agent asks and tells.
 - **Loom keeps the agent on the path.** The workflow is the path. The agent may leave it, pause, or change the direction when that is needed.
 - **Loom writes what it can.** It makes cards, summaries and reviews from short calls of the agent. The agent writes less, and it reads less.
 
@@ -100,7 +100,7 @@ A thread leaves two things. The **record** is what a person would read: messages
 
 An agent can read the other threads of its Project, and it cannot change them.
 
-A thread has two views: by time, and "Waits for you", a tab with a number.
+A thread has two views: by time, and "Needs you", a tab with a number.
 
 ### The way of a thread
 
@@ -116,7 +116,7 @@ At its top, a thread shows its way: one part for each phase, as wide as its time
 | Level | What it means | How it looks |
 | --- | --- | --- |
 | Working | The agent works. What it does, such as testing, stands only in the panel. | A pale fill |
-| Needs you, Needs an agent, Needs something outside | It goes on for now, and waits for what the status names | An outline |
+| Waits for you, Waits for an agent, Waits for something outside | It goes on for now, and will stand still without what the status names | An outline |
 | Blocked | It stands still: by the person, by an agent, by something outside, or by an error | Filled |
 | Paused | The person stopped it, and can let it go on | A pale fill, with the sign of a pause |
 
@@ -126,9 +126,9 @@ On a card the status is the strip along the lower edge, and a line in its colour
 
 A thread ends as **Done**, when its work is out, or as **Dropped**, when the person stopped it for good. The record and the branch of a dropped thread stay, and its card goes back to the backlog. The work can start again from there, with a fresh thread. A thread that waited for the dropped one asks the person whether it goes on without it.
 
-**A silent agent is asked once.** When it does not answer, the thread shows an error and comes to the person.
+**A silent agent is asked once.** When it does not answer, the thread shows an error, and Loom asks the person what to do.
 
-**No thread stands still unnoticed.** Some stand still and ask nothing, because they wait for an agent or for something outside, or because Loom is starting a fresh agent after a crash. On Home they come first under "At work now", and in the Inbox they stand below the others, under a line of their own. The number does not count them.
+**No thread stands still unnoticed.** Some stand still and ask nothing, because they wait for an agent or for something outside, or because Loom is starting a fresh agent after a crash. On Home they come first under "At work now", and in the Inbox they stand under "For you". The number does not count them.
 
 ### The handoff
 
@@ -156,49 +156,25 @@ The person can open an editor in the browser. On a thread it shows the files of 
 
 ## What waits for the person
 
-A thread asks for three things: an answer, a review, or a merge. All of them stand in "Waits for you", in the order in which they hold up work.
+An agent can ask for an answer, a review, a merge and [five other things](messages.md#what-an-agent-can-ask-for). How a request looks, what the person can press and what becomes of the answer is in [Messages](messages.md), because all of Loom asks in the same way. Here stands what is special to the Software Factory.
+
+All that a thread asks stands in "Needs you", in the order in which it holds up work.
 
 ![What waits for the person in one thread](../mocks/factory-complete/pictures/waits.png)
 
 - **The number is the number of open things.** It falls with each answer that is sent.
-- **The Inbox gathers it from all Projects.** The threads stand on the left, and the opened one on the right, with what happened in it and the decisions that it needs. One button below the list sends the answers of all threads. Until then an answered thread keeps its status, and says "Answered" beside it.
-- **"Waits for you" and the Inbox also work on a phone.** There the Inbox is the list. A press opens a thread on the whole screen, and an arrow leads back.
-- **A question says what it stops:** the whole thread, a later piece of the work, or nothing yet. This decides whether the thread says "Blocked by you" or "Needs you".
+- **The [Inbox](messages.md#the-inbox) gathers it from all Projects,** and from the automations of the Integration Platform. One button below the list sends the answers of all threads. Until then an answered thread keeps its status, and says "Answered" beside it.
+- **The requests decide the status of the thread.** With one request that is "Blocked by you", the thread is blocked. When all of them can wait, the thread says "Waits for you".
 - **Home gathers it for one Project.** What needs the person comes first, in one large block, and the first thing is open to answer. With nothing to do, the block is one line that says so. Below it stand the cards at work, the cards that come next, and what happened since the last visit.
 - **Nothing goes out without a yes.** The person presses each merge. This is the default, and the person can loosen it. So it is not one of the rules under "Never".
 - **What the agent decided by itself** is one line under the questions. It opens into a list, and the person can still change each entry.
 - **What is done stays in reach.** With nothing left to do, the Inbox looks empty and calm.
 
-![The Inbox, with what waits in two Projects](../mocks/factory-complete/pictures/inbox.png)
+![The Inbox, with what waits in two Projects and an automation](../mocks/inbox/pictures/inbox.png)
 
 ### Questions
 
-A question is one of three types: one choice, several choices, or free words.
-
-- **It brings what the person needs to decide.** The person has not seen the plan or the reports of the agent. So the background is in plain words, it names things and never an id, and it says what exists today and why the choice matters. Pictures and extra words stand above the question, so that the person reads them first.
-- **A person who still does not understand asks back.** The answer is added above the question.
-- **The answer that the agent recommends is marked,** when it recommends one.
-- **A choice can carry what speaks for and against it.** That stays folded until the person opens it.
-- **Answers are sent together.** The person picks first and then sends. The answers of one thread reach the agent in one batch, and until then each of them can be changed.
-
-The picture shows the way of one question.
-
-```mermaid
-sequenceDiagram
-    participant A as Agent
-    participant L as Loom
-    participant P as Person
-    A->>L: ask, with a few fields and pointers
-    L->>P: a card, with the context above the question
-    P->>L: I do not understand
-    L->>A: clarify
-    A->>L: explain
-    L->>P: the answer, added above the question
-    P->>L: picks, then sends all answers of the thread
-    L->>A: one short message with the answers
-```
-
-An [older mock](../mocks/factory-questions/) shows each type of question beside the call of the agent.
+A question is one of three types: one choice, several choices, or free words. What it must bring, how a person asks back, and how the answers are sent is in [Messages](messages.md#a-card), with the [way of one question](messages.md#one-question-from-the-agent-to-the-answer-and-back) from the agent to the answer and back.
 
 ### Reviews
 
@@ -265,7 +241,7 @@ Everything runs in one Kubernetes cluster. On one computer the cluster runs in D
 | **Page** | Shows Loom, and keeps nothing | A login, the store | Reload it. Nothing is lost. |
 | **Loom server** | Holds the rules, and writes into the store. Nothing else writes there. | A login | It starts again and reads the store. Until then the agents wait after their step. |
 | **Supervisor,** at first a part of the server | Starts the sandboxes, puts them to sleep and wakes them. Sees a sandbox that died, a limit that is near, and a thread that stands still. | A login | As the server. When it is back, it looks at every sandbox. |
-| **Store** | Holds the record and the state of every thread, and the documents. PostgreSQL and a place for files. | A login | Loom stops and says so. It comes back from the backup. |
+| **Store** | Holds the state of every thread, and the documents. PostgreSQL and a place for files. | A login | Loom stops and says so. It comes back from the backup. |
 | **Sandbox of a thread** | Claude Code, with its own copy of the repos on its own branch | A login, another Project, its own limits to change | A fresh agent goes on. At most the last step is done again. |
 | **Sandbox of the editor,** one for each Project | The editor on the default branches | A login, another Project | It starts again. |
 | **Sandbox of the GitHub sync,** one for each Project | Reads issues and pull requests, and writes what Loom says | The login itself | The board says since when it is not fresh. The agents go on. |
@@ -275,8 +251,8 @@ The sandboxes and the gateway come from [Agent Substrate](https://github.com/age
 
 - **An agent begins its next step only when Loom has saved the last one.** A sandbox that dies loses what stood only in it. So a sleeping sandbox is a quick way to go on, and never the only copy.
 - **Only the gateway holds logins,** also for the GitHub sync. So there is one place to guard, and one place to test.
-- **Loom makes a backup of the store each hour,** in a folder outside the cluster that the person chooses. It is for the day when the whole cluster is deleted or a disk breaks. Then at most an hour is lost. A crash or a restart does not need it. The logins are not in it. Bringing the backup back is a test.
-- **The server knows from the sandbox who speaks,** which Project and which thread. It does not take the word of an agent for it.
+- **Loom makes a backup of the store and of the record of Messages each hour,** in a folder outside the cluster that the person chooses. It is for the day when the whole cluster is deleted or a disk breaks. Then at most an hour is lost. A crash or a restart does not need it. The logins are not in it. Bringing the backup back is a test.
+- **The server knows from the sandbox who speaks,** which Project and which thread. It does not take the word of an agent for it, and tells Messages who asks.
 - **An agent can ask what is there in the world of its Project.** A Project can name a world of [Awareness](awareness.md). Its agents then ask the Map and the Handbook of that world through the gateway, and of no other world. A Project without one works as before.
 - **The Project as files is a folder that Loom makes:** `repos/`, `threads/` and `documents/`. What an agent may do and spend does not stand in it, because an agent could change it there.
 
@@ -317,8 +293,8 @@ A running site is a form of its own. Something must start the site, in a contain
 A note is a candidate for an improvement that turns up while the work goes on. One example is a comment of the person on a message or on a document. The idea comes from Idea to Code.
 
 - **An agent writes the notes.** It is the agent of the thread, or a second one that runs beside it and only looks for such candidates.
-- **The notes wait for the end of the phase.** Then the person gets them as questions. These questions block nothing: the work goes on.
-- **The person chooses one of three things for each note:** fix it now, keep it for later in the same thread, or keep it as debt.
+- **The notes wait for the end of the phase.** Then they come together into the Inbox, under ["For you"](messages.md#news-and-notes). They block nothing: the work goes on.
+- **The person chooses one of three things for each note:** fix it now, keep it for later in the same thread, or keep it as debt. A note without a choice becomes debt when the thread ends.
 
 ## Debt
 
@@ -482,7 +458,7 @@ flowchart LR
     PD -->|"requirements"| SP
 ```
 
-- **The Project holds what spans repos, and the record of the work:** the product design of a feature, the contracts between the repos, and every question, answer and decision.
+- **The Project holds what spans repos, and the record of the work:** the product design of a feature, and the contracts between the repos. Every question, answer and decision of its threads belongs to it too, and stands in the record of [Messages](messages.md).
 - **A repo holds what its code must stay true to:** the specs, the glossary, the decision records, the standards and the test strategy. They travel with the code, they are reviewed in the pull request, and a tool that knows nothing of the Software Factory can read them.
 - **One place is the source, and the other holds a print**, as `decisions.md` is a print of the log. Then the two places cannot drift apart.
 - **So the levels lean two ways.** Product design leans to the Project. Program design leans to the repo. Architecture design is in both: between the repos it belongs to the Project, and inside a repo it belongs to the repo. The slices belong to their change, in its repo.
@@ -498,7 +474,7 @@ These things come later:
 - **Operations:** what happens to the software after the merge.
 - **A screen for all artifacts of a Project.** It hangs on the design of the store. Documents show in their thread.
 - **Rules of the person's own on the board,** such as "when this happens, move the card".
-- **The board on a phone.** "Waits for you" and the Inbox work there from the start.
+- **The board on a phone.** "Needs you" and the Inbox work there from the start.
 - **One thread that leads others.** At first, large work is several threads with lines between them, which say who waits for whom. The section below is the first picture of more.
 
 ### Later: a thread that follows several changes
@@ -532,19 +508,16 @@ Still open in this picture: whether a change is a thread of its own, how many ch
 
 The [list of deep dives](../deep-dives.md) holds these and more. The rest hangs on the first four.
 
-- **The store: the artifact system and a journal.** What the artifact system takes on, what holds messages, questions and decisions, and how the two fit together.
+- **The store and the artifact system.** What the artifact system takes on. Messages, questions and decisions stand in [Messages](messages.md).
 - **The definition of a workflow:** its exact form, the fields of the handoff, and whether a thread also shows the parts of a phase, as a checklist.
 - **The sandbox of Claude Code:** what it may reach, which tools the agent gets, and how tests run in it that start containers of their own.
 - **Secrets:** how they are stored, how an agent uses one that it never sees, and in whose name Loom writes on GitHub.
 - **What a fresh agent at every phase costs,** how much it reads when it begins, and whether the handoff carries enough. If it does not, a fresh agent takes over only when it must, and the handoff stays.
-- **A question that is open in two places,** such as the computer and the phone: what the second one shows when the first one has answered.
 - **What a person sets for themselves,** outside the Projects. When a review goes out and which theme Loom shows are the first such settings.
-- **How much works on a phone.** The Inbox and "Waits for you" do. Reading a plan there and approving it is not designed.
+- **How much works on a phone.** The Inbox and "Needs you" do. Reading a plan there and approving it is not designed.
 - **How well an agent estimates each phase.** The way of a thread needs it, and nobody has tried it. When the estimates are bad, the way shows the phases without minutes.
 - **What the wait costs** when an agent begins its next step only after the last one is saved.
 - **The tests of the Software Factory itself,** with agents that try each part of a screen against its written description.
-- **How the context of a question is made,** and how much of it is enough.
-- **A message that asks for nothing,** such as a report: how the person sees that it is new.
 - **A side step that comes back:** work that leaves a thread to build or fix one thing, gets only the context that it needs, and returns.
 - **How improvement in the loop and out of the loop meets** the lessons, the recall and the Lab of Loom.
 - **A running site as something to give feedback on.**

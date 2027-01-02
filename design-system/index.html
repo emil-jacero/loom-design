@@ -22,7 +22,7 @@
 :is(.texts,.advice) ul{display:grid;gap:8px}:is(.texts,.advice) li{line-height:21px}.advice h3{font-size:var(--second);line-height:20px;font-weight:600;color:var(--muted);margin-bottom:6px}
 .how summary{width:fit-content;padding:4px 0;color:var(--muted);font-size:var(--second);line-height:20px;cursor:pointer}.how summary:hover{color:var(--ink)}
 .how pre{margin:8px 0 0;padding:14px 16px;border-radius:var(--round-2);background:var(--list);color:var(--ink-2);font-size:var(--small);line-height:20px;white-space:pre-wrap;overflow-wrap:anywhere}
-@media (max-width:820px){.texts{grid-template-columns:minmax(0,1fr);gap:20px}.page{padding:24px 16px 64px;gap:44px}.shown{padding:16px}}
+@media (max-width:820px){.texts{grid-template-columns:minmax(0,1fr);gap:20px}.page{padding:24px 16px 64px;gap:44px}.shown{padding:16px}.shown:has(.needs){padding:16px 8px}}
 .contents{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:-28px}
 .soon{margin-left:6px;font-size:var(--second);font-weight:500;color:var(--muted)}.topic>.says{max-width:680px;margin-top:-8px}
 .rules{display:grid;gap:8px;max-width:760px}.rules li{line-height:21px}
@@ -543,14 +543,14 @@ In a page the bar is the last thing in "shell", after "main". It shows only up t
 <section class="topic" data-ui="part" data-id="tabs" id="tabs">
   <h2>Tabs</h2>
   <div class="shown" data-ui="part-example">
-    <nav class="tabs" aria-label="Views of the thread"><a href="#tabs" aria-current="page">In order</a><a href="#tabs">Waits for you<span class="count">2</span></a></nav>
+    <nav class="tabs" aria-label="Views of the thread"><a href="#tabs" aria-current="page">In order</a><a href="#tabs">Needs you<span class="count">2</span></a></nav>
   </div>
   <div class="texts">
     <div data-ui="part-does"><h3>What it does</h3><ul><li>They are several views of the same thing, such as a thread in order and what waits in it.</li><li>They are not for the pages of a product. Those stand in the side.</li></ul></div>
     <div data-ui="part-behaves"><h3>How it behaves</h3><ul><li>A press shows the other view below them, and nothing else changes.</li><li>A number beside a name says how many things are in it. Without any there is no number.</li></ul></div>
     <div data-ui="part-looks"><h3>How it looks</h3><ul><li>The names stand in a line, muted. The open one has the full colour of the text, and a line of 2 px below it. Its letters get no bolder, because that would push the names beside it.</li><li>The first name begins where the text of the page begins. On a narrow screen the names that find no room stand on a second line.</li></ul></div>
   </div>
-  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;nav class="tabs" aria-label="Views of the thread"&gt;&lt;a href="#tabs" aria-current="page"&gt;In order&lt;/a&gt;&lt;a href="#tabs"&gt;Waits for you&lt;span class="count"&gt;2&lt;/span&gt;&lt;/a&gt;&lt;/nav&gt;</pre></details>
+  <details class="how"><summary>The HTML of it, for whoever builds a page</summary><pre>    &lt;nav class="tabs" aria-label="Views of the thread"&gt;&lt;a href="#tabs" aria-current="page"&gt;In order&lt;/a&gt;&lt;a href="#tabs"&gt;Needs you&lt;span class="count"&gt;2&lt;/span&gt;&lt;/a&gt;&lt;/nav&gt;</pre></details>
 </section>
 
 <section class="topic" data-ui="part" data-id="menu" id="menu">
@@ -593,13 +593,13 @@ A closed menu is not in the page, or it has the attribute hidden.</pre></details
       <div class="thread" role="link" tabindex="0">
         <span class="from"><span>Laundry booking</span><time>10:21</time></span>
         <h3>Swap a booking with a neighbour</h3>
-        <span class="state"><span class="status" data-level="need" data-by="you"><i data-icon="message-circle-question" data-size="16"></i><span class="phase">Build</span> <span class="cut">Needs you</span></span></span>
+        <span class="state"><span class="status" data-level="need" data-by="you"><i data-icon="message-circle-question" data-size="16"></i><span class="phase">Build</span> <span class="cut">Waits for you</span></span></span>
       </div>
       <h2>Goes on, with nothing to answer</h2>
       <div class="thread" role="link" tabindex="0">
         <span class="from"><span>Laundry booking</span><time>09:58</time></span>
         <h3>Undo a swap</h3>
-        <span class="state"><span class="status" data-level="need" data-by="agent"><i data-icon="hourglass" data-size="16"></i><span class="phase">Idea</span> <span class="cut">Needs an agent</span></span></span>
+        <span class="state"><span class="status" data-level="need" data-by="agent"><i data-icon="hourglass" data-size="16"></i><span class="phase">Idea</span> <span class="cut">Waits for an agent</span></span></span>
       </div>
     </div>
     </div>
@@ -624,13 +624,13 @@ A closed menu is not in the page, or it has the attribute hidden.</pre></details
       &lt;div class="thread" role="link" tabindex="0"&gt;
         &lt;span class="from"&gt;&lt;span&gt;Laundry booking&lt;/span&gt;&lt;time&gt;10:21&lt;/time&gt;&lt;/span&gt;
         &lt;h3&gt;Swap a booking with a neighbour&lt;/h3&gt;
-        &lt;span class="state"&gt;&lt;span class="status" data-level="need" data-by="you"&gt;(icon message-circle-question)&lt;span class="phase"&gt;Build&lt;/span&gt; &lt;span class="cut"&gt;Needs you&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="state"&gt;&lt;span class="status" data-level="need" data-by="you"&gt;(icon message-circle-question)&lt;span class="phase"&gt;Build&lt;/span&gt; &lt;span class="cut"&gt;Waits for you&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
       &lt;/div&gt;
       &lt;h2&gt;Goes on, with nothing to answer&lt;/h2&gt;
       &lt;div class="thread" role="link" tabindex="0"&gt;
         &lt;span class="from"&gt;&lt;span&gt;Laundry booking&lt;/span&gt;&lt;time&gt;09:58&lt;/time&gt;&lt;/span&gt;
         &lt;h3&gt;Undo a swap&lt;/h3&gt;
-        &lt;span class="state"&gt;&lt;span class="status" data-level="need" data-by="agent"&gt;(icon hourglass)&lt;span class="phase"&gt;Idea&lt;/span&gt; &lt;span class="cut"&gt;Needs an agent&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="state"&gt;&lt;span class="status" data-level="need" data-by="agent"&gt;(icon hourglass)&lt;span class="phase"&gt;Idea&lt;/span&gt; &lt;span class="cut"&gt;Waits for an agent&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
       &lt;/div&gt;    &lt;/div&gt;
     &lt;/div&gt;</pre></details>
 </section>
@@ -649,7 +649,7 @@ A closed menu is not in the page, or it has the attribute hidden.</pre></details
         </div>
         <div class="row"><button class="link">Show where it came up</button><button class="link">Answer in your own words</button></div>
       </article>
-      <div class="need"><div><h3>Must a neighbour say why they refuse a swap?</h3><small>Swap a booking with a neighbour</small></div><span class="status" data-level="need" data-by="you"><i data-icon="message-circle-question" data-size="16"></i><span class="phase">Build</span> <span class="cut">Needs you</span></span><button class="button clear"><i data-icon="message-square-reply"></i>Answer</button></div>
+      <div class="need"><div><h3>Must a neighbour say why they refuse a swap?</h3><small>Swap a booking with a neighbour</small></div><span class="status" data-level="need" data-by="you"><i data-icon="message-circle-question" data-size="16"></i><span class="phase">Build</span> <span class="cut">Waits for you</span></span><button class="button clear"><i data-icon="message-square-reply"></i>Answer</button></div>
       <div class="sends"><span>1 answer is ready. It goes out when you send.</span><button class="button strong"><i data-icon="send-horizontal"></i>Send 1 answer</button></div>
     </section>
   </div>
@@ -669,7 +669,7 @@ A closed menu is not in the page, or it has the attribute hidden.</pre></details
         &lt;/div&gt;
         &lt;div class="row"&gt;&lt;button class="link"&gt;Show where it came up&lt;/button&gt;&lt;button class="link"&gt;Answer in your own words&lt;/button&gt;&lt;/div&gt;
       &lt;/article&gt;
-      &lt;div class="need"&gt;&lt;div&gt;&lt;h3&gt;Must a neighbour say why they refuse a swap?&lt;/h3&gt;&lt;small&gt;Swap a booking with a neighbour&lt;/small&gt;&lt;/div&gt;&lt;span class="status" data-level="need" data-by="you"&gt;(icon message-circle-question)&lt;span class="phase"&gt;Build&lt;/span&gt; &lt;span class="cut"&gt;Needs you&lt;/span&gt;&lt;/span&gt;&lt;button class="button clear"&gt;(icon message-square-reply)Answer&lt;/button&gt;&lt;/div&gt;
+      &lt;div class="need"&gt;&lt;div&gt;&lt;h3&gt;Must a neighbour say why they refuse a swap?&lt;/h3&gt;&lt;small&gt;Swap a booking with a neighbour&lt;/small&gt;&lt;/div&gt;&lt;span class="status" data-level="need" data-by="you"&gt;(icon message-circle-question)&lt;span class="phase"&gt;Build&lt;/span&gt; &lt;span class="cut"&gt;Waits for you&lt;/span&gt;&lt;/span&gt;&lt;button class="button clear"&gt;(icon message-square-reply)Answer&lt;/button&gt;&lt;/div&gt;
       &lt;div class="sends"&gt;&lt;span&gt;1 answer is ready. It goes out when you send.&lt;/span&gt;&lt;button class="button strong"&gt;(icon send-horizontal)Send 1 answer&lt;/button&gt;&lt;/div&gt;
     &lt;/section&gt;</pre></details>
 </section>
@@ -1912,7 +1912,7 @@ const ic = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" f
 const $ = s => document.querySelector(s), all = s => document.querySelectorAll(s);
 const TYPES = { bug: ['Bug', 'bug'], enhancement: ['Enhancement', 'puzzle'], docs: ['Docs', 'file-text'], debt: ['Debt', 'wrench'] };
 const STATUS = [['blocked', 'you', 'hand', 'Fix', 'Blocked by you'], ['blocked', 'error', 'triangle-alert', 'Build', 'Blocked by an error'], ['blocked', 'agent', 'hourglass', 'Build', 'Blocked by an agent'], ['blocked', 'outside', 'cable', 'Ship', 'Blocked from outside'],
-  ['need', 'you', 'message-circle-question', 'Build', 'Needs you'], ['need', 'agent', 'hourglass', 'Idea', 'Needs an agent'], ['need', 'outside', 'cable', 'Verify', 'Needs something outside'],
+  ['need', 'you', 'message-circle-question', 'Build', 'Waits for you'], ['need', 'agent', 'hourglass', 'Idea', 'Waits for an agent'], ['need', 'outside', 'cable', 'Verify', 'Waits for something outside'],
   ['working', '', 'loader', 'Build', 'Working'], ['paused', '', 'circle-pause', 'Build', 'Paused'], ['rest', '', 'own-agent-asleep', 'Build', 'At rest'], ['done', '', 'git-merge', 'Ship', 'Merged'], ['dropped', '', 'circle-slash', 'Idea', 'Dropped']];
 const type = t => `<span class="type" data-type="${t}">${ic(TYPES[t][1])}</span>`;
 const status = ([level, by, icon, phase, text]) => `<span class="status" data-level="${level}"${by ? ` data-by="${by}"` : ''}>${ic(icon, 16)}<span class="phase">${phase}</span> <span class="cut">${text}</span></span>`;
