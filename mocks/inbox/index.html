@@ -1143,7 +1143,7 @@ const DO = {
   askback(id) { const a = at(id), t = words(a); if (!t) { DO.toast('Write your question into the field first'); document.querySelector(`[data-bind="note:${id}"]`)?.focus(); return; } (S.said[id] = S.said[id] || []).push(t); S.ask[id] = 'asked'; delete S.pick[id]; delete S.note[id]; render(); const mine = S; setTimeout(() => { if (S !== mine) return; S.ask[id] = 'told'; render(); }, 2500); },
   keep(id) { if (!S.key.trim()) return DO.toast('Paste the value first'); S.key = ''; done(at(id), 'MAIL_KEY is saved', 0, 1); render(); },
   merge(id) { done(at(id), 'Merged', 0, 1); render(); },
-  send() { for (const a of drafts()) done(a, sayIt(a), 0, a.gate ? 1 : 0); render(); },
+  send() { for (const a of drafts()) done(a, sayIt(a), 0, a.gate || (a.kind === 'command' && picked(a)) ? 1 : 0); render(); },
   again1(id) { S.redo[id] = 1; render(); },
   hold(id) { delete S.redo[id]; delete S.pick[id]; delete S.note[id]; render(); },
   write(id) { if (!(S.write[id] || '').trim()) return DO.toast('Write something first'); delete S.write[id]; DO.toast('Sent to the agent'); },

@@ -85,11 +85,11 @@ Behind a request of a thread stands an agent. A run that waits at a gate has non
 
 **Answers are sent together.** The person picks first, and one press sends all answers of all threads. Until then each can be changed, and the person sees the same picks on every device. Four things do not wait for that press. "Ask back" and "Skip" go out at once, because with them the person is done with the card for now. A secret is saved at once, because its value would else be kept as a draft. And "Merge it" acts at once, because a merge has a press of its own. For reviews the person can set the same, as [the Software Factory](software-factory.md#reviews) says.
 
-**What is sent is never changed.** A person who changes their mind answers the same card again. The old answer holds until the new one is sent. Then the new one replaces it, both stay readable, and the agent hears of it. With each answer the record keeps who gave it and when. A skip can be changed in the same way, and so can "Not yet" on a merge. What the agent has to do again is its work to find out. Three things are not answered again, because what follows from the answer has happened: a merge that is done, a secret that is saved, and a gate that is closed.
+**What is sent is never changed.** A person who changes their mind answers the same card again. The old answer holds until the new one is sent. Then the new one replaces it, both stay readable, and the agent hears of it. With each answer the record keeps who gave it and when. A skip can be changed in the same way, and so can "Not yet" on a merge. What the agent has to do again is its work to find out. Four things are not answered again, because what follows from the answer has happened: a merge that is done, a command that has run, a secret that is saved, and a gate that is closed.
 
 **A merge holds for the version on the card.** When the agent changes its work after that, "Merge it" merges nothing. The card says so, and the agent asks again with the new version. So nothing goes out that the person was not shown.
 
-**Between two devices, the first answer counts.** The same card can be open on the computer and on the phone. When one has sent its answer, the other shows that answer. An answer that the other one sends without having seen it does not count as a change of mind: the card shows both, and the person can then replace the first.
+**Between two devices, the first answer counts.** The same card can be open on the computer and on the phone. When one has sent its answer, the other shows that answer. An answer that the other one sends without having seen it does not count as a change of mind: the card shows both, and the person can then replace the first, as far as it can still be replaced.
 
 **An agent can take a request back or replace it,** and gives a reason. It then leaves the Inbox, and the thread keeps it with the reason.
 
@@ -208,7 +208,7 @@ Each thing is kept in one place, and that place is right when another one shows 
 - **Where Messages runs,** when a person uses only one of the two products, and on one computer.
 - **How long news stays** in "For you".
 - **Who notices that an agent can do nothing more,** so that "Waits for you" turns into "Blocked by you": the agent, or Loom?
-- **A change of mind that comes too late.** A gate that is closed and a merge that is done are not answered again. Does the card then offer something else, such as a new run, or work that takes the merge back?
+- **A change of mind that comes too late.** What is done is not answered again, such as a merge or a gate that is closed. Does the card then offer something else, such as a new run, or work that takes the merge back?
 - **A secret that lands in a note or in what a command printed.** The record overwrites nothing. How is such a value taken out of it, and out of the backup?
 - **A thread that is dropped** while requests are open. What becomes of them?
 - **How to notice empty words.** A second agent that does not know the work could read each question first. It costs more and takes longer, and it can be added without changing anything else.
