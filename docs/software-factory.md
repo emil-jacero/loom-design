@@ -162,9 +162,9 @@ All that a thread asks stands in "Needs you", in the order in which it holds up 
 
 ![What waits for the person in one thread](../mocks/factory-complete/pictures/waits.png)
 
-- **The number is the number of open things.** It falls with each answer that is sent.
+- **The number is that of the requests that the person can answer now.** It falls with each answer that is sent, and a card that waits for an explanation does not count.
 - **The [Inbox](messages.md#the-inbox) gathers it from all Projects,** and from the automations of the Integration Platform. One button below the list sends the answers of all threads. Until then an answered thread keeps its status, and says "Answered" beside it.
-- **The requests decide the status of the thread.** With one request that is "Blocked by you", the thread is blocked. When all of them can wait, the thread says "Waits for you".
+- **The requests decide the status of the thread.** With one request that is "Blocked by you", the thread is blocked. When all of them can wait, the thread says "Waits for you". When the person asked back on each of them, it says "Waits for an agent" until the explanation is there.
 - **Home gathers it for one Project.** What needs the person comes first, in one large block, and the first thing is open to answer. With nothing to do, the block is one line that says so. Below it stand the cards at work, the cards that come next, and what happened since the last visit.
 - **Nothing goes out without a yes.** The person presses each merge. This is the default, and the person can loosen it. So it is not one of the rules under "Never".
 - **What the agent decided by itself** is one line under the questions. It opens into a list, and the person can still change each entry.

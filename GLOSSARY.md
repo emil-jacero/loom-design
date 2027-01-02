@@ -169,7 +169,7 @@ _Avoid_: Tool, macro, saved query
 ### Messages
 
 **Inbox**:
-The one screen where a person sees what agents ask and tell, from all of Loom. It has two modes: "Needs you" holds every open request and carries their number, and "For you" holds news, notes, and threads that stand still for a reason that the person cannot change.
+The one screen where a person sees what agents ask and tell, from all of Loom. It has two modes: "Needs you" holds every open request and carries the number of those that the person can answer now, and "For you" holds news, notes, and threads that stand still for a reason that the person cannot change.
 _Avoid_: Queue, notification centre
 
 **Request**:

@@ -101,7 +101,7 @@ The owner wants a comprehensive test suite, and says that it is very important. 
 
 ### 3. The sandbox of Claude Code
 
-Claude Code is the only agent at first. Find out how its sandbox is closed: what it may reach on the network, which files it sees, how its limits are kept out of its reach, and how much memory, disk and time it gets. Find out first how work runs in it that starts containers of its own, because many tests need that.
+Claude Code is the only agent at first. Find out how its sandbox is closed: what it may reach on the network, which files it sees, how its limits are kept out of its reach, and how much memory, disk and time it gets. Find out first how work runs in it that starts containers of its own, because many tests need that. One way is the tool for commands in a sandbox of Dagger, which number [4](#4-the-tools-for-the-agent) describes.
 
 The trial of Agent Substrate did not try it either, with Dagger or with kind, and the tests of Loom's own repos need it. So it comes first.
 

@@ -960,7 +960,7 @@ body{--top:40px}
 .ibl>.ibh{border-bottom:0}.ibh h2 small{display:block;font-size:var(--small);line-height:16px;font-weight:400;color:var(--muted)}
 .modes-of{flex:none;display:flex;gap:24px;padding:0 20px;border-bottom:1px solid var(--line)}.modes-of a{display:flex;align-items:center;gap:8px;padding:10px 0;margin-bottom:-1px;border-bottom:2px solid transparent;color:var(--muted);font-weight:500}.modes-of a[aria-current]{color:var(--ink);border-color:var(--ink)}
 .thread .state:empty{display:none}.thread.fresh h3::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:4px;background:var(--act);vertical-align:1px}
-.ibb>.question{width:100%}.write.composer.low{padding-left:15px}
+.ibb,.ibb>.question{grid-template-columns:minmax(0,1fr)}.ibb>.question{width:100%}.write.composer.low{padding-left:15px}
 
 /* A card. The Design System has the frame, the choices and the fields. */
 .question summary{width:fit-content;cursor:pointer;color:var(--act-text);font-weight:500}.question details[open] summary{margin-bottom:8px}.question details p{color:var(--ink-2)}
@@ -971,7 +971,7 @@ body{--top:40px}
 .paper{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 10px 10px 12px;border:1px solid var(--line);border-radius:var(--round-2)}.paper small{display:block;color:var(--muted);font-size:var(--small)}.paper>svg{color:var(--muted)}
 .about{display:grid;gap:4px;margin:0;font-size:var(--second);line-height:20px}.about div{display:grid;grid-template-columns:80px minmax(0,1fr)}.about dt{color:var(--muted)}.about dd{margin:0}
 .by-hand{display:grid;gap:6px;margin:0;padding:0;list-style:none;counter-reset:n}.by-hand li{display:grid;grid-template-columns:22px minmax(0,1fr);line-height:20px}.by-hand li::before{counter-increment:n;content:counter(n);color:var(--muted);font-variant-numeric:tabular-nums}
-.cmd{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:var(--round-2);background:var(--list);font:var(--second)/20px var(--code)}.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre}
+.cmd{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:var(--round-2);background:var(--list);font:var(--second)/20px var(--code)}.cmd code{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .secret{display:grid;gap:8px}.secret>span:first-child{display:flex;gap:8px;align-items:center}.secret .row{flex-wrap:nowrap}.secret small{color:var(--muted);font-size:var(--small)}
 .tail{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tail .field{flex:1 1 260px;width:auto;height:auto;min-height:36px;max-height:200px;padding-block:7px;resize:none;field-sizing:content}.tail .row{gap:0;flex-wrap:nowrap}
 .sent{background:none}.ans{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:start;font-size:var(--second);line-height:20px;color:var(--muted)}.ans b{color:var(--ink)}.ans.gone b{text-decoration:line-through;color:var(--muted)}
@@ -1028,7 +1028,7 @@ const LOOKS = {
 };
 const DONEPIC = svg(520, 230, box(0, 0, 520, 230, 'surface', 0) + word(24, 34, 'Laundry room', 'ink', 17, 'font-weight="700"') + word(24, 54, 'Pick an hour', 'muted', 11) + DAYS.map((d, x) => word(26 + x * 96, 82, d, 'muted', 11) + [0, 1, 2, 3].map(y => box(24 + x * 96, 90 + y * 32, 88, 26, TAKEN.some(t => t[0] === x && t[1] === y) ? 'quiet' : 'act-tint', 6) + word(32 + x * 96, 107 + y * 32, TAKEN.some(t => t[0] === x && t[1] === y) ? 'taken' : ['07:00', '12:00', '17:00', '19:00'][y], 'ink-2', 10)).join('')).join(''));
 
-const begin = () => ({ pick: {}, note: {}, old: {}, sent: {}, ask: {}, said: {}, key: '', all: {}, seen: {}, mode: S ? S.mode : 'computer', toast: '' });
+const begin = () => ({ pick: {}, note: {}, old: {}, sent: {}, redo: {}, ask: {}, said: {}, write: {}, key: '', all: {}, seen: {}, mode: S ? S.mode : 'computer', toast: '' });
 let S = null; S = begin();
 
 /* ---------- what stands in the Inbox ---------- */
@@ -1044,7 +1044,7 @@ const T = {
 const ASKS = [
   R('q1', 'hour', 'answer', 1, 'What does the second tenant see?', 'Two tenants press Book for the same hour. The first one gets it. Today the second one also reads "Booked", and finds out at the machine.', { opts: [['The next free hour', 'With a button to book it', 1], ['Only that the hour is taken', 'They look for another hour by themselves']], pro: [[['+', 'One press, and they have an hour'], ['-', 'It may be an hour that does not suit them']], [['+', 'Nothing to explain'], ['-', 'They begin again from the start']]], why: 'most of them only want to wash on that day.', clear: 'The second tenant is the one who presses Book a moment later. Both had the calendar open, so both saw the hour as free.' }),
   R('q2', 'bike', 'leave', 1, 'May I send mails to your own address?', 'I want to see how the mail "Your bike is ready" looks in a real mailbox. Until now no mail has left the test system.', { what: 'Send a mail, only to the address of your account', opts: [['Yes, this once', 'I ask again the next time'], ['Yes, for this thread', 'Until this work is done'], ['Yes, always in this Project', 'It stands in the settings, and you can take it back there'], ['No', 'I show you the mail as a picture']], clear: 'It is the address that you use to log in to Loom. No customer gets anything.' }),
-  R('q3', 'parts', 'review', 1, 'Is the order of this week right?', 'The automation read the stock and wrote an order for 6 parts. It sends nothing before you say yes.', { doc: ['Order of parts', 'Revision 1, one page'], opts: [['Approve', 'The order goes out'], ['Give feedback', 'Say in the note what should change']], clear: 'The stock was read this morning at 10:00. Each part with fewer than two pieces left is in the order.' }),
+  R('q3', 'parts', 'review', 1, 'Is the order of this week right?', 'The automation read the stock and wrote an order for 6 parts. It sends nothing before you say yes.', { doc: ['Order of parts', 'Revision 1, one page'], opts: [['Approve', 'The order goes out'], ['Give feedback', 'The order is changed, and you see it again'], ['Approve with feedback', 'The order goes out, and your words are kept for later']], clear: 'The stock was read this morning at 10:00. Each part with fewer than two pieces left is in the order.' }),
   R('q4', 'hour', 'several', 0, 'What happens to the double bookings that exist?', 'There are 4 of them in the next two weeks. The agent does not touch them without your word.', { needs: 'Needed before Verify', multi: 1, opts: [['Show me a list', 'You talk to the tenants yourself', 1], ['Write to both tenants', 'They settle it between them'], ['Mark them in the calendar', 'Everybody sees that two people have the hour']], why: 'four are few enough to talk to people.', clear: 'A double booking is one hour that two tenants have. They were made before this work began.' }),
   R('q5', 'look', 'compare', 0, 'Which calendar should the tenants see?', 'All three show the same week. The machine room has one machine, and an hour is free or taken.', { needs: 'Needed before Build', opts: [['A week', 'All days beside each other', 0, 'week'], ['A list', 'Only the free hours', 1, 'list'], ['A clock', 'One day at a time', 0, 'clock']], why: 'most tenants book on a phone, and a list fits there.', clear: 'The colours are the same in all three: blue is free, grey is taken.' }),
   R('q6', 'label', 'merge', 1, 'Does this go out?', 'Each bike gets a paper label with its number. All checks passed, and you approved the plan yesterday.', { facts: [['Repo', 'bike-workshop'], ['Change', '3 files, one new page'], ['Checks', 'All passed']], opts: [['Not yet']], clear: 'To merge means that the change becomes part of the program that the workshop uses.' }),
@@ -1063,11 +1063,14 @@ const NEWS = [
 const at = id => ASKS.find(a => a.id === id);
 const sentOne = a => S.sent[a.id], waitsAgent = a => S.ask[a.id] === 'asked';
 const picked = a => S.pick[a.id] && S.pick[a.id].length, words = a => (S.note[a.id] || '').trim();
-const ready = a => !S.sent[a.id] && !waitsAgent(a) && (picked(a) || (words(a) && !['leave', 'merge', 'review', 'secret'].includes(a.kind)));
+/* A sent answer holds until a newer one is sent. A review without feedback has one button, and with feedback the two others. */
+const redo = a => !!S.redo[a.id], optsOf = a => a.kind === 'review' ? a.opts.filter(o => (o[0] === 'Approve') === !words(a)) : a.opts;
+const ready = a => (!S.sent[a.id] || redo(a)) && (picked(a) || (words(a) && !['leave', 'merge', 'review', 'secret'].includes(a.kind)));
 const openOnes = () => ASKS.filter(a => !sentOne(a)), counted = () => openOnes().filter(a => !waitsAgent(a)).length;
 const drafts = () => ASKS.filter(ready);
 const sorted = L => [...L].sort((a, b) => !!sentOne(a) - !!sentOne(b) || b.stop - a.stop);
 const sayIt = a => (picked(a) ? S.pick[a.id].join(', ') : 'In your own words');
+const agents = phase => `<span class="status" data-level="need" data-by="agent">${ic('hourglass', 16)}<span class="phase">${phase}</span> <span class="cut">Waits for an agent</span></span>`;
 const badge = (stop, phase) => `<span class="status" data-level="${stop ? 'blocked' : 'need'}" data-by="you">${ic(stop ? 'hand' : 'message-circle-question', 16)}<span class="phase">${phase}</span> <span class="cut">${stop ? 'Blocked by you' : 'Waits for you'}</span></span>`;
 
 /* ---------- a card ---------- */
@@ -1075,10 +1078,10 @@ const REC = '<em>The agent recommends this</em>';
 function card(a) {
   const s = S.sent[a.id], th = T[a.th], old = S.old[a.id] || [];
   const past = old.map(o => `<div class="ans gone">${ic('x', 18, 2.2)}<span><b>${esc(o.say)}</b>${o.note ? `<br>${esc(o.note)}` : ''}<br>Replaced by your newer answer. The thread keeps both.</span></div>`).join('');
-  if (s) return `<article class="question sent" id="${a.id}"><h3>${esc(a.title)}</h3>${past}<div class="ans">${ic(s.skip ? 'arrow-right' : 'check', 18, 2.2)}<span><b>${esc(s.say)}</b>${s.note ? `<br>${esc(s.note)}` : ''}</span><time>just now</time></div>${['secret', 'merge'].includes(a.kind) ? '' : `<div><button class="link" data-do="again1:${a.id}">I changed my mind</button></div>`}</article>`;
+  if (s && !redo(a)) return `<article class="question sent" id="${a.id}"><h3>${esc(a.title)}</h3>${past}<div class="ans">${ic(s.skip ? 'arrow-right' : 'check', 18, 2.2)}<span><b>${esc(s.say)}</b>${s.note ? `<br>${esc(s.note)}` : ''}</span><time>just now</time></div>${s.final ? '' : `<div><button class="link" data-do="again1:${a.id}">I changed my mind</button></div>`}</article>`;
   const wait = waitsAgent(a), told = S.ask[a.id] === 'told';
-  const head = `<header><span class="why">${ic(wait ? 'hourglass' : a.stop ? 'hand' : 'message-circle-question', 18)}${wait ? 'Waits for the agent, who explains it' : a.stop ? 'The agent stands still until you answer' : `The agent goes on. ${a.needs}`}</span><time>since ${th[3]}</time></header>`;
-  const talk = S.ask[a.id] ? `<div class="talk"><p><b>You asked</b> ${esc(S.said[a.id])}</p>${told ? `<p><b>The agent</b> ${esc(a.clear)}</p>` : ''}</div>` : '';
+  const head = s ? `<header><span class="why">${ic('check', 18)}Your answer holds until you send a new one</span><button class="link" data-do="hold:${a.id}">Keep it</button></header><div class="ans">${ic(s.skip ? 'arrow-right' : 'check', 18, 2.2)}<span><b>${esc(s.say)}</b>${s.note ? `<br>${esc(s.note)}` : ''}</span></div>` : `<header><span class="why">${ic(wait ? 'hourglass' : a.stop ? 'hand' : 'message-circle-question', 18)}${wait ? 'Waits for the agent, who explains it' : a.stop ? 'The agent stands still until you answer' : `The agent goes on. ${a.needs}`}</span><time>since ${th[3]}</time></header>`;
+  const asked = S.said[a.id] || [], talk = asked.length ? `<div class="talk">${asked.map((q, i) => `<p><b>You asked</b> ${esc(q)}</p>${told || i < asked.length - 1 ? `<p><b>The agent</b> ${i ? 'It is as I wrote above. I know nothing more about it.' : esc(a.clear)}</p>` : ''}`).join('')}</div>` : '';
   const P = S.pick[a.id] || [];
   const opt = o => { const on = P.includes(o[0]); return `<button class="choice${o[3] ? ' with-pic' : ''}" data-do="pick:${a.id}:${esc(o[0])}" aria-pressed="${on}">${o[3] ? LOOKS[o[3]] : ''}<b>${esc(o[0])}</b>${on ? TICK : ''}${o[1] ? `<small>${esc(o[1])}</small>` : ''}${o[2] ? REC : ''}</button>`; };
   const extra = a.what ? `<p class="act-of">${ic('lock', 16)}<span>${esc(a.what)}</span></p>`
@@ -1086,10 +1089,10 @@ function card(a) {
     : a.facts ? `<dl class="about">${a.facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`
     : a.steps ? `<ol class="by-hand">${a.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`
     : a.cmd ? `<div class="cmd"><code>${esc(a.cmd)}</code><button class="button bare small only" aria-label="Copy the command" data-do="toast:Copied">${ic('copy', 16)}</button></div>` : '';
-  const body = a.kind === 'secret' ? `<label class="secret"><span>${ic('key-round', 16)}<code>${a.name}</code></span><span class="row"><input class="field" type="password" autocomplete="off" data-bind="key:${a.id}" value="${esc(S.key)}" placeholder="Paste the value"><button class="button strong" data-do="keep:${a.id}">Save</button></span><small>It goes straight into the store of secrets. The agent hears only that it is there.</small></label>` : a.kind === 'merge' ? `<div class="row"><button class="button strong" data-do="merge:${a.id}">Merge it</button><button class="button ${P.length ? '' : 'quiet'}" role="radio" aria-checked="${!!P.length}" data-do="pick:${a.id}:Not yet">Not yet</button><span class="mut">The merge happens at once. "Not yet" goes out with your answers.</span></div>` : `<div class="choices${a.opts.length === 4 ? ' two' : a.steps || a.kind === 'compare' ? ' three' : ''}">${a.opts.map(opt).join('')}</div>`;
+  const body = a.kind === 'secret' ? `<label class="secret"><span>${ic('key-round', 16)}<code>${a.name}</code></span><span class="row"><input class="field" type="password" autocomplete="off" data-bind="key:${a.id}" value="${esc(S.key)}" placeholder="Paste the value"><button class="button strong" data-do="keep:${a.id}">Save</button></span><small>It goes straight into the store of secrets. The agent hears only that it is there.</small></label>` : a.kind === 'merge' ? `<div class="row"><button class="button strong" data-do="merge:${a.id}">Merge it</button><button class="button ${P.length ? '' : 'quiet'}" role="radio" aria-checked="${!!P.length}" data-do="pick:${a.id}:Not yet">Not yet</button><span class="mut">The merge happens at once. "Not yet" goes out with your answers.</span></div>` : `<div class="choices${a.opts.length === 4 ? ' two' : a.steps || a.kind === 'compare' ? ' three' : ''}">${optsOf(a).map(opt).join('')}</div>`;
   const pro = a.pro || a.why ? `<details data-k="${a.id}"${S.all[a.id] ? ' open' : ''}><summary>${a.pro ? 'For and against' : 'Why it recommends this'}</summary>${a.pro ? `<div class="for-against">${a.opts.map((o, i) => `<div><b>${esc(o[0])}</b><ul>${a.pro[i].map(p => `<li>${ic(p[0] === '+' ? 'plus' : 'minus', 16)}<span>${p[1]}</span></li>`).join('')}</ul></div>`).join('')}</div>` : ''}<p>The agent recommends "${esc(a.opts.find(o => o[2])[0])}", because ${a.why}</p></details>` : '';
-  const hint = a.kind === 'secret' ? 'Add a note' : ['leave', 'merge', 'review'].includes(a.kind) ? 'Add a note' : 'Add a note, or answer in your own words';
-  return `<article class="question" id="${a.id}">${head}${past}<div><h3>${esc(a.title)}</h3><p class="context">${esc(a.ctx)}</p></div>${talk}${wait ? '' : `${extra}${a.multi ? '<p class="mut">Pick one or more</p>' : ''}${body}${pro}<div class="tail"><textarea class="field" rows="1" data-bind="note:${a.id}" aria-label="${hint}" placeholder="${hint}">${esc(S.note[a.id] || '')}</textarea><span class="row"><button class="button bare small" data-do="askback:${a.id}">Ask back</button><button class="button bare small" data-do="skip:${a.id}">Skip</button></span></div>`}</article>`;
+  const hint = a.kind === 'secret' ? 'Add a note, and never the value' : a.kind === 'review' ? 'Write your feedback' : ['leave', 'merge'].includes(a.kind) ? 'Add a note' : 'Add a note, or answer in your own words';
+  return `<article class="question" id="${a.id}">${head}${past}<div><h3>${esc(a.title)}</h3><p class="context">${esc(a.ctx)}</p></div>${talk}${`${extra}${a.multi ? '<p class="mut">Pick one or more</p>' : ''}${body}${pro}<div class="tail"><textarea class="field" rows="1" data-bind="note:${a.id}" aria-label="${hint}" placeholder="${hint}">${esc(S.note[a.id] || '')}</textarea><span class="row">${wait ? '' : `<button class="button bare small" data-do="askback:${a.id}">Ask back</button>`}<button class="button bare small" data-do="skip:${a.id}">Skip</button></span></div>`}</article>`;
 }
 
 /* ---------- For you: news, notes, and what stands still ---------- */
@@ -1100,19 +1103,20 @@ const news = (n, from = true) => `<article class="question news" id="${n.id}">${
 /* The address: #needs/<thread> or #for/<news>. */
 const place = () => { const [m, t] = location.hash.slice(1).split('/'); return { m: m === 'for' ? 'for' : 'needs', t: t || '' }; };
 const tabs = p => `<div class="modes-of" role="tablist">${[['needs', 'Needs you'], ['for', 'For you']].map(([i, t]) => `<a role="tab" href="#${i}" aria-selected="${p.m === i}"${p.m === i ? ' aria-current="true"' : ''}>${t}${i === 'needs' && counted() ? `<span class="count">${counted()}</span>` : ''}</a>`).join('')}</div>`;
-const sends = () => { const n = drafts().length; return `<div class="sends"><span>${n ? 'Not sent yet' : 'Nothing is answered yet'}</span><button class="button strong" data-do="send:0"${n ? '' : ' disabled'}>${ic('send-horizontal')}${n ? `Send ${plural(n, 'answer', 'answers')}` : 'Send answers'}</button></div>`; };
+const sends = () => { const n = drafts().length; return `<div class="sends"><span>${n ? 'Not sent yet' : openOnes().length ? 'Nothing is picked' : 'Nothing is left to answer'}</span><button class="button strong" data-do="send:0"${n ? '' : ' disabled'}>${ic('send-horizontal')}${n ? `Send ${plural(n, 'answer', 'answers')}` : 'Send answers'}</button></div>`; };
 const head = p => `<div class="ibh"><h1>Inbox</h1></div>${tabs(p)}`;
-const threads = () => Object.keys(T).map(t => { const L = ASKS.filter(a => a.th === t), o = L.filter(a => !sentOne(a)); return { t, L, o, stop: o.some(a => a.stop && !waitsAgent(a)) }; }).sort((x, y) => !x.o.length - !y.o.length || y.stop - x.stop);
+const threads = () => Object.keys(T).map(t => { const L = ASKS.filter(a => a.th === t), o = L.filter(a => !sentOne(a)); return { t, L, o, stop: o.some(a => a.stop && !waitsAgent(a)), agent: o.length && o.every(waitsAgent) }; }).sort((x, y) => !x.o.length - !y.o.length || y.stop - x.stop);
 
 function inbox(p) {
   const TH = threads(); if (!phone.matches && p.m === 'needs') S.cur = p.t || S.cur || TH[0].t; const cur = p.m === 'needs' ? TH.find(x => x.t === (phone.matches ? p.t : S.cur)) : NEWS.find(n => n.id === p.t) || (phone.matches ? null : NEWS[0]);
-  const rows = p.m === 'needs' ? TH.map(x => { const [pr, ti, ph, time] = T[x.t], d = x.L.filter(ready).length, on = cur && cur.t === x.t; return `<a class="thread" href="#needs/${x.t}"${on ? ' aria-current="true"' : ''}><span class="from"><span>${pr}</span><time>${time}</time></span><h3>${esc(ti)}</h3><span class="state">${x.o.length ? badge(x.stop, ph) : '<span>You answered</span>'}${d ? `<span class="done">${ic('check', 14, 3)}${d} of ${x.o.length}</span>` : x.o.length > 1 ? `<span>${x.o.length} things</span>` : ''}</span></a>`; }).join('')
+  if (p.m === 'for' && cur) S.seen[cur.id] = 1;
+  const rows = p.m === 'needs' ? TH.map(x => { const [pr, ti, ph, time] = T[x.t], d = x.L.filter(ready).length, on = cur && cur.t === x.t; return `<a class="thread" href="#needs/${x.t}"${on ? ' aria-current="true"' : ''}><span class="from"><span>${pr}</span><time>${time}</time></span><h3>${esc(ti)}</h3><span class="state">${x.agent ? agents(ph) : x.o.length ? badge(x.stop, ph) : '<span>You answered</span>'}${d ? `<span class="done">${ic('check', 14, 3)}${d} picked</span>` : x.o.length > 1 ? `<span>${x.o.length} things</span>` : ''}</span></a>`; }).join('')
     : NEWS.map(n => `<a class="thread${S.seen[n.id] ? '' : ' fresh'}" href="#for/${n.id}"${cur && cur.id === n.id ? ' aria-current="true"' : ''}><span class="from"><span>${n.from}</span><time>${n.time}</time></span><h3>${esc(n.title)}</h3><span class="state"><span>${n.kind}</span></span></a>`).join('');
   const list = `<section class="ibl" aria-label="Inbox">${head(p)}<div class="threads" data-id="list">${rows}</div>${p.m === 'needs' ? sends() : ''}</section>`;
   if (!cur) return list;
   const title = p.m === 'needs' ? T[cur.t][1] : cur.title, from = p.m === 'needs' ? T[cur.t][0] : cur.from;
   const body = p.m === 'needs' ? sorted(cur.L).map(a => card(a)).join('') : news(cur, false);
-  const pane = `<section class="ibt" aria-label="What is open"><div class="ibh">${phone.matches ? `<a class="button bare only" href="#${p.m}" aria-label="Back to the Inbox">${ic('arrow-left')}</a>` : ''}<h2>${esc(title)}<small>${esc(from)}</small></h2>${p.m === 'needs' && cur.o.length ? badge(cur.stop, T[cur.t][2]) : ''}</div><div class="ibb" data-id="${p.t}"><button class="link" data-do="toast:Only the Inbox is in this mock">Show the whole thread</button>${body}</div><div class="ibw">${phone.matches && drafts().length ? sends() : ''}<div class="write composer low"><input data-bind="draft:0" aria-label="Write to the thread" placeholder="Write to the thread"><button class="button strong" data-do="toast:Sent to the agent">${ic('send-horizontal')}Send</button></div></div></section>`;
+  const pane = `<section class="ibt" aria-label="What is open"><div class="ibh">${phone.matches ? `<a class="button bare only" href="#${p.m}" aria-label="Back to the Inbox">${ic('arrow-left')}</a>` : ''}<h2>${esc(title)}<small>${esc(from)}</small></h2>${p.m === 'needs' && cur.o.length ? cur.agent ? agents(T[cur.t][2]) : badge(cur.stop, T[cur.t][2]) : ''}</div><div class="ibb" data-id="${p.t}"><button class="link" data-do="toast:Only the Inbox is in this mock">Show the whole thread</button>${body}</div><div class="ibw">${phone.matches && drafts().length ? sends() : ''}<div class="write composer low"><input data-bind="write:${cur.t || cur.id}" value="${esc(S.write[cur.t || cur.id] || '')}" aria-label="Write to the thread" placeholder="Write to the thread"><button class="button strong" data-do="write:${cur.t || cur.id}">${ic('send-horizontal')}Send</button></div></div></section>`;
   return phone.matches ? pane : list + pane;
 }
 function bar(p) {
@@ -1131,23 +1135,29 @@ function render(focus) {
   const e = document.querySelector(focus || was || 'none'); if (e) { e.focus({ preventScroll: true }); if (!focus && sel != null && e.setSelectionRange && e.type !== 'button') try { e.setSelectionRange(sel, sel); } catch { /* not a text field */ } }
 }
 let fade = null;
-const done = (a, say, skip) => { S.sent[a.id] = { say, skip, note: words(a) }; delete S.pick[a.id]; delete S.note[a.id]; };
+const done = (a, say, skip, final) => { if (S.sent[a.id]) (S.old[a.id] = S.old[a.id] || []).push(S.sent[a.id]); delete S.redo[a.id]; S.sent[a.id] = { say, skip, final, note: words(a) }; delete S.pick[a.id]; delete S.note[a.id]; };
 const DO = {
   pick(id, v) { const a = at(id), P = S.pick[id] || [], on = P.includes(v); S.pick[id] = a.multi ? (on ? P.filter(x => x !== v) : [...P, v]) : on ? [] : [v]; render(); },
   note(id, v) { S.pick[id] = (S.pick[id] || [])[0] === v ? [] : [v]; render(); },
-  skip(id) { const a = at(id); done(a, ['leave', 'merge', 'review'].includes(a.kind) ? 'Skipped. This is not a yes' : 'Skipped. The agent works out the rest', 1); render(); },
-  askback(id) { const a = at(id), t = words(a); if (!t) { DO.toast('Write your question into the field first'); document.querySelector(`[data-bind="note:${id}"]`)?.focus(); return; } S.said[id] = t; S.ask[id] = 'asked'; delete S.note[id]; render(); const mine = S; setTimeout(() => { if (S !== mine) return; S.ask[id] = 'told'; render(); }, 2500); },
-  keep(id) { if (!S.key.trim()) return DO.toast('Paste the value first'); S.key = ''; done(at(id), 'MAIL_KEY is saved'); render(); },
-  merge(id) { done(at(id), 'Merged'); render(); },
+  skip(id) { const a = at(id); if (a.kind === 'secret') S.key = ''; done(a, ['leave', 'merge', 'review'].includes(a.kind) ? 'Skipped. This is not a yes' : 'Skipped. The agent works out the rest', 1); render(); },
+  askback(id) { const a = at(id), t = words(a); if (!t) { DO.toast('Write your question into the field first'); document.querySelector(`[data-bind="note:${id}"]`)?.focus(); return; } (S.said[id] = S.said[id] || []).push(t); S.ask[id] = 'asked'; delete S.note[id]; render(); const mine = S; setTimeout(() => { if (S !== mine) return; S.ask[id] = 'told'; render(); }, 2500); },
+  keep(id) { if (!S.key.trim()) return DO.toast('Paste the value first'); S.key = ''; done(at(id), 'MAIL_KEY is saved', 0, 1); render(); },
+  merge(id) { done(at(id), 'Merged', 0, 1); render(); },
   send() { for (const a of drafts()) done(a, sayIt(a)); render(); },
-  again1(id) { (S.old[id] = S.old[id] || []).push(S.sent[id]); delete S.sent[id]; render(); },
+  again1(id) { S.redo[id] = 1; render(); },
+  hold(id) { delete S.redo[id]; delete S.pick[id]; delete S.note[id]; render(); },
+  write(id) { if (!(S.write[id] || '').trim()) return DO.toast('Write something first'); delete S.write[id]; DO.toast('Sent to the agent'); },
   mode(v) { S.mode = v; render(); }, again() { S = null; S = begin(); render(); },
   toast(t) { S.toast = t; render(); clearTimeout(fade); fade = setTimeout(() => { S.toast = ''; document.querySelector('.toast')?.remove(); }, 2200); },
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b && !b.disabled) { const [f, a, ...r] = b.dataset.do.split(':'); DO[f](a, r.join(':')); } });
 document.addEventListener('toggle', e => { if (e.target.dataset && e.target.dataset.k) S.all[e.target.dataset.k] = e.target.open; }, true);
-document.addEventListener('input', e => { const b = e.target.dataset.bind; if (!b) return; const [f, id] = b.split(':'), v = e.target.value; if (f === 'key') { S.key = v; return; } if (f !== 'note') return; const a = at(id), was = !!ready(a); S.note[id] = v; if (was !== !!ready(a)) render(); });
-window.addEventListener('hashchange', () => { const p = place(); if (p.m === 'for' && p.t) S.seen[p.t] = 1; render(); window.scrollTo(0, 0); });
+document.addEventListener('input', e => { const b = e.target.dataset.bind; if (!b) return; const [f, id] = b.split(':'), v = e.target.value; if (f === 'key') { S.key = v; return; } if (f === 'write') { S.write[id] = v; return; } if (f !== 'note') return; const a = at(id), was = !!ready(a), had = !!words(a); S.note[id] = v;
+  const turned = a.kind === 'review' && had !== !!words(a); if (turned && picked(a)) { const o = S.pick[id][0]; S.pick[id] = o === 'Approve' ? ['Approve with feedback'] : o === 'Approve with feedback' ? ['Approve'] : []; }
+  if (turned || was !== !!ready(a)) render(); });
+document.addEventListener('keydown', e => { const [f, id] = (e.target.dataset && e.target.dataset.bind || '').split(':'); if (e.key === 'Enter' && f === 'key') DO.keep(id); if (e.key === 'Enter' && f === 'write') DO.write(id); });
+/* A value that was typed and not saved is gone when the person leaves the thread. */
+window.addEventListener('hashchange', () => { S.key = ''; render(); window.scrollTo(0, 0); });
 phone.addEventListener('change', () => render()); matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => render());
 render();
 </script>
