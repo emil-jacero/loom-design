@@ -96,7 +96,8 @@ A person brings repos into a Project, starts work from a board, and follows it i
 What exists today:
 
 - [The design](software-factory.md), in one document with diagrams.
-- [The complete mock](../mocks/factory-complete/), with invented data and in the look of the [Design System](../design-system/). Two older mocks are kept until the guided review and the questions are designed anew: [the Inbox, a thread and a review](../mocks/factory-inbox/) and [the three types of question](../mocks/factory-questions/).
+- [The complete mock](../mocks/factory-complete/), with invented data and in the look of the [Design System](../design-system/). [An older mock](../mocks/factory-inbox/) of the Inbox, a thread and a review is kept until the guided review is designed anew.
+- [Messages](messages.md): how agents ask a person and what becomes of the answer, for all of Loom, with [a mock of the Inbox](../mocks/inbox/).
 - [Deep dives](../deep-dives.md). Most of the rest hangs on four of them: the store, the definition of a workflow, the sandbox of Claude Code, and secrets.
 
 The first version is good enough when one real Project ran only in Loom for two weeks.

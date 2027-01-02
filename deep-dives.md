@@ -33,11 +33,8 @@ Every subject of Loom that somebody has to look into before it is designed or bu
 - [22. What a thread is](#22-what-a-thread-is)
 - [23. What a chosen context costs](#23-what-a-chosen-context-costs)
 - [24. How much each person of a project takes part](#24-how-much-each-person-of-a-project-takes-part)
-- [25. A message as an artifact, or a message system of its own](#25-a-message-as-an-artifact-or-a-message-system-of-its-own)
 - [26. A running site as an artifact](#26-a-running-site-as-an-artifact)
 - [27. The size of a change, and how a feature is split into changes](#27-the-size-of-a-change-and-how-a-feature-is-split-into-changes)
-- [28. The context of a question](#28-the-context-of-a-question)
-- [29. A question that is open in two places](#29-a-question-that-is-open-in-two-places)
 - [30. What a person sets for themselves](#30-what-a-person-sets-for-themselves)
 - [31. How much works on a phone](#31-how-much-works-on-a-phone)
 - [32. All artifacts of a Project on one screen](#32-all-artifacts-of-a-project-on-one-screen)
@@ -81,6 +78,9 @@ Every subject of Loom that somebody has to look into before it is designed or bu
 **Settled**
 
 - [17. Look and feel, and a Design System](#17-look-and-feel-and-a-design-system)
+- [25. A message as an artifact, or a message system of its own](#25-a-message-as-an-artifact-or-a-message-system-of-its-own)
+- [28. The context of a question](#28-the-context-of-a-question)
+- [29. A question that is open in two places](#29-a-question-that-is-open-in-two-places)
 
 ## The Software Factory
 
@@ -113,15 +113,17 @@ The trial of Agent Substrate did not try it either, with Dagger or with kind, an
 
 Which tools Loom builds and gives to the agent: to ask a question, to fill in the handoff, to write a document, to read the record of its thread and of other threads, and to start work. Find out how little each one can ask of the agent, and what Loom writes by itself.
 
+The owner wants one more: a tool that runs commands in a sandbox of Dagger (2027-01-02). Then an agent needs the computer of the person less often. Find out how it stands beside the sandbox that the agent itself works in.
+
 - **Source:** [The Software Factory](docs/software-factory.md)
-- **Hangs together with:** [1](#1-context-outside-the-agent), [3](#3-the-sandbox-of-claude-code)
+- **Hangs together with:** [1](#1-context-outside-the-agent), [3](#3-the-sandbox-of-claude-code), [56](#56-the-computer-of-a-person)
 - **Added:** 2026-12-26
 
 ### 5. Secrets
 
 How the secrets of a Project are stored, how they reach an agent without being seen by it, and how an agent uses them. Only the gateway holds logins. Find out how a secret gets into its store, how it is changed and taken back, which calls it may be added to, and in whose name Loom writes on GitHub.
 
-- **Source:** [Secrets and the gateway](research/secrets-and-gateway.md), [Identity and the gateway](docs/identity-and-the-gateway.md)
+- **Source:** [Secrets and the gateway](research/secrets-and-gateway.md), [Identity and the gateway](docs/identity-and-the-gateway.md), [Messages](docs/messages.md#secrets), where a person hands over a secret
 - **Hangs together with:** [3](#3-the-sandbox-of-claude-code), [6](#6-several-claude-accounts)
 - **Added:** 2026-12-26
 
@@ -210,10 +212,10 @@ A trial showed that it does not start a dead sandbox again, and that what was no
 
 ### 16. The artifact system and a journal
 
-The Software Factory has a store of its own, which inherits the artifact system of Loom and refines it. Find out which part the artifact system takes on, and what other system is built for messages, questions and decisions, maybe a journal. Nothing of this is decided. The experiment in number 25 belongs to it.
+The Software Factory has a store of its own, which inherits the artifact system of Loom and refines it. Messages, answers and decisions are not in it: they stand in the record of [Messages](docs/messages.md). Find out which part the artifact system takes on for the rest, and whether the state of a thread needs a journal beside it.
 
 - **Source:** [Artifacts](docs/artifacts.md), [The Software Factory](docs/software-factory.md)
-- **Hangs together with:** [1](#1-context-outside-the-agent), [25](#25-a-message-as-an-artifact-or-a-message-system-of-its-own)
+- **Hangs together with:** [1](#1-context-outside-the-agent)
 - **Added:** 2026-12-26
 
 ### 18. The guided review
@@ -226,10 +228,10 @@ The owner wants to take another pass on the guided review as a system (2026-12-2
 
 ### 19. Questions and messages
 
-How the person and the agent talk to each other, as one design: a question with several pictures or a table, what speaks for and against a choice, an answer in own words, and a message that asks for nothing. So far they have only the colours and the letters of the Design System, which marks both as not final. Find out also how Home shows a question that is taller than the screen. The first idea is its beginning, and a link to the rest.
+How agents ask and what becomes of the answer is designed in [Messages](docs/messages.md), and [a mock](mocks/inbox/) shows the cards. Two things are left. The Design System does not have these cards yet, and marks its own "Question" and "Message" as not final. And Home may have to show a question that is taller than the screen. The first idea is its beginning, and a link to the rest.
 
-- **Source:** [The Design System](design-system/), under "Question" and "Message"
-- **Hangs together with:** [28](#28-the-context-of-a-question)
+- **Source:** [The Design System](design-system/), under "Question" and "Message", [the mock of the Inbox](mocks/inbox/)
+- **Hangs together with:** [51](#51-what-the-design-system-does-not-hold-yet)
 - **Added:** 2026-12-27
 
 ### 20. Several agents decide
@@ -241,9 +243,9 @@ Two ways, and each has an icon already. In a quorum, several agents vote. In an 
 
 ### 21. Kinds of gates in a thread
 
-A gate may block the whole thread, block only a part of it while the thread goes on, or block nothing because it only informs. The first thought: the agent sets the kind through a flag of the tool, and Loom enforces it. Loom must know the kind so that a gate that blocks a whole thread comes first in the inbox of the person, before the messages of threads that still go on. A guided review and a plain review of a document or a diff are forms of a gate. The [design](docs/software-factory.md) of 2026-12-26 has the two kinds that hold something up, as "Blocked by you" and "Needs you". Find out who may set the kind, what work may go on past an open gate, and what is done again when the answer changes the plan.
+The two kinds that hold something up are "Blocked by you" and "Waits for you", and the agent says which one it is, as [Messages](docs/messages.md#blocked-by-you-and-waits-for-you) describes. When a person replaces an answer, the agent has to work out what it does again. Still to find out: how it does that well, when an answer changes the plan or when much is already built on the old one.
 
-- **Source:** [Plannotator](https://github.com/backnotprop/plannotator), whose Inbox has questions that stop the work and questions that hold up a part of it
+- **Source:** [Messages](docs/messages.md#what-becomes-of-an-answer), [The Software Factory](docs/software-factory.md)
 - **Added:** 2026-12-20
 
 ### 22. What a thread is
@@ -269,14 +271,6 @@ In the Software Factory, each person of a project should choose how much they ar
 - **Hangs together with:** [8](#8-several-people)
 - **Added:** 2026-12-20
 
-### 25. A message as an artifact, or a message system of its own
-
-The first idea was that a message of an agent is an artifact with one revision. The design of 2026-12-26 leaves it open. Run an experiment that builds a small thread both ways, once on the artifact system and once on a message system of its own, and compare the speed of writing and reading messages and how complex each build is.
-
-- **Source:** [The Software Factory](docs/software-factory.md)
-- **Hangs together with:** [16](#16-the-artifact-system-and-a-journal)
-- **Added:** 2026-12-20
-
 ### 26. A running site as an artifact
 
 A person should be able to give feedback on a running site, and not only on a mocked page. A running site is a form of artifact of its own: something must start it, in a container or a pod, keep it alive while people look at it, and stop it. Find out what starts it, how it stays the same as the revision it shows, and how a comment points at a part of it.
@@ -291,21 +285,6 @@ At first, large work in the Software Factory is several threads with lines betwe
 - **Source:** [The Software Factory](docs/software-factory.md)
 - **Added:** 2026-12-20
 
-### 28. The context of a question
-
-In the Software Factory, a question must bring what a person needs for an informed decision, to a person who has not followed the thread. Loom and the agent make that context together, as diagrams, other pictures and extra words above the question. Find out who chooses what to show, how much is enough and how much is too much, what the agent writes and what Loom draws, and how a person asks the thread for a clarification and gets the answer on the same card.
-
-- **Source:** [The Software Factory](docs/software-factory.md), [the mock of the questions](mocks/factory-questions/)
-- **Added:** 2026-12-20
-
-### 29. A question that is open in two places
-
-The same question can be open on the computer and on the phone. Find out what the second one shows when the first one has answered, and what happens to an answer that was picked there and not sent.
-
-- **Source:** [The Software Factory](docs/software-factory.md), under "Open questions"
-- **Hangs together with:** [19](#19-questions-and-messages), [31](#31-how-much-works-on-a-phone)
-- **Added:** 2026-12-26
-
 ### 30. What a person sets for themselves
 
 Some settings belong to a person and hold in every Project. When a review goes out and which theme Loom shows are the first two. Find out which others belong there, and what a Project may set instead.
@@ -315,10 +294,9 @@ Some settings belong to a person and hold in every Project. When a review goes o
 
 ### 31. How much works on a phone
 
-The Inbox, "Waits for you" and the review are made for a phone. Reading a plan there and approving it is not designed, and neither is the board. In a narrow window the documents of a thread cannot be reached at all, and its account and branch only in the opened card. The timeline is one press away in the bar, but it says little there: at first only names and one empty day, and after sliding sideways bars without names. Find out what a person does on a phone, and what each screen shows for it.
+The Inbox, "Needs you" and the review are made for a phone. Reading a plan there and approving it is not designed, and neither is the board. In a narrow window the documents of a thread cannot be reached at all, and its account and branch only in the opened card. The timeline is one press away in the bar, but it says little there: at first only names and one empty day, and after sliding sideways bars without names. Find out what a person does on a phone, and what each screen shows for it.
 
 - **Source:** [The Software Factory](docs/software-factory.md), under "Open questions", [the mock](mocks/factory-complete/)
-- **Hangs together with:** [29](#29-a-question-that-is-open-in-two-places)
 - **Added:** 2026-12-26
 
 ### 32. All artifacts of a Project on one screen
@@ -517,6 +495,27 @@ One Design System for every product of Loom: four themes in light and dark, one 
 
 - **Settled:** 2026-12-27
 - **Written in:** [The Design System](design-system/), [the Software Factory](docs/software-factory.md)
+
+### 25. A message as an artifact, or a message system of its own
+
+A message is no artifact. Messages is a part of Loom of its own, with a record in which nothing is overwritten. What a message shows, such as a picture or a plan, is an artifact, and the message points to one revision of it. This was decided without the experiment that the subject asked for, because an artifact never changes, and a question does: it is open, then answered, and perhaps answered anew.
+
+- **Settled:** 2027-01-02
+- **Written in:** [Messages](docs/messages.md#its-place-in-loom)
+
+### 28. The context of a question
+
+The agent hands over the parts of a question, and Loom draws them. Messages checks that no part is missing before the person sees it: what is so today, why it matters, and what each choice leads to. With "Ask back" the person asks the agent for more, and the explanation comes onto the same card.
+
+- **Settled:** 2027-01-02
+- **Written in:** [Messages](docs/messages.md#a-card)
+
+### 29. A question that is open in two places
+
+The first answer counts, and the other device then shows it. What was picked and not sent is the same on every device.
+
+- **Settled:** 2027-01-02
+- **Written in:** [Messages](docs/messages.md#what-becomes-of-an-answer)
 
 ## Open questions in the documents
 
