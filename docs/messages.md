@@ -72,6 +72,15 @@ A request is drawn as a card. All cards are built alike.
 
 **Words alone are never a yes, and a skip is never a yes.** A leave, a review and a merge need the press that says so. With only words, their card stays open: the words can go to the agent as a question back, and not as an answer. When the person skips such a card, the agent does not have the leave, the approval or the merge. It looks for a way without it, or asks again with something new.
 
+### When an automation asks
+
+Behind a request of a thread stands an agent. A run that waits at a gate has none, and it goes on only with an answer that its workflow names. So its card differs in four points:
+
+- **The workflow says what a skip means,** such as "no order this week". The card shows these words beside "Skip". It can never mean a yes. When the workflow names nothing, the card has no "Skip".
+- **"Ask back" starts a fresh agent.** It reads what the run did and explains. It changes nothing in the run.
+- **Words are a note, and never the answer.** The person picks one of the answers of the workflow.
+- **A missing part does not hold the card back.** Nobody is there to add it, and the run would wait without anybody knowing. So the card comes and says what is missing.
+
 ## What becomes of an answer
 
 **Answers are sent together.** The person picks first, and one press sends all answers of all threads. Until then each can be changed, and the person sees the same picks on every device. Four things do not wait for that press. "Ask back" and "Skip" go out at once, because with them the person is done with the card for now. A secret is saved at once, because its value would else be kept as a draft. And "Merge it" acts at once, because a merge has a press of its own. For reviews the person can set the same, as [the Software Factory](software-factory.md#reviews) says.
@@ -110,7 +119,7 @@ sequenceDiagram
 
 ## What a request must have
 
-Messages checks each request before the person sees it. When a part is missing, the request goes back to the agent, which hears what is missing.
+Messages checks each request before the person sees it. When a part is missing, the request goes back to the agent, which hears what is missing. Only the request of a gate comes all the same, as [above](#when-an-automation-asks).
 
 A request belongs to a thread or to a run. One that Loom itself asks can belong to something else, such as a Claude account.
 
