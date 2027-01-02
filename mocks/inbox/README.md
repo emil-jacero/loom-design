@@ -1,0 +1,32 @@
+# Mock of the Inbox
+
+One screen where a person sees what the agents of Loom ask and tell. It shows the design in [Messages](../../docs/messages.md). Open `index.html` in a browser. The page is one file, needs nothing else and loads nothing from the network. Its look comes from the [Design System](../../design-system/), of which it holds a copy.
+
+All data is invented. The page keeps everything in memory, so a reload brings back the first state. The dark bar at the top is no part of Loom.
+
+## What to try
+
+| Try | What it shows |
+| --- | --- |
+| Pick an answer, write a note, and press "Send 1 answer" | The answers of all threads go out together. The thread changes from "Blocked by you" to "Waits for you", because its second question has time. |
+| Press "I changed my mind" on the card that you sent, and answer anew | What was sent is never changed. The newer answer replaces it, and both stay. |
+| Write a question into the field, and press "Ask back" | The card waits for the agent and is not counted. After a moment the explanation stands on the card. |
+| Open "Show when a bike is ready", and only write "yes" | Words alone are no leave. It needs a pick, for one of three lengths. |
+| Press "Skip" there, with a note | The note goes along, and the card says that this is not a yes. |
+| Open "Print a label for each bike" | A merge has a press of its own and acts at once. |
+| Open "Swap a booking with a neighbour" | A command, which runs on a connected computer or by hand. And a secret: its value is saved at once, and the page forgets it. |
+| Open "For you" | News, notes with their three choices, and a thread that stands still because of something outside. This mode has no number. |
+| On a phone | The list fills the screen, and a press opens one thread. |
+
+![The Inbox on a phone](pictures/phone.png)
+
+## Addresses
+
+The part after `#` names the place: `#needs`, `#for`, `#needs/bike` for a thread, and `#for/n2` for one piece of news.
+
+## What the mock does not show
+
+- The page where a person reads a plan or a change and comments on it. The guided review is a [subject of its own](../../deep-dives.md#18-the-guided-review).
+- The whole thread, and the other parts of Loom that the navigation names. Which entries stand there is not designed.
+- A request that turns from "Waits for you" into "Blocked by you", and the notification that the person then gets.
+- What happens when a part fails.

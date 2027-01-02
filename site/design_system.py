@@ -18,6 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 HOME = ROOT / 'design-system'
 # Where the copies stand. The page of the Design System reads loom.css itself, and holds only the icons that it shows.
 COPIES = {'mocks/factory-complete/index.html': ('loom.css', 'icons'),
+          'mocks/inbox/index.html': ('loom.css', 'icons'),
           'design-system/index.html': ('icons',)}
 MARKS = {'loom.css': ('/* loom.css: begin', '/* loom.css: end */'), 'icons': ('/* icons: begin', '/* icons: end */')}
 
