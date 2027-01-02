@@ -19,7 +19,7 @@ An agent asks with a **request**. There are eight kinds.
 | **Answer** | A question, with choices, with fields such as a number or a text, or open for free words | One choice or several, values for the fields, or own words | The picks, the values and the words |
 | **Pick between designs** | Two or more pictures or pages side by side | One of them | Which one |
 | **Review** | What is to be reviewed, at one revision, and a way to open it | "Approve", "Give feedback", or "Approve with feedback", as [the Software Factory](software-factory.md#reviews) says | The verdict and the feedback |
-| **Merge** | The repo, the change, and how its checks stand | "Merge it", which acts at once, or "Not yet" | That it is merged, or what is missing |
+| **Merge** | The repo, the change at one version, and how the checks of this version stand | "Merge it", which acts at once, or "Not yet" | That it is merged, or what is missing |
 | **Work by hand** | The steps, one by one | "Done", with how it went, or "I cannot do this" | How it went |
 | **Command** | The exact command, and where it can run | Run it on a connected computer, or run it by hand | What the command printed |
 | **Secret** | The name of the secret, what it is for, and where the person finds it | A field for the value, and "Save" | That the secret is there, and never its value |
@@ -67,10 +67,10 @@ A request is drawn as a card. All cards are built alike.
 - **Then the question, and what one needs to know to answer it:** what is so today, and why it matters. The person has not seen the plan or the reports of the agent. So this is in plain words, and names things and never an id. Pictures stand here too, above the choices, so that the person sees them first.
 - **Then the choices.** Each says what it leads to. The one that the agent recommends is marked. The reason for it, and what speaks for and against each choice, stay folded until the person opens them.
 - **At the lower end one field for words.** With a pick, the words are a note. Without a pick, they are an answer in the person's own words.
-- **Beside it "Ask back".** It sends the words as a question to the agent. The card then waits for the agent and is not counted, and the person can still answer it. The explanation is added to the card above the choices. Then the card is counted again, and one that is "Blocked by you" sends a notification again.
+- **Beside it "Ask back".** It sends the words as a question to the agent. What was picked on the card and not sent is taken back, because a person who asks has not decided yet. The card then waits for the agent and is not counted, and the person can still answer it. The explanation is added to the card above the choices. Then the card is counted again, and one that is "Blocked by you" sends a notification again.
 - **And "Skip".** The agent works out the rest by itself, and a note can go along.
 
-**Words alone are never a yes, and a skip is never a yes.** A leave, a review and a merge need the press that says so. With only words, their card stays open: the words can go to the agent as a question back, and not as an answer. When the person skips such a card, the agent does not have the leave, the approval or the merge. It looks for a way without it, or asks again with something new.
+**Words alone are never a yes, and a skip is never a yes.** A leave, a review, a merge and a command need the press that says so. With only words, their card stays open: the words can go to the agent as a question back, and not as an answer. When the person skips such a card, the agent does not have the leave, the approval or the merge, and the command does not run. It looks for a way without it, or asks again with something new.
 
 ### When an automation asks
 
@@ -85,7 +85,9 @@ Behind a request of a thread stands an agent. A run that waits at a gate has non
 
 **Answers are sent together.** The person picks first, and one press sends all answers of all threads. Until then each can be changed, and the person sees the same picks on every device. Four things do not wait for that press. "Ask back" and "Skip" go out at once, because with them the person is done with the card for now. A secret is saved at once, because its value would else be kept as a draft. And "Merge it" acts at once, because a merge has a press of its own. For reviews the person can set the same, as [the Software Factory](software-factory.md#reviews) says.
 
-**What is sent is never changed.** A person who changes their mind answers the same card again. The old answer holds until the new one is sent. Then the new one replaces it, both stay readable, and the agent hears of it. With each answer the record keeps who gave it and when. A skip can be changed in the same way, and so can "Not yet" on a merge. Only a merge that is done and a secret that is saved are not answered again. What it has to do again is its work to find out.
+**What is sent is never changed.** A person who changes their mind answers the same card again. The old answer holds until the new one is sent. Then the new one replaces it, both stay readable, and the agent hears of it. With each answer the record keeps who gave it and when. A skip can be changed in the same way, and so can "Not yet" on a merge. What the agent has to do again is its work to find out. Three things are not answered again, because what follows from the answer has happened: a merge that is done, a secret that is saved, and a gate that is closed.
+
+**A merge holds for the version on the card.** When the agent changes its work after that, "Merge it" merges nothing. The card says so, and the agent asks again with the new version. So nothing goes out that the person was not shown.
 
 **Between two devices, the first answer counts.** The same card can be open on the computer and on the phone. When one has sent its answer, the other shows that answer. An answer that the other one sends without having seen it does not count as a change of mind: the card shows both, and the person can then replace the first.
 
@@ -126,7 +128,7 @@ A request belongs to a thread or to a run. One that Loom itself asks can belong 
 - **Every request** has its kind, its sort, what it belongs to, a title, what is so today, and why it matters.
 - **One that waits** also says before what it is needed.
 - **Every choice** says what it leads to, and a recommendation has a reason. An agent does not have to recommend anything.
-- **Each kind has parts of its own:** a review its revision, a merge its repo and its checks, work by hand its steps, a command its exact words and the places where it can run, a secret its name and what it is for, and a leave the exact act.
+- **Each kind has parts of its own:** a review its revision, a merge its repo, the exact version and the checks of this version, work by hand its steps, a command its exact words and the places where it can run, a secret its name and what it is for, and a leave the exact act.
 
 **Messages sees that a part is there, and not whether it is any good.** A part that is there and says nothing reaches the person. For that there is "Ask back".
 
@@ -206,6 +208,7 @@ Each thing is kept in one place, and that place is right when another one shows 
 - **Where Messages runs,** when a person uses only one of the two products, and on one computer.
 - **How long news stays** in "For you".
 - **Who notices that an agent can do nothing more,** so that "Waits for you" turns into "Blocked by you": the agent, or Loom?
-- **A new answer that comes too late,** to a gate that is closed or a merge that is done. The act cannot be taken back. What does the card then offer?
+- **A change of mind that comes too late.** A gate that is closed and a merge that is done are not answered again. Does the card then offer something else, such as a new run, or work that takes the merge back?
+- **A secret that lands in a note or in what a command printed.** The record overwrites nothing. How is such a value taken out of it, and out of the backup?
 - **A thread that is dropped** while requests are open. What becomes of them?
 - **How to notice empty words.** A second agent that does not know the work could read each question first. It costs more and takes longer, and it can be added without changing anything else.

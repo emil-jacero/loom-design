@@ -1359,7 +1359,7 @@ h2 .ic svg { width: 26px; height: 26px; }
             <p>The engine keeps them. The Platform service keeps no copy.</p>
           </div>
 
-          <svg class="wires" viewBox="0 0 1900 1000" role="img" aria-label="Arrows: Outside world to Fetches live data (live data); Outside world to Keeps time and listens (events); Keeps time and listens to Start a run (starts a run); Artifacts, gates and feedback to Serves the Pane (artifacts, open gates); Serves the Pane to Artifacts, gates and feedback (answers, feedback); Serves the Pane to Pane (views); Pane to Serves the Pane (answers); Pane to People (views); People to Pane (answers, feedback); Asks people to Messages (a gate is open); Messages to Asks people (the answer); Messages to People (requests); People to Messages (answers).">
+          <svg class="wires" viewBox="0 0 1900 1000" role="img" aria-label="Arrows: Outside world to Fetches live data (live data); Outside world to Keeps time and listens (events); Keeps time and listens to Start a run (starts a run); Artifacts, gates and feedback to Serves the Pane (artifacts, open gates); Serves the Pane to Artifacts, gates and feedback (answers, feedback); Serves the Pane to Pane (views); Pane to Serves the Pane (answers); Pane to People (views); People to Pane (answers, feedback); Asks people to Messages (a gate is open); Messages to Asks people (the answer); Asks people to Artifacts, gates and feedback (the answer); Messages to People (requests); People to Messages (answers).">
             <path class="dash" d="M300 295 L450 295" marker-end="url(#ah)"/>
             <text x="350" y="287" text-anchor="middle">live data</text>
             <path d="M300 495 L450 495" marker-end="url(#ah)"/>
@@ -1367,7 +1367,10 @@ h2 .ic svg { width: 26px; height: 26px; }
             <path d="M690 580 L690 830" marker-end="url(#ah)"/>
             <text x="680" y="700" text-anchor="end">starts a run</text>
             <path d="M840 830 L840 580" marker-end="url(#ah)"/>
-            <text x="830" y="735" text-anchor="end">artifacts, open gates</text>
+            <text x="830" y="715" text-anchor="end">artifacts,</text>
+            <text x="830" y="735" text-anchor="end">open gates</text>
+            <path class="lp" d="M760 380 L760 395 L730 395 L730 800 L760 800 L760 830" marker-end="url(#ah-lp)"/>
+            <text class="lp" x="740" y="655">the answer</text>
             <path class="lp" d="M910 580 L910 830" marker-end="url(#ah-lp)"/>
             <text class="lp" x="922" y="735">answers, feedback</text>
             <path d="M1010 465 L1140 465" marker-end="url(#ah)"/>
@@ -1798,7 +1801,7 @@ h2 .ic svg { width: 26px; height: 26px; }
             <ul class="chips row"><li>Idea</li><li class="gate">handoff</li><li>Build</li><li class="gate">handoff</li><li>Verify</li><li class="gate">handoff</li><li>Ship</li></ul>
           </div>
 
-          <svg class="wires" viewBox="0 0 1860 1230" role="img" aria-label="Arrows: Page to Person (the work); Person to Page (feedback); Loom server to Messages (requests); Messages to Loom server (answers); Messages to Person (requests); Person to Messages (answers); Page to Loom server (asks); Loom server to the sandboxes of a Project (starts, puts to sleep, wakes); Sandboxes to Loom server (each message, each change); Loom server to Store (saves each step); Store to Backup (each hour); Sandboxes to Gateway (calls with no login); Gateway to Outside world (login added).">
+          <svg class="wires" viewBox="0 0 1860 1230" role="img" aria-label="Arrows: Page to Person (the work); Person to Page (feedback); Loom server to Messages (requests); Messages to Loom server (answers); Messages to Person (requests); Person to Messages (answers); Page to Loom server (asks); Loom server to the sandboxes of a Project (starts, puts to sleep, wakes); Sandboxes to Loom server (each message, each change); Loom server to Store (saves each step); Store to Backup (each hour); Messages to Backup (each hour); Sandboxes to Gateway (calls with no login); Gateway to Outside world (login added).">
             <path d="M410 185 L290 185" marker-end="url(#ah)"/>
             <text x="336" y="175" text-anchor="middle">the work</text>
             <path class="lp" d="M290 240 L410 240" marker-end="url(#ah-lp)"/>
@@ -1823,6 +1826,8 @@ h2 .ic svg { width: 26px; height: 26px; }
             <text x="642" y="785">saves each step</text>
             <path d="M410 890 L290 890" marker-end="url(#ah)"/>
             <text x="336" y="880" text-anchor="middle">each hour</text>
+            <path d="M175 640 L175 820" marker-end="url(#ah)"/>
+            <text x="185" y="735">each hour</text>
             <path d="M1225 740 L1225 820" marker-end="url(#ah)"/>
             <text x="1237" y="785">calls with no login</text>
             <path d="M1450 890 L1580 890" marker-end="url(#ah)"/>
