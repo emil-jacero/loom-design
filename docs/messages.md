@@ -65,12 +65,13 @@ A request is drawn as a card. All cards are built alike.
 
 - **At the top** stands whether the agent stands still or goes on, and since when.
 - **Then the question, and what one needs to know to answer it:** what is so today, and why it matters. The person has not seen the plan or the reports of the agent. So this is in plain words, and names things and never an id. Pictures stand here too, above the choices, so that the person sees them first.
-- **Then the choices.** Each says what it leads to. The one that the agent recommends is marked. The reason for it, and what speaks for and against each choice, stay folded until the person opens them.
+- **Then the choices.** Each says what it leads to. Where the person picks one, each choice has a letter: A, B, C. So one can name it in a note. Where the person can pick several, each has a box to tick instead. The pros and cons of each choice stay folded until the person opens them.
+- **A recommendation is optional.** An agent can ask without one, for example when it is about the taste of the person. With one, the choice is marked, or several are, and the reason is folded too. Then "Accept recommendation" stands at the lower right as a quick answer. It picks what is recommended and sends this one card at once, with the note.
 - **At the lower end one field for words.** With a pick, the words are a note. Without a pick, they are an answer in the person's own words.
 - **Beside it "Ask back".** It sends the words as a question to the agent. What was picked on the card and not sent is taken back, because a person who asks has not decided yet. The card then waits for the agent and is not counted, and the person can still answer it. The explanation is added to the card above the choices. Then the card is counted again, and one that is "Blocked by you" sends a notification again.
 - **And "Skip".** The agent works out the rest by itself, and a note can go along.
 
-**Words alone are never a yes, and a skip is never a yes.** A leave, a review, a merge and a command need the press that says so. With only words, their card stays open: the words can go to the agent as a question back, and not as an answer. When the person skips such a card, the agent does not have the leave, the approval or the merge, and the command does not run. It looks for a way without it, or asks again with something new.
+**Words alone are never a yes, and a skip is never a yes.** A leave, a review, a merge and a command need the press that says so. With only words, their card stays open: the words can go to the agent as a question back, and not as an answer. These four never carry a recommendation, because an agent would recommend a yes to what it wants to do itself. When the person skips such a card, the agent does not have the leave, the approval or the merge, and the command does not run. It looks for a way without it, or asks again with something new.
 
 ### When an automation asks
 
@@ -83,7 +84,7 @@ Behind a request of a thread stands an agent. A run that waits at a gate has non
 
 ## What becomes of an answer
 
-**Answers are sent together.** The person picks first, and one press sends all answers of all threads. Until then each can be changed, and the person sees the same picks on every device. Four things do not wait for that press. "Ask back" and "Skip" go out at once, because with them the person is done with the card for now. A secret is saved at once, because its value would else be kept as a draft. And "Merge it" acts at once, because a merge has a press of its own. For reviews the person can set the same, as [the Software Factory](software-factory.md#reviews) says.
+**Answers are sent together.** The person picks first, and one press sends all answers of all threads. Until then each can be changed, and the person sees the same picks on every device. Five things do not wait for that press. "Ask back" and "Skip" go out at once, because with them the person is done with the card for now. "Accept recommendation" does too, because it is there to be quick. A secret is saved at once, because its value would else be kept as a draft. And "Merge it" acts at once, because a merge has a press of its own. For reviews the person can set the same, as [the Software Factory](software-factory.md#reviews) says.
 
 **What is sent is never changed.** A person who changes their mind answers the same card again. The old answer holds until the new one is sent. Then the new one replaces it, both stay readable, and the agent hears of it. With each answer the record keeps who gave it and when. A skip can be changed in the same way, and so can "Not yet" on a merge. What the agent has to do again is its work to find out. Four things are not answered again, because what follows from the answer has happened: a merge that is done, a command that has run, a secret that is saved, and a gate that is closed.
 
@@ -127,7 +128,7 @@ A request belongs to a thread or to a run. One that Loom itself asks can belong 
 
 - **Every request** has its kind, its sort, what it belongs to, a title, what is so today, and why it matters.
 - **One that waits** also says before what it is needed.
-- **Every choice** says what it leads to, and a recommendation has a reason. An agent does not have to recommend anything.
+- **Every choice** says what it leads to, and a recommendation has a reason. A request without a recommendation lacks nothing.
 - **Each kind has parts of its own:** a review its revision, a merge its repo, the exact version and the checks of this version, work by hand its steps, a command its exact words and the places where it can run, a secret its name and what it is for, and a leave the exact act.
 
 **Messages sees that a part is there, and not whether it is any good.** A part that is there and says nothing reaches the person. For that there is "Ask back".
