@@ -74,6 +74,10 @@ Every subject of Loom that somebody has to look into before it is designed or bu
 - [54. Changing infrastructure through Loom](#54-changing-infrastructure-through-loom)
 - [55. How an agent proposes a text of the Handbook](#55-how-an-agent-proposes-a-text-of-the-handbook)
 
+**Messages**
+
+- [56. The computer of a person](#56-the-computer-of-a-person)
+
 **Settled**
 
 - [17. Look and feel, and a Design System](#17-look-and-feel-and-a-design-system)
@@ -495,6 +499,16 @@ An agent comes upon a reason or a trap in the middle of other work. Two things a
 - **Hangs together with:** [42](#42-identity-who-acts-for-whom-and-with-what-leave)
 - **Added:** 2026-12-31
 
+## Messages
+
+### 56. The computer of a person
+
+An agent works in a sandbox and cannot reach the computer of the person. When something must run there, such as a command that reads a file which only the person has, the person runs it by hand or lets Loom run it on a connected computer. Find out what runs on that computer and how it is connected, what it may do and who checks that, what the person confirms there and what in the Inbox, how the output comes back without showing a secret, and what happens when the computer is off.
+
+- **Source:** [Messages](docs/messages.md), under "What an agent can ask for"
+- **Hangs together with:** [3](#3-the-sandbox-of-claude-code), [5](#5-secrets), [42](#42-identity-who-acts-for-whom-and-with-what-leave)
+- **Added:** 2027-01-02
+
 ## Settled
 
 ### 17. Look and feel, and a Design System
@@ -513,6 +527,7 @@ A smaller question stands in the document that it belongs to, under "Open questi
 - [The Platform service](docs/platform-service.md#open-questions)
 - [The Pane](docs/pane.md#open-questions)
 - [Artifacts](docs/artifacts.md#open-questions)
+- [Messages](docs/messages.md#open-questions)
 - [Awareness](docs/awareness.md#open-questions)
 - [The Map](docs/map.md#open-questions)
 - [The Handbook](docs/handbook.md#open-questions)

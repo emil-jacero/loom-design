@@ -7,7 +7,7 @@ The design of Loom as a whole: the Loom engine, the products beside it, and how 
 ### Parts of Loom
 
 **Loom**:
-The whole: the Loom engine, the Lab, Awareness, and the products, which are the Integration Platform and the Software Factory.
+The whole: the Loom engine, the Lab, Awareness, Messages, and the products, which are the Integration Platform and the Software Factory.
 _Avoid_: Loom Platform, AI platform
 
 **Loom engine**:
@@ -41,6 +41,10 @@ _Avoid_: Analytics, monitoring
 **Experiment**:
 The part of the Lab that replays recorded runs with a change, and scores the result against the feedback.
 _Avoid_: Test, trial, benchmark
+
+**Messages**:
+The part that carries what agents ask and tell a person, and what the person answers. It checks each request, keeps the record of it, and hands the answer back. Both products send into it. Its screen is the Inbox. Its design is in [the document about messages](docs/messages.md).
+_Avoid_: Message system, notifications, mailbox
 
 ### Who takes part
 
@@ -161,6 +165,28 @@ _Avoid_: Scope, project, zone
 **Helper**:
 A question to the Map with a name and with blanks to fill in, such as "what changed". It shows the query behind it, when there is one.
 _Avoid_: Tool, macro, saved query
+
+### Messages
+
+**Inbox**:
+The one screen where a person sees what agents ask and tell, from all of Loom. It has two modes: "Needs you" holds every open request, and "For you" holds news, notes, and threads that stand still for a reason that the person cannot change.
+_Avoid_: Queue, notification centre
+
+**Request**:
+What an agent asks of a person: an answer, a pick between designs, a review, a merge, work by hand, a command, a secret or a leave. It is "Blocked by you" when the agent stands still until the person answers, and "Waits for you" when the agent goes on for now.
+_Avoid_: Prompt, ticket, action item
+
+**Leave**:
+The permission of a person for one act of an agent, for once, for this thread, or always in this Project. Loom keeps it as a grant.
+_Avoid_: Permission, approval
+
+**News**:
+A message that tells what happened and asks for nothing.
+_Avoid_: Update, notification, report
+
+**Note**:
+A small improvement that an agent found on the way and did not make. The person chooses whether it is fixed now, later in the same thread, or kept as debt. The words that a person adds to an answer are a note too, in the ordinary sense.
+_Avoid_: Idea, suggestion, finding
 
 ### Automation
 
