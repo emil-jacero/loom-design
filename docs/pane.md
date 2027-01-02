@@ -10,7 +10,7 @@ The Pane is the screen of the Integration Platform. It shows views.
 
 - **A view** is an arrangement of panels for one purpose. Its layout is an artifact with revisions. Going back to an earlier layout is rarely needed, so the Pane keeps the history of a layout behind a menu.
 - **A panel** is a group of cards that one rule chose.
-- **A card** shows one revision of an artifact, live data, or an answer of [the Map](map.md). A question at a gate is a card too.
+- **A card** shows one revision of an artifact, live data, or an answer of [the Map](map.md). A question at a gate can be a card too.
 
 ## How a card gets into a panel
 
@@ -68,6 +68,8 @@ Nothing else on the row changes. The other fields still show what the artifact s
 
 A gate comes first. While a run waits at a gate about an artifact, its row offers the gate and no correction, so a person speaks in one place.
 
+Every open gate stands in the [Inbox](messages.md#the-inbox), where the person finds all that agents ask, from every part of Loom. A view may show it as well, beside the artifact that it is about. It is one and the same gate: an answer in one place closes it in the other.
+
 ## Feedback
 
 A person gives feedback on any artifact that a workflow produced.
@@ -82,7 +84,7 @@ A person gives feedback on any artifact that a workflow produced.
 
 The Pane framework is the set of building blocks and rules for views, panels and cards: how they are written, arranged, changed and read. The platform owns it.
 
-The platform offers the Pane framework to the agents of a workflow as tools, the view tools. An agent never writes code that runs on the Pane. People answer gates on the Pane, so what it draws must come from parts that a person has checked.
+The platform offers the Pane framework to the agents of a workflow as tools, the view tools. An agent never writes code that runs on the Pane. People can answer a gate on the Pane, so what it draws must come from parts that a person has checked.
 
 ## Templates
 

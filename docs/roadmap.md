@@ -96,7 +96,7 @@ A person brings repos into a Project, starts work from a board, and follows it i
 What exists today:
 
 - [The design](software-factory.md), in one document with diagrams.
-- [The complete mock](../mocks/factory-complete/), with invented data and in the look of the [Design System](../design-system/). Two older mocks are kept until the guided review and the questions are designed anew: [the Inbox, a thread and a review](../mocks/factory-inbox/) and [the three types of question](../mocks/factory-questions/).
+- [The complete mock](../mocks/factory-complete/), with invented data and in the look of the [Design System](../design-system/). [An older mock](../mocks/factory-inbox/) of the Inbox, a thread and a review is kept until the guided review is designed anew.
 - [Deep dives](../deep-dives.md). Most of the rest hangs on four of them: the store, the definition of a workflow, the sandbox of Claude Code, and secrets.
 
 The first version is good enough when one real Project ran only in Loom for two weeks.
@@ -115,3 +115,17 @@ What exists today:
 - The design documents: [Awareness](awareness.md), [the Map](map.md) and [the Handbook](handbook.md).
 - [A walk-through](walkthrough-forge.md) that tests both halves with one case.
 - Two research notes, on [the Map](../research/the-map.md) and on [the Handbook](../research/handbook.md): what a trial taught, and the sources.
+
+### Messages
+
+Brings what agents ask to a person, and the answer back.
+
+- **State:** being designed
+- **Today:** A design at a high level and a mock of the Inbox. No code.
+
+Both products send into it: an agent in a thread of the Software Factory, and a run that stops at a gate. The person has one Inbox for all of Loom. It has no milestone, and when it is built is not decided.
+
+What exists today:
+
+- [The design](messages.md), in one document.
+- [A mock of the Inbox](../mocks/inbox/), with invented data.

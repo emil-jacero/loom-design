@@ -35,6 +35,9 @@
   /* Green is only for what is finished, and for what is healthy. */
   --done:light-dark(#2c8540,#6fbf5a);
 
+  /* Violet is only for a request that asks for a permission. */
+  --permit:light-dark(#eee6fb,#382c58); --permit-ink:light-dark(#55309c,#d6c4ff); --permit-line:light-dark(#7a50c4,#a487ea);
+
   /* Types of work. */
   --bug:light-dark(#e4e2f1,#38365a); --bug-ink:light-dark(#4d4590,#c9c5f0);
   --enhancement:light-dark(#dfe9df,#2b4a3a); --enhancement-ink:light-dark(#2f5b45,#b0d6bd);
@@ -183,19 +186,43 @@ a.card .about b{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .cut{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ---------- choice ---------- */
-/* The answers that somebody picks from. The picked one has a strong frame and a round tick, and no fill. */
-.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
-.choice{position:relative;display:grid;gap:2px;align-content:start;padding:11px 44px 11px 13px;border:1px solid var(--line);border-radius:var(--round-2);text-align:left;cursor:pointer}
+/* The answers that somebody picks from. They lie in one frame, with a fill of their own, so that they stand out from the words around them, in the dark too. */
+.choices{display:grid;gap:1px;border:1px solid var(--line);border-radius:var(--round-2);overflow:hidden;background:var(--line)}
+.choice{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 46px 10px 13px;background:var(--quiet-tint);text-align:left;cursor:pointer}
+.choice:first-child{border-radius:9px 9px 0 0}
+.choice:last-child{border-radius:0 0 9px 9px}
+.choice:only-child{border-radius:9px}
+.choice .words{flex:1;min-width:0}
 .choice b{font-weight:600;line-height:20px}
-.choice small{font-size:var(--second);line-height:19px;color:var(--muted)}
-.choice em{margin-top:4px;font-size:var(--small);line-height:18px;font-style:normal;font-weight:500;color:var(--act-text)}
-.choice:hover{border-color:var(--muted)}
-/* The strong frame is drawn inside, so that picking changes no size: a scaled screen rounds the width of a border. */
-.choice:is([aria-pressed=true],[aria-checked=true]){border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
+.choice small{display:block;margin-top:1px;font-size:var(--second);line-height:19px;color:var(--muted)}
+.choice em{display:inline-block;margin-left:8px;padding:0 8px;border-radius:10px;background:var(--surface);font-size:var(--small);line-height:20px;font-style:normal;font-weight:600;color:var(--act-text)}
+/* A letter where one is picked, and a box where several can be picked. */
+.choice :is(.key,.box){flex:none;display:grid;place-items:center;border:2px solid var(--quiet-line);background:var(--surface);font-size:var(--second);line-height:1;font-style:normal;font-weight:700}
+.choice .key{width:28px;height:28px;border-radius:14px}
+.choice .box{width:22px;height:22px;margin:3px;border-radius:6px}
+.choice:hover{box-shadow:inset 0 0 0 1px var(--quiet-line)}
+.choice:focus-visible{outline-offset:-4px}
+/* The strong frame is drawn inside, so that picking changes no size. */
+.choice:is([aria-pressed=true],[aria-checked=true]){background:var(--act-tint);box-shadow:inset 0 0 0 2px var(--act)}
+.choice:is([aria-pressed=true],[aria-checked=true]) small{color:var(--ink-2)}
+.choice:is([aria-pressed=true],[aria-checked=true]) :is(.key,.box){border-color:var(--act);background:var(--act);color:var(--act-ink)}
 .tick{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:10px;background:var(--act);color:var(--act-ink)}
-.choice .tick{position:absolute;right:11px;top:10px}
-/* It cannot be picked now, and looks as a button that cannot be pressed. */
-.choice:disabled,.choice:disabled:hover{border:1px dashed color-mix(in srgb,var(--muted) 55%,var(--surface));color:var(--muted);cursor:default}
+.choice .tick{position:absolute;right:13px;top:calc(50% - 10px)}
+/* Pictures stand beside each other, so that they can be compared. In a narrow window they stand one below the other. */
+.choices.pictures{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.pictures .choice{display:grid;grid-template-columns:auto minmax(0,1fr) 20px;align-content:start;align-items:start;padding:12px}
+.pictures .choice:first-child{border-radius:9px 0 0 9px}
+.pictures .choice:last-child{border-radius:0 9px 9px 0}
+.pictures .choice>:is(svg,img):first-child{grid-column:1/-1;display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--round-2);background:var(--ground)}
+.pictures .choice .words{padding-top:3px}
+.pictures .choice .tick{position:static;margin-top:4px}
+@media (max-width:1000px){
+  .choices.pictures{grid-auto-flow:row}
+  .pictures .choice:first-child{border-radius:9px 9px 0 0}
+  .pictures .choice:last-child{border-radius:0 0 9px 9px}
+}
+/* It cannot be picked now: muted words, and no fill. */
+.choice:disabled,.choice:disabled:hover{background:var(--surface);box-shadow:none;color:var(--muted);cursor:default}
 
 /* ---------- field ---------- */
 /* Where somebody writes. It has a frame, and a button has none. */
@@ -596,6 +623,9 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .question>header .why{display:flex;align-items:center;gap:8px;font-size:var(--second);line-height:20px;font-weight:500;color:var(--muted)}
 .question h3{font-size:var(--body);line-height:24px;font-weight:650}
 .question .context{margin-top:4px;color:var(--muted)}
+/* It asks for a permission: a violet frame, and a band that says so above everything else. */
+.question[data-asks=permission]{padding:14px;border:2px solid var(--permit-line)}
+.permit{display:flex;align-items:center;gap:10px;margin:-14px -14px 0;padding:9px 14px;border-radius:14px 14px 0 0;background:var(--permit);font-weight:650;line-height:20px;color:var(--permit-ink)}
 
 /* ---------- what needs you ---------- */
 /* The first thing on Home: how many things need the person. One is open to answer, and each other one is a line. */
@@ -612,6 +642,8 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .needs .question>header a:hover{text-decoration:underline}
 .needs .question h3{font-size:var(--lead)}
 .needs .question .context{color:var(--ink-2)}
+/* One that asks for a permission has the band here, and no frame of its own. */
+.needs .permit{margin:0;border-radius:var(--round-2)}
 /* Each other one: what is asked and in which thread, its status, and the button that opens it here. */
 .need{display:grid;grid-template-columns:minmax(0,1fr) 236px 112px;align-items:center;gap:20px;padding:14px 28px;border-top:1px solid var(--line)}
 .needs .need~.question{padding-top:18px;border-top:1px solid var(--line)}

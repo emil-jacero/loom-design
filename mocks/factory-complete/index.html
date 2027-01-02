@@ -43,6 +43,9 @@
   /* Green is only for what is finished, and for what is healthy. */
   --done:light-dark(#2c8540,#6fbf5a);
 
+  /* Violet is only for a request that asks for a permission. */
+  --permit:light-dark(#eee6fb,#382c58); --permit-ink:light-dark(#55309c,#d6c4ff); --permit-line:light-dark(#7a50c4,#a487ea);
+
   /* Types of work. */
   --bug:light-dark(#e4e2f1,#38365a); --bug-ink:light-dark(#4d4590,#c9c5f0);
   --enhancement:light-dark(#dfe9df,#2b4a3a); --enhancement-ink:light-dark(#2f5b45,#b0d6bd);
@@ -191,19 +194,43 @@ a.card .about b{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .cut{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ---------- choice ---------- */
-/* The answers that somebody picks from. The picked one has a strong frame and a round tick, and no fill. */
-.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
-.choice{position:relative;display:grid;gap:2px;align-content:start;padding:11px 44px 11px 13px;border:1px solid var(--line);border-radius:var(--round-2);text-align:left;cursor:pointer}
+/* The answers that somebody picks from. They lie in one frame, with a fill of their own, so that they stand out from the words around them, in the dark too. */
+.choices{display:grid;gap:1px;border:1px solid var(--line);border-radius:var(--round-2);overflow:hidden;background:var(--line)}
+.choice{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 46px 10px 13px;background:var(--quiet-tint);text-align:left;cursor:pointer}
+.choice:first-child{border-radius:9px 9px 0 0}
+.choice:last-child{border-radius:0 0 9px 9px}
+.choice:only-child{border-radius:9px}
+.choice .words{flex:1;min-width:0}
 .choice b{font-weight:600;line-height:20px}
-.choice small{font-size:var(--second);line-height:19px;color:var(--muted)}
-.choice em{margin-top:4px;font-size:var(--small);line-height:18px;font-style:normal;font-weight:500;color:var(--act-text)}
-.choice:hover{border-color:var(--muted)}
-/* The strong frame is drawn inside, so that picking changes no size: a scaled screen rounds the width of a border. */
-.choice:is([aria-pressed=true],[aria-checked=true]){border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
+.choice small{display:block;margin-top:1px;font-size:var(--second);line-height:19px;color:var(--muted)}
+.choice em{display:inline-block;margin-left:8px;padding:0 8px;border-radius:10px;background:var(--surface);font-size:var(--small);line-height:20px;font-style:normal;font-weight:600;color:var(--act-text)}
+/* A letter where one is picked, and a box where several can be picked. */
+.choice :is(.key,.box){flex:none;display:grid;place-items:center;border:2px solid var(--quiet-line);background:var(--surface);font-size:var(--second);line-height:1;font-style:normal;font-weight:700}
+.choice .key{width:28px;height:28px;border-radius:14px}
+.choice .box{width:22px;height:22px;margin:3px;border-radius:6px}
+.choice:hover{box-shadow:inset 0 0 0 1px var(--quiet-line)}
+.choice:focus-visible{outline-offset:-4px}
+/* The strong frame is drawn inside, so that picking changes no size. */
+.choice:is([aria-pressed=true],[aria-checked=true]){background:var(--act-tint);box-shadow:inset 0 0 0 2px var(--act)}
+.choice:is([aria-pressed=true],[aria-checked=true]) small{color:var(--ink-2)}
+.choice:is([aria-pressed=true],[aria-checked=true]) :is(.key,.box){border-color:var(--act);background:var(--act);color:var(--act-ink)}
 .tick{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:10px;background:var(--act);color:var(--act-ink)}
-.choice .tick{position:absolute;right:11px;top:10px}
-/* It cannot be picked now, and looks as a button that cannot be pressed. */
-.choice:disabled,.choice:disabled:hover{border:1px dashed color-mix(in srgb,var(--muted) 55%,var(--surface));color:var(--muted);cursor:default}
+.choice .tick{position:absolute;right:13px;top:calc(50% - 10px)}
+/* Pictures stand beside each other, so that they can be compared. In a narrow window they stand one below the other. */
+.choices.pictures{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.pictures .choice{display:grid;grid-template-columns:auto minmax(0,1fr) 20px;align-content:start;align-items:start;padding:12px}
+.pictures .choice:first-child{border-radius:9px 0 0 9px}
+.pictures .choice:last-child{border-radius:0 9px 9px 0}
+.pictures .choice>:is(svg,img):first-child{grid-column:1/-1;display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--round-2);background:var(--ground)}
+.pictures .choice .words{padding-top:3px}
+.pictures .choice .tick{position:static;margin-top:4px}
+@media (max-width:1000px){
+  .choices.pictures{grid-auto-flow:row}
+  .pictures .choice:first-child{border-radius:9px 9px 0 0}
+  .pictures .choice:last-child{border-radius:0 0 9px 9px}
+}
+/* It cannot be picked now: muted words, and no fill. */
+.choice:disabled,.choice:disabled:hover{background:var(--surface);box-shadow:none;color:var(--muted);cursor:default}
 
 /* ---------- field ---------- */
 /* Where somebody writes. It has a frame, and a button has none. */
@@ -604,6 +631,9 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .question>header .why{display:flex;align-items:center;gap:8px;font-size:var(--second);line-height:20px;font-weight:500;color:var(--muted)}
 .question h3{font-size:var(--body);line-height:24px;font-weight:650}
 .question .context{margin-top:4px;color:var(--muted)}
+/* It asks for a permission: a violet frame, and a band that says so above everything else. */
+.question[data-asks=permission]{padding:14px;border:2px solid var(--permit-line)}
+.permit{display:flex;align-items:center;gap:10px;margin:-14px -14px 0;padding:9px 14px;border-radius:14px 14px 0 0;background:var(--permit);font-weight:650;line-height:20px;color:var(--permit-ink)}
 
 /* ---------- what needs you ---------- */
 /* The first thing on Home: how many things need the person. One is open to answer, and each other one is a line. */
@@ -620,6 +650,8 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .needs .question>header a:hover{text-decoration:underline}
 .needs .question h3{font-size:var(--lead)}
 .needs .question .context{color:var(--ink-2)}
+/* One that asks for a permission has the band here, and no frame of its own. */
+.needs .permit{margin:0;border-radius:var(--round-2)}
 /* Each other one: what is asked and in which thread, its status, and the button that opens it here. */
 .need{display:grid;grid-template-columns:minmax(0,1fr) 236px 112px;align-items:center;gap:20px;padding:14px 28px;border-top:1px solid var(--line)}
 .needs .need~.question{padding-top:18px;border-top:1px solid var(--line)}
@@ -1142,6 +1174,7 @@ const ICON = {
   'plus':'<path d="M5 12h14"/><path d="M12 5v14"/>',
   'puzzle':'<path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/>',
   'user-round':'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  'shield-check':'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
   'send-horizontal':'<path d="M22 12H6"/><path d="M3.1 5.43a1 1 0 0 1 1.28-1.35l17 7a1 1 0 0 1 0 1.84l-17 7a1 1 0 0 1-1.28-1.35l2.5-5.28a3 3 0 0 0 0-2.58z"/>',
   'sliders-horizontal':'<path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/>',
   'square-kanban':'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/>',
@@ -1540,7 +1573,7 @@ const CRASH = { crash: true, from: 'the agent that stopped', to: 'a fresh one', 
   every: [['Where it stands', 'The mail goes out one hour before. What happens to a moved booking is not tested yet.'], ['Next', 'Test a booking that is moved'], ['Did not work', '', 'Found in the record: a timer for each booking. It forgot all of them when the app was started again.'], ['Runs now', '', 'Found in the sandbox: nothing. The test mail server was gone, and was started again.'], ['Never', 'Send a mail to a real tenant from a test'], ['Mention later', null]],
   workflow: [['Pieces done', '1 of 2']], talk: [['Loom said', 'The agent before you stopped, so nobody can be asked. Two fields are empty: "Did not work" and "Runs now".'], ['The fresh agent said', 'I looked both up. I do the last step again, because it was not saved.']] };
 /* ---------- parts that several screens use ---------- */
-const LEVEL = { working: 'Working', paused: 'Paused', dropped: 'Dropped', need: 'Needs ', blocked: 'Blocked ' }, needs = { you: 'you', agent: 'an agent', outside: 'something outside' };
+const LEVEL = { working: 'Working', paused: 'Paused', dropped: 'Dropped', need: 'Waits for ', blocked: 'Blocked ' }, needs = { you: 'you', agent: 'an agent', outside: 'something outside' };
 /* The sign of a status: who or what it is about. */
 const SIGN = { working: 'loader', paused: 'circle-pause', dropped: 'circle-slash', done: 'git-merge', 'need you': 'message-circle-question', 'blocked you': 'hand', 'blocked error': 'triangle-alert' };
 const sign = st => SIGN[st.level] || SIGN[`${st.level} ${st.by}`] || (st.by === 'outside' ? 'cable' : 'hourglass');
@@ -1757,7 +1790,7 @@ ${open ? c.lines.map((l, n) => LINE[l.k](l, id, 'w' + key + n)).join('') : ''}${
 function head(id, t, on) {
   const n = t.questions.length, over = S.over[id], ended = ['done', 'dropped'].includes(t.status.level);
   const menu = `<span class="menu rt">${over === 'paused' ? `<button data-ui="thread-go-on" data-do="go-on:${id}">${ic('play')}Go on</button>` : `<button data-ui="thread-pause" data-do="pause:${id}">${ic('pause')}Pause</button>`}${S.sure === id ? `<button class="stop" data-ui="thread-drop-yes" data-do="drop-yes:${id}">${ic('circle-slash')}Yes, stop it for good</button>` : `<button class="stop" data-ui="thread-drop" data-do="drop:${id}">${ic('circle-slash')}Drop</button>`}</span>`;
-  return `<div class="th"><h1 data-ui="thread-title">${esc(item(id).title)}</h1><div class="row">${strip(t.status)}<span class="end acts"><a class="button quiet small" data-ui="thread-editor" href="#editor/${id}">${ic('code-xml', 18)}Editor</a>${ended ? '' : `<span class="pop"><button class="button quiet small only" data-ui="thread-menu" data-do="pop:thread" aria-label="Pause or drop" aria-expanded="${S.pop === 'thread'}">${ic('ellipsis', 18)}</button>${S.pop === 'thread' ? menu : ''}</span>`}</span></div>${way(id, t)}</div><nav class="tabs sw" aria-label="Views of the thread"><a href="#thread/${id}" ${on ? '' : 'aria-current="page" '}data-ui="tab-in-order">In order</a><a href="#thread/${id}/waits" ${on ? 'aria-current="page" ' : ''}data-ui="tab-waits">Waits for you${n ? `<span class="count" data-ui="waits-count">${n}</span>` : ''}</a></nav>`;
+  return `<div class="th"><h1 data-ui="thread-title">${esc(item(id).title)}</h1><div class="row">${strip(t.status)}<span class="end acts"><a class="button quiet small" data-ui="thread-editor" href="#editor/${id}">${ic('code-xml', 18)}Editor</a>${ended ? '' : `<span class="pop"><button class="button quiet small only" data-ui="thread-menu" data-do="pop:thread" aria-label="Pause or drop" aria-expanded="${S.pop === 'thread'}">${ic('ellipsis', 18)}</button>${S.pop === 'thread' ? menu : ''}</span>`}</span></div>${way(id, t)}</div><nav class="tabs sw" aria-label="Views of the thread"><a href="#thread/${id}" ${on ? '' : 'aria-current="page" '}data-ui="tab-in-order">In order</a><a href="#thread/${id}/waits" ${on ? 'aria-current="page" ' : ''}data-ui="tab-waits">Needs you${n ? `<span class="count" data-ui="waits-count">${n}</span>` : ''}</a></nav>`;
 }
 function rail(id, t) {
   const i = item(id);
@@ -1777,8 +1810,8 @@ function questionCard(q, id, t) {
   const key = keyOf(id, q), pick = S.picks[key], pr = `<span class="file">${ic('github', 16, 1.75, 'github')}pull request 118</span>`;
   const body = q.kind === 'review' ? `<div class="row">${pr}<span class="end vd${picked(q, id) ? ' sd' : ''}">${picked(q, id) ? `<b data-ui="review-said">${TICK}${picked(q, id)}</b><a class="link" href="#thread/${id}/review">Open the review again</a>` : `<a class="button clear" href="#thread/${id}/review">${ic('eye')}Open the review</a>`}</span></div>`
     : q.kind === 'merge' ? `<div class="row"><button class="button clear" data-ui="merge-press" data-do="merge">${ic('git-merge')}Merge</button></div>`
-      : `<div class="choices">${q.choices.map(([a, b], n) => `<button class="choice" data-ui="choice" data-do="pick:${key}:${n}" aria-pressed="${pick === n}"><b>${esc(a)}</b>${pick === n ? TICK : ''}<small>${esc(b)}</small>${n === 0 ? '<em>The agent recommends this</em>' : ''}</button>`).join('')}</div>${pick === 'own' ? `<textarea class="field" data-bind="own:${key}" aria-label="Your own words" placeholder="Your own words">${esc(S.own[key] || '')}</textarea>` : ''}`;
-  return `<article class="question" data-ui="question" data-id="${q.id}" data-stops="${q.stops ? 'yes' : 'no'}"><header>${t ? `<a href="#thread/${id}">${esc(item(id).title)}</a>${strip(t.status)}` : `<span class="why">${ic(q.stops ? 'hand' : 'message-circle-question', 18)}${q.pill}</span><time>${ago(q.since)}</time>`}</header><div><h3>${esc(q.title)}</h3><p class="context">${esc(q.ctx)}</p></div>${body}
+      : `<div class="choices">${q.choices.map(([a, b], n) => `<button class="choice" data-ui="choice" data-do="pick:${key}:${n}" aria-pressed="${pick === n}"><i class="key">${String.fromCharCode(65 + n)}</i><span class="words"><b>${esc(a)}</b>${n === 0 ? '<em>Recommended</em>' : ''}<small>${esc(b)}</small></span>${pick === n ? TICK : ''}</button>`).join('')}</div>${pick === 'own' ? `<textarea class="field" data-bind="own:${key}" aria-label="Your own words" placeholder="Your own words">${esc(S.own[key] || '')}</textarea>` : ''}`;
+  return `<article class="question" data-ui="question" data-id="${q.id}" data-stops="${q.stops ? 'yes' : 'no'}"${q.kind === 'merge' || q.kind === 'review' ? ` data-asks="permission"><p class="permit">${ic('shield-check')}${q.kind === 'merge' ? 'Asks for your permission to merge' : 'Asks for your approval'}</p>` : '>'}<header>${t ? `<a href="#thread/${id}">${esc(item(id).title)}</a>${strip(t.status)}` : `<span class="why">${ic(q.stops ? 'hand' : 'message-circle-question', 18)}${q.pill}</span><time>${ago(q.since)}</time>`}</header><div><h3>${esc(q.title)}</h3><p class="context">${esc(q.ctx)}</p></div>${body}
 <div class="row" style="gap:20px"><a class="link" data-ui="show-place" data-do="place:${id}-${q.id}" href="#thread/${id}">Show where it came up</a>${q.choices && pick !== 'own' ? `<button class="link" data-do="pick:${key}:own">Answer in your own words</button>` : ''}</div></article>`;
 }
 /* What the agent decided by itself: one line that opens, and each entry can still be changed. */
@@ -1963,7 +1996,7 @@ function moment() {
   if (!b) return [false, 'Drag "Two tenants can book the same hour" to In progress.'];
   if (S.over['web-42']) return [false, S.over['web-42'] === 'paused' ? 'You paused the bug. "Go on" stands in the same menu.' : 'You dropped the bug. Start it again from its card, in the backlog.'];
   if (b.merged) return [false, 'The bug is out. Its card stands in Done.'];
-  if (bug(b).questions.some(q => q.stops)) return [false, { fix: 'The agent stands still. Open the thread, and answer what waits for you.', ship: b.approved ? 'One press is left: Merge, under "Waits for you".' : S.verdict ? 'Your review is not sent yet. Press "Send answers".' : 'The change waits for your review.' }[b.beat]];
+  if (bug(b).questions.some(q => q.stops)) return [false, { fix: 'The agent stands still. Open the thread, and answer what waits for you.', ship: b.approved ? 'One press is left: Merge, under "Needs you".' : S.verdict ? 'Your review is not sent yet. Press "Send answers".' : 'The change waits for your review.' }[b.beat]];
   if (b.beat === 'fix' && !b.ans.old) return [false, 'The agent works again. One question is left, and it is needed before Ship.'];
   return [true, 'The agent works. Let time pass, and see what it brings.'];
 }

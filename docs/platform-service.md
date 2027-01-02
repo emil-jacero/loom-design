@@ -18,8 +18,8 @@ It is a part of the Integration Platform. It is not a part of the engine, and it
 | --- | --- | --- |
 | Keeps time and listens | At a set time, or when an outside event arrives, it starts a run. It remembers what it has seen, so the same event does not start two runs. | [Automation](automation.md) and its triggers |
 | Fetches live data | When a view needs live data, it fetches for the live data source. Nothing it fetches is stored. | Live data sources |
-| Serves the Pane | It hands the Pane its views, the artifacts and the open gates, and takes gate answers and feedback back to the engine. It passes the questions of a card to [the Map](map.md), and the answers back. | The Pane |
-| Tells people | It sends a message to a person when a run waits at a gate. | People |
+| Serves the Pane | It hands the Pane its views, the artifacts and the open gates, and takes the answers of gates and feedback back to the engine. It passes the questions of a card to [the Map](map.md), and the answers back. | The Pane |
+| Asks people | When a run waits at a gate, it makes a request of it for [Messages](messages.md), and the person finds it in the Inbox. It passes the answer on to the engine, and takes the request back when the gate closes in another way. | People |
 
 ## What it leaves to the engine
 
@@ -45,5 +45,5 @@ What it fetches for a live data source is still not stored. The two do not meet:
 - **One person working alone.** Is the Platform service a part of the same program as the engine, or a program of its own?
 - **Events that wait.** When the budget is used up or the engine is down, events must wait. For how long, and what happens to a scheduled time that was missed?
 - **News from the engine.** How does the Platform service learn that a gate opened or that a revision was written: does the engine tell it, or does it ask again and again?
-- **Telling people.** Through which channels is a person told, and where is it set who is told about what?
+- **Who is asked.** Where is it set which person gets the gate of an automation? How the person is told is a question of [Messages](messages.md#open-questions).
 - **Who a person is.** The Pane must know who is reading and answering. Where sign-in lives is not designed.

@@ -19,7 +19,7 @@ A trigger is the part of an automation that decides when a run starts. There are
 | Schedule | A set time comes. | Every weekday at 07:00. |
 | Event | Something happens outside Loom. | A security advisory is published. A pull request is opened. |
 
-A trigger only starts a run. From then on the engine advances the run, and the trigger has no further part in it.
+A trigger only starts a run. From then on the engine advances the run, and the trigger has no further part in it. When the run stops at a gate and needs a person, [Messages](messages.md) brings it to the Inbox.
 
 A trigger is not a live data source. A trigger takes an event and starts a run, and it shows nothing on the Pane. A live data source shows outside data on the Pane as it is now, and it starts nothing. The two are separate parts.
 

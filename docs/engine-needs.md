@@ -2,7 +2,7 @@
 
 This document gathers, in one list, everything that the design of the Integration Platform needs from the Loom engine. A shorter list at the end holds what [Awareness](awareness.md) needs. Each need names the document it comes from. The list is meant to be held against the roadmap of the engine.
 
-The needs come from [the walk-through](walkthrough-advisories.md), [the Platform service](platform-service.md), [the Pane](pane.md), [artifacts](artifacts.md) and [automation](automation.md).
+The needs come from [the walk-through](walkthrough-advisories.md), [the Platform service](platform-service.md), [the Pane](pane.md), [artifacts](artifacts.md), [automation](automation.md) and [Messages](messages.md).
 
 ## How to read the lists
 
@@ -60,6 +60,7 @@ Every need below assumes this one.
 
 | Need | From | Today |
 | --- | --- | --- |
+| A gate says what it means when the person skips it | [Messages](messages.md#when-an-automation-asks) | Not found: a gate names its answers, and nothing about a skip |
 | Answer a gate, with feedback | The Pane | Yes: `loom answer` |
 | Feedback on a part of an artifact: a comment or a correction, with a reason | The Pane | Yes: `loom feedback comment` and `loom feedback correct`, with a reason and the part it is about |
 | A workflow declares the feedback that its artifacts take | The Pane | Yes for fields: `loom feedback fields` lists the fields, the ratings and the scopes that a workflow declares. Not found for a template. |
@@ -87,7 +88,7 @@ These needs are not settled, because the question behind each one is on [the lis
 
 ## What the Integration Platform does not ask
 
-The engine needs no clock, no open door to the outside for events, no screens, and no way to send messages to people. The Platform service does all four.
+The engine needs no clock, no open door to the outside for events, no screens, and no way to send messages to people. The Platform service does the first three, and hands an open gate to [Messages](messages.md), which reaches the person.
 
 ## What Awareness asks
 

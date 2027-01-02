@@ -7,7 +7,7 @@ The design of Loom as a whole: the Loom engine, the products beside it, and how 
 ### Parts of Loom
 
 **Loom**:
-The whole: the Loom engine, the Lab, Awareness, and the products, which are the Integration Platform and the Software Factory.
+The whole: the Loom engine, the Lab, Awareness, Messages, and the products, which are the Integration Platform and the Software Factory.
 _Avoid_: Loom Platform, AI platform
 
 **Loom engine**:
@@ -19,7 +19,7 @@ The product that starts runs on a schedule or on an outside event, and shows the
 _Avoid_: Frontend, portal
 
 **Platform service**:
-The one part of the Integration Platform that is always on. It keeps time and listens for the triggers, fetches for the live data sources, serves the Pane, and tells people that a gate is open.
+The one part of the Integration Platform that is always on. It keeps time and listens for the triggers, fetches for the live data sources, serves the Pane, and hands each open gate to Messages.
 _Avoid_: Platform, loom-platform, server, backend
 
 **Software Factory**:
@@ -41,6 +41,10 @@ _Avoid_: Analytics, monitoring
 **Experiment**:
 The part of the Lab that replays recorded runs with a change, and scores the result against the feedback.
 _Avoid_: Test, trial, benchmark
+
+**Messages**:
+The part that carries what agents ask and tell a person, and what the person answers. It checks each request, keeps the record of it, and hands the answer back. Both products send into it. Its screen is the Inbox. Its design is in [the document about messages](docs/messages.md).
+_Avoid_: Message system, notifications, mailbox
 
 ### Who takes part
 
@@ -73,7 +77,7 @@ A group of cards that one rule chose. The rule chooses and sorts artifacts by th
 _Avoid_: Section, widget, list
 
 **Card**:
-One drawn item in a panel. It shows one revision of an artifact, live data, or the answer to one question to the Map.
+One drawn item in a panel. It shows one revision of an artifact, live data, or the answer to one question to the Map. In the Inbox, a card shows one request.
 _Avoid_: Tile, widget
 
 **Live card**:
@@ -162,6 +166,28 @@ _Avoid_: Scope, project, zone
 A question to the Map with a name and with blanks to fill in, such as "what changed". It shows the query behind it, when there is one.
 _Avoid_: Tool, macro, saved query
 
+### Messages
+
+**Inbox**:
+The one screen where a person sees what agents ask and tell, from all of Loom. It has two modes: "Needs you" holds every open request and carries the number of those that the person can answer now, and "For you" holds news, notes, and threads that stand still for a reason that the person cannot change.
+_Avoid_: Queue, notification centre
+
+**Request**:
+What an agent asks of a person: an answer, a pick between designs, a review, a merge, work by hand, a command, a secret or a leave. It is "Blocked by you" when the agent stands still until the person answers, and "Waits for you" when the agent goes on for now.
+_Avoid_: Prompt, ticket, action item
+
+**Leave**:
+The permission of a person for one act of an agent, for once, for this thread or run, or always in this Project. Loom keeps it as a grant. On a card the word is "permission", and there it also stands for a review, a merge and a command.
+_Avoid_: Approval
+
+**News**:
+A message that tells what happened and asks for nothing. The web API of the engine also calls its stream of events news.
+_Avoid_: Update, notification, report
+
+**Note**:
+A small improvement that came up on the way and was not made. The person chooses whether it is fixed now, later in the same thread, or kept as debt. The words that a person adds to an answer are a note too, in the ordinary sense.
+_Avoid_: Idea, suggestion, finding
+
 ### Automation
 
 **Automation**:
@@ -243,11 +269,11 @@ The structured facts of a thread, kept beside its record: its phase, its status,
 _Avoid_: Metadata, status
 
 **Store**:
-Where the Software Factory keeps the record and the state of every thread, and the documents. It belongs to the Software Factory, and not to the engine.
+Where the Software Factory keeps the state of every thread, and the documents. The messages and the answers stand in Messages. It belongs to the Software Factory, and not to the engine.
 _Avoid_: Database, backend
 
 **Backup**:
-A copy of the store in a folder outside the cluster, made each hour. Loom needs it only when the cluster or its disk is gone. The backup of an app that the Map shows is the ordinary word.
+A copy of the store and of the record of Messages in a folder outside the cluster, made each hour. Loom needs it only when the cluster or its disk is gone. The backup of an app that the Map shows is the ordinary word.
 _Avoid_: Hourly copy, snapshot
 
 **Handoff**:

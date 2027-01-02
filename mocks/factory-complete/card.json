@@ -17,13 +17,6 @@
       "alt": "The board of a Project, with a bug that waits for the person"
     },
     {
-      "title": "The Inbox",
-      "text": "What waits in all Projects, and one button that sends all answers.",
-      "at": "#inbox",
-      "picture": "pictures/inbox.png",
-      "alt": "The Inbox, with the threads on the left and the opened one on the right"
-    },
-    {
       "title": "A thread",
       "text": "Its way, its chapters, its handoffs and its questions.",
       "at": "#thread/web-42",

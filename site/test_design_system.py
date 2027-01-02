@@ -1965,7 +1965,7 @@ class TheWayByPhase(SecondUse):
 @unittest.skipUnless(chromium(), 'there is no Chromium')
 class TheChoice(SecondUse):
     """Where something always has to be picked, and where nothing has to be."""
-    ALWAYS, FREE = '#choice .shown .choices .choice[role=radio]', '#choice .shown .choices .choice:not([role=radio])'
+    ALWAYS, FREE = '#choice .shown .choices .choice[role=radio]', '#choice .shown .choices:first-child .choice'
 
     def setUp(self):
         self.browser.open(self.PAGE, 1280)
@@ -2012,12 +2012,12 @@ class TheChoice(SecondUse):
         self.assertEqual(self.picked(self.FREE), [])
 
     def test_one_that_cannot_be_picked(self):
-        """Muted words and a dashed frame, as a button that cannot be pressed. The pointer changes nothing, and a press picks nothing."""
+        """Muted words, and no fill. The pointer changes nothing, and a press picks nothing."""
         find = '#choice .shown .choice:disabled'
-        look = SEEN + "const e = document.querySelector(given[0]), s = getComputedStyle(e), b = getComputedStyle(e.querySelector('b')); return [s.borderTopStyle, s.borderTopWidth, paint(named('surface'), s.borderTopColor), paint(b.color) === named('muted'), s.cursor, s.boxShadow, e.offsetHeight, e.querySelectorAll('.tick').length]"
+        look = SEEN + "const e = document.querySelector(given[0]), s = getComputedStyle(e), b = getComputedStyle(e.querySelector('b')); return [paint(s.backgroundColor) === named('surface'), paint(b.color) === named('muted'), s.cursor, s.boxShadow, e.offsetHeight, e.querySelectorAll('.tick').length]"
         at = self.middle(find)
         was = self.browser.run(look, find)
-        self.assertEqual((was[0], was[3], was[4]), ('dashed', True, 'default'))
+        self.assertEqual(was[:4], [True, True, 'default', 'none'])
         self.assertTrue(self.browser.run("return document.querySelector(given[0]).querySelector('small').textContent", find), 'it does not say why')
         self.browser.pointer(*at)
         time.sleep(.3)
@@ -2037,6 +2037,42 @@ class TheChoice(SecondUse):
                 self.assertNotEqual(pressed, not_pressed)
                 self.assertEqual(checked, pressed)
                 self.assertEqual(not_checked, not_pressed)
+
+    def test_the_choices_stand_out_from_the_card(self):
+        """In every form, in the dark too: their fill is not the one of the card that they lie on."""
+        self.browser.open(self.PAGE, 1280)
+        for form, two in self.browser.run(SEEN + "return inEveryForm(() => [paint(getComputedStyle(document.querySelector('#question .choice')).backgroundColor), named('surface')])").items():
+            with self.subTest(form=form):
+                hexes = ['#%02x%02x%02x' % tuple(int(n) for n in re.findall(r'\d+', c)[:3]) if not c.startswith('#') else c for c in two]
+                self.assertGreaterEqual(design_system.contrast(*hexes), 1.15)
+
+    def test_several_can_be_picked(self):
+        """A press picks one more or takes one back. A box says it, and no tick beside it."""
+        find = '#choice .shown .choice[role=checkbox]'
+        on = lambda: self.browser.run("return [...document.querySelectorAll(given[0])].map(e => [e.getAttribute('aria-checked'), e.querySelectorAll('.box svg').length, e.querySelectorAll('.tick').length])", find)
+        self.assertEqual(on(), [['true', 1, 0], ['false', 0, 0]])
+        self.press_on(find, 1)
+        self.assertEqual(on(), [['true', 1, 0], ['true', 1, 0]])
+        self.press_on(find, 0)
+        self.assertEqual(on(), [['false', 0, 0], ['true', 1, 0]])
+
+    def test_pictures_stand_beside_each_other(self):
+        """On a phone one below the other."""
+        for width, beside in ((1280, True), (390, False)):
+            with self.subTest(width=width):
+                self.browser.open(self.PAGE, width)
+                a, b = self.browser.run("return [...document.querySelectorAll('#choice .shown .pictures .choice')].map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top]; })")
+                self.assertEqual((a[1] == b[1], a[0] == b[0]), (beside, not beside))
+
+    def test_a_permission_looks_different_from_a_question(self):
+        """A frame and a band in a colour of their own, in every form, and words that say it."""
+        self.browser.open(self.PAGE, 1280)
+        self.assertEqual(self.browser.run("return document.querySelector('#question .question[data-asks=permission]').firstElementChild.textContent.trim()"), 'Asks for your permission')
+        for form, (one, line, other, band, fill) in self.browser.run(SEEN + """return inEveryForm(() => { const [q, p] = document.querySelectorAll('#question .question');
+            return [paint(getComputedStyle(p).borderTopColor), named('permit-line'), paint(getComputedStyle(q).borderTopColor), paint(getComputedStyle(p.querySelector('.permit')).backgroundColor), named('permit')]; })""").items():
+            with self.subTest(form=form):
+                self.assertEqual((one, band), (line, fill))
+                self.assertNotEqual(one, other)
 
     def test_the_text_has_the_rule(self):
         """Word for word, as the person approved it."""
@@ -3551,10 +3587,10 @@ class TheRoomOfALine(SecondUse):
     BUTTON = '<button class="button clear">' + SIGN % (18, 18) + '%s</button>'
     # One that is short, one that waits for a review and so has a link, one that was answered, and one with a long name.
     LINES = ''.join(map(LINE.__mod__, (
-        ('What does it cost?', 'Fees', '', 'need', 'Idea', 'Needs you', BUTTON % 'Answer'),
+        ('What does it cost?', 'Fees', '', 'need', 'Idea', 'Waits for you', BUTTON % 'Answer'),
         ('Must a neighbour say why they refuse a swap?', 'Swap a booking with a neighbour', '', 'blocked', 'Build', 'Blocked by you', '<a class="button clear" href="#">' + SIGN % (18, 18) + 'Review</a>'),
-        ('Who may see the notes to the caretaker?', 'Notifications', '<span class="said">' + SIGN % (18, 18) + '<span><b>Answered</b> Only the caretaker</span></span>', 'need', 'Verify', 'Needs you', BUTTON % 'Change'),
-        ('Two tenants press Book for the same hour, and the first one gets it: what does the second one see, and who tells them about it?', 'Two tenants can book the same hour in the laundry and in the sauna', '', 'need', 'Build', 'Needs you', BUTTON % 'Answer'))))
+        ('Who may see the notes to the caretaker?', 'Notifications', '<span class="said">' + SIGN % (18, 18) + '<span><b>Answered</b> Only the caretaker</span></span>', 'need', 'Verify', 'Waits for you', BUTTON % 'Change'),
+        ('Two tenants press Book for the same hour, and the first one gets it: what does the second one see, and who tells them about it?', 'Two tenants can book the same hour in the laundry and in the sauna', '', 'need', 'Build', 'Waits for you', BUTTON % 'Answer'))))
 
     def lines(self):
         """Each line of the window, from its own left upper corner."""

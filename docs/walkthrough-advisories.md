@@ -83,7 +83,7 @@ The run rates the advisory. It reads what the team runs, from an inventory syste
 Two smaller points showed up here.
 
 - **One artifact for each advisory.** The score of an advisory should be one artifact with revisions, so that a changed advisory gives revision 2 of the same artifact. The name of that artifact comes from the event. The automation therefore needs a rule that makes artifact names from the content of an event. I did not check whether the engine can create an artifact with such a name when a run starts.
-- **A person is not told.** A gate that waits is shown on the Pane, but nobody watches the Pane all day. The design has no part that tells a person that a gate is open.
+- **A person is not told.** A gate that waits is shown on the Pane, but nobody watches the Pane all day. The design had no part that tells a person that a gate is open. Since then it has one: [Messages](messages.md).
 
 ## Step 4: the score appears in a view
 
@@ -135,7 +135,7 @@ A week later the team upgrades a service, so an old score is out of date. Or the
 | 7 | Nothing changes the state of an item after its run has ended. | Step 4 | Small |
 | 8 | The Pane has no rule for showing a corrected value. | Step 5 | Small |
 
-Hole 1 is the part that the engine's own design calls `loom-platform`: the service that holds automations and triggers and runs the engine for many projects. After this walk-through it got a name and a place: the [Platform service](platform-service.md), a part of the Integration Platform. Holes 3 to 6 are open questions in its document. Holes 2 and 8 are closed in [the Pane](pane.md): a panel is the card over a set of artifacts, its rule chooses by kind and by declared fields, and a row shows the corrected value.
+Hole 1 is the part that the engine's own design calls `loom-platform`: the service that holds automations and triggers and runs the engine for many projects. After this walk-through it got a name and a place: the [Platform service](platform-service.md), a part of the Integration Platform. Holes 3 to 5 are open questions in its document. Hole 6 is closed by [Messages](messages.md): the gate stands in the Inbox, and a notification goes out. Holes 2 and 8 are closed in [the Pane](pane.md): a panel is the card over a set of artifacts, its rule chooses by kind and by declared fields, and a row shows the corrected value.
 
 The feedback loop, gates, recall and the rule on captures all held. So did the decision to keep triggers and live data sources apart: the case needs both, and they never met.
 
@@ -168,4 +168,4 @@ This is the list as the walk-through found it. The full and current list is in [
 - Does the card over a set of artifacts belong to the Pane only, or must the engine learn kinds and fields for artifacts?
 - Does a live data source need the approval of a person before a view uses it, as a template does? It uses a credential, so the case for approval is stronger than for a template.
 - How does an item leave a list: a person writes a new revision, a person gives feedback, or a later run decides?
-- How is a person told that a gate is open, and where is it set who is told about what?
+- How is a person told that a gate is open? Settled on 2027-01-02: it stands in the Inbox, and a notification goes out, as [Messages](messages.md) says. Where it is set who is told about what is still open.
