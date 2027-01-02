@@ -63,15 +63,21 @@ A thread has the same list for itself, under the same name "Needs you".
 
 A request is drawn as a card. All cards are built alike.
 
-- **At the top** stands whether the agent stands still or goes on, and since when.
+- **At the top** stands whether the agent stands still or goes on, and since when. A card that asks for a [permission](#what-gives-the-agent-a-permission) says so above that, in a colour that nothing else has.
 - **Then the question, and what one needs to know to answer it:** what is so today, and why it matters. The person has not seen the plan or the reports of the agent. So this is in plain words, and names things and never an id. Pictures stand here too, above the choices, so that the person sees them first.
-- **Then the choices.** Each says what it leads to. Where the person picks one, each choice has a letter: A, B, C. So one can name it in a note. Where the person can pick several, each has a box to tick instead. The pros and cons of each choice stay folded until the person opens them.
+- **Then the choices.** Each says what it leads to. Where the person picks one, each choice has a letter: A, B, C. So one can name it in a note. Where the person can pick several, each has a box to tick instead. Pictures stand beside each other, and the person can open them in large. The pros and cons of each choice stay folded until the person opens them.
 - **A recommendation is optional.** An agent can ask without one, for example when it is about the taste of the person. With one, the choice is marked, or several are, and the reason is folded too. Then "Accept recommendation" stands at the lower right as a quick answer. It picks what is recommended and sends this one card at once, with the note.
 - **At the lower end one field for words.** With a pick, the words are a note. Without a pick, they are an answer in the person's own words.
 - **Beside it "Ask back".** It sends the words as a question to the agent. What was picked on the card and not sent is taken back, because a person who asks has not decided yet. The card then waits for the agent and is not counted, and the person can still answer it. The explanation is added to the card above the choices. Then the card is counted again, and one that is "Blocked by you" sends a notification again.
 - **And "Skip".** The agent works out the rest by itself, and a note can go along.
 
-**Words alone are never a yes, and a skip is never a yes.** A leave, a review, a merge and a command need the press that says so. With only words, their card stays open: the words can go to the agent as a question back, and not as an answer. These four never carry a recommendation, because an agent would recommend a yes to what it wants to do itself. When the person skips such a card, the agent does not have the leave, the approval or the merge, and the command does not run. It looks for a way without it, or asks again with something new.
+### What gives the agent a permission
+
+Four kinds give the agent something that it may not do by itself: a leave, a review, a merge and a command. Their card has a frame and a band of their own, with the words "Asks for your permission", or "Asks for your approval" on a review. So nobody takes one for a plain question.
+
+![A card that asks for a permission, with its own frame and band, and below it a plain request](../mocks/inbox/pictures/permission.png)
+
+**Words alone are never a yes, and a skip is never a yes.** These four need the press that says so. With only words, their card stays open: the words can go to the agent as a question back, and not as an answer. They never carry a recommendation, because an agent would recommend a yes to what it wants to do itself. When the person skips such a card, the agent does not have the leave, the approval or the merge, and the command does not run. It looks for a way without it, or asks again with something new.
 
 ### When an automation asks
 

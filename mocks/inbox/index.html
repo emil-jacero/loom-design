@@ -43,6 +43,9 @@
   /* Green is only for what is finished, and for what is healthy. */
   --done:light-dark(#2c8540,#6fbf5a);
 
+  /* Violet is only for a request that asks for a permission. */
+  --permit:light-dark(#eee6fb,#382c58); --permit-ink:light-dark(#55309c,#d6c4ff); --permit-line:light-dark(#7a50c4,#a487ea);
+
   /* Types of work. */
   --bug:light-dark(#e4e2f1,#38365a); --bug-ink:light-dark(#4d4590,#c9c5f0);
   --enhancement:light-dark(#dfe9df,#2b4a3a); --enhancement-ink:light-dark(#2f5b45,#b0d6bd);
@@ -191,19 +194,43 @@ a.card .about b{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .cut{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ---------- choice ---------- */
-/* The answers that somebody picks from. The picked one has a strong frame and a round tick, and no fill. */
-.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
-.choice{position:relative;display:grid;gap:2px;align-content:start;padding:11px 44px 11px 13px;border:1px solid var(--line);border-radius:var(--round-2);text-align:left;cursor:pointer}
+/* The answers that somebody picks from. They lie in one frame, with a fill of their own, so that they stand out from the words around them, in the dark too. */
+.choices{display:grid;gap:1px;border:1px solid var(--line);border-radius:var(--round-2);overflow:hidden;background:var(--line)}
+.choice{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 46px 10px 13px;background:var(--quiet-tint);text-align:left;cursor:pointer}
+.choice:first-child{border-radius:9px 9px 0 0}
+.choice:last-child{border-radius:0 0 9px 9px}
+.choice:only-child{border-radius:9px}
+.choice .words{flex:1;min-width:0}
 .choice b{font-weight:600;line-height:20px}
-.choice small{font-size:var(--second);line-height:19px;color:var(--muted)}
-.choice em{margin-top:4px;font-size:var(--small);line-height:18px;font-style:normal;font-weight:500;color:var(--act-text)}
-.choice:hover{border-color:var(--muted)}
-/* The strong frame is drawn inside, so that picking changes no size: a scaled screen rounds the width of a border. */
-.choice:is([aria-pressed=true],[aria-checked=true]){border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
+.choice small{display:block;margin-top:1px;font-size:var(--second);line-height:19px;color:var(--muted)}
+.choice em{display:inline-block;margin-left:8px;padding:0 8px;border-radius:10px;background:var(--surface);font-size:var(--small);line-height:20px;font-style:normal;font-weight:600;color:var(--act-text)}
+/* A letter where one is picked, and a box where several can be picked. */
+.choice :is(.key,.box){flex:none;display:grid;place-items:center;border:2px solid var(--quiet-line);background:var(--surface);font-size:var(--second);line-height:1;font-style:normal;font-weight:700}
+.choice .key{width:28px;height:28px;border-radius:14px}
+.choice .box{width:22px;height:22px;margin:3px;border-radius:6px}
+.choice:hover{box-shadow:inset 0 0 0 1px var(--quiet-line)}
+.choice:focus-visible{outline-offset:-4px}
+/* The strong frame is drawn inside, so that picking changes no size. */
+.choice:is([aria-pressed=true],[aria-checked=true]){background:var(--act-tint);box-shadow:inset 0 0 0 2px var(--act)}
+.choice:is([aria-pressed=true],[aria-checked=true]) small{color:var(--ink-2)}
+.choice:is([aria-pressed=true],[aria-checked=true]) :is(.key,.box){border-color:var(--act);background:var(--act);color:var(--act-ink)}
 .tick{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:10px;background:var(--act);color:var(--act-ink)}
-.choice .tick{position:absolute;right:11px;top:10px}
-/* It cannot be picked now, and looks as a button that cannot be pressed. */
-.choice:disabled,.choice:disabled:hover{border:1px dashed color-mix(in srgb,var(--muted) 55%,var(--surface));color:var(--muted);cursor:default}
+.choice .tick{position:absolute;right:13px;top:calc(50% - 10px)}
+/* Pictures stand beside each other, so that they can be compared. In a narrow window they stand one below the other. */
+.choices.pictures{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.pictures .choice{display:grid;grid-template-columns:auto minmax(0,1fr) 20px;align-content:start;align-items:start;padding:12px}
+.pictures .choice:first-child{border-radius:9px 0 0 9px}
+.pictures .choice:last-child{border-radius:0 9px 9px 0}
+.pictures .choice>:is(svg,img):first-child{grid-column:1/-1;display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--round-2);background:var(--ground)}
+.pictures .choice .words{padding-top:3px}
+.pictures .choice .tick{position:static;margin-top:4px}
+@media (max-width:1000px){
+  .choices.pictures{grid-auto-flow:row}
+  .pictures .choice:first-child{border-radius:9px 9px 0 0}
+  .pictures .choice:last-child{border-radius:0 0 9px 9px}
+}
+/* It cannot be picked now: muted words, and no fill. */
+.choice:disabled,.choice:disabled:hover{background:var(--surface);box-shadow:none;color:var(--muted);cursor:default}
 
 /* ---------- field ---------- */
 /* Where somebody writes. It has a frame, and a button has none. */
@@ -604,6 +631,9 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .question>header .why{display:flex;align-items:center;gap:8px;font-size:var(--second);line-height:20px;font-weight:500;color:var(--muted)}
 .question h3{font-size:var(--body);line-height:24px;font-weight:650}
 .question .context{margin-top:4px;color:var(--muted)}
+/* It asks for a permission: a violet frame, and a band that says so above everything else. */
+.question[data-asks=permission]{padding:14px;border:2px solid var(--permit-line)}
+.permit{display:flex;align-items:center;gap:10px;margin:-14px -14px 0;padding:9px 14px;border-radius:14px 14px 0 0;background:var(--permit);font-weight:650;line-height:20px;color:var(--permit-ink)}
 
 /* ---------- what needs you ---------- */
 /* The first thing on Home: how many things need the person. One is open to answer, and each other one is a line. */
@@ -620,6 +650,8 @@ time{font-size:var(--small);line-height:20px;color:var(--muted);white-space:nowr
 .needs .question>header a:hover{text-decoration:underline}
 .needs .question h3{font-size:var(--lead)}
 .needs .question .context{color:var(--ink-2)}
+/* One that asks for a permission has the band here, and no frame of its own. */
+.needs .permit{margin:0;border-radius:var(--round-2)}
 /* Each other one: what is asked and in which thread, its status, and the button that opens it here. */
 .need{display:grid;grid-template-columns:minmax(0,1fr) 236px 112px;align-items:center;gap:20px;padding:14px 28px;border-top:1px solid var(--line)}
 .needs .need~.question{padding-top:18px;border-top:1px solid var(--line)}
@@ -965,19 +997,18 @@ body{--top:40px}
 /* A card. The Design System has the frame, the choices and the fields. */
 .question summary{width:fit-content;cursor:pointer;color:var(--act-text);font-weight:500}.question details[open] summary{margin-bottom:8px}.question details p{color:var(--ink-2)}
 .for-against{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:8px}.for-against ul{display:grid;gap:2px;margin-top:6px;font-size:var(--second);line-height:19px}.for-against li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px;color:var(--ink-2)}.for-against svg{margin-top:2px;color:var(--muted)}
-.choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}.choices.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.pic{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--round-2);background:var(--ground)}.choice .pic{margin-bottom:8px}.choice.with-pic{padding:11px}.choice.with-pic>b{padding-right:28px}.choice.with-pic .tick{top:auto;right:11px}
+.pic{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--round-2);background:var(--ground)}
 .act-of,.talk{padding:10px 12px;border-radius:var(--round-2);background:var(--list);font-size:var(--second);line-height:20px}.act-of{display:flex;gap:8px}.act-of svg{flex:none;margin-top:2px;color:var(--muted)}.talk{display:grid;gap:8px}
 .paper{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 10px 10px 12px;border:1px solid var(--line);border-radius:var(--round-2)}.paper small{display:block;color:var(--muted);font-size:var(--small)}.paper>svg{color:var(--muted)}
 .about{display:grid;gap:4px;margin:0;font-size:var(--second);line-height:20px}.about div{display:grid;grid-template-columns:80px minmax(0,1fr)}.about dt{color:var(--muted)}.about dd{margin:0}
 .by-hand{display:grid;gap:6px;margin:0;padding:0;list-style:none;counter-reset:n}.by-hand li{display:grid;grid-template-columns:22px minmax(0,1fr);line-height:20px}.by-hand li::before{counter-increment:n;content:counter(n);color:var(--muted);font-variant-numeric:tabular-nums}
 .cmd{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:var(--round-2);background:var(--list);font:var(--second)/20px var(--code)}.cmd code{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .secret{display:grid;gap:8px}.secret>span:first-child{display:flex;gap:8px;align-items:center}.secret .row{flex-wrap:nowrap}.secret small{color:var(--muted);font-size:var(--small)}
-.tail{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tail .field{flex:1 1 260px;width:auto;height:auto;min-height:36px;max-height:200px;padding-block:7px;resize:none;field-sizing:content}.tail .row{gap:0;flex-wrap:nowrap}
+.tail{display:grid;gap:10px}.tail .foot{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-left:-10px}.tail .accept{margin-left:auto}.window.wide{top:8vh;width:min(900px,calc(100vw - 32px))}.window.wide .row{justify-content:space-between}.window.wide .pic{max-height:62vh}.question[data-asks=permission] .act-of{background:var(--permit)}.large{display:inline-flex;align-items:center;gap:8px;justify-self:start}.tail .field{height:auto;min-height:36px;max-height:200px;padding-block:7px;resize:none;field-sizing:content}
 .sent{background:none}.ans{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:start;font-size:var(--second);line-height:20px;color:var(--muted)}.ans b{color:var(--ink)}.ans.gone b{text-decoration:line-through;color:var(--muted)}
 .note{display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--hair)}.note small{display:block;color:var(--muted);font-size:var(--second)}
 .toast{position:fixed;z-index:60;left:50%;bottom:88px;transform:translateX(-50%);padding:9px 14px;border-radius:var(--round-2);background:var(--ink);color:var(--ground);font-size:var(--second)}
-@media (max-width:820px){.choices:is(.two,.three){grid-template-columns:minmax(0,1fr)}.tail .row{margin-left:auto}.modes-of{padding:0 16px}.ibt .ibw .sends{border:0;margin:0;padding:0 0 10px}}
+@media (max-width:820px){.modes-of{padding:0 16px}.ibt .ibw .sends{border:0;margin:0;padding:0 0 10px}}
 </style>
 </head>
 <body>
@@ -1002,6 +1033,8 @@ const ICON = {
   'message-circle-question':'<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/>',
   'minus':'<path d="M5 12h14"/>',
   'plus':'<path d="M5 12h14"/><path d="M12 5v14"/>',
+  'maximize':'<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
+  'shield-check':'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
   'send-horizontal':'<path d="M22 12H6"/><path d="M3.1 5.43a1 1 0 0 1 1.28-1.35l17 7a1 1 0 0 1 0 1.84l-17 7a1 1 0 0 1-1.28-1.35l2.5-5.28a3 3 0 0 0 0-2.58z"/>',
   'sliders-horizontal':'<path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/>',
   'square-kanban':'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/>',
@@ -1045,11 +1078,11 @@ const ASKS = [
   R('q1', 'hour', 'answer', 1, 'What does the second tenant see?', 'Two tenants press Book for the same hour. The first one gets it. Today the second one also reads "Booked", and finds out at the machine.', { opts: [['The next free hour', 'With a button to book it', 1], ['Only that the hour is taken', 'They look for another hour by themselves']], pro: [[['+', 'One press, and they have an hour'], ['-', 'It may be an hour that does not suit them']], [['+', 'Nothing to explain'], ['-', 'They begin again from the start']]], why: 'most of them only want to wash on that day.', clear: 'The second tenant is the one who presses Book a moment later. Both had the calendar open, so both saw the hour as free.' }),
   R('q2', 'bike', 'leave', 1, 'May I send mails to your own address?', 'I want to see how the mail "Your bike is ready" looks in a real mailbox. Until now no mail has left the test system.', { what: 'Send a mail, only to the address of your account', opts: [['Yes, this once', 'I ask again the next time'], ['Yes, for this thread', 'Until this work is done'], ['Yes, always in this Project', 'It stands in the settings, and you can take it back there'], ['No', 'I show you the mail as a picture']], clear: 'It is the address that you use to log in to Loom. No customer gets anything.' }),
   R('q3', 'parts', 'review', 1, 'Is the order of this week right?', 'The automation read the stock and wrote an order for 6 parts. It sends nothing before you say yes.', { doc: ['Order of parts', 'Revision 1, one page'], opts: [['Approve', 'The order goes out'], ['Give feedback', 'The order is changed, and you see it again'], ['Approve with feedback', 'The order goes out, and your words are kept for later']], gate: 'No order this week', clear: 'The stock was read this morning at 10:00. Each part with fewer than two pieces left is in the order.' }),
-  R('q4', 'hour', 'several', 0, 'What happens to the double bookings that exist?', 'There are 4 of them in the next two weeks. The agent does not touch them without your word.', { needs: 'Needed before Verify', multi: 1, opts: [['Show me a list', 'You talk to the tenants yourself', 1], ['Write to both tenants', 'They settle it between them'], ['Mark them in the calendar', 'Everybody sees that two people have the hour']], why: 'four are few enough to talk to people.', clear: 'A double booking is one hour that two tenants have. They were made before this work began.' }),
-  R('q5', 'look', 'compare', 0, 'Which calendar should the tenants see?', 'All three show the same week. The machine room has one machine, and an hour is free or taken.', { needs: 'Needed before Build', opts: [['A week', 'All days beside each other', 0, 'week'], ['A list', 'Only the free hours', 1, 'list'], ['A clock', 'One day at a time', 0, 'clock']], why: 'most tenants book on a phone, and a list fits there.', clear: 'The colours are the same in all three: blue is free, grey is taken.' }),
+  R('q4', 'hour', 'several', 0, 'What happens to the double bookings that exist?', 'There are 4 of them in the next two weeks. The agent does not touch them without your word.', { needs: 'Needed before Verify', multi: 1, opts: [['Show me a list', 'You talk to the tenants yourself', 1], ['Write to both tenants', 'They settle it between them'], ['Mark them in the calendar', 'Everybody sees that two people have the hour', 1]], why: 'four are few enough to talk to people, and nobody books the hour a third time.', clear: 'A double booking is one hour that two tenants have. They were made before this work began.' }),
+  R('q5', 'look', 'compare', 0, 'Which calendar should the tenants see?', 'All three show the same week. The machine room has one machine, and an hour is free or taken.', { needs: 'Needed before Build', opts: [['A week', 'All days beside each other', 0, 'week'], ['A list', 'Only the free hours', 0, 'list'], ['A clock', 'One day at a time', 0, 'clock']], clear: 'The colours are the same in all three: blue is free, grey is taken.' }),
   R('q6', 'label', 'merge', 1, 'Does this go out?', 'Each bike gets a paper label with its number. All checks passed, and you approved the plan yesterday.', { facts: [['Repo', 'bike-workshop'], ['Change', '3 files, one new page'], ['Version', 'The one of 09:38'], ['Checks', 'All passed']], opts: [['Not yet']], clear: 'To merge means that the change becomes part of the program that the workshop uses.' }),
   R('q7', 'bike', 'hand', 0, 'Look at the sign from the door of the workshop', 'I cannot see the screen that hangs there. On my picture the number of the bike is large enough, and the light in the room may still be too strong.', { needs: 'Needed before Verify', steps: ['Open the page "Ready" on the screen in the workshop', 'Press "Ready" on any bike', 'Go to the door, and read the number'], opts: [['I can read it', 'The agent goes on with this size'], ['I cannot read it', 'Say in the note what you saw'], ['I cannot do this', 'The agent looks for another way']], clear: 'Any bike will do. Press "Ready" again, and it is as before.' }),
-  R('q8', 'swap', 'command', 0, 'Copy the bookings of last year to the test system', 'The file is on your own computer, and no agent can reach it. I need it to try the swap with real weeks.', { needs: 'Needed before Verify', cmd: 'loom copy bookings-2026.csv test:', opts: [['Run it on my laptop', 'Connected, and it asks you there first', 1], ['I run it myself', 'Copy it, and put what it printed into the note']], why: 'the agent then reads by itself what the command printed.', clear: 'The command only reads the file. It changes nothing on your computer.' }),
+  R('q8', 'swap', 'command', 0, 'Copy the bookings of last year to the test system', 'The file is on your own computer, and no agent can reach it. I need it to try the swap with real weeks.', { needs: 'Needed before Verify', cmd: 'loom copy bookings-2026.csv test:', opts: [['Run it on my laptop', 'Connected, and it asks you there first'], ['I run it myself', 'Copy it, and put what it printed into the note']], clear: 'The command only reads the file. It changes nothing on your computer.' }),
   R('q9', 'swap', 'secret', 0, 'The key of the mail service', 'With it the system can send a mail to the neighbour. You find it on the page "Access" of the mail service.', { needs: 'Needed before Ship', name: 'MAIL_KEY', opts: [], clear: 'Without the key everything else can be built and tried. Only real mails cannot be sent.' }),
 ];
 const NEWS = [
@@ -1074,7 +1107,12 @@ const agents = phase => `<span class="status" data-level="need" data-by="agent">
 const badge = (stop, phase) => `<span class="status" data-level="${stop ? 'blocked' : 'need'}" data-by="you">${ic(stop ? 'hand' : 'message-circle-question', 16)}<span class="phase">${phase}</span> <span class="cut">${stop ? 'Blocked by you' : 'Waits for you'}</span></span>`;
 
 /* ---------- a card ---------- */
-const REC = '<em>The agent recommends this</em>';
+const REC = '<em>Recommended</em>';
+/* Where one is picked it has a letter, and where several can be picked a box. The verdicts of a review have neither: their words are the answer. */
+const mark = (a, i, on) => a.kind === 'review' ? '' : a.multi ? `<i class="box">${on ? ic('check', 14, 3) : ''}</i>` : `<i class="key">${String.fromCharCode(65 + i)}</i>`;
+const recs = a => a.opts.filter(o => o[2]).map(o => o[0]);
+/* These four give the agent something that it may not do by itself. */
+const PERMIT = { leave: 'Asks for your permission', review: 'Asks for your approval', merge: 'Asks for your permission to merge', command: 'Asks for your permission to run a command' };
 function card(a) {
   const s = S.sent[a.id], th = T[a.th], old = S.old[a.id] || [];
   const past = old.map(o => `<div class="ans gone">${ic('x', 18, 2.2)}<span><b>${esc(o.say)}</b>${o.note ? `<br>${esc(o.note)}` : ''}<br>Replaced by your newer answer. The thread keeps both.</span></div>`).join('');
@@ -1083,16 +1121,17 @@ function card(a) {
   const head = s ? `<header><span class="why">${ic('check', 18)}Your answer holds until you send a new one</span><button class="link" data-do="hold:${a.id}">Keep it</button></header><div class="ans">${ic(s.skip ? 'arrow-right' : 'check', 18, 2.2)}<span><b>${esc(s.say)}</b>${s.note ? `<br>${esc(s.note)}` : ''}</span></div>` : `<header><span class="why">${ic(wait ? 'hourglass' : a.stop ? 'hand' : 'message-circle-question', 18)}${wait ? a.gate ? 'A fresh agent reads the run and explains it' : 'Waits for the agent, who explains it' : a.gate ? 'The run stands still until you answer' : a.stop ? 'The agent stands still until you answer' : `The agent goes on. ${a.needs}`}</span><time>since ${th[3]}</time></header>`;
   const asked = S.said[a.id] || [], talk = asked.length ? `<div class="talk">${asked.map((q, i) => `<p><b>You asked</b> ${esc(q)}</p>${told || i < asked.length - 1 ? `<p><b>The agent</b> ${i ? 'It is as I wrote above. I know nothing more about it.' : esc(a.clear)}</p>` : ''}`).join('')}</div>` : '';
   const P = S.pick[a.id] || [];
-  const opt = o => { const on = P.includes(o[0]); return `<button class="choice${o[3] ? ' with-pic' : ''}" data-do="pick:${a.id}:${esc(o[0])}" aria-pressed="${on}">${o[3] ? LOOKS[o[3]] : ''}<b>${esc(o[0])}</b>${on ? TICK : ''}${o[1] ? `<small>${esc(o[1])}</small>` : ''}${o[2] ? REC : ''}</button>`; };
+  const opt = (o, i) => { const on = P.includes(o[0]); return `<button class="choice" data-do="pick:${a.id}:${esc(o[0])}" ${a.multi ? 'role="checkbox" aria-checked' : 'aria-pressed'}="${on}">${o[3] ? LOOKS[o[3]] : ''}${mark(a, i, on)}<span class="words"><b>${esc(o[0])}</b>${o[2] ? REC : ''}${o[1] ? `<small>${esc(o[1])}</small>` : ''}</span>${on && !a.multi ? TICK : ''}</button>`; };
   const extra = a.what ? `<p class="act-of">${ic('lock', 16)}<span>${esc(a.what)}</span></p>`
     : a.doc ? `<div class="paper">${ic('file-text', 20)}<span><b>${esc(a.doc[0])}</b><small>${esc(a.doc[1])}</small></span><button class="button clear small" data-do="toast:The review gets a design of its own">Open it</button></div>`
     : a.facts ? `<dl class="about">${a.facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`
     : a.steps ? `<ol class="by-hand">${a.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`
     : a.cmd ? `<div class="cmd"><code>${esc(a.cmd)}</code><button class="button bare small only" aria-label="Copy the command" data-do="toast:Copied">${ic('copy', 16)}</button></div>` : '';
-  const body = a.kind === 'secret' ? `<label class="secret"><span>${ic('key-round', 16)}<code>${a.name}</code></span><span class="row"><input class="field" type="password" autocomplete="off" data-bind="key:${a.id}" value="${esc(S.key)}" placeholder="Paste the value"><button class="button strong" data-do="keep:${a.id}">Save</button></span><small>It goes straight into the store of secrets. The agent hears only that it is there.</small></label>` : a.kind === 'merge' ? `<div class="row"><button class="button strong" data-do="merge:${a.id}">Merge it</button><button class="button ${P.length ? '' : 'quiet'}" role="radio" aria-checked="${!!P.length}" data-do="pick:${a.id}:Not yet">Not yet</button><span class="mut">The merge happens at once, and only for this version. "Not yet" goes out with your answers.</span></div>` : `<div class="choices${a.opts.length === 4 ? ' two' : a.steps || a.kind === 'compare' ? ' three' : ''}">${optsOf(a).map(opt).join('')}</div>`;
-  const pro = a.pro || a.why ? `<details data-k="${a.id}"${S.all[a.id] ? ' open' : ''}><summary>${a.pro ? 'For and against' : 'Why it recommends this'}</summary>${a.pro ? `<div class="for-against">${a.opts.map((o, i) => `<div><b>${esc(o[0])}</b><ul>${a.pro[i].map(p => `<li>${ic(p[0] === '+' ? 'plus' : 'minus', 16)}<span>${p[1]}</span></li>`).join('')}</ul></div>`).join('')}</div>` : ''}<p>The agent recommends "${esc(a.opts.find(o => o[2])[0])}", because ${a.why}</p></details>` : '';
+  const body = a.kind === 'secret' ? `<label class="secret"><span>${ic('key-round', 16)}<code>${a.name}</code></span><span class="row"><input class="field" type="password" autocomplete="off" data-bind="key:${a.id}" value="${esc(S.key)}" placeholder="Paste the value"><button class="button strong" data-do="keep:${a.id}">Save</button></span><small>It goes straight into the store of secrets. The agent hears only that it is there.</small></label>` : a.kind === 'merge' ? `<div class="row"><button class="button strong" data-do="merge:${a.id}">Merge it</button><button class="button ${P.length ? '' : 'quiet'}" role="radio" aria-checked="${!!P.length}" data-do="pick:${a.id}:Not yet">Not yet</button><span class="mut">The merge happens at once, and only for this version. "Not yet" goes out with your answers.</span></div>` : `<div class="choices${a.kind === 'compare' ? ' pictures' : ''}">${optsOf(a).map(opt).join('')}</div>${a.kind === 'compare' ? `<button class="link large" data-do="large:${a.id}:0">${ic('maximize', 16)}Compare them in large</button>` : ''}`;
+  const pro = a.pro || a.why ? `<details data-k="${a.id}"${S.all[a.id] ? ' open' : ''}><summary>${a.pro ? 'Pros &amp; Cons' : 'Why it recommends this'}</summary>${a.pro ? `<div class="for-against">${a.opts.map((o, i) => `<div><b>${a.multi ? '' : `${String.fromCharCode(65 + i)} · `}${esc(o[0])}</b><ul>${a.pro[i].map(p => `<li>${ic(p[0] === '+' ? 'plus' : 'minus', 16)}<span>${p[1]}</span></li>`).join('')}</ul></div>`).join('')}</div>` : ''}${a.why ? `<p>The agent recommends ${recs(a).map(x => `"${esc(x)}"`).join(' and ')}, because ${a.why}</p>` : ''}</details>` : '';
   const hint = a.kind === 'secret' ? 'Add a note, and never the value' : a.kind === 'review' ? 'Write your feedback' : ['leave', 'merge', 'command'].includes(a.kind) ? 'Add a note' : 'Add a note, or answer in your own words';
-  return `<article class="question" id="${a.id}">${head}${past}<div><h3>${esc(a.title)}</h3><p class="context">${esc(a.ctx)}</p></div>${talk}${`${extra}${a.multi ? '<p class="mut">Pick one or more</p>' : ''}${body}${pro}<div class="tail"><textarea class="field" rows="1" data-bind="note:${a.id}" aria-label="${hint}" placeholder="${hint}">${esc(S.note[a.id] || '')}</textarea><span class="row">${wait ? '' : `<button class="button bare small" data-do="askback:${a.id}">Ask back</button>`}<button class="button bare small" data-do="skip:${a.id}">Skip${a.gate ? `: ${a.gate.toLowerCase()}` : ''}</button></span></div>`}</article>`;
+  const permit = PERMIT[a.kind] ? `<p class="permit">${ic('shield-check')}${PERMIT[a.kind]}</p>` : '';
+  return `<article class="question" id="${a.id}"${permit && ' data-asks="permission"'}>${permit}${head}${past}<div><h3>${esc(a.title)}</h3><p class="context">${esc(a.ctx)}</p></div>${talk}${`${extra}${a.multi ? '<p class="mut">Pick one or more</p>' : ''}${body}${pro}<div class="tail"><textarea class="field" rows="1" data-bind="note:${a.id}" aria-label="${hint}" placeholder="${hint}">${esc(S.note[a.id] || '')}</textarea><div class="foot">${wait ? '' : `<button class="button bare small" data-do="askback:${a.id}">Ask back</button>`}<button class="button bare small" data-do="skip:${a.id}">Skip${a.gate ? `: ${a.gate.toLowerCase()}` : ''}</button>${recs(a).length && !P.length ? `<button class="button quiet accept" data-do="accept:${a.id}">Accept recommendation${recs(a).length > 1 ? 's' : ''}</button>` : ''}</div></div>`}</article>`;
 }
 
 /* ---------- For you: news, notes, and what stands still ---------- */
@@ -1126,10 +1165,15 @@ function bar(p) {
 const side = () => `<nav class="side" aria-label="Loom"><a class="logo" href="#needs"><i>L</i><span><b>Loom</b></span></a>${phone.matches ? '' : `<a class="entry" href="#needs" aria-current="page">${ic('inbox')}<span>Inbox</span>${counted() ? `<span class="count">${counted()}</span>` : ''}</a><span class="pages">${[['square-kanban', 'Software Factory'], ['table', 'Pane'], ['sliders-horizontal', 'Settings']].map(([i, t]) => `<button class="entry" data-do="toast:Only the Inbox is in this mock">${ic(i)}${t}</button>`).join('')}</span>`}<span class="pop you"><button class="entry" aria-label="You" data-do="toast:Only the Inbox is in this mock"><i class="av">Y</i><span>You</span></button></span></nav>`;
 
 /* ---------- drawing and pressing ---------- */
+/* The pictures in large, one at a time. Here one can pick too. */
+function largeOne() {
+  const [id, n] = S.large, a = at(id), o = a.opts[n], on = (S.pick[id] || []).includes(o[0]), L = i => String.fromCharCode(65 + i);
+  return `<div class="veil" data-do="large:"></div><div class="window wide" role="dialog" aria-modal="true" aria-label="${esc(a.title)}"><header><span>${esc(a.title)}</span><button class="button bare only" aria-label="Close" data-do="large:">${ic('x')}</button></header>${LOOKS[o[3]]}<div class="row"><div class="modes" role="radiogroup" aria-label="Which one?">${a.opts.map((x, i) => `<button class="mode" role="radio" aria-checked="${i === n}" tabindex="${i === n ? 0 : -1}" data-do="large:${id}:${i}">${L(i)} · ${esc(x[0])}</button>`).join('')}</div><button class="button strong" data-do="choose:${id}:${n}"${on ? ' disabled' : ''}>${on ? `${L(n)} is picked` : `Pick ${L(n)}`}</button></div></div>`;
+}
 function render(focus) {
   const d = document.documentElement.dataset; if (S.mode === 'computer') delete d.mode; else d.mode = S.mode;
   const p = place(), keep = ['.threads', '.ibb'].map(c => [c, document.querySelector(c)]).filter(x => x[1]).map(([c, e]) => [c, e.scrollTop, e.dataset.id]), f = document.activeElement, was = f && f.dataset ? (f.dataset.do ? `[data-do="${CSS.escape(f.dataset.do)}"]` : f.dataset.bind ? `[data-bind="${f.dataset.bind}"]` : '') : '', sel = f && f.selectionStart;
-  document.getElementById('app').innerHTML = bar(p) + `<div class="shell">${side()}<main class="main pg bare"><div class="ibx">${inbox(p)}</div></main></div>` + (S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : '');
+  document.getElementById('app').innerHTML = bar(p) + `<div class="shell">${side()}<main class="main pg bare"><div class="ibx">${inbox(p)}</div></main></div>` + (S.large ? largeOne() : '') + (S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : '');
   const ibx = document.querySelector('.ibx'); document.body.style.setProperty('--mock', ibx.getBoundingClientRect().top + scrollY + 'px');
   for (const [c, y, id] of keep) { const e = document.querySelector(c); if (e && e.dataset.id === id) e.scrollTop = y; }
   const e = document.querySelector(focus || was || 'none'); if (e) { e.focus({ preventScroll: true }); if (!focus && sel != null && e.setSelectionRange && e.type !== 'button') try { e.setSelectionRange(sel, sel); } catch { /* not a text field */ } }
@@ -1139,6 +1183,9 @@ const done = (a, say, skip, final) => { if (S.sent[a.id]) (S.old[a.id] = S.old[a
 const DO = {
   pick(id, v) { const a = at(id), P = S.pick[id] || [], on = P.includes(v); S.pick[id] = a.multi ? (on ? P.filter(x => x !== v) : [...P, v]) : on ? [] : [v]; render(); },
   note(id, v) { S.pick[id] = (S.pick[id] || [])[0] === v ? [] : [v]; render(); },
+  accept(id) { const a = at(id); S.pick[id] = recs(a); done(a, sayIt(a)); render(); },
+  choose(id, n) { S.pick[id] = [at(id).opts[n][0]]; S.large = null; render(); document.querySelector(`#${id} [aria-pressed=true]`)?.focus(); },
+  large(id, n) { S.large = id ? [id, +n] : null; render(); document.querySelector('.window [aria-checked=true]')?.focus(); },
   skip(id) { const a = at(id); if (a.kind === 'secret') S.key = ''; done(a, a.gate ? `Skipped. ${a.gate}` : ['leave', 'merge', 'review', 'command'].includes(a.kind) ? 'Skipped. This is not a yes' : 'Skipped. The agent works out the rest', 1, a.gate ? 1 : 0); render(); },
   askback(id) { const a = at(id), t = words(a); if (!t) { DO.toast('Write your question into the field first'); document.querySelector(`[data-bind="note:${id}"]`)?.focus(); return; } (S.said[id] = S.said[id] || []).push(t); S.ask[id] = 'asked'; delete S.pick[id]; delete S.note[id]; render(); const mine = S; setTimeout(() => { if (S !== mine) return; S.ask[id] = 'told'; render(); }, 2500); },
   keep(id) { if (!S.key.trim()) return DO.toast('Paste the value first'); S.key = ''; done(at(id), 'MAIL_KEY is saved', 0, 1); render(); },
@@ -1151,13 +1198,14 @@ const DO = {
   toast(t) { S.toast = t; render(); clearTimeout(fade); fade = setTimeout(() => { S.toast = ''; document.querySelector('.toast')?.remove(); }, 2200); },
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b && !b.disabled) { const [f, a, ...r] = b.dataset.do.split(':'); DO[f](a, r.join(':')); } });
+document.addEventListener('keydown', e => { if (!S.large) return; const [id, n] = S.large, many = at(id).opts.length; if (e.key === 'Escape') { DO.large(''); document.querySelector(`#${id} .large`)?.focus(); } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); DO.large(id, (n + (e.key === 'ArrowRight' ? 1 : many - 1)) % many); } });
 document.addEventListener('toggle', e => { if (e.target.dataset && e.target.dataset.k) S.all[e.target.dataset.k] = e.target.open; }, true);
 document.addEventListener('input', e => { const b = e.target.dataset.bind; if (!b) return; const [f, id] = b.split(':'), v = e.target.value; if (f === 'key') { S.key = v; return; } if (f === 'write') { S.write[id] = v; return; } if (f !== 'note') return; const a = at(id), was = !!ready(a), had = !!words(a); S.note[id] = v;
   const turned = a.kind === 'review' && had !== !!words(a); if (turned && picked(a)) { const o = S.pick[id][0]; S.pick[id] = o === 'Approve' ? ['Approve with feedback'] : o === 'Approve with feedback' ? ['Approve'] : []; }
   if (turned || was !== !!ready(a)) render(); });
 document.addEventListener('keydown', e => { const [f, id] = (e.target.dataset && e.target.dataset.bind || '').split(':'); if (e.key === 'Enter' && f === 'key') DO.keep(id); if (e.key === 'Enter' && f === 'write') DO.write(id); });
 /* A value that was typed and not saved is gone when the person leaves the thread. */
-window.addEventListener('hashchange', () => { S.key = ''; render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { S.key = ''; S.large = null; render(); window.scrollTo(0, 0); });
 phone.addEventListener('change', () => render()); matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => render());
 render();
 </script>

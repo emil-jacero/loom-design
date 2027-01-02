@@ -177,8 +177,8 @@ What an agent asks of a person: an answer, a pick between designs, a review, a m
 _Avoid_: Prompt, ticket, action item
 
 **Leave**:
-The permission of a person for one act of an agent, for once, for this thread or run, or always in this Project. Loom keeps it as a grant.
-_Avoid_: Permission, approval
+The permission of a person for one act of an agent, for once, for this thread or run, or always in this Project. Loom keeps it as a grant. On a card the word is "permission", and there it also stands for a review, a merge and a command.
+_Avoid_: Approval
 
 **News**:
 A message that tells what happened and asks for nothing. The web API of the engine also calls its stream of events news.
